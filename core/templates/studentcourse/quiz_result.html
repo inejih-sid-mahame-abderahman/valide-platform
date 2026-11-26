@@ -1,19 +1,19 @@
 {% extends "studentcourse/student_base.html" %}
 {% load static %}
 
-{% block title %}نتيجة الاختبار — {{ lesson.title }} | Mouriligo Academy{% endblock %}
+{% block title %}نتيجة الاختبار — {{ lesson.title }} | Valide{% endblock %}
 
 {% block extra_head %}
 <style>
   /* Scoped to .qr — Quiz Result page */
   .qr{
-    --qr-ink:#111827;
-    --qr-soft:#4B5563;
-    --qr-orange:#F97316;
-    --qr-gold:#D4AF37;
-    --qr-border:#E7E2D9;
-    --qr-surface:#F6F3EC;
-    --qr-muted:#9CA3AF;
+    --qr-ink:#0f172a;
+    --qr-soft:#475569;
+    --qr-green:#16A34A;
+    --qr-green-dark:#15803d;
+    --qr-border:#E2E8F0;
+    --qr-surface:#F8FAFC;
+    --qr-muted:#94A3B8;
     --qr-ok:#16A34A;
     --qr-bad:#DC2626;
     max-width:820px; margin:0 auto;
@@ -45,12 +45,12 @@
     background:#fff; border:1px solid var(--qr-border);
     border-radius:22px; padding:32px 24px;
     text-align:center; margin-bottom:22px;
-    box-shadow:0 1px 2px rgba(17,24,39,.04);
+    box-shadow:0 1px 2px rgba(15,23,42,.04);
     position:relative; overflow:hidden;
   }
   .qr-hero::before{
     content:''; position:absolute; inset:0 0 auto 0; height:5px;
-    background:linear-gradient(90deg, var(--qr-orange), var(--qr-gold));
+    background:linear-gradient(90deg, var(--qr-green), var(--qr-ink));
   }
   .qr-badge{
     display:inline-flex; align-items:center; gap:6px;
@@ -94,7 +94,7 @@
   }
   .qr-stat-v.ok{ color:var(--qr-ok); }
   .qr-stat-v.bad{ color:var(--qr-bad); }
-  .qr-stat-v.orange{ color:var(--qr-orange); }
+  .qr-stat-v.green{ color:var(--qr-green); }
   .qr-stat-l{
     font-size:.72rem; color:var(--qr-muted);
     font-weight:700; margin:0;
@@ -115,9 +115,9 @@
   }
   .qr-btn svg{ width:16px; height:16px; }
   .qr-btn.primary{
-    background:linear-gradient(135deg, var(--qr-orange), #FB923C);
+    background:linear-gradient(135deg, var(--qr-green), var(--qr-green-dark));
     color:#fff;
-    box-shadow:0 8px 20px -12px rgba(249,115,22,.7);
+    box-shadow:0 8px 20px -12px rgba(22,163,74,.7);
   }
   .qr-btn.primary:hover{ transform:translateY(-1px); }
   .qr-btn.ghost{
@@ -132,7 +132,7 @@
     margin:0 0 12px; padding-right:4px;
     display:flex; align-items:center; gap:8px;
   }
-  .qr-review-title svg{ width:18px; height:18px; color:var(--qr-orange); }
+  .qr-review-title svg{ width:18px; height:18px; color:var(--qr-green); }
 
   .qr-q{
     background:#fff; border:1px solid var(--qr-border);
@@ -179,8 +179,8 @@
 
   .qr-explain{
     margin-top:12px; padding:12px 14px;
-    background:rgba(249,115,22,.05);
-    border-inline-start:3px solid var(--qr-orange);
+    background:rgba(22,163,74,.05);
+    border-inline-start:3px solid var(--qr-green);
     border-radius:8px;
     font-size:.85rem; line-height:1.7; color:var(--qr-soft);
   }
@@ -242,7 +242,7 @@
         <p class="qr-stat-l">إجابات خاطئة</p>
       </div>
       <div class="qr-stat">
-        <p class="qr-stat-v orange">{{ attempt.score_percentage }}%</p>
+        <p class="qr-stat-v green">{{ attempt.score_percentage }}%</p>
         <p class="qr-stat-l">النسبة النهائية</p>
       </div>
     </div>
