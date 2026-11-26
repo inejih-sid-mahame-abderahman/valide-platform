@@ -22,20 +22,20 @@
     <div class="max-w-3xl mx-auto flex items-center justify-between">
       <!-- Step 1: Completed -->
       <div class="flex items-center gap-3">
-        <div class="w-10 h-10 rounded-full bg-emerald-500 text-white flex items-center justify-center font-bold shadow-md">
+        <div class="w-10 h-10 rounded-full bg-[#16A34A] text-white flex items-center justify-center font-bold shadow-md">
           <span class="material-symbols-outlined text-[20px]">check</span>
         </div>
         <div class="hidden sm:block">
-          <p class="text-[11px] font-bold text-emerald-700">الخطوة الأولى</p>
+          <p class="text-[11px] font-bold text-[#16A34A]">الخطوة الأولى</p>
           <p class="text-[13px] font-extrabold text-on-surface">اختيار الدورة</p>
         </div>
       </div>
-      <div class="flex-1 h-1 mx-3 bg-emerald-500 rounded-full"></div>
+      <div class="flex-1 h-1 mx-3 bg-[#16A34A] rounded-full"></div>
       <!-- Step 2: Active -->
       <div class="flex items-center gap-3">
-        <div class="w-10 h-10 rounded-full bg-secondary-container text-on-secondary flex items-center justify-center font-bold shadow-md ring-4 ring-orange-100">٢</div>
+        <div class="w-10 h-10 rounded-full bg-[#16A34A] text-white flex items-center justify-center font-bold shadow-md ring-4 ring-[#16A34A]/20">٢</div>
         <div class="hidden sm:block">
-          <p class="text-[11px] font-bold text-secondary">الخطوة الحالية</p>
+          <p class="text-[11px] font-bold text-[#16A34A]">الخطوة الحالية</p>
           <p class="text-[13px] font-extrabold text-on-surface">طريقة الدفع</p>
         </div>
       </div>
@@ -66,7 +66,7 @@
               اختر طريقة الدفع، اضغط على زر <strong class="text-on-surface">"نسخ الرقم"</strong> لنسخ رقم الحساب مباشرة، ثم حوّل المبلغ وأرسل لقطة الشاشة عبر واتساب.
             </p>
           </div>
-          <div class="hidden sm:flex w-12 h-12 rounded-xl bg-orange-50 border border-orange-100 text-secondary-container items-center justify-center shrink-0">
+          <div class="hidden sm:flex w-12 h-12 rounded-xl bg-[#16A34A]/10 border border-[#16A34A]/20 text-[#16A34A] items-center justify-center shrink-0">
             <span class="material-symbols-outlined text-[26px]">account_balance_wallet</span>
           </div>
         </div>
@@ -88,7 +88,7 @@
 
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5" id="payment-methods-container">
             {% for method in payment_methods %}
-              <div class="payment-card cursor-pointer rounded-xl border-2 border-surface-container-high bg-white hover:border-secondary-container p-4 transition-all"
+              <div class="payment-card cursor-pointer rounded-xl border-2 border-surface-container-high bg-white hover:border-[#16A34A] p-4 transition-all"
                    id="card-{{ method.key }}"
                    data-key="{{ method.key }}"
                    data-account="{{ method.account }}"
@@ -105,7 +105,7 @@
                     <!-- Logo -->
                     <div class="w-12 h-12 rounded-lg bg-white border border-surface-container-high p-1 flex items-center justify-center overflow-hidden shrink-0">
                       <img src="{{ method.logo }}" alt="{{ method.name_en }}" class="w-full h-full object-contain"
-                           onerror="this.style.display='none'; this.parentElement.innerHTML='<span class=\'material-symbols-outlined text-secondary-container\'>account_balance</span>';">
+                           onerror="this.style.display='none'; this.parentElement.innerHTML='<span class=\'material-symbols-outlined text-[#16A34A]\'>account_balance</span>';">
                     </div>
 
                     <!-- Name + Account -->
@@ -118,7 +118,7 @@
                   <!-- Copy Button -->
                   <button type="button"
                           onclick="event.stopPropagation(); copyNumber('{{ method.account }}', this)"
-                          class="copy-btn shrink-0 px-2.5 py-1.5 rounded-lg text-[11px] font-bold bg-surface-container-low hover:bg-secondary-container hover:text-on-secondary text-on-surface border border-surface-container-high transition-all flex items-center gap-1.5">
+                          class="copy-btn shrink-0 px-2.5 py-1.5 rounded-lg text-[11px] font-bold bg-surface-container-low hover:bg-[#16A34A] hover:text-white text-on-surface border border-surface-container-high transition-all flex items-center gap-1.5">
                     <span class="material-symbols-outlined text-[16px]">content_copy</span>
                     <span>نسخ</span>
                   </button>
@@ -129,9 +129,9 @@
         </div>
 
         <!-- Live Account Panel -->
-        <div class="rounded-xl border border-orange-200/90 bg-orange-50/40 p-5 mb-6">
+        <div class="rounded-xl border border-[#16A34A]/30 bg-[#16A34A]/5 p-5 mb-6">
           <div class="flex items-center justify-between mb-4">
-            <span class="text-[12px] font-extrabold text-secondary flex items-center gap-1.5">
+            <span class="text-[12px] font-extrabold text-[#16A34A] flex items-center gap-1.5">
               <span class="material-symbols-outlined text-[18px]">info</span>
               بيانات ومعلومات التحويل المعتمدة
               (<span id="active-bank-title">بنكيلي - Bankily</span>)
@@ -143,11 +143,11 @@
 
           <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
             <!-- Account Number -->
-            <div class="bg-white rounded-lg p-3.5 border border-orange-100 flex flex-col justify-between">
+            <div class="bg-white rounded-lg p-3.5 border border-[#16A34A]/20 flex flex-col justify-between">
               <span class="text-[11px] text-on-surface-variant font-semibold mb-1">رقم الحساب:</span>
               <div class="flex items-center justify-between gap-2">
                 <span class="font-mono text-[16px] font-extrabold text-on-surface tracking-wider" id="active-acc-display" dir="ltr">31708835</span>
-                <button type="button" onclick="copyActiveNumber()" class="text-[11px] text-secondary hover:text-secondary-container font-bold flex items-center gap-0.5 bg-orange-50 px-2 py-1 rounded">
+                <button type="button" onclick="copyActiveNumber()" class="text-[11px] text-[#16A34A] hover:text-[#15803d] font-bold flex items-center gap-0.5 bg-[#16A34A]/10 px-2 py-1 rounded">
                   <span class="material-symbols-outlined text-[14px]">content_copy</span>
                   <span id="copy-panel-label">نسخ</span>
                 </button>
@@ -155,16 +155,16 @@
             </div>
 
             <!-- Recipient Name -->
-            <div class="bg-white rounded-lg p-3.5 border border-orange-100 flex flex-col justify-between">
+            <div class="bg-white rounded-lg p-3.5 border border-[#16A34A]/20 flex flex-col justify-between">
               <span class="text-[11px] text-on-surface-variant font-semibold mb-1">اسم المستفيد:</span>
               <span class="text-[13px] font-bold text-on-surface">إنجيه سيد محمد عبد الرحمن</span>
             </div>
 
             <!-- Amount -->
-            <div class="bg-white rounded-lg p-3.5 border border-orange-100 flex flex-col justify-between">
+            <div class="bg-white rounded-lg p-3.5 border border-[#16A34A]/20 flex flex-col justify-between">
               <span class="text-[11px] text-on-surface-variant font-semibold mb-1">المبلغ المطلوب:</span>
               <div class="flex items-baseline gap-1">
-                <span class="font-mono text-[16px] font-extrabold text-secondary-container">{{ amount }}</span>
+                <span class="font-mono text-[16px] font-extrabold text-[#16A34A]">{{ amount }}</span>
                 <span class="text-[11px] font-bold text-on-surface-variant">أوقية</span>
               </div>
             </div>
@@ -217,7 +217,7 @@
 
         <div class="flex items-center justify-between pb-3 border-b border-surface-container-high">
           <h3 class="text-[16px] font-bold text-on-surface">ملخص الطلب</h3>
-          <span class="text-[11px] font-bold text-secondary-container bg-orange-50 border border-orange-200/80 px-2.5 py-0.5 rounded-full">
+          <span class="text-[11px] font-bold text-[#16A34A] bg-[#16A34A]/10 border border-[#16A34A]/20 px-2.5 py-0.5 rounded-full">
             دورة أكاديمية
           </span>
         </div>
@@ -278,7 +278,7 @@
           </div>
           <div>
             <p class="text-[12px] font-bold text-on-surface">دفع آمن وموثوق 100%</p>
-            <p class="text-[11px] text-on-surface-variant">تحقق يدوي وتفعيل معتمد من MouriScholer</p>
+            <p class="text-[11px] text-on-surface-variant">تحقق يدوي وتفعيل معتمد من Valide</p>
           </div>
         </div>
       </div>
@@ -347,16 +347,16 @@
       const radioInner = card.querySelector('.radio-inner');
 
       if (cardKey === key) {
-        card.classList.add('border-secondary-container', 'bg-orange-50/40');
+        card.classList.add('border-[#16A34A]', 'bg-[#16A34A]/5');
         card.classList.remove('border-surface-container-high');
-        radioCircle.classList.add('border-secondary-container', 'bg-secondary-container');
+        radioCircle.classList.add('border-[#16A34A]', 'bg-[#16A34A]');
         radioCircle.classList.remove('border-surface-container-high', 'bg-transparent');
         radioInner.classList.remove('opacity-0', 'scale-50');
         radioInner.classList.add('opacity-100', 'scale-100', 'bg-white');
       } else {
-        card.classList.remove('border-secondary-container', 'bg-orange-50/40');
+        card.classList.remove('border-[#16A34A]', 'bg-[#16A34A]/5');
         card.classList.add('border-surface-container-high');
-        radioCircle.classList.remove('border-secondary-container', 'bg-secondary-container');
+        radioCircle.classList.remove('border-[#16A34A]', 'bg-[#16A34A]');
         radioCircle.classList.add('border-surface-container-high', 'bg-transparent');
         radioInner.classList.add('opacity-0', 'scale-50');
         radioInner.classList.remove('opacity-100', 'scale-100', 'bg-white');
