@@ -1,0 +1,583 @@
+{% extends "admin/admin_base.html" %}
+{% load static %}
+
+{% block title %}Course Management — MouriScholar Admin{% endblock %}
+{% block page_title %}Course Management{% endblock %}
+{% block page_sub %}Create, organize and manage MouriScholar courses.{% endblock %}
+
+{% block extra_head %}
+<style>
+  /* ============================================================
+     Course Management — page-scoped styles
+     (Fills gaps missing from admin_base.html's inline CSS.
+      Everything is prefixed with #coursesPage so it can't leak.)
+  ============================================================ */
+
+  #coursesPage {
+    --ink:#111827; --ink-soft:#4B5563;
+    --surface:#F9FAFB; --border:#E5E7EB;
+    --orange:#F97316; --amber:#FB923C; --gold:#D4AF37;
+    --blue:#2563EB; --success:#22C55E; --danger:#DC2626;
+  }
+
+  /* ---------- Page head ---------- */
+  #coursesPage .page-head{ display:flex; align-items:flex-end; justify-content:space-between; gap:16px; margin-bottom:22px; flex-wrap:wrap; }
+  #coursesPage .page-head h2{ font-size:1.2rem; font-weight:800; margin:0; font-family:'Manrope',sans-serif; }
+  #coursesPage .muted{ color:var(--ink-soft); font-size:.85rem; margin-top:3px; }
+
+  /* ---------- Toolbar ---------- */
+  #coursesPage .toolbar{ display:flex; gap:10px; flex-wrap:wrap; margin-bottom:18px; align-items:center; }
+  #coursesPage .toolbar .inp{ width:auto; min-width:150px; }
+  #coursesPage .toolbar .grow{ flex:1; min-width:220px; }
+  #coursesPage .top-search{ display:flex; align-items:center; gap:9px; background:var(--surface); border:1px solid var(--border); border-radius:10px; padding:9px 14px; width:260px; }
+  #coursesPage .top-search svg{ width:17px; height:17px; color:var(--ink-soft); flex-shrink:0; }
+  #coursesPage .top-search input{ border:none; background:none; outline:none; font-size:.87rem; width:100%; font-family:inherit; }
+
+  /* ---------- Inputs ---------- */
+  #coursesPage .inp{ width:100%; padding:11px 13px; border:1.5px solid var(--border); border-radius:10px; font-size:.88rem; background:#fff; color:var(--ink); outline:none; transition:border-color .15s; font-family:inherit; }
+  #coursesPage .inp:focus{ border-color:var(--orange); }
+  #coursesPage textarea.inp{ resize:vertical; min-height:88px; line-height:1.5; }
+  #coursesPage .inp.err{ border-color:var(--danger); }
+
+  /* ---------- Buttons (added so .btn-danger etc work here) ---------- */
+  #coursesPage .btn{ display:inline-flex; align-items:center; justify-content:center; gap:8px; padding:11px 18px; border-radius:10px; font-weight:700; font-size:.87rem; border:1.5px solid transparent; cursor:pointer; white-space:nowrap; transition:transform .15s, box-shadow .15s, background .15s; font-family:inherit; }
+  #coursesPage .btn:active{ transform:scale(.97); }
+  #coursesPage .btn-primary{ background:var(--orange); color:#fff; box-shadow:0 8px 18px -8px rgba(249,115,22,.55); }
+  #coursesPage .btn-primary:hover{ background:#EA6A0E; }
+  #coursesPage .btn-outline{ background:#fff; border-color:var(--border); color:var(--ink); }
+  #coursesPage .btn-outline:hover{ border-color:var(--ink); }
+  #coursesPage .btn-sm{ padding:9px 14px; font-size:.84rem; }
+  #coursesPage .btn-icon{ width:34px; height:34px; border-radius:9px; border:1px solid var(--border); background:#fff; color:var(--ink-soft); display:inline-flex; align-items:center; justify-content:center; cursor:pointer; text-decoration:none; transition:border-color .15s, color .15s; }
+  #coursesPage .btn-icon:hover{ border-color:var(--ink); color:var(--ink); }
+  #coursesPage .btn-icon svg{ width:16px; height:16px; }
+
+  /* ---------- Panels ---------- */
+  #coursesPage .panel{ background:#fff; border:1px solid var(--border); border-radius:16px; padding:24px; }
+  #coursesPage .sections{ display:flex; flex-direction:column; gap:18px; }
+  #coursesPage .sec-title{ font-size:.95rem; font-weight:700; margin-bottom:3px; font-family:'Manrope',sans-serif; }
+  #coursesPage .sec-sub{ font-size:.8rem; color:var(--ink-soft); margin-bottom:18px; }
+
+  /* ---------- Grids ---------- */
+  #coursesPage .grid2{ display:grid; grid-template-columns:1fr 1fr; gap:16px; }
+  #coursesPage .grid2 .full{ grid-column:1/-1; }
+  @media (max-width:780px){ #coursesPage .grid2{ grid-template-columns:1fr; } }
+
+  /* ---------- Labels & hints ---------- */
+  #coursesPage .lbl{ display:block; font-size:.8rem; font-weight:700; margin-bottom:6px; }
+  #coursesPage .hint{ font-size:.76rem; color:var(--ink-soft); margin-top:5px; }
+
+  /* ---------- Toggle ---------- */
+  #coursesPage .toggle{ display:flex; align-items:flex-start; gap:10px; font-size:.87rem; font-weight:600; cursor:pointer; }
+  #coursesPage .toggle input{ width:17px; height:17px; accent-color:var(--orange); margin-top:2px; flex-shrink:0; }
+  #coursesPage .toggle small{ display:block; font-weight:500; color:var(--ink-soft); font-size:.78rem; margin-top:2px; }
+
+  /* ---------- Table ---------- */
+  #coursesPage .table-wrap{ overflow-x:auto; }
+  #coursesPage table{ width:100%; border-collapse:collapse; }
+  #coursesPage thead th{ text-align:start; font-size:.74rem; letter-spacing:.04em; color:var(--ink-soft); font-weight:700; padding:0 14px 12px; border-bottom:1px solid var(--border); white-space:nowrap; text-transform:uppercase; }
+  #coursesPage tbody td{ padding:14px; border-bottom:1px solid var(--border); font-size:.87rem; vertical-align:middle; white-space:nowrap; }
+  #coursesPage tbody tr:last-child td{ border-bottom:none; }
+  #coursesPage tbody tr:hover td{ background:#FCFCFD; }
+
+  #coursesPage .cell-course{ display:flex; align-items:center; gap:12px; max-width:340px; }
+  #coursesPage .cell-course b{ display:block; font-size:.88rem; }
+  #coursesPage .cell-course span{ display:block; font-size:.78rem; color:var(--ink-soft); overflow:hidden; text-overflow:ellipsis; white-space:nowrap; max-width:260px; }
+
+  #coursesPage .thumb{ width:48px; height:36px; border-radius:8px; flex-shrink:0; display:flex; align-items:center; justify-content:center; color:#fff; overflow:hidden; background-size:cover; background-position:center; }
+  #coursesPage .thumb svg{ width:18px; height:18px; }
+
+  /* ---------- Badges ---------- */
+  #coursesPage .badge{ font-size:.74rem; font-weight:700; padding:4px 10px; border-radius:999px; display:inline-block; background:var(--surface); color:var(--ink-soft); }
+  #coursesPage .badge.success{ background:rgba(34,197,94,.12); color:#16A34A; }
+  #coursesPage .badge.pending{ background:rgba(251,146,60,.15); color:#C2410C; }
+  #coursesPage .badge.draft{ background:#F3F4F6; color:#4B5563; }
+  #coursesPage .badge.archived{ background:#F3F4F6; color:#9CA3AF; }
+
+  /* ---------- Actions cell ---------- */
+  #coursesPage .acts{ display:flex; align-items:center; gap:6px; }
+
+  /* ---------- Dropdown menu ---------- */
+  #coursesPage .menu{ position:relative; display:inline-block; }
+  #coursesPage .menu-list{ position:absolute; right:0; top:calc(100% + 4px); background:#fff; border:1px solid var(--border); border-radius:10px; box-shadow:0 14px 28px -14px rgba(17,24,39,.3); min-width:170px; padding:6px; z-index:30; display:none; }
+  #coursesPage .menu.open .menu-list{ display:block; }
+  #coursesPage .menu-list button{ display:flex; align-items:center; gap:9px; width:100%; padding:9px 10px; border:none; background:none; border-radius:7px; font-size:.84rem; font-weight:600; cursor:pointer; text-align:left; color:var(--ink); font-family:inherit; }
+  #coursesPage .menu-list button:hover{ background:var(--surface); }
+  #coursesPage .menu-list button.del{ color:var(--danger); }
+  #coursesPage .menu-list svg{ width:15px; height:15px; }
+
+  /* ---------- Sticky bar ---------- */
+  #coursesPage .stickybar{ position:sticky; bottom:0; background:#fff; border:1px solid var(--border); border-radius:16px; padding:14px 20px; display:flex; gap:10px; align-items:center; justify-content:flex-end; margin-top:18px; z-index:10; flex-wrap:wrap; box-shadow:0 -10px 24px -18px rgba(17,24,39,.25); }
+  #coursesPage .stickybar .spacer{ margin-right:auto; display:flex; align-items:center; gap:10px; font-size:.84rem; font-weight:600; }
+
+  /* ---------- Empty state ---------- */
+  #coursesPage .empty-state{ text-align:center; padding:40px 20px; color:var(--ink-soft); font-size:.88rem; }
+
+  /* ---------- Toast ---------- */
+  #coursesPage ~ .toast, body > .toast{ position:fixed; bottom:24px; left:50%; transform:translateX(-50%) translateY(20px); background:var(--ink); color:#fff; padding:12px 18px; border-radius:10px; font-size:.86rem; font-weight:600; opacity:0; pointer-events:none; transition:all .25s; z-index:60; font-family:'Inter',sans-serif; }
+  body > .toast.show{ opacity:1; transform:translateX(-50%); }
+
+  /* ---------- Utility ---------- */
+  #coursesPage .hidden{ display:none !important; }
+
+  /* ---------- Stats (make sure they look right here too) ---------- */
+  #coursesPage .stats-grid{ display:grid; grid-template-columns:repeat(4,1fr); gap:18px; margin-bottom:24px; }
+  @media (max-width:1180px){ #coursesPage .stats-grid{ grid-template-columns:repeat(2,1fr); } }
+  @media (max-width:780px){ #coursesPage .stats-grid{ grid-template-columns:1fr; } }
+
+  #coursesPage .stat-card{ background:#fff; border:1px solid var(--border); border-radius:16px; padding:22px; }
+  #coursesPage .stat-top{ display:flex; align-items:center; justify-content:space-between; margin-bottom:16px; }
+  #coursesPage .stat-ic{ width:38px; height:38px; border-radius:10px; display:flex; align-items:center; justify-content:center; }
+  #coursesPage .stat-val{ font-family:'Manrope',sans-serif; font-size:1.62rem; font-weight:800; margin-bottom:4px; color:#111827; }
+  #coursesPage .stat-lbl{ font-size:.83rem; color:var(--ink-soft); font-weight:500; }
+
+  /* ---------- Icon defaults inside page ---------- */
+  #coursesPage .icon{ width:19px; height:19px; stroke:currentColor; fill:none; stroke-width:1.8; stroke-linecap:round; stroke-linejoin:round; flex-shrink:0; }
+</style>
+{% endblock %}
+
+{% block content %}
+<div id="coursesPage">
+
+<!-- ================= LIST VIEW ================= -->
+<section id="listView">
+
+  <div class="page-head">
+    <div>
+      <h2>Courses</h2>
+      <p class="muted">Manage your courses, pricing, lessons and student access.</p>
+    </div>
+    <button class="btn btn-primary" id="addBtn">
+      <svg class="icon" viewBox="0 0 24 24" style="width:16px;height:16px"><path d="M12 5v14M5 12h14"/></svg>
+      Add Course
+    </button>
+  </div>
+
+  <!-- Stats -->
+  <div class="stats-grid">
+    <div class="stat-card">
+      <div class="stat-top">
+        <div class="stat-ic" style="background:rgba(249,115,22,.12); color:var(--orange)">
+          <svg class="icon" viewBox="0 0 24 24" style="width:19px;height:19px"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5Z"/><path d="M4 19.5V22h16"/></svg>
+        </div>
+      </div>
+      <div class="stat-val">{{ total_courses }}</div>
+      <div class="stat-lbl">Total Courses</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-top">
+        <div class="stat-ic" style="background:rgba(34,197,94,.12); color:var(--success)">
+          <svg class="icon" viewBox="0 0 24 24" style="width:19px;height:19px"><path d="M20 6 9 17l-5-5"/></svg>
+        </div>
+      </div>
+      <div class="stat-val">{{ published_count }}</div>
+      <div class="stat-lbl">Published</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-top">
+        <div class="stat-ic" style="background:rgba(212,175,55,.15); color:var(--gold)">
+          <svg class="icon" viewBox="0 0 24 24" style="width:19px;height:19px"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>
+        </div>
+      </div>
+      <div class="stat-val">{{ draft_count }}</div>
+      <div class="stat-lbl">Drafts</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-top">
+        <div class="stat-ic" style="background:rgba(37,99,235,.1); color:var(--blue)">
+          <svg class="icon" viewBox="0 0 24 24" style="width:19px;height:19px"><circle cx="9" cy="8" r="4"/><path d="M2 21c0-4 3-7 7-7s7 3 7 7"/><path d="M16 4a4 4 0 0 1 0 7"/><path d="M22 21c0-3-1.7-5.4-4-6.5"/></svg>
+        </div>
+      </div>
+      <div class="stat-val">{{ total_students }}</div>
+      <div class="stat-lbl">Total Students</div>
+    </div>
+  </div>
+
+  <!-- Filters + Table -->
+  <div class="panel">
+    <form method="get" class="toolbar">
+      <div class="top-search grow" style="width:auto">
+        <svg class="icon" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>
+        <input name="q" type="text" placeholder="Search courses by title…" value="{{ search }}">
+      </div>
+      <select class="inp" name="status" onchange="this.form.submit()">
+        <option value="">All statuses</option>
+        <option value="published" {% if status_filter == 'published' %}selected{% endif %}>Published</option>
+        <option value="closed"    {% if status_filter == 'closed'    %}selected{% endif %}>Closed</option>
+        <option value="draft"     {% if status_filter == 'draft'     %}selected{% endif %}>Draft</option>
+      </select>
+      <button class="btn btn-outline btn-sm" type="submit">Filter</button>
+    </form>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Course</th>
+            <th>Price</th>
+            <th>Students</th>
+            <th>Lessons</th>
+            <th>Status</th>
+            <th>Updated</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for item in courses_data %}
+            {% with c=item.course %}
+            <tr>
+              <td>
+                <div class="cell-course">
+                  {% if c.thumbnail_url %}
+                    <div class="thumb" style="background-image:url('{{ c.thumbnail_url }}');"></div>
+                  {% else %}
+                    <div class="thumb" style="background:linear-gradient(135deg,#F97316,#FB923C);">
+                      <svg class="icon" viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5Z"/><path d="M4 19.5V22h16"/></svg>
+                    </div>
+                  {% endif %}
+                  <div>
+                    <b>{{ c.title }}</b>
+                    <span>{{ c.short_description|default:"—"|truncatechars:60 }}</span>
+                  </div>
+                </div>
+              </td>
+              <td><b>{{ c.price|floatformat:0 }} MRU</b></td>
+              <td>{{ item.students_count }}</td>
+              <td>{{ item.lessons_count }}</td>
+              <td>
+                {% if not c.is_active %}
+                  <span class="badge draft">Draft</span>
+                {% elif c.is_open %}
+                  <span class="badge success">Published</span>
+                {% else %}
+                  <span class="badge pending">Closed</span>
+                {% endif %}
+              </td>
+              <td>{{ c.updated_at|date:"M j, Y" }}</td>
+              <td>
+                <div class="acts">
+
+                  <button class="btn btn-outline btn-sm"
+                          type="button"
+                          data-edit
+                          data-id="{{ c.id }}"
+                          data-title="{{ c.title|escapejs }}"
+                          data-short="{{ c.short_description|escapejs }}"
+                          data-full="{{ c.full_description|escapejs }}"
+                          data-price="{{ c.price|floatformat:0 }}"
+                          data-old-price="{% if c.old_price %}{{ c.old_price|floatformat:0 }}{% endif %}"
+                          data-is-open="{% if c.is_open %}1{% else %}0{% endif %}"
+                          data-is-active="{% if c.is_active %}1{% else %}0{% endif %}"
+                          data-thumbnail="{{ c.thumbnail_url|escapejs }}"
+                          data-slug="{{ c.slug }}">Edit</button>
+
+                                <a class="btn btn-outline btn-sm"
+                     href="{% url 'core:admin_lessons' c.id %}">
+                     Manage Lessons
+                  </a>
+
+                  <a class="btn-icon" title="View on site"
+                     href="{% url 'core:student_course_detail' c.slug %}"
+                     target="_blank" rel="noopener">
+                     <svg class="icon" viewBox="0 0 24 24"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>
+                  </a>
+
+                  <div class="menu">
+                    <button class="btn-icon" type="button" aria-label="More" data-menu>
+                      <svg class="icon" viewBox="0 0 24 24"><circle cx="12" cy="5" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="12" cy="19" r="1"/></svg>
+                    </button>
+                    <div class="menu-list">
+                      <form method="post" style="display:contents" onsubmit="return confirm('Duplicate this course?');">
+                        {% csrf_token %}
+                        <input type="hidden" name="action" value="duplicate">
+                        <input type="hidden" name="course_id" value="{{ c.id }}">
+                        <button type="submit">
+                          <svg class="icon" viewBox="0 0 24 24"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg>
+                          Duplicate
+                        </button>
+                      </form>
+
+                      <form method="post" style="display:contents">
+                        {% csrf_token %}
+                        <input type="hidden" name="action" value="toggle_archive">
+                        <input type="hidden" name="course_id" value="{{ c.id }}">
+                        <button type="submit">
+                          <svg class="icon" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Z"/><path d="M14 2v6h6"/></svg>
+                          {% if c.is_active %}Archive{% else %}Restore{% endif %}
+                        </button>
+                      </form>
+
+                      <form method="post" style="display:contents" onsubmit="return confirm('Delete this course permanently? This cannot be undone.');">
+                        {% csrf_token %}
+                        <input type="hidden" name="action" value="delete">
+                        <input type="hidden" name="course_id" value="{{ c.id }}">
+                        <button type="submit" class="del">
+                          <svg class="icon" viewBox="0 0 24 24"><path d="M3 6h18"/><path d="M8 6V4h8v2"/><path d="m6 6 1 14h10l1-14"/></svg>
+                          Delete
+                        </button>
+                      </form>
+                    </div>
+                  </div>
+
+                </div>
+              </td>
+            </tr>
+            {% endwith %}
+          {% empty %}
+            <tr>
+              <td colspan="7">
+                <div class="empty-state">No courses yet. Click <b>Add Course</b> to create your first one.</div>
+              </td>
+            </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- ================= FORM VIEW ================= -->
+<section id="formView" class="hidden">
+  <div class="page-head">
+    <div>
+      <h2 id="formTitle">Add course</h2>
+      <p class="muted">Fill in each section, then save a draft or publish.</p>
+    </div>
+    <button class="btn btn-outline" type="button" id="backBtn">Back to courses</button>
+  </div>
+
+  <form method="post" enctype="multipart/form-data" id="courseForm">
+    {% csrf_token %}
+    <input type="hidden" name="action" value="save">
+    <input type="hidden" name="course_id" id="fCourseId" value="">
+    <input type="hidden" name="thumbnail_url" id="fThumbUrl" value="">
+
+    <div class="sections">
+
+      <div class="panel">
+        <div class="sec-title">Basic information</div>
+        <div class="sec-sub">What students see first in the course catalog.</div>
+        <div class="grid2">
+          <div class="full">
+            <label class="lbl" for="fTitle">Course title</label>
+            <input class="inp" id="fTitle" name="title" placeholder="e.g. Ultimate Scholarship Roadmap" required>
+          </div>
+          <div class="full">
+            <label class="lbl" for="fShort">Short description</label>
+            <input class="inp" id="fShort" name="short_description" maxlength="200" placeholder="One sentence shown in course lists">
+            <p class="hint">Up to 200 characters.</p>
+          </div>
+          <div class="full">
+            <label class="lbl" for="fFull">Full description</label>
+            <textarea class="inp" id="fFull" name="full_description" rows="5" placeholder="What the course covers and who it is for"></textarea>
+          </div>
+          <div class="full">
+            <label class="lbl">Course cover</label>
+            <div style="display:flex;align-items:center;gap:14px;flex-wrap:wrap">
+              <div class="thumb" id="coverPrev" style="width:120px;height:68px;background:var(--surface);color:var(--ink-soft);border:1.5px dashed var(--border);background-size:cover;background-position:center;">
+                <svg class="icon" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m17 8-5-5-5 5"/><path d="M12 3v12"/></svg>
+              </div>
+              <div>
+                <label class="btn btn-outline btn-sm" for="fCover">Select image</label>
+                <input type="file" id="fCover" name="thumbnail" accept="image/png,image/jpeg" class="hidden">
+                <p class="hint">JPG or PNG, 1280×720 recommended. Or paste a URL below.</p>
+                <input class="inp" id="fThumbInput" type="url" placeholder="https://res.cloudinary.com/…" style="margin-top:6px;min-width:320px;">
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="panel">
+        <div class="sec-title">Pricing</div>
+        <div class="sec-sub">Students pay manually; the admin verifies and grants access.</div>
+        <div class="grid2">
+          <div>
+            <label class="lbl" for="fPrice">Price (MRU)</label>
+            <input class="inp" id="fPrice" name="price" type="number" min="0" step="1" placeholder="500" required>
+          </div>
+          <div>
+            <label class="lbl" for="fOldPrice">Old price (optional)</label>
+            <input class="inp" id="fOldPrice" name="old_price" type="number" min="0" step="1" placeholder="700">
+          </div>
+        </div>
+      </div>
+
+      <div class="panel">
+        <div class="sec-title">Publishing</div>
+        <div class="sec-sub">Control who can see and enroll in this course.</div>
+        <div class="grid2">
+          <div>
+            <label class="toggle">
+              <input type="checkbox" id="fIsActive" name="is_active">
+              <span>
+                Course is active
+                <small>If off, the course is hidden from students (draft).</small>
+              </span>
+            </label>
+          </div>
+          <div>
+            <label class="toggle">
+              <input type="checkbox" id="fIsOpen" name="is_open">
+              <span>
+                Enrollment is open
+                <small>If off, students see the course but can't enroll.</small>
+              </span>
+            </label>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <div class="stickybar">
+      <div class="spacer">Status:&nbsp;<span id="stLabel"></span></div>
+      <button class="btn btn-outline" type="button" id="cancelBtn">Cancel</button>
+      <button class="btn btn-outline" type="submit" name="submit_mode" value="draft" id="draftBtn">Save Draft</button>
+      <button class="btn btn-primary" type="submit" name="submit_mode" value="publish" id="pubBtn">Save &amp; Publish</button>
+    </div>
+  </form>
+</section>
+
+</div>
+{% endblock %}
+
+{% block extra_scripts %}
+<script>
+(function(){
+  'use strict';
+  const $ = id => document.getElementById(id);
+  const listView = $('listView');
+  const formView = $('formView');
+
+  /* ============== Toast ============== */
+  function toast(msg){
+    let t = document.getElementById('toast');
+    if (!t) { t = document.createElement('div'); t.id = 'toast'; t.className = 'toast'; document.body.appendChild(t); }
+    t.textContent = msg;
+    t.classList.add('show');
+    clearTimeout(t._h);
+    t._h = setTimeout(() => t.classList.remove('show'), 2400);
+  }
+
+  /* ============== Menu toggle ============== */
+  document.addEventListener('click', e => {
+    document.querySelectorAll('.menu.open').forEach(m => {
+      if (!m.contains(e.target)) m.classList.remove('open');
+    });
+    const b = e.target.closest('[data-menu]');
+    if (b) b.parentElement.classList.toggle('open');
+  });
+
+  /* ============== Cover preview ============== */
+  function setCover(url){
+    const p = $('coverPrev');
+    if (url){
+      p.style.backgroundImage = "url('" + url + "')";
+      p.innerHTML = '';
+    } else {
+      p.style.backgroundImage = '';
+      p.innerHTML = '<svg class="icon" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m17 8-5-5-5 5"/><path d="M12 3v12"/></svg>';
+    }
+  }
+
+  $('fCover').addEventListener('change', e => {
+    const f = e.target.files[0];
+    if (!f) return;
+    const r = new FileReader();
+    r.onload = () => setCover(r.result);
+    r.readAsDataURL(f);
+  });
+
+  $('fThumbInput').addEventListener('input', e => {
+    const v = e.target.value.trim();
+    $('fThumbUrl').value = v;
+    if (v) setCover(v);
+  });
+
+  /* ============== Open / close form ============== */
+  function syncStatusLabel(){
+    const active = $('fIsActive').checked;
+    const open   = $('fIsOpen').checked;
+    let label;
+    if (!active)      label = '<span class="badge draft">Draft</span>';
+    else if (open)    label = '<span class="badge success">Published</span>';
+    else              label = '<span class="badge pending">Closed</span>';
+    $('stLabel').innerHTML = label;
+  }
+
+  function resetForm(){
+    $('courseForm').reset();
+    $('fCourseId').value = '';
+    $('fThumbUrl').value = '';
+    $('fThumbInput').value = '';
+    setCover('');
+    syncStatusLabel();
+  }
+
+  function openFormForCreate(){
+    resetForm();
+    $('formTitle').textContent = 'Add course';
+    $('fIsActive').checked = true;
+    $('fIsOpen').checked   = true;
+    syncStatusLabel();
+    listView.classList.add('hidden');
+    formView.classList.remove('hidden');
+    window.scrollTo(0, 0);
+  }
+
+  function openFormForEdit(btn){
+    resetForm();
+    $('formTitle').textContent = 'Edit course';
+    $('fCourseId').value      = btn.dataset.id;
+    $('fTitle').value         = btn.dataset.title || '';
+    $('fShort').value         = btn.dataset.short || '';
+    $('fFull').value          = btn.dataset.full  || '';
+    $('fPrice').value         = btn.dataset.price || '';
+    $('fOldPrice').value      = btn.dataset.oldPrice || '';
+    $('fIsActive').checked    = btn.dataset.isActive === '1';
+    $('fIsOpen').checked      = btn.dataset.isOpen   === '1';
+
+    const thumb = btn.dataset.thumbnail || '';
+    $('fThumbUrl').value   = thumb;
+    $('fThumbInput').value = thumb;
+    setCover(thumb);
+
+    syncStatusLabel();
+    listView.classList.add('hidden');
+    formView.classList.remove('hidden');
+    window.scrollTo(0, 0);
+  }
+
+  function closeForm(){
+    formView.classList.add('hidden');
+    listView.classList.remove('hidden');
+  }
+
+  /* ============== Wire buttons ============== */
+  $('addBtn').onclick    = openFormForCreate;
+  $('backBtn').onclick   = closeForm;
+  $('cancelBtn').onclick = closeForm;
+
+  document.querySelectorAll('[data-edit]').forEach(btn => {
+    btn.addEventListener('click', () => openFormForEdit(btn));
+  });
+
+  $('fIsActive').addEventListener('change', syncStatusLabel);
+  $('fIsOpen').addEventListener('change',   syncStatusLabel);
+
+  /* ============== Submit behaviour ============== */
+  $('draftBtn').addEventListener('click', () => {
+    $('fIsActive').checked = false;
+    $('fIsOpen').checked   = false;
+  });
+
+  $('pubBtn').addEventListener('click', () => {
+    $('fIsActive').checked = true;
+    $('fIsOpen').checked   = true;
+  });
+
+  /* ============== Init ============== */
+  syncStatusLabel();
+})();
+</script>
+{% endblock %}

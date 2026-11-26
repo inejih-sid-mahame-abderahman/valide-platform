@@ -1,0 +1,725 @@
+{% extends "admin/admin_base.html" %}
+{% load static %}
+
+{% block title %}Course Payment Approval — MouriScholar Admin{% endblock %}
+{% block page_title %}Course Payment Approval{% endblock %}
+{% block page_sub %}Verify manual payments and grant course access to students.{% endblock %}
+
+{% block extra_head %}
+<style>
+  /* ============================================================
+     Course Payments — page-scoped styles
+  ============================================================ */
+  #cpPage{
+    --ink:#111827; --ink-soft:#4B5563;
+    --surface:#F9FAFB; --border:#E5E7EB;
+    --orange:#F97316; --amber:#FB923C; --gold:#D4AF37;
+    --blue:#2563EB; --success:#22C55E; --danger:#DC2626;
+  }
+
+  /* Two-column layout */
+  #cpPage .two{ display:grid; grid-template-columns:minmax(0,1.45fr) minmax(0,1fr); gap:18px; align-items:start; margin-bottom:28px; }
+  #cpPage .col-title{ font-size:1.05rem; font-weight:800; margin:0 0 14px; font-family:'Manrope',sans-serif; }
+  @media (max-width:1180px){ #cpPage .two{ grid-template-columns:1fr; } }
+
+  /* Panels */
+  #cpPage .panel{ background:#fff; border:1px solid var(--border); border-radius:16px; padding:24px; }
+  #cpPage .panel-head{ display:flex; align-items:center; justify-content:space-between; margin-bottom:20px; gap:12px; }
+  #cpPage .panel-head h3{ font-size:1rem; font-weight:700; margin:0; font-family:'Manrope',sans-serif; }
+
+  /* Steps */
+  #cpPage .steps{ display:flex; flex-direction:column; gap:16px; }
+  #cpPage .step-h{ display:flex; align-items:center; gap:12px; margin-bottom:16px; }
+  #cpPage .step-n{ width:28px; height:28px; border-radius:50%; background:var(--ink); color:#fff; font-family:'Manrope',sans-serif; font-weight:800; font-size:.8rem; display:flex; align-items:center; justify-content:center; flex-shrink:0; }
+  #cpPage .step.done .step-n{ background:var(--success); }
+  #cpPage .step-h h3{ font-size:1rem; font-weight:700; margin:0; }
+  #cpPage .step.locked{ opacity:.5; pointer-events:none; }
+
+  /* Inputs */
+  #cpPage .inp{ width:100%; padding:11px 13px; border:1.5px solid var(--border); border-radius:10px; font-size:.88rem; background:#fff; color:var(--ink); outline:none; transition:border-color .15s; font-family:inherit; }
+  #cpPage .inp:focus{ border-color:var(--orange); }
+  #cpPage .inp.err{ border-color:var(--danger); }
+  #cpPage .lbl{ display:block; font-size:.83rem; font-weight:700; margin-bottom:8px; }
+  #cpPage .hint{ font-size:.78rem; color:var(--ink-soft); margin-top:6px; }
+
+  /* Buttons */
+  #cpPage .btn{ display:inline-flex; align-items:center; justify-content:center; gap:8px; padding:11px 18px; border-radius:10px; font-weight:700; font-size:.87rem; border:1.5px solid transparent; cursor:pointer; white-space:nowrap; transition:transform .15s, box-shadow .15s, background .15s; font-family:inherit; text-decoration:none; }
+  #cpPage .btn:active{ transform:scale(.97); }
+  #cpPage .btn:disabled{ opacity:.45; cursor:not-allowed; box-shadow:none; }
+  #cpPage .btn-primary{ background:var(--orange); color:#fff; box-shadow:0 8px 18px -8px rgba(249,115,22,.55); }
+  #cpPage .btn-primary:hover:not(:disabled){ background:#EA6A0E; }
+  #cpPage .btn-outline{ background:#fff; border-color:var(--border); color:var(--ink); }
+  #cpPage .btn-outline:hover{ border-color:var(--ink); }
+  #cpPage .btn-danger{ background:#fff; border-color:rgba(220,38,38,.35); color:var(--danger); }
+  #cpPage .btn-danger:hover:not(:disabled){ background:rgba(220,38,38,.06); border-color:var(--danger); }
+  #cpPage .btn-sm{ padding:9px 14px; font-size:.84rem; }
+  #cpPage .btn-lg{ padding:15px 22px; font-size:.95rem; width:100%; }
+
+  /* Find student row */
+  #cpPage .find{ display:flex; gap:10px; }
+  #cpPage .find .inp{ font-size:1.05rem; padding:14px 16px; font-weight:600; letter-spacing:.02em; }
+  @media (max-width:560px){ #cpPage .find{ flex-direction:column; } }
+
+  /* Student card */
+  #cpPage .stu{ display:flex; gap:14px; align-items:center; margin-top:16px; padding:16px; border:1.5px solid var(--success); background:rgba(34,197,94,.05); border-radius:12px; }
+  #cpPage .stu b{ font-size:1rem; display:block; }
+  #cpPage .stu span{ display:block; font-size:.84rem; color:var(--ink-soft); }
+  #cpPage .row-avatar{ width:48px; height:48px; border-radius:50%; background:linear-gradient(135deg,#F97316,#FB923C); color:#fff; display:flex; align-items:center; justify-content:center; font-family:'Manrope',sans-serif; font-weight:800; font-size:.95rem; flex-shrink:0; }
+  #cpPage .chips{ display:flex; gap:6px; flex-wrap:wrap; margin-top:6px; }
+
+  /* Badges */
+  #cpPage .badge{ font-size:.74rem; font-weight:700; padding:4px 10px; border-radius:999px; display:inline-block; background:var(--surface); color:var(--ink-soft); }
+  #cpPage .badge.success{ background:rgba(34,197,94,.12); color:#16A34A; }
+  #cpPage .badge.pending{ background:rgba(251,146,60,.15); color:#C2410C; }
+  #cpPage .badge.failed{ background:rgba(220,38,38,.1); color:var(--danger); }
+  #cpPage .badge.draft{ background:#F3F4F6; color:#4B5563; }
+
+  /* Course selector */
+  #cpPage .csel{ display:flex; gap:14px; align-items:center; margin-top:14px; padding:14px; border:1px solid var(--border); border-radius:12px; }
+  #cpPage .csel .thumb{ width:84px; height:56px; border-radius:10px; flex-shrink:0; background:linear-gradient(135deg,#F97316,#FB923C); display:flex; align-items:center; justify-content:center; color:#fff; background-size:cover; background-position:center; }
+  #cpPage .csel b{ display:block; }
+  #cpPage .csel span{ font-size:.84rem; color:var(--ink-soft); }
+
+  /* Amount */
+  #cpPage .amt{ display:grid; grid-template-columns:1fr 100px; gap:10px; }
+  #cpPage .cmp{ display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-top:14px; font-size:.86rem; }
+  #cpPage .cmp div{ background:var(--surface); border:1px solid var(--border); border-radius:10px; padding:11px 13px; display:flex; justify-content:space-between; gap:8px; }
+  #cpPage .cmp b{ font-family:'Manrope',sans-serif; }
+  @media (max-width:560px){ #cpPage .amt{ grid-template-columns:1fr; } #cpPage .cmp{ grid-template-columns:1fr; } }
+
+  /* Drop zone */
+  #cpPage .drop{ border:2px dashed var(--border); border-radius:14px; padding:34px 20px; text-align:center; cursor:pointer; transition:border-color .15s, background .15s; display:block; }
+  #cpPage .drop:hover, #cpPage .drop.over{ border-color:var(--orange); background:rgba(249,115,22,.04); }
+  #cpPage .drop .ui{ width:46px; height:46px; border-radius:12px; background:rgba(249,115,22,.12); color:var(--orange); display:flex; align-items:center; justify-content:center; margin:0 auto 12px; }
+  #cpPage .drop b{ display:block; margin-bottom:4px; }
+  #cpPage .drop span{ font-size:.82rem; color:var(--ink-soft); }
+
+  /* Screenshot preview */
+  #cpPage .shot{ border:1px solid var(--border); border-radius:14px; overflow:hidden; }
+  #cpPage .shot img{ display:block; width:100%; max-height:340px; object-fit:contain; background:var(--surface); }
+  #cpPage .shot .bar{ display:flex; justify-content:space-between; align-items:center; gap:10px; padding:10px 14px; border-top:1px solid var(--border); font-size:.82rem; color:var(--ink-soft); }
+
+  /* Right column sticky */
+  #cpPage .sticky{ position:sticky; top:94px; }
+  @media (max-width:1180px){ #cpPage .sticky{ position:static; } }
+
+  /* Receipt */
+  #cpPage .rcpt{ border:1px dashed #D1D5DB; border-radius:12px; padding:6px 16px; margin-bottom:14px; }
+  #cpPage .rcpt div{ display:flex; justify-content:space-between; gap:12px; padding:11px 0; border-bottom:1px dashed var(--border); font-size:.86rem; }
+  #cpPage .rcpt div:last-child{ border-bottom:none; }
+  #cpPage .rcpt span{ color:var(--ink-soft); }
+  #cpPage .rcpt b{ text-align:right; }
+  #cpPage .rcpt .miss{ color:#9CA3AF; font-weight:500; }
+  #cpPage .rcpt .tot{ font-size:1rem; }
+  #cpPage .rcpt .tot b{ font-family:'Manrope',sans-serif; font-size:1.15rem; }
+
+  /* Checks list */
+  #cpPage .checks{ list-style:none; padding:0; margin:0 0 14px; display:flex; flex-direction:column; gap:6px; font-size:.8rem; color:var(--ink-soft); }
+  #cpPage .checks li{ display:flex; gap:8px; align-items:center; }
+  #cpPage .checks li i{ width:15px; height:15px; border-radius:50%; border:1.5px solid #D1D5DB; display:flex; align-items:center; justify-content:center; flex-shrink:0; font-style:normal; }
+  #cpPage .checks li.ok{ color:var(--ink); }
+  #cpPage .checks li.ok i{ background:var(--success); border-color:var(--success); color:#fff; font-size:10px; }
+
+  /* Alerts */
+  #cpPage .alert{ display:flex; gap:10px; border-radius:12px; padding:12px 14px; font-size:.84rem; line-height:1.5; margin-top:12px; }
+  #cpPage .alert svg{ width:17px; height:17px; margin-top:1px; flex-shrink:0; }
+  #cpPage .alert.warn{ background:rgba(251,146,60,.12); border:1px solid rgba(251,146,60,.4); color:#9A3412; }
+  #cpPage .alert.error{ background:rgba(220,38,38,.07); border:1px solid rgba(220,38,38,.3); color:var(--danger); }
+  #cpPage .alert b{ display:block; margin-bottom:2px; }
+  #cpPage .mismatch{ display:flex; gap:9px; align-items:flex-start; margin-top:10px; font-size:.84rem; font-weight:600; cursor:pointer; }
+  #cpPage .mismatch input{ margin-top:3px; accent-color:var(--orange); }
+
+  /* Success block */
+  #cpPage .success{ text-align:center; padding:48px 24px; max-width:560px; margin:0 auto 28px; }
+  #cpPage .success .big{ width:76px; height:76px; border-radius:50%; background:rgba(34,197,94,.14); color:var(--success); display:flex; align-items:center; justify-content:center; margin:0 auto 18px; }
+  #cpPage .success h2{ font-size:1.5rem; margin:0 0 6px; font-family:'Manrope',sans-serif; }
+  #cpPage .success .rcpt{ text-align:left; margin:22px 0; }
+  #cpPage .success .btns{ display:flex; gap:10px; justify-content:center; flex-wrap:wrap; }
+
+  /* Table */
+  #cpPage .table-wrap{ overflow-x:auto; }
+  #cpPage table{ width:100%; border-collapse:collapse; }
+  #cpPage thead th{ text-align:start; font-size:.74rem; letter-spacing:.04em; color:var(--ink-soft); font-weight:700; padding:0 14px 12px; border-bottom:1px solid var(--border); white-space:nowrap; text-transform:uppercase; }
+  #cpPage tbody td{ padding:14px; border-bottom:1px solid var(--border); font-size:.87rem; vertical-align:middle; white-space:nowrap; }
+  #cpPage tbody tr:last-child td{ border-bottom:none; }
+  #cpPage .cell-user{ display:flex; align-items:center; gap:10px; }
+  #cpPage .cell-user .row-avatar{ width:32px; height:32px; font-size:.72rem; }
+
+  /* Modal */
+  #cpPage .overlay{ position:fixed; inset:0; background:rgba(17,24,39,.5); display:none; align-items:center; justify-content:center; z-index:50; }
+  #cpPage .overlay.open{ display:flex; }
+  #cpPage .modal{ background:#fff; border-radius:16px; padding:28px; max-width:460px; width:calc(100% - 32px); }
+  #cpPage .modal h3{ font-size:1.15rem; margin:0 0 8px; font-family:'Manrope',sans-serif; }
+  #cpPage .modal p{ color:var(--ink-soft); font-size:.9rem; line-height:1.55; margin:0; }
+  #cpPage .modal .btns{ display:flex; gap:10px; margin-top:22px; justify-content:flex-end; flex-wrap:wrap; }
+
+  /* Utility */
+  #cpPage .hidden{ display:none !important; }
+  #cpPage .icon{ width:19px; height:19px; stroke:currentColor; fill:none; stroke-width:1.8; stroke-linecap:round; stroke-linejoin:round; flex-shrink:0; }
+  #cpPage .muted{ color:var(--ink-soft); font-size:.85rem; }
+
+  /* Toast */
+  body > .toast{ position:fixed; bottom:24px; left:50%; transform:translateX(-50%) translateY(20px); background:#111827; color:#fff; padding:12px 18px; border-radius:10px; font-size:.86rem; font-weight:600; opacity:0; pointer-events:none; transition:all .25s; z-index:60; font-family:'Inter',sans-serif; }
+  body > .toast.show{ opacity:1; transform:translateX(-50%); }
+</style>
+{% endblock %}
+
+{% block content %}
+<div id="cpPage">
+
+  {% if messages %}
+    <div style="margin-bottom:20px;">
+      {% for m in messages %}
+        <div style="padding:12px 16px;border-radius:10px;margin-bottom:8px;font-size:.88rem;font-weight:600;
+          {% if m.tags == 'error' %}background:#FEF2F2;color:#991B1B;border:1px solid #FCA5A5;
+          {% elif m.tags == 'warning' %}background:#FFFBEB;color:#92400E;border:1px solid #FCD34D;
+          {% else %}background:#F0FDF4;color:#15803D;border:1px solid #86EFAC;{% endif %}">
+          {{ m }}
+        </div>
+      {% endfor %}
+    </div>
+  {% endif %}
+
+  <div id="flow">
+    <div class="two">
+
+      <!-- LEFT: STEPS -->
+      <div>
+        <h2 class="col-title">Payment Verification</h2>
+        <div class="steps">
+
+          <!-- STEP 1: Student -->
+          <div class="panel step" id="s1">
+            <div class="step-h"><span class="step-n">1</span><h3>Student Information</h3></div>
+            <label class="lbl" for="phone">Student phone number</label>
+            <div class="find">
+              <input class="inp" id="phone" inputmode="tel" placeholder="+222 XX XX XX XX" autocomplete="off">
+              <button class="btn btn-primary" id="findBtn" type="button">Find Student</button>
+            </div>
+            <p class="hint">Search by the student's registered phone number.</p>
+            <div id="stuOut"></div>
+          </div>
+
+          <!-- STEP 2: Course -->
+          <div class="panel step locked" id="s2">
+            <div class="step-h"><span class="step-n">2</span><h3>Course Access</h3></div>
+            <label class="lbl" for="course">Select course</label>
+            <select class="inp" id="course">
+              <option value="">Choose a course…</option>
+              {% for c in courses %}
+                <option value="{{ c.id }}" data-price="{{ c.price|floatformat:0 }}" data-thumb="{{ c.thumbnail_url|default:'' }}" data-title="{{ c.title|escapejs }}" data-slug="{{ c.slug }}">
+                  {{ c.title }} — {{ c.price|floatformat:0 }} MRU
+                </option>
+              {% endfor %}
+            </select>
+            <div id="courseOut"></div>
+          </div>
+
+          <!-- STEP 3: Amount -->
+          <div class="panel step locked" id="s3">
+            <div class="step-h"><span class="step-n">3</span><h3>Payment Amount</h3></div>
+            <label class="lbl" for="amount">Amount Paid</label>
+            <div class="amt">
+              <input class="inp" id="amount" type="number" min="0" placeholder="0">
+              <input class="inp" value="MRU" disabled aria-label="Currency">
+            </div>
+            <div class="cmp">
+              <div><span>Course price</span><b id="cPrice">—</b></div>
+              <div><span>Amount received</span><b id="cRecv">—</b></div>
+            </div>
+            <div id="mmOut"></div>
+          </div>
+
+          <!-- STEP 4: Screenshot -->
+          <div class="panel step locked" id="s4">
+            <div class="step-h"><span class="step-n">4</span><h3>Payment Screenshot</h3></div>
+            <input type="file" id="file" accept="image/png,image/jpeg" class="hidden">
+            <label class="drop" id="drop" for="file">
+              <div class="ui">
+                <svg class="icon" viewBox="0 0 24 24" style="width:22px;height:22px;"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m17 8-5-5-5 5"/><path d="M12 3v12"/></svg>
+              </div>
+              <b>Upload the student's payment receipt or screenshot.</b>
+              <span>Drag and drop, or <u>select image</u> · JPG / PNG</span>
+            </label>
+            <div id="uploadProgress" style="display:none;width:100%;margin-top:10px;">
+              <div style="width:100%;height:6px;background:var(--surface);border-radius:999px;overflow:hidden;">
+                <div id="uploadProgressFill" style="height:100%;background:var(--orange);width:0%;transition:width .2s ease;"></div>
+              </div>
+              <div id="uploadStatus" style="font-size:.82rem;margin-top:6px;font-weight:600;"></div>
+            </div>
+            <div class="shot hidden" id="shot">
+              <img id="shotImg" alt="Payment screenshot preview">
+              <div class="bar">
+                <span id="shotName"></span>
+                <label class="btn btn-outline btn-sm" for="file">Replace image</label>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- RIGHT: SUMMARY -->
+      <div>
+        <h2 class="col-title">Student &amp; Course Summary</h2>
+        <div class="panel sticky">
+          <div class="panel-head" style="margin-bottom:14px"><h3>Confirm Payment</h3></div>
+          <div class="rcpt" id="rcpt"></div>
+          <ul class="checks" id="checks"></ul>
+          <button class="btn btn-primary btn-lg" id="approveBtn" disabled type="button">Approve Payment &amp; Grant Access</button>
+          <button class="btn btn-danger btn-lg" id="rejectBtn" style="margin-top:10px" disabled type="button">Reject Payment</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SUCCESS -->
+  <div class="panel success hidden" id="done">
+    <div class="big">
+      <svg class="icon" viewBox="0 0 24 24" style="width:38px;height:38px;stroke-width:2.6;"><path d="M20 6 9 17l-5-5"/></svg>
+    </div>
+    <h2>Payment approved</h2>
+    <p class="muted">Course access has been granted successfully.</p>
+    <div class="rcpt" id="doneRcpt"></div>
+    <div class="btns">
+      <button class="btn btn-primary" id="another" type="button">Approve Another Payment</button>
+      <a class="btn btn-outline" href="{% url 'core:admin_courses' %}">Back to Courses</a>
+    </div>
+  </div>
+
+  <!-- HISTORY -->
+  <div class="panel" style="margin-top:28px;">
+    <div class="panel-head"><h3>Recent Payment Approvals</h3></div>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Student</th><th>Course</th><th>Amount</th>
+            <th>Date</th><th>Status</th><th>Method</th><th>Action</th>
+          </tr>
+        </thead>
+        <tbody id="hist">
+          {% for item in recent_payments %}
+            {% with p=item.payment %}
+            <tr>
+              <td>
+                <div class="cell-user">
+                  <div class="row-avatar">{{ item.initials }}</div>
+                  {{ item.student_name }}
+                </div>
+              </td>
+              <td>{{ item.course_title|truncatechars:32 }}</td>
+              <td><b>{{ p.amount|floatformat:0 }} MRU</b></td>
+              <td>{{ p.order_date|date:"M j, Y" }}</td>
+              <td>
+                {% if p.status == 'confirmed' or p.status == 'completed' %}
+                  <span class="badge success">{{ p.get_status_display }}</span>
+                {% elif p.status == 'pending' %}
+                  <span class="badge pending">Pending</span>
+                {% elif p.status == 'failed' %}
+                  <span class="badge failed">Rejected</span>
+                {% else %}
+                  <span class="badge">{{ p.get_status_display }}</span>
+                {% endif %}
+              </td>
+              <td>{{ p.get_method_type_display }}</td>
+              <td>
+                {% if p.screenshot_url %}
+                  <a class="btn btn-outline btn-sm" href="{{ p.screenshot_url }}" target="_blank" rel="noopener">View screenshot</a>
+                {% else %}
+                  <span class="muted">—</span>
+                {% endif %}
+              </td>
+            </tr>
+            {% endwith %}
+          {% empty %}
+            <tr><td colspan="7" style="text-align:center;padding:40px;color:var(--ink-soft);">No course payments yet.</td></tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+</div>
+
+<!-- CONFIRM MODAL -->
+<div class="overlay" id="dlg" role="dialog" aria-modal="true" aria-labelledby="dTitle">
+  <div class="modal">
+    <h3 id="dTitle">Grant course access?</h3>
+    <p id="dText">This will immediately give this student access to this course.</p>
+    <div class="rcpt" id="dRcpt" style="margin:18px 0 0"></div>
+    <div class="btns">
+      <button class="btn btn-outline" id="dCancel" type="button">Cancel</button>
+      <button class="btn btn-primary" id="dOk" type="button">Confirm &amp; Grant Access</button>
+    </div>
+  </div>
+</div>
+
+<!-- Hidden POST form used by JS -->
+<form method="POST" id="postForm" style="display:none;">
+  {% csrf_token %}
+  <input type="hidden" name="action" id="pAction" value="">
+  <input type="hidden" name="student_id" id="pStudentId" value="">
+  <input type="hidden" name="course_id" id="pCourseId" value="">
+  <input type="hidden" name="amount" id="pAmount" value="">
+  <input type="hidden" name="method_type" id="pMethodType" value="mauritania">
+  <input type="hidden" name="screenshot_url" id="pScreenshotUrl" value="">
+</form>
+
+{% endblock %}
+
+{% block extra_scripts %}
+<script>
+/* ============================================================
+   CLOUDINARY — PLAIN VANILLA (UNSIGNED PRESET)
+============================================================ */
+var CLOUDINARY_CLOUD_NAME    = 'dx9l4j9s3';
+var CLOUDINARY_UPLOAD_PRESET = 'almarbat_payments';
+var CLOUDINARY_UPLOAD_URL    = 'https://api.cloudinary.com/v1_1/' + CLOUDINARY_CLOUD_NAME + '/image/upload';
+
+(function(){
+  'use strict';
+  const $ = id => document.getElementById(id);
+
+  /* ============== State ============== */
+  let S = {
+    stu: null,          // {id, name, phone, email, initials, owned_courses}
+    course: null,       // {id, title, price, slug, thumbnail}
+    amt: '',
+    img: null,          // data URL for preview
+    imgUrl: '',         // Cloudinary secure_url
+    imgName: '',
+    ack: false,
+    mode: 'approve',    // or 'reject'
+  };
+
+  /* ============== Toast ============== */
+  function toast(msg){
+    let t = document.getElementById('toast');
+    if (!t) { t = document.createElement('div'); t.id = 'toast'; t.className = 'toast'; document.body.appendChild(t); }
+    t.textContent = msg;
+    t.classList.add('show');
+    clearTimeout(t._h);
+    t._h = setTimeout(() => t.classList.remove('show'), 2400);
+  }
+
+  const esc = s => String(s || '').replace(/[&<>"]/g, c => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;' }[c]));
+  const fmtPhone = p => '+222 ' + String(p || '').replace(/\D/g,'').replace(/^222/,'').replace(/(\d{2})(?=\d)/g,'$1 ').trim();
+
+  /* ============== STEP 1 — Find Student (AJAX) ============== */
+  async function findStudent(){
+    const raw = ($('phone').value || '').trim();
+    const clean = raw.replace(/\D/g,'').replace(/^222/,'');
+    if (!clean) {
+      $('phone').focus();
+      toast('Enter the student phone number first');
+      return;
+    }
+
+    $('findBtn').disabled = true;
+    $('findBtn').textContent = 'Searching…';
+
+    try {
+      const res = await fetch(window.location.pathname + '?lookup=student&phone=' + encodeURIComponent(clean));
+      const data = await res.json();
+
+      if (data.found) {
+        S.stu = data;
+        $('stuOut').innerHTML = `
+          <div class="stu">
+            <div class="row-avatar">${esc(data.initials)}</div>
+            <div>
+              <b>${esc(data.name)}</b>
+              <span>${esc(fmtPhone(data.phone))}${data.email ? ' · ' + esc(data.email) : ''}</span>
+              <div class="chips">
+                ${data.owned_courses && data.owned_courses.length
+                  ? data.owned_courses.map(a => `<span class="badge success">${esc(a)}</span>`).join('')
+                  : '<span class="badge draft">No courses yet</span>'}
+              </div>
+            </div>
+          </div>`;
+        $('phone').classList.remove('err');
+      } else {
+        S.stu = null;
+        $('stuOut').innerHTML = `
+          <div class="alert error">
+            <svg class="icon" viewBox="0 0 24 24"><path d="M12 9v4M12 17h.01"/><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0Z"/></svg>
+            <div><b>No student found with this phone number.</b><br>Check the number and try again.</div>
+          </div>`;
+        $('phone').classList.add('err');
+      }
+    } catch (e) {
+      console.error(e);
+      toast('Network error — try again');
+    } finally {
+      $('findBtn').disabled = false;
+      $('findBtn').textContent = 'Find Student';
+      update();
+    }
+  }
+
+  $('findBtn').addEventListener('click', findStudent);
+  $('phone').addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); findStudent(); } });
+  $('phone').addEventListener('input', () => {
+    if (S.stu) {
+      S.stu = null;
+      $('stuOut').innerHTML = '';
+      update();
+    }
+  });
+
+  /* ============== STEP 2 — Course ============== */
+  $('course').addEventListener('change', e => {
+    const opt = e.target.selectedOptions[0];
+    if (!opt || !opt.value) {
+      S.course = null;
+      $('amount').value = '';
+      S.amt = '';
+    } else {
+      S.course = {
+        id: opt.value,
+        title: opt.dataset.title,
+        price: opt.dataset.price,
+        slug: opt.dataset.slug,
+        thumbnail: opt.dataset.thumb,
+      };
+      S.amt = opt.dataset.price;
+      $('amount').value = opt.dataset.price;
+    }
+    S.ack = false;
+    update();
+  });
+
+  /* ============== STEP 3 — Amount ============== */
+  $('amount').addEventListener('input', e => {
+    S.amt = e.target.value === '' ? '' : +e.target.value;
+    S.ack = false;
+    update();
+  });
+
+  /* ============== STEP 4 — Screenshot Upload (Cloudinary) ============== */
+  function uploadToCloudinary(file){
+    const validTypes = ['image/jpeg', 'image/png'];
+    if (validTypes.indexOf(file.type) === -1) {
+      toast('Choose a JPG or PNG image');
+      return;
+    }
+    if (file.size > 10 * 1024 * 1024) {
+      toast('File too large — 10MB max');
+      return;
+    }
+
+    // Local preview immediately
+    const reader = new FileReader();
+    reader.onload = () => {
+      S.img = reader.result;
+      S.imgName = file.name;
+      update();
+    };
+    reader.readAsDataURL(file);
+
+    // Show progress
+    $('uploadProgress').style.display = 'block';
+    $('uploadProgressFill').style.width = '0%';
+    $('uploadStatus').textContent = 'Uploading…';
+    $('uploadStatus').style.color = 'var(--ink-soft)';
+
+    const formData = new FormData();
+    formData.append('file', file);
+    formData.append('upload_preset', CLOUDINARY_UPLOAD_PRESET);
+    formData.append('folder', 'mourischolar/course_payments');
+
+    const xhr = new XMLHttpRequest();
+    xhr.open('POST', CLOUDINARY_UPLOAD_URL, true);
+
+    xhr.upload.onprogress = e => {
+      if (e.lengthComputable) {
+        const pct = Math.round((e.loaded / e.total) * 100);
+        $('uploadProgressFill').style.width = pct + '%';
+      }
+    };
+
+    xhr.onload = () => {
+      if (xhr.status >= 200 && xhr.status < 300) {
+        let data;
+        try { data = JSON.parse(xhr.responseText); } catch (e) {
+          $('uploadStatus').textContent = '❌ Invalid response from Cloudinary';
+          $('uploadStatus').style.color = 'var(--danger)';
+          return;
+        }
+        if (data.secure_url) {
+          S.imgUrl = data.secure_url;
+          $('uploadProgressFill').style.width = '100%';
+          $('uploadStatus').textContent = '✅ Uploaded successfully';
+          $('uploadStatus').style.color = 'var(--success)';
+        } else {
+          $('uploadStatus').textContent = '❌ No image URL returned';
+          $('uploadStatus').style.color = 'var(--danger)';
+        }
+      } else {
+        $('uploadStatus').textContent = '❌ Upload failed (HTTP ' + xhr.status + ')';
+        $('uploadStatus').style.color = 'var(--danger)';
+        console.error('Cloudinary error:', xhr.responseText);
+      }
+      update();
+    };
+
+    xhr.onerror = () => {
+      $('uploadStatus').textContent = '❌ Network error';
+      $('uploadStatus').style.color = 'var(--danger)';
+    };
+
+    xhr.send(formData);
+  }
+
+  $('file').addEventListener('change', e => {
+    const f = e.target.files[0];
+    if (f) uploadToCloudinary(f);
+  });
+
+  const drop = $('drop');
+  ['dragover','dragenter'].forEach(v => drop.addEventListener(v, e => { e.preventDefault(); drop.classList.add('over'); }));
+  ['dragleave','drop'].forEach(v => drop.addEventListener(v, e => { e.preventDefault(); drop.classList.remove('over'); }));
+  drop.addEventListener('drop', e => {
+    const f = e.dataTransfer.files[0];
+    if (f) uploadToCloudinary(f);
+  });
+
+  /* ============== UI sync ============== */
+  const okAmt = () => S.course && S.amt !== '' && S.amt > 0;
+  const match = () => okAmt() && String(S.amt) === String(S.course.price);
+
+  function renderReceipt(el){
+    if (!el) return;
+    const v = (x, t) => x ? `<b>${x}</b>` : `<b class="miss">${t}</b>`;
+    el.innerHTML = `
+      <div><span>Student</span>${v(S.stu && esc(S.stu.name), 'Not selected')}</div>
+      <div><span>Phone</span>${v(S.stu && fmtPhone(S.stu.phone), '—')}</div>
+      <div><span>Course</span>${v(S.course && esc(S.course.title), 'Not selected')}</div>
+      <div class="tot"><span>Amount</span>${v(okAmt() && S.amt + ' MRU', '—')}</div>
+      <div><span>Payment proof</span>${v(S.imgUrl && 'Screenshot attached', S.img ? 'Uploading…' : 'Missing')}</div>
+    `;
+  }
+
+  function update(){
+    // Step done/locked
+    $('s1').classList.toggle('done', !!S.stu);
+    $('s2').classList.toggle('locked', !S.stu);
+    $('s2').classList.toggle('done', !!S.course);
+    ['s3','s4'].forEach(i => $(i).classList.toggle('locked', !S.stu || !S.course));
+    $('s3').classList.toggle('done', match() || (okAmt() && S.ack));
+    $('s4').classList.toggle('done', !!S.imgUrl);
+
+    // Course preview
+    $('courseOut').innerHTML = S.course
+      ? `<div class="csel">
+           <div class="thumb" ${S.course.thumbnail ? `style="background-image:url('${S.course.thumbnail}');"` : ''}></div>
+           <div style="flex:1"><b>${esc(S.course.title)}</b><span>${S.course.price} MRU</span></div>
+         </div>`
+      : '';
+
+    // Amount comparison
+    $('cPrice').textContent = S.course ? S.course.price + ' MRU' : '—';
+    $('cRecv').textContent  = okAmt() ? S.amt + ' MRU' : '—';
+
+    // Mismatch warning
+    $('mmOut').innerHTML = (okAmt() && !match())
+      ? `<div class="alert warn">
+           <svg class="icon" viewBox="0 0 24 24"><path d="M12 9v4M12 17h.01"/><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0Z"/></svg>
+           <div>
+             <b>Amount does not match the course price.</b><br>
+             Received ${S.amt} MRU, expected ${S.course.price} MRU.
+             <label class="mismatch">
+               <input type="checkbox" id="ack" ${S.ack ? 'checked' : ''}>
+               I have checked this and want to continue with ${S.amt} MRU.
+             </label>
+           </div>
+         </div>`
+      : '';
+
+    const ackBox = document.getElementById('ack');
+    if (ackBox) ackBox.onchange = () => { S.ack = ackBox.checked; update(); };
+
+    // Screenshot preview
+    $('drop').classList.toggle('hidden', !!S.img);
+    $('shot').classList.toggle('hidden', !S.img);
+    if (S.img) {
+      $('shotImg').src = S.img;
+      $('shotName').textContent = S.imgName;
+    }
+
+    renderReceipt($('rcpt'));
+
+    // Checks
+    const checks = [
+      [!!S.stu, 'Student verified by phone number'],
+      [!!S.course, 'Course selected'],
+      [okAmt() && (match() || S.ack), match() ? 'Amount matches course price' : 'Amount confirmed'],
+      [!!S.imgUrl, 'Payment screenshot uploaded to Cloudinary'],
+    ];
+    $('checks').innerHTML = checks.map(x =>
+      `<li class="${x[0] ? 'ok' : ''}"><i>${x[0] ? '✓' : ''}</i>${x[1]}</li>`
+    ).join('');
+
+    // Enable/disable buttons
+    const ready = checks.every(x => x[0]);
+    $('approveBtn').disabled = !ready;
+    $('rejectBtn').disabled  = !(S.stu && S.course);
+  }
+
+  /* ============== Modal ============== */
+  function openDialog(mode){
+    S.mode = mode;
+    const isApprove = mode === 'approve';
+    $('dTitle').textContent = isApprove ? 'Grant course access?' : 'Reject this payment?';
+    $('dText').textContent  = isApprove
+      ? 'This will immediately give this student access to this course.'
+      : 'The student will not receive access to this course.';
+    $('dOk').textContent = isApprove ? 'Confirm & Grant Access' : 'Reject Payment';
+    $('dOk').className = 'btn ' + (isApprove ? 'btn-primary' : 'btn-danger');
+    renderReceipt($('dRcpt'));
+    $('dlg').classList.add('open');
+    $('dOk').focus();
+  }
+
+  $('approveBtn').addEventListener('click', () => openDialog('approve'));
+  $('rejectBtn').addEventListener('click',  () => openDialog('reject'));
+  $('dCancel').addEventListener('click', () => $('dlg').classList.remove('open'));
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') $('dlg').classList.remove('open'); });
+
+  /* ============== Confirm → POST ============== */
+  $('dOk').addEventListener('click', () => {
+    $('dlg').classList.remove('open');
+
+    if (!S.stu || !S.course) { toast('Missing student or course'); return; }
+    if (!S.imgUrl) { toast('Wait for screenshot upload to finish'); return; }
+
+    // If approving, fill the hidden form and submit
+    if (S.mode === 'approve') {
+      $('pAction').value        = 'approve';
+      $('pStudentId').value     = S.stu.id;
+      $('pCourseId').value      = S.course.id;
+      $('pAmount').value        = S.amt;
+      $('pMethodType').value    = 'mauritania';
+      $('pScreenshotUrl').value = S.imgUrl;
+
+      // Fill success receipt before submit (so user sees it after redirect)
+      renderReceipt($('doneRcpt'));
+      $('postForm').submit();
+    } else {
+      // Reject — quick submit
+      if (!confirm('Reject this payment? No access will be granted.')) return;
+      $('pAction').value        = 'reject';
+      $('pStudentId').value     = S.stu.id;
+      $('pCourseId').value      = S.course.id;
+      $('pAmount').value        = S.amt;
+      $('pMethodType').value    = 'mauritania';
+      $('pScreenshotUrl').value = S.imgUrl;
+      $('postForm').submit();
+    }
+  });
+
+  /* ============== Init ============== */
+  update();
+})();
+</script>
+{% endblock %}

@@ -1,0 +1,332 @@
+{% extends "studentcourse/student_base.html" %}
+{% load static %}
+
+{% block title %}نتيجة الاختبار — {{ lesson.title }} | Mouriligo Academy{% endblock %}
+
+{% block extra_head %}
+<style>
+  /* Scoped to .qr — Quiz Result page */
+  .qr{
+    --qr-ink:#111827;
+    --qr-soft:#4B5563;
+    --qr-orange:#F97316;
+    --qr-gold:#D4AF37;
+    --qr-border:#E7E2D9;
+    --qr-surface:#F6F3EC;
+    --qr-muted:#9CA3AF;
+    --qr-ok:#16A34A;
+    --qr-bad:#DC2626;
+    max-width:820px; margin:0 auto;
+  }
+  .qr a{ color:inherit; text-decoration:none; }
+
+  /* Top bar */
+  .qr-top{
+    display:flex; align-items:center; gap:12px;
+    margin-bottom:18px; padding:10px 14px;
+    background:#fff; border:1px solid var(--qr-border);
+    border-radius:14px;
+  }
+  .qr-back{
+    display:flex; align-items:center; gap:6px;
+    font-size:.88rem; font-weight:700; color:var(--qr-soft);
+    padding:6px 10px; border-radius:10px;
+    transition:background .15s;
+  }
+  .qr-back:hover{ background:var(--qr-surface); color:var(--qr-ink); }
+  .qr-back svg{ width:16px; height:16px; }
+  .qr-crumb{
+    font-size:.82rem; color:var(--qr-muted); font-weight:600;
+    overflow:hidden; text-overflow:ellipsis; white-space:nowrap;
+  }
+
+  /* Hero score */
+  .qr-hero{
+    background:#fff; border:1px solid var(--qr-border);
+    border-radius:22px; padding:32px 24px;
+    text-align:center; margin-bottom:22px;
+    box-shadow:0 1px 2px rgba(17,24,39,.04);
+    position:relative; overflow:hidden;
+  }
+  .qr-hero::before{
+    content:''; position:absolute; inset:0 0 auto 0; height:5px;
+    background:linear-gradient(90deg, var(--qr-orange), var(--qr-gold));
+  }
+  .qr-badge{
+    display:inline-flex; align-items:center; gap:6px;
+    padding:6px 14px; border-radius:999px;
+    font-size:.78rem; font-weight:800;
+    letter-spacing:.4px; text-transform:uppercase;
+    margin-bottom:18px;
+  }
+  .qr-badge.pass{ background:rgba(22,163,74,.12); color:var(--qr-ok); }
+  .qr-badge.fail{ background:rgba(220,38,38,.1); color:var(--qr-bad); }
+  .qr-badge svg{ width:14px; height:14px; }
+
+  .qr-score{
+    font-size:4rem; font-weight:800; line-height:1;
+    font-variant-numeric:tabular-nums;
+    margin:0 0 6px;
+  }
+  .qr-score.pass{ color:var(--qr-ok); }
+  .qr-score.fail{ color:var(--qr-bad); }
+  .qr-score small{ font-size:1.5rem; color:var(--qr-muted); font-weight:700; }
+
+  .qr-score-lbl{
+    font-size:.95rem; color:var(--qr-soft); font-weight:600;
+    margin:0 0 22px;
+  }
+  .qr-score-lbl b{ color:var(--qr-ink); font-weight:800; }
+
+  .qr-stats{
+    display:grid; grid-template-columns:repeat(3, 1fr);
+    gap:10px; padding-top:20px;
+    border-top:1px solid var(--qr-border);
+  }
+  .qr-stat{
+    padding:12px 8px; border-radius:12px;
+    background:var(--qr-surface);
+  }
+  .qr-stat-v{
+    font-size:1.4rem; font-weight:800;
+    font-variant-numeric:tabular-nums; line-height:1;
+    margin:0 0 4px;
+  }
+  .qr-stat-v.ok{ color:var(--qr-ok); }
+  .qr-stat-v.bad{ color:var(--qr-bad); }
+  .qr-stat-v.orange{ color:var(--qr-orange); }
+  .qr-stat-l{
+    font-size:.72rem; color:var(--qr-muted);
+    font-weight:700; margin:0;
+  }
+
+  /* Actions */
+  .qr-actions{
+    display:flex; gap:10px; flex-wrap:wrap;
+    margin-bottom:24px;
+  }
+  .qr-btn{
+    flex:1; min-width:140px;
+    display:inline-flex; align-items:center; justify-content:center; gap:8px;
+    padding:13px 18px; border-radius:12px;
+    font-family:inherit; font-size:.92rem; font-weight:700;
+    text-decoration:none; cursor:pointer; border:0;
+    transition:transform .12s, background .15s;
+  }
+  .qr-btn svg{ width:16px; height:16px; }
+  .qr-btn.primary{
+    background:linear-gradient(135deg, var(--qr-orange), #FB923C);
+    color:#fff;
+    box-shadow:0 8px 20px -12px rgba(249,115,22,.7);
+  }
+  .qr-btn.primary:hover{ transform:translateY(-1px); }
+  .qr-btn.ghost{
+    background:#fff; color:var(--qr-ink);
+    border:1.5px solid var(--qr-border);
+  }
+  .qr-btn.ghost:hover{ background:var(--qr-surface); }
+
+  /* Review */
+  .qr-review-title{
+    font-size:1.05rem; font-weight:800;
+    margin:0 0 12px; padding-right:4px;
+    display:flex; align-items:center; gap:8px;
+  }
+  .qr-review-title svg{ width:18px; height:18px; color:var(--qr-orange); }
+
+  .qr-q{
+    background:#fff; border:1px solid var(--qr-border);
+    border-radius:16px; padding:18px 20px; margin-bottom:12px;
+  }
+  .qr-q-head{
+    display:flex; align-items:flex-start; gap:12px;
+    margin-bottom:14px;
+  }
+  .qr-q-num{
+    width:30px; height:30px; flex:none; border-radius:10px;
+    display:flex; align-items:center; justify-content:center;
+    font-weight:800; font-size:.88rem;
+    font-variant-numeric:tabular-nums;
+  }
+  .qr-q-num.ok{ background:rgba(22,163,74,.12); color:var(--qr-ok); }
+  .qr-q-num.bad{ background:rgba(220,38,38,.1); color:var(--qr-bad); }
+  .qr-q-text{
+    flex:1; font-size:.96rem; font-weight:700;
+    line-height:1.6; margin:0;
+  }
+
+  .qr-ans{
+    display:flex; align-items:center; gap:10px;
+    padding:10px 12px; border-radius:10px;
+    font-size:.88rem; font-weight:600;
+    margin-bottom:6px;
+  }
+  .qr-ans:last-child{ margin-bottom:0; }
+  .qr-ans.ok{ background:rgba(22,163,74,.08); color:var(--qr-ok); }
+  .qr-ans.bad{ background:rgba(220,38,38,.06); color:var(--qr-bad); }
+  .qr-ans.neutral{ background:var(--qr-surface); color:var(--qr-soft); }
+  .qr-ans-ic{
+    width:20px; height:20px; flex:none;
+    display:flex; align-items:center; justify-content:center;
+  }
+  .qr-ans-ic svg{ width:14px; height:14px; }
+  .qr-ans b{ font-weight:800; }
+  .qr-ans-lbl{
+    font-size:.72rem; font-weight:800;
+    opacity:.75; text-transform:uppercase;
+    letter-spacing:.3px; margin-inline-start:auto;
+  }
+
+  .qr-explain{
+    margin-top:12px; padding:12px 14px;
+    background:rgba(249,115,22,.05);
+    border-inline-start:3px solid var(--qr-orange);
+    border-radius:8px;
+    font-size:.85rem; line-height:1.7; color:var(--qr-soft);
+  }
+  .qr-explain b{ color:var(--qr-ink); font-weight:800; }
+
+  @media (max-width:640px){
+    .qr-hero{ padding:26px 18px; border-radius:18px; }
+    .qr-score{ font-size:3.2rem; }
+    .qr-stats{ grid-template-columns:repeat(3, 1fr); gap:6px; }
+    .qr-stat{ padding:10px 4px; }
+    .qr-stat-v{ font-size:1.15rem; }
+    .qr-q{ padding:16px 16px; border-radius:14px; }
+  }
+</style>
+{% endblock %}
+
+{% block dashboard_content %}
+<div class="qr">
+
+  <!-- Top bar -->
+  <div class="qr-top">
+    <a class="qr-back"
+       href="{% url 'core:student_lesson_detail' course.slug lesson.id %}">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>
+      رجوع للدرس
+    </a>
+    <span class="qr-crumb">{{ course.title }} • {{ lesson.title }}</span>
+  </div>
+
+  <!-- Hero score -->
+  <div class="qr-hero">
+    {% if attempt.passed %}
+      <span class="qr-badge pass">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
+        نجحت 🎉
+      </span>
+    {% else %}
+      <span class="qr-badge fail">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
+        لم تنجح هذه المرة
+      </span>
+    {% endif %}
+
+    <p class="qr-score {% if attempt.passed %}pass{% else %}fail{% endif %}">
+      {{ attempt.score_percentage }}<small>%</small>
+    </p>
+    <p class="qr-score-lbl">
+      أجبت بشكل صحيح على <b>{{ attempt.correct_answers }}</b> من <b>{{ attempt.total_questions }}</b> أسئلة
+      — نسبة النجاح المطلوبة {{ quiz.pass_percentage }}%
+    </p>
+
+    <div class="qr-stats">
+      <div class="qr-stat">
+        <p class="qr-stat-v ok">{{ attempt.correct_answers }}</p>
+        <p class="qr-stat-l">إجابات صحيحة</p>
+      </div>
+      <div class="qr-stat">
+        <p class="qr-stat-v bad">{{ wrong_count }}</p>
+        <p class="qr-stat-l">إجابات خاطئة</p>
+      </div>
+      <div class="qr-stat">
+        <p class="qr-stat-v orange">{{ attempt.score_percentage }}%</p>
+        <p class="qr-stat-l">النسبة النهائية</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Actions -->
+  <div class="qr-actions">
+    <a class="qr-btn ghost"
+       href="{% url 'core:student_lesson_detail' course.slug lesson.id %}">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>
+      العودة للدرس
+    </a>
+
+    {% if not attempt.passed %}
+      {% if quiz.max_attempts == 0 or quiz.max_attempts > 1 %}
+      <a class="qr-btn primary"
+         href="{% url 'core:student_quiz_take' course.slug lesson.id %}">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 9-9"/><path d="M3 4v5h5"/></svg>
+        إعادة المحاولة
+      </a>
+      {% endif %}
+    {% else %}
+      {% if next_lesson %}
+      <a class="qr-btn primary"
+         href="{% url 'core:student_lesson_detail' course.slug next_lesson.id %}">
+        الدرس التالي
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg>
+      </a>
+      {% else %}
+      <a class="qr-btn primary"
+         href="{% url 'core:student_course_learn' course.slug %}">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
+        العودة للمنهج
+      </a>
+      {% endif %}
+    {% endif %}
+  </div>
+
+  <!-- Review -->
+  <h2 class="qr-review-title">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
+    مراجعة الإجابات
+  </h2>
+
+  {% for ans in answers %}
+  <div class="qr-q">
+    <div class="qr-q-head">
+      <span class="qr-q-num {% if ans.is_correct %}ok{% else %}bad{% endif %}">
+        {{ forloop.counter }}
+      </span>
+      <p class="qr-q-text">{{ ans.question.question_text }}</p>
+    </div>
+
+    {% if ans.is_correct %}
+      <div class="qr-ans ok">
+        <span class="qr-ans-ic">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
+        </span>
+        <span>إجابتك: <b>{{ ans.selected_option|upper }}</b></span>
+        <span class="qr-ans-lbl">صحيحة</span>
+      </div>
+    {% else %}
+      <div class="qr-ans bad">
+        <span class="qr-ans-ic">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
+        </span>
+        <span>إجابتك: <b>{% if ans.selected_option %}{{ ans.selected_option|upper }}{% else %}—{% endif %}</b></span>
+        <span class="qr-ans-lbl">خاطئة</span>
+      </div>
+      <div class="qr-ans ok">
+        <span class="qr-ans-ic">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
+        </span>
+        <span>الإجابة الصحيحة: <b>{{ ans.question.correct_option|upper }}</b> — {{ ans.question.correct_option_text }}</span>
+      </div>
+    {% endif %}
+
+    {% if ans.question.explanation %}
+      <div class="qr-explain">
+        <b>شرح:</b> {{ ans.question.explanation }}
+      </div>
+    {% endif %}
+  </div>
+  {% endfor %}
+
+</div>
+{% endblock %}

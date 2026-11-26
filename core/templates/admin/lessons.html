@@ -1,0 +1,580 @@
+{% extends "admin/admin_base.html" %}
+{% load static %}
+
+{% block title %}Lessons — {{ course.title }} — MouriScholar Admin{% endblock %}
+{% block page_title %}Lesson Management{% endblock %}
+{% block page_sub %}Manage the lessons and learning sequence for "{{ course.title }}".{% endblock %}
+
+{% block extra_head %}
+<style>
+  /* ============================================================
+     Lesson Management — page-scoped styles
+     (Same pattern as courses.html — no dependency on admin.css)
+  ============================================================ */
+  #lessonsPage {
+    --ink:#111827; --ink-soft:#4B5563;
+    --surface:#F9FAFB; --border:#E5E7EB;
+    --orange:#F97316; --amber:#FB923C; --gold:#D4AF37;
+    --blue:#2563EB; --success:#22C55E; --danger:#DC2626;
+  }
+
+  /* ---------- Breadcrumbs ---------- */
+  #lessonsPage .crumbs{ font-size:.82rem; color:var(--ink-soft); margin-bottom:16px; display:flex; gap:7px; flex-wrap:wrap; align-items:center; }
+  #lessonsPage .crumbs a{ color:inherit; text-decoration:none; }
+  #lessonsPage .crumbs a:hover{ color:var(--orange); }
+  #lessonsPage .crumbs b{ color:var(--ink); font-weight:600; }
+
+  /* ---------- Course head ---------- */
+  #lessonsPage .course-head{ display:flex; align-items:center; gap:18px; margin-bottom:20px; flex-wrap:wrap; }
+  #lessonsPage .course-head .thumb{ width:96px; height:64px; border-radius:12px; flex-shrink:0; }
+  #lessonsPage .course-head .info{ flex:1; min-width:200px; }
+  #lessonsPage .course-head h2{ font-size:1.15rem; font-weight:800; margin:0 0 8px; font-family:'Manrope',sans-serif; }
+  #lessonsPage .meta{ display:flex; gap:16px; align-items:center; flex-wrap:wrap; font-size:.84rem; color:var(--ink-soft); }
+  #lessonsPage .meta span{ display:inline-flex; align-items:center; gap:6px; }
+  #lessonsPage .meta svg{ width:15px; height:15px; }
+
+  /* ---------- Buttons ---------- */
+  #lessonsPage .btn{ display:inline-flex; align-items:center; justify-content:center; gap:8px; padding:11px 18px; border-radius:10px; font-weight:700; font-size:.87rem; border:1.5px solid transparent; cursor:pointer; white-space:nowrap; transition:transform .15s, box-shadow .15s, background .15s; font-family:inherit; text-decoration:none; }
+  #lessonsPage .btn:active{ transform:scale(.97); }
+  #lessonsPage .btn-primary{ background:var(--orange); color:#fff; box-shadow:0 8px 18px -8px rgba(249,115,22,.55); }
+  #lessonsPage .btn-primary:hover{ background:#EA6A0E; }
+  #lessonsPage .btn-outline{ background:#fff; border-color:var(--border); color:var(--ink); }
+  #lessonsPage .btn-outline:hover{ border-color:var(--ink); }
+  #lessonsPage .btn-sm{ padding:9px 14px; font-size:.84rem; }
+  #lessonsPage .btn-icon{ width:34px; height:34px; border-radius:9px; border:1px solid var(--border); background:#fff; color:var(--ink-soft); display:inline-flex; align-items:center; justify-content:center; cursor:pointer; text-decoration:none; transition:border-color .15s, color .15s; }
+  #lessonsPage .btn-icon:hover{ border-color:var(--ink); color:var(--ink); }
+  #lessonsPage .btn-icon svg{ width:16px; height:16px; }
+
+  /* ---------- Panels ---------- */
+  #lessonsPage .panel{ background:#fff; border:1px solid var(--border); border-radius:16px; padding:24px; margin-bottom:18px; }
+  #lessonsPage .panel-head{ display:flex; align-items:center; justify-content:space-between; margin-bottom:20px; gap:12px; }
+  #lessonsPage .panel-head h3{ font-size:1rem; font-weight:700; margin:0; font-family:'Manrope',sans-serif; }
+  #lessonsPage .sections{ display:flex; flex-direction:column; gap:18px; }
+  #lessonsPage .sec-title{ font-size:.95rem; font-weight:700; margin-bottom:3px; font-family:'Manrope',sans-serif; }
+  #lessonsPage .sec-sub{ font-size:.8rem; color:var(--ink-soft); margin-bottom:18px; }
+
+  /* ---------- Inputs ---------- */
+  #lessonsPage .inp{ width:100%; padding:11px 13px; border:1.5px solid var(--border); border-radius:10px; font-size:.88rem; background:#fff; color:var(--ink); outline:none; transition:border-color .15s; font-family:inherit; }
+  #lessonsPage .inp:focus{ border-color:var(--orange); }
+  #lessonsPage textarea.inp{ resize:vertical; min-height:88px; line-height:1.5; }
+  #lessonsPage .inp.err{ border-color:var(--danger); }
+
+  /* ---------- Grids ---------- */
+  #lessonsPage .grid2{ display:grid; grid-template-columns:1fr 1fr; gap:16px; }
+  #lessonsPage .grid2 .full{ grid-column:1/-1; }
+  @media (max-width:780px){ #lessonsPage .grid2{ grid-template-columns:1fr; } }
+
+  #lessonsPage .lbl{ display:block; font-size:.8rem; font-weight:700; margin-bottom:6px; }
+  #lessonsPage .hint{ font-size:.76rem; color:var(--ink-soft); margin-top:5px; }
+
+  /* ---------- Toggle ---------- */
+  #lessonsPage .toggle{ display:flex; align-items:flex-start; gap:10px; font-size:.87rem; font-weight:600; cursor:pointer; }
+  #lessonsPage .toggle input{ width:17px; height:17px; accent-color:var(--orange); margin-top:2px; flex-shrink:0; }
+  #lessonsPage .toggle small{ display:block; font-weight:500; color:var(--ink-soft); font-size:.78rem; margin-top:2px; }
+
+  /* ---------- Lesson list ---------- */
+  #lessonsPage .lwrap{ overflow-x:auto; }
+  #lessonsPage .lhead,
+  #lessonsPage .lrow{
+    display:grid;
+    grid-template-columns:28px 44px minmax(220px,1fr) 100px 90px 110px 110px 170px;
+    gap:12px; align-items:center; min-width:960px;
+  }
+  #lessonsPage .lhead{ font-size:.74rem; letter-spacing:.04em; color:var(--ink-soft); font-weight:700; text-transform:uppercase; padding:0 12px 12px; border-bottom:1px solid var(--border); }
+  #lessonsPage .lrow{ padding:13px 12px; border-bottom:1px solid var(--border); font-size:.87rem; background:#fff; }
+  #lessonsPage .lrow:last-child{ border-bottom:none; }
+  #lessonsPage .lrow.drag{ opacity:.4; }
+  #lessonsPage .lrow.over{ box-shadow:inset 0 2px 0 var(--orange); }
+  #lessonsPage .grip{ cursor:grab; color:#9CA3AF; display:flex; }
+  #lessonsPage .grip svg{ width:17px; height:17px; }
+  #lessonsPage .num{ font-family:'Manrope',sans-serif; font-weight:800; color:var(--ink-soft); }
+  #lessonsPage .ltitle b{ display:block; font-weight:700; }
+  #lessonsPage .ltitle span{ font-size:.78rem; color:var(--ink-soft); }
+  #lessonsPage .req{ font-size:.78rem; font-weight:600; display:inline-flex; align-items:center; gap:6px; }
+  #lessonsPage .req i{ width:7px; height:7px; border-radius:50%; background:var(--orange); }
+  #lessonsPage .req.opt i{ background:#D1D5DB; }
+  #lessonsPage .acts{ display:flex; align-items:center; gap:6px; }
+
+  /* ---------- Badges ---------- */
+  #lessonsPage .badge{ font-size:.74rem; font-weight:700; padding:4px 10px; border-radius:999px; display:inline-block; background:var(--surface); color:var(--ink-soft); }
+  #lessonsPage .badge.success{ background:rgba(34,197,94,.12); color:#16A34A; }
+  #lessonsPage .badge.pending{ background:rgba(251,146,60,.15); color:#C2410C; }
+  #lessonsPage .badge.draft{ background:#F3F4F6; color:#4B5563; }
+  #lessonsPage .badge.archived{ background:#F3F4F6; color:#9CA3AF; }
+
+  /* ---------- Dropdown menu ---------- */
+  #lessonsPage .menu{ position:relative; display:inline-block; }
+  #lessonsPage .menu-list{ position:absolute; right:0; top:calc(100% + 4px); background:#fff; border:1px solid var(--border); border-radius:10px; box-shadow:0 14px 28px -14px rgba(17,24,39,.3); min-width:160px; padding:6px; z-index:30; display:none; }
+  #lessonsPage .menu.open .menu-list{ display:block; }
+  #lessonsPage .menu-list button{ display:flex; align-items:center; gap:9px; width:100%; padding:9px 10px; border:none; background:none; border-radius:7px; font-size:.84rem; font-weight:600; cursor:pointer; text-align:left; color:var(--ink); font-family:inherit; }
+  #lessonsPage .menu-list button:hover{ background:var(--surface); }
+  #lessonsPage .menu-list button.del{ color:var(--danger); }
+  #lessonsPage .menu-list svg{ width:15px; height:15px; }
+
+  /* ---------- Sticky bar ---------- */
+  #lessonsPage .stickybar{ position:sticky; bottom:0; background:#fff; border:1px solid var(--border); border-radius:16px; padding:14px 20px; display:flex; gap:10px; align-items:center; justify-content:flex-end; margin-top:18px; z-index:10; flex-wrap:wrap; box-shadow:0 -10px 24px -18px rgba(17,24,39,.25); }
+
+  /* ---------- Empty state ---------- */
+  #lessonsPage .empty-state{ text-align:center; padding:40px 20px; color:var(--ink-soft); font-size:.88rem; }
+
+  /* ---------- Resource rows (in editor) ---------- */
+  #lessonsPage .res-row{ display:flex; align-items:center; gap:12px; padding:11px 0; border-bottom:1px solid var(--border); font-size:.86rem; }
+  #lessonsPage .res-row:last-child{ border-bottom:none; }
+  #lessonsPage .res-row .n{ flex:1; font-weight:600; min-width:0; overflow:hidden; text-overflow:ellipsis; }
+  #lessonsPage .res-row .ri{ width:34px; height:34px; border-radius:9px; background:var(--surface); display:flex; align-items:center; justify-content:center; color:var(--ink-soft); flex-shrink:0; }
+  #lessonsPage .res-add{ display:grid; grid-template-columns:1fr 130px 130px auto; gap:10px; margin-top:14px; }
+  @media (max-width:780px){ #lessonsPage .res-add{ grid-template-columns:1fr; } }
+
+  /* ---------- Info box ---------- */
+  #lessonsPage .info-box{ display:flex; gap:11px; background:rgba(37,99,235,.06); border:1px solid rgba(37,99,235,.18); border-radius:12px; padding:13px 15px; font-size:.82rem; color:var(--ink-soft); line-height:1.5; }
+  #lessonsPage .info-box svg{ color:var(--blue); width:17px; height:17px; margin-top:1px; flex-shrink:0; }
+  #lessonsPage .info-box b{ color:var(--ink); display:block; font-size:.85rem; }
+
+  /* ---------- Utility ---------- */
+  #lessonsPage .hidden{ display:none !important; }
+  #lessonsPage .icon{ width:19px; height:19px; stroke:currentColor; fill:none; stroke-width:1.8; stroke-linecap:round; stroke-linejoin:round; flex-shrink:0; }
+
+  /* ---------- Page head ---------- */
+  #lessonsPage .page-head{ display:flex; align-items:flex-end; justify-content:space-between; gap:16px; margin-bottom:22px; flex-wrap:wrap; }
+  #lessonsPage .page-head h2{ font-size:1.2rem; font-weight:800; margin:0; font-family:'Manrope',sans-serif; }
+  #lessonsPage .muted{ color:var(--ink-soft); font-size:.85rem; margin-top:3px; }
+</style>
+{% endblock %}
+
+{% block content %}
+<div id="lessonsPage">
+
+  <!-- Breadcrumbs -->
+  <nav class="crumbs" aria-label="Breadcrumb">
+    <a href="{% url 'core:admin_courses' %}">Courses</a>
+    <span>/</span>
+    <a href="{% url 'core:admin_lessons' course.id %}">{{ course.title }}</a>
+    <span>/</span>
+    <b>Lessons</b>
+  </nav>
+
+  <!-- Course head -->
+  <div class="panel course-head">
+    {% if course.thumbnail_url %}
+      <div class="thumb" style="background-image:url('{{ course.thumbnail_url }}'); background-size:cover; background-position:center;"></div>
+    {% else %}
+      <div class="thumb" style="background:linear-gradient(135deg,#F97316,#FB923C); display:flex; align-items:center; justify-content:center; color:#fff;">
+        <svg class="icon" viewBox="0 0 24 24" style="width:32px;height:32px;"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5Z"/><path d="M4 19.5V22h16"/></svg>
+      </div>
+    {% endif %}
+    <div class="info">
+      <h2>{{ course.title }}</h2>
+      <div class="meta">
+        {% if not course.is_active %}
+          <span class="badge draft">Draft</span>
+        {% elif course.is_open %}
+          <span class="badge success">Published</span>
+        {% else %}
+          <span class="badge pending">Closed</span>
+        {% endif %}
+        <span>
+          <svg class="icon" viewBox="0 0 24 24"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></svg>
+          {{ total_lessons }} lesson{{ total_lessons|pluralize }}
+        </span>
+        <span>
+          <svg class="icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg>
+          {{ course.total_modules }} module{{ course.total_modules|pluralize }}
+        </span>
+      </div>
+    </div>
+    <a class="btn btn-outline" href="{% url 'core:student_course_detail' course.slug %}" target="_blank" rel="noopener">
+      View Course
+    </a>
+  </div>
+
+  <!-- ================= LIST VIEW ================= -->
+  <section id="listView">
+    <div class="panel">
+      <div class="panel-head">
+        <h3>Course Lessons</h3>
+        <button class="btn btn-primary" id="addBtn">
+          <svg class="icon" viewBox="0 0 24 24" style="width:16px;height:16px"><path d="M12 5v14M5 12h14"/></svg>
+          Add Lesson
+        </button>
+      </div>
+
+      <div class="lwrap">
+        <div class="lhead">
+          <span></span>
+          <span>#</span>
+          <span>Lesson</span>
+          <span>Duration</span>
+          <span>Resources</span>
+          <span>Status</span>
+          <span>Access</span>
+          <span>Actions</span>
+        </div>
+        <div id="lessons">
+
+          {% for item in lessons_data %}
+            {% with l=item.lesson %}
+            <div class="lrow" draggable="true" data-id="{{ l.id }}">
+              <span class="grip" title="Drag to reorder">
+                <svg class="icon" viewBox="0 0 24 24"><circle cx="9" cy="6" r="1"/><circle cx="15" cy="6" r="1"/><circle cx="9" cy="12" r="1"/><circle cx="15" cy="12" r="1"/><circle cx="9" cy="18" r="1"/><circle cx="15" cy="18" r="1"/></svg>
+              </span>
+              <span class="num">{{ item.display_number|stringformat:"02d" }}</span>
+              <div class="ltitle">
+                <b>{{ l.title }}</b>
+                <span>
+                  {% if item.attachments_count %}
+                    {{ item.attachments_count }} resource{{ item.attachments_count|pluralize }}
+                  {% else %}
+                    No resources
+                  {% endif %}
+                </span>
+              </div>
+              <span>{{ l.duration_minutes|default:0 }} min</span>
+              <span>{{ item.attachments_count }}</span>
+              <span>
+                {% if l.is_open %}
+                  <span class="badge success">Published</span>
+                {% else %}
+                  <span class="badge draft">Draft</span>
+                {% endif %}
+              </span>
+              <span class="req {% if l.is_open %}{% else %}opt{% endif %}">
+                <i></i>{% if l.is_open %}Open{% else %}Locked{% endif %}
+              </span>
+              <div class="acts">
+
+                <button class="btn btn-outline btn-sm"
+                        type="button"
+                        data-edit
+                        data-id="{{ l.id }}"
+                        data-title="{{ l.title|escapejs }}"
+                        data-description="{{ l.description|escapejs }}"
+                        data-content="{{ l.content_html|escapejs }}"
+                        data-video="{{ l.video_url|escapejs }}"
+                        data-duration="{{ l.duration_minutes }}"
+                        data-order="{{ l.order }}"
+                        data-module="{{ l.module.id }}"
+                        data-is-open="{% if l.is_open %}1{% else %}0{% endif %}"
+                        data-is-preview="{% if l.is_preview %}1{% else %}0{% endif %}">Edit</button>
+
+                <a class="btn btn-outline btn-sm"
+                   href="{% url 'core:student_lesson_detail' course.slug l.id %}"
+                   target="_blank" rel="noopener">Preview</a>
+
+                <div class="menu">
+                  <button class="btn-icon" type="button" aria-label="More actions" data-menu>
+                    <svg class="icon" viewBox="0 0 24 24"><circle cx="12" cy="5" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="12" cy="19" r="1"/></svg>
+                  </button>
+                  <div class="menu-list">
+
+                    <form method="post" style="display:contents" onsubmit="return confirm('Duplicate this lesson?');">
+                      {% csrf_token %}
+                      <input type="hidden" name="action" value="duplicate">
+                      <input type="hidden" name="lesson_id" value="{{ l.id }}">
+                      <button type="submit">
+                        <svg class="icon" viewBox="0 0 24 24"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg>
+                        Duplicate
+                      </button>
+                    </form>
+
+                    <form method="post" style="display:contents" onsubmit="return confirm('Delete this lesson? Students will no longer see it.');">
+                      {% csrf_token %}
+                      <input type="hidden" name="action" value="delete">
+                      <input type="hidden" name="lesson_id" value="{{ l.id }}">
+                      <button type="submit" class="del">
+                        <svg class="icon" viewBox="0 0 24 24"><path d="M3 6h18"/><path d="M8 6V4h8v2"/><path d="m6 6 1 14h10l1-14"/></svg>
+                        Delete
+                      </button>
+                    </form>
+
+                  </div>
+                </div>
+
+              </div>
+            </div>
+            {% endwith %}
+          {% empty %}
+            <div class="empty-state">
+              No lessons yet. Click <b>Add Lesson</b> to create the first one.
+            </div>
+          {% endfor %}
+
+        </div>
+      </div>
+      <p class="hint" style="margin-top:14px;">Drag the handle to change the order students follow, then the new order is saved automatically.</p>
+    </div>
+  </section>
+
+  <!-- ================= EDITOR VIEW ================= -->
+  <section id="editView" class="hidden">
+    <div class="page-head">
+      <div>
+        <h2 id="edTitle">Add lesson</h2>
+        <p class="muted">Content, video and completion rules for this lesson.</p>
+      </div>
+    </div>
+
+    <form method="post" id="lessonForm">
+      {% csrf_token %}
+      <input type="hidden" name="action" value="save">
+      <input type="hidden" name="lesson_id" id="fLessonId" value="">
+
+      <div class="sections">
+
+        <div class="panel">
+          <div class="grid2">
+            <div class="full">
+              <label class="lbl" for="fTitle">Lesson title</label>
+              <input class="inp" id="fTitle" name="title" placeholder="e.g. Introduction to Scholarships" required>
+            </div>
+            <div class="full">
+              <label class="lbl" for="fDescription">Short description</label>
+              <input class="inp" id="fDescription" name="description" placeholder="What students learn in this lesson">
+            </div>
+            <div class="full">
+              <label class="lbl" for="fContent">Lesson content (HTML allowed)</label>
+              <textarea class="inp" id="fContent" name="content_html" rows="7" placeholder="Write the lesson text, notes and instructions"></textarea>
+            </div>
+            <div class="full">
+              <label class="lbl" for="fVideo">Video URL</label>
+              <input class="inp" id="fVideo" name="video_url" placeholder="https://… (YouTube, Google Drive, Vimeo or direct link)">
+              <p class="hint">Supports YouTube, Google Drive preview links, and direct video files (.mp4, .webm).</p>
+            </div>
+            <div>
+              <label class="lbl" for="fDuration">Duration (minutes)</label>
+              <input class="inp" id="fDuration" name="duration_minutes" type="number" min="0" placeholder="12">
+            </div>
+            <div>
+              <label class="lbl" for="fOrder">Order in course</label>
+              <input class="inp" id="fOrder" name="order" type="number" min="1" placeholder="1">
+            </div>
+            <div>
+              <label class="lbl" for="fModule">Module</label>
+              <select class="inp" id="fModule" name="module_id">
+                {% for m in modules %}
+                  <option value="{{ m.id }}">{{ m.title }}</option>
+                {% empty %}
+                  <option value="">(default module will be created)</option>
+                {% endfor %}
+              </select>
+            </div>
+            <div>
+              <label class="lbl" for="fIsPreview">Free preview</label>
+              <label class="toggle">
+                <input type="checkbox" id="fIsPreview" name="is_preview">
+                <span>Allow viewing without enrollment<small>Great for a free sample lesson.</small></span>
+              </label>
+            </div>
+          </div>
+        </div>
+
+        <div class="panel">
+          <label class="toggle">
+            <input type="checkbox" id="fIsOpen" name="is_open">
+            <span>Lesson is open to enrolled students<small>If off, the lesson is saved as a draft and hidden from students.</small></span>
+          </label>
+
+          <div class="info-box" style="margin-top:16px;">
+            <svg class="icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg>
+            <div>
+              <b>Lesson progression</b>
+              Students unlock lessons in order. A lesson opens when the previous one is completed.
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <div class="stickybar">
+        <button class="btn btn-outline" type="button" id="cancelBtn">Cancel</button>
+        <button class="btn btn-outline" type="submit" name="submit_mode" value="draft" id="saveBtn">Save Draft</button>
+        <button class="btn btn-primary" type="submit" name="submit_mode" value="publish" id="pubBtn">Save &amp; Publish</button>
+      </div>
+    </form>
+  </section>
+
+</div>
+{% endblock %}
+
+{% block extra_scripts %}
+<script>
+(function(){
+  'use strict';
+  const $ = id => document.getElementById(id);
+  const listView = $('listView');
+  const editView = $('editView');
+
+  /* ============== Menu toggle ============== */
+  document.addEventListener('click', e => {
+    document.querySelectorAll('.menu.open').forEach(m => {
+      if (!m.contains(e.target)) m.classList.remove('open');
+    });
+    const b = e.target.closest('[data-menu]');
+    if (b) b.parentElement.classList.toggle('open');
+  });
+
+  /* ============== Editor open/close ============== */
+  function syncOpenLabel(){ /* no-op visual; checkbox state drives the submit button */ }
+
+  function resetEditor(){
+    $('lessonForm').reset();
+    $('fLessonId').value = '';
+  }
+
+  function openForCreate(){
+    resetEditor();
+    $('edTitle').textContent = 'Add lesson';
+    $('fOrder').value = {{ total_lessons|default:0 }} + 1;
+    $('fIsOpen').checked = true;
+    listView.classList.add('hidden');
+    editView.classList.remove('hidden');
+    window.scrollTo(0, 0);
+  }
+
+  function openForEdit(btn){
+    resetEditor();
+    $('edTitle').textContent = 'Edit lesson';
+    $('fLessonId').value    = btn.dataset.id;
+    $('fTitle').value       = btn.dataset.title || '';
+    $('fDescription').value = btn.dataset.description || '';
+    $('fContent').value     = btn.dataset.content || '';
+    $('fVideo').value       = btn.dataset.video || '';
+    $('fDuration').value    = btn.dataset.duration || '';
+    $('fOrder').value       = btn.dataset.order || '';
+    $('fIsOpen').checked    = btn.dataset.isOpen === '1';
+    $('fIsPreview').checked = btn.dataset.isPreview === '1';
+
+    // Module select
+    const mSel = $('fModule');
+    if (mSel && btn.dataset.module) {
+      for (const opt of mSel.options) {
+        if (opt.value === btn.dataset.module) { mSel.value = opt.value; break; }
+      }
+    }
+
+    listView.classList.add('hidden');
+    editView.classList.remove('hidden');
+    window.scrollTo(0, 0);
+  }
+
+  function closeEditor(){
+    editView.classList.add('hidden');
+    listView.classList.remove('hidden');
+  }
+
+  $('addBtn').onclick    = openForCreate;
+  $('cancelBtn').onclick = closeEditor;
+
+  document.querySelectorAll('[data-edit]').forEach(btn => {
+    btn.addEventListener('click', () => openForEdit(btn));
+  });
+
+  /* ============== Submit behaviour ============== */
+  // Save Draft → force is_open = false
+  $('saveBtn').addEventListener('click', () => {
+    $('fIsOpen').checked = false;
+  });
+
+  // Save & Publish → force is_open = true
+  $('pubBtn').addEventListener('click', () => {
+    $('fIsOpen').checked = true;
+  });
+
+  /* ============================================================
+     Drag & drop reorder → POST to server
+  ============================================================ */
+  const list = $('lessons');
+  if (list) {
+    let draggedId = null;
+
+    list.addEventListener('dragstart', e => {
+      const row = e.target.closest('.lrow');
+      if (!row) return;
+      draggedId = row.dataset.id;
+      row.classList.add('drag');
+      e.dataTransfer.effectAllowed = 'move';
+      e.dataTransfer.setData('text/plain', draggedId);
+    });
+
+    list.addEventListener('dragover', e => {
+      e.preventDefault();
+      const row = e.target.closest('.lrow');
+      list.querySelectorAll('.over').forEach(x => x.classList.remove('over'));
+      if (row) row.classList.add('over');
+    });
+
+    list.addEventListener('drop', e => {
+      e.preventDefault();
+      const row = e.target.closest('.lrow');
+      list.querySelectorAll('.over').forEach(x => x.classList.remove('over'));
+      if (!row || !draggedId) return;
+
+      const targetId = row.dataset.id;
+      if (targetId === draggedId) { draggedId = null; return; }
+
+      const draggedEl = list.querySelector('.lrow[data-id="' + draggedId + '"]');
+      if (!draggedEl) { draggedId = null; return; }
+
+      // Move element in DOM
+      const rect = row.getBoundingClientRect();
+      const dropAbove = (e.clientY - rect.top) < (rect.height / 2);
+      if (dropAbove) {
+        row.parentNode.insertBefore(draggedEl, row);
+      } else {
+        row.parentNode.insertBefore(draggedEl, row.nextSibling);
+      }
+
+      // Renumber the visible "#" cells
+      list.querySelectorAll('.lrow').forEach((r, i) => {
+        const num = r.querySelector('.num');
+        if (num) num.textContent = String(i + 1).padStart(2, '0');
+      });
+
+      // Collect new order and submit
+      const orderedIds = [...list.querySelectorAll('.lrow')].map(r => r.dataset.id);
+      submitReorder(orderedIds);
+
+      draggedId = null;
+    });
+
+    list.addEventListener('dragend', () => {
+      list.querySelectorAll('.drag').forEach(x => x.classList.remove('drag'));
+      list.querySelectorAll('.over').forEach(x => x.classList.remove('over'));
+      draggedId = null;
+    });
+
+    function submitReorder(ids){
+      const f = document.createElement('form');
+      f.method = 'POST';
+      f.style.display = 'none';
+      f.action = window.location.pathname;
+
+      // CSRF
+      const csrf = document.createElement('input');
+      csrf.type = 'hidden';
+      csrf.name = 'csrfmiddlewaretoken';
+      csrf.value = getCookie('csrftoken');
+      f.appendChild(csrf);
+
+      const a = document.createElement('input');
+      a.type = 'hidden'; a.name = 'action'; a.value = 'reorder';
+      f.appendChild(a);
+
+      const o = document.createElement('input');
+      o.type = 'hidden'; o.name = 'order'; o.value = ids.join(',');
+      f.appendChild(o);
+
+      document.body.appendChild(f);
+      f.submit();
+    }
+  }
+
+  function getCookie(name){
+    const v = '; ' + document.cookie;
+    const parts = v.split('; ' + name + '=');
+    if (parts.length === 2) return parts.pop().split(';').shift();
+    return '';
+  }
+
+})();
+</script>
+{% endblock %}

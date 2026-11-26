@@ -1,0 +1,1669 @@
+{% extends "features/base.html" %}
+{% load static %}
+{% load i18n %}
+
+{% block title %}
+  {% if plan %}{{ plan.name }} — الدفع{% elif product %}{{ product.name }} — الدفع{% else %}الدفع{% endif %} — مواريسكولار
+{% endblock %}
+
+{% block extra_head %}
+<meta name="description" content="دورة عربية عملية تساعدك على فهم المنح الدراسية السعودية، تجهيز وثائقك، اختيار الفرصة المناسبة، وإنشاء ومراجعة طلبك خطوة بخطوة من الصفر حتى التقديم.">
+<meta name="canonical" href="https://mourischolar.com/courses/saudi-scholarships">
+<meta property="og:type" content="website">
+<meta property="og:title" content="الدليل الشامل للتقديم على المنح الدراسية السعودية | MouriScholar">
+<meta property="og:description" content="من الصفر إلى التقديم بثقة — افهم المنح السعودية، جهّز ملفاتك، وابدأ طلبك خطوة بخطوة.">
+<meta property="og:locale" content="ar_AR">
+<meta property="og:image" content="IMAGE_OG_URL">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&family=Manrope:wght@600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "EducationalOrganization",
+      "name": "MouriScholar",
+      "url": "https://mourischolar.com",
+      "description": "MouriScholar — نساعد الطلاب على فهم فرص الدراسة والمنح وتجهيز خطواتهم بشكل أوضح."
+    },
+    {
+      "@type": "Course",
+      "name": "الدليل الشامل للتقديم على المنح الدراسية السعودية",
+      "description": "دورة عربية عملية تساعدك على فهم المنح الدراسية السعودية، تجهيز وثائقك، اختيار الفرصة المناسبة، وإنشاء ومراجعة طلبك خطوة بخطوة من الصفر حتى التقديم.",
+      "provider": { "@type": "EducationalOrganization", "name": "MouriScholar", "sameAs": "https://mourischolar.com" },
+      "inLanguage": "ar",
+      "hasCourseInstance": {
+        "@type": "CourseInstance",
+        "courseMode": "online",
+        "courseWorkload": "P5W"
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        { "@type": "Question", "name": "هل الدورة مناسبة للمبتدئين؟", "acceptedAnswer": { "@type": "Answer", "text": "نعم، تبدأ الدورة من الأساسيات ولا تفترض معرفة مسبقة بطريقة التقديم." } },
+        { "@type": "Question", "name": "هل الدورة تضمن الحصول على منحة؟", "acceptedAnswer": { "@type": "Answer", "text": "لا. الدورة تعليمية وتشرح طريقة البحث والاستعداد والتقديم. قرار القبول يعتمد على شروط الجهة والبرنامج والمنافسة والملف المقدم." } },
+        { "@type": "Question", "name": "هل الشروط نفسها لكل الجامعات؟", "acceptedAnswer": { "@type": "Answer", "text": "لا. قد تختلف الشروط حسب الجامعة والبرنامج والمستوى الدراسي، لذلك يجب دائمًا مراجعة المصدر الرسمي للفرصة المحددة." } }
+      ]
+    }
+  ]
+}
+</script>
+<style>
+/* ============ MOURISCHOLAR DESIGN TOKENS ============ */
+:root{
+  --ink:#111827;
+  --ink-soft:#4B5563;
+  --ink-2:#1C2536;
+  --surface:#F9FAFB;
+  --border:#E5E7EB;
+  --orange:#F97316;
+  --amber:#FB923C;
+  --gold:#D4AF37;
+  --blue:#2563EB;
+  --success:#22C55E;
+  --danger:#DC2626;
+  --white:#FFFFFF;
+  --radius:16px;
+  --shadow-sm:0 1px 2px rgba(17,24,39,.06),0 4px 12px rgba(17,24,39,.05);
+  --shadow-md:0 6px 24px rgba(17,24,39,.09);
+  --shadow-lg:0 18px 50px rgba(17,24,39,.14);
+  --font-ar:'Cairo','Manrope',system-ui,sans-serif;
+  --font-ui:'Inter','Cairo',system-ui,sans-serif;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}
+}
+body{
+  font-family:var(--font-ar);
+  color:var(--ink);
+  background:var(--white);
+  line-height:1.75;
+  overflow-x:hidden;
+  -webkit-font-smoothing:antialiased;
+}
+img{max-width:100%;display:block}
+a{color:inherit;text-decoration:none}
+button{font-family:inherit;cursor:pointer;border:none;background:none}
+:focus-visible{outline:3px solid var(--amber);outline-offset:2px;border-radius:6px}
+.container{width:min(1180px,92%);margin-inline:auto}
+section{position:relative}
+.section-pad{padding:96px 0}
+.eyebrow{
+  display:inline-flex;align-items:center;gap:8px;
+  font-size:.85rem;font-weight:700;color:var(--orange);
+  letter-spacing:.02em;margin-bottom:14px;
+}
+.eyebrow::before{content:"";width:26px;height:2px;background:var(--orange);border-radius:2px}
+.section-title{
+  font-size:clamp(1.7rem,3.4vw,2.6rem);
+  font-weight:800;line-height:1.35;color:var(--ink);
+  margin-bottom:16px;
+}
+.section-sub{color:var(--ink-soft);font-size:1.06rem;max-width:640px;margin-bottom:44px}
+.text-center{text-align:center}
+.text-center .section-sub{margin-inline:auto}
+/* ============ BUTTONS ============ */
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:10px;
+  padding:15px 34px;border-radius:12px;font-weight:800;font-size:1.02rem;
+  transition:transform .18s ease,box-shadow .18s ease,background .18s ease;
+  white-space:nowrap;
+}
+.btn svg{width:19px;height:19px;flex:none}
+.btn-primary{
+  background:var(--orange);color:var(--white);
+  box-shadow:0 8px 22px rgba(249,115,22,.32);
+}
+.btn-primary:hover{background:var(--amber);transform:translateY(-2px);box-shadow:0 12px 30px rgba(249,115,22,.4)}
+.btn-ghost{
+  background:var(--white);color:var(--ink);border:1.5px solid var(--border);
+}
+.btn-ghost:hover{border-color:var(--orange);color:var(--orange);transform:translateY(-2px)}
+.btn-lg{padding:18px 44px;font-size:1.1rem}
+.btn-white{background:var(--white);color:var(--ink)}
+.btn-white:hover{transform:translateY(-2px);box-shadow:var(--shadow-md)}
+/* ============ HERO ============ */
+.hero{
+  background:linear-gradient(180deg,var(--surface) 0%,var(--white) 100%);
+  padding:76px 0 90px;overflow:hidden;
+}
+.hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:56px;align-items:center}
+.badge{
+  display:inline-flex;align-items:center;gap:8px;
+  background:var(--white);border:1px solid var(--border);
+  padding:8px 18px;border-radius:100px;font-size:.85rem;font-weight:800;color:var(--ink-2);
+  box-shadow:var(--shadow-sm);margin-bottom:22px;
+}
+.badge .dot{width:8px;height:8px;border-radius:50%;background:var(--success)}
+.hero-eyebrow{font-size:.95rem;font-weight:800;color:var(--gold);letter-spacing:.04em;margin-bottom:10px}
+.hero h1{
+  font-size:clamp(2rem,4.6vw,3.4rem);font-weight:900;line-height:1.3;
+  margin-bottom:20px;letter-spacing:-.01em;
+}
+.hero h1 .hl{color:var(--orange);position:relative;white-space:nowrap}
+.hero h1 .hl svg{position:absolute;bottom:-8px;right:0;width:100%;height:12px;color:var(--gold)}
+.hero-sub{font-size:1.12rem;color:var(--ink-soft);max-width:540px;margin-bottom:14px}
+.hero-audience{
+  font-size:.95rem;color:var(--ink-2);font-weight:700;
+  border-right:3px solid var(--gold);padding-right:14px;margin-bottom:32px;max-width:520px;
+}
+.hero-actions{display:flex;gap:14px;flex-wrap:wrap;align-items:center}
+.hero-trust{margin-top:22px;font-size:.85rem;color:var(--ink-soft);display:flex;align-items:center;gap:8px}
+.hero-trust svg{width:16px;height:16px;color:var(--success)}
+.hero-visual{position:relative}
+.hero-img{
+  border-radius:24px;overflow:hidden;box-shadow:var(--shadow-lg);
+  border:1px solid var(--border);aspect-ratio:4/3.4;position:relative;
+}
+.hero-img img{width:100%;height:100%;object-fit:cover}
+.hero-img::after{content:"";position:absolute;inset:0;background:linear-gradient(200deg,rgba(249,115,22,.08),transparent 45%)}
+.float-card{
+  position:absolute;background:var(--white);border:1px solid var(--border);
+  border-radius:14px;padding:12px 18px;box-shadow:var(--shadow-md);
+  display:flex;align-items:center;gap:10px;font-size:.85rem;font-weight:800;
+}
+.float-card .ic{width:34px;height:34px;border-radius:9px;display:grid;place-items:center;flex:none}
+.float-card .ic svg{width:18px;height:18px}
+.fc-1{top:24px;right:-14px}
+.fc-1 .ic{background:#FFF4EB;color:var(--orange)}
+.fc-2{bottom:26px;left:-14px}
+.fc-2 .ic{background:#F0F6FF;color:var(--blue)}
+.hero-accent{position:absolute;top:-30px;left:-30px;width:140px;height:140px;opacity:.5;z-index:-1}
+/* ============ PRICE STRIP ============ */
+.price-strip{background:var(--ink-2);color:var(--white);padding:64px 0}
+.price-grid{display:grid;grid-template-columns:1fr auto;gap:40px;align-items:center}
+.price-label{font-size:.9rem;font-weight:700;color:var(--amber);margin-bottom:6px}
+.price-value{font-family:var(--font-ui);font-size:clamp(2.6rem,5vw,3.6rem);font-weight:800;line-height:1;display:flex;align-items:baseline;gap:12px}
+.price-value small{font-size:1.05rem;font-weight:700;color:var(--border)}
+.price-old{font-size:1.15rem;color:#9CA3AF;text-decoration:line-through;font-weight:600}
+.price-note{font-size:.88rem;color:#D1D5DB;margin-top:10px;max-width:420px}
+.price-right{display:flex;flex-direction:column;align-items:center;gap:18px}
+.countdown-box{text-align:center}
+.countdown-label{font-size:.9rem;font-weight:700;color:var(--amber);margin-bottom:12px}
+.countdown{display:flex;gap:10px;direction:ltr}
+.cd-cell{
+  background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14);
+  border-radius:12px;padding:12px 8px;min-width:74px;
+}
+.cd-num{font-family:var(--font-ui);font-size:1.9rem;font-weight:800;line-height:1;display:block;text-align:center}
+.cd-sep{align-self:center;font-size:1.5rem;font-weight:800;color:var(--amber)}
+.cd-cap{font-size:.72rem;color:#D1D5DB;text-align:center;display:block;margin-top:5px;font-weight:600}
+.price-trust{color:#D1D5DB;font-size:.85rem;display:flex;align-items:center;gap:7px}
+.price-trust svg{width:15px;height:15px;color:var(--success)}
+/* ============ VIDEO ============ */
+.video-section{background:var(--surface)}
+.video-shell{
+  border-radius:22px;overflow:hidden;position:relative;
+  box-shadow:var(--shadow-lg);border:1px solid var(--border);
+  aspect-ratio:16/9;background:var(--ink-2);
+}
+.video-shell iframe,.video-shell video{position:absolute;inset:0;width:100%;height:100%;border:0}
+.video-placeholder{
+  position:absolute;inset:0;display:flex;flex-direction:column;
+  align-items:center;justify-content:center;gap:18px;color:var(--white);
+  background:
+    radial-gradient(circle at 80% 15%,rgba(249,115,22,.22),transparent 45%),
+    radial-gradient(circle at 15% 85%,rgba(212,175,55,.15),transparent 45%),
+    var(--ink-2);
+  cursor:pointer;border:none;width:100%;height:100%;
+}
+.play-btn{
+  width:86px;height:86px;border-radius:50%;background:var(--orange);
+  display:grid;place-items:center;box-shadow:0 0 0 0 rgba(249,115,22,.5);
+  animation:pulse 2.4s infinite;transition:transform .2s;
+}
+.video-placeholder:hover .play-btn{transform:scale(1.08)}
+.play-btn svg{width:34px;height:34px;color:var(--white);margin-right:-4px}
+@keyframes pulse{
+  0%{box-shadow:0 0 0 0 rgba(249,115,22,.45)}
+  70%{box-shadow:0 0 0 24px rgba(249,115,22,0)}
+  100%{box-shadow:0 0 0 0 rgba(249,115,22,0)}
+}
+.video-placeholder p{font-weight:800;font-size:1.15rem}
+.video-placeholder small{color:#9CA3AF;font-size:.82rem;font-weight:600;font-family:var(--font-ui)}
+/* ============ TESTIMONIALS ============ */
+.testi-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.testi-card{
+  background:var(--white);border:1px solid var(--border);border-radius:var(--radius);
+  padding:30px;box-shadow:var(--shadow-sm);display:flex;flex-direction:column;gap:16px;
+  transition:transform .2s,box-shadow .2s;
+}
+.testi-card:hover{transform:translateY(-4px);box-shadow:var(--shadow-md)}
+.testi-tag{
+  align-self:flex-start;font-size:.72rem;font-weight:800;color:var(--ink-soft);
+  background:var(--surface);border:1px solid var(--border);
+  padding:4px 12px;border-radius:100px;font-family:var(--font-ui);
+}
+.testi-quote{color:var(--ink-2);font-size:.98rem;flex:1}
+.testi-person{display:flex;align-items:center;gap:12px}
+.testi-avatar{
+  width:44px;height:44px;border-radius:50%;flex:none;
+  display:grid;place-items:center;font-weight:800;font-size:.9rem;color:var(--white);
+}
+.ta-1{background:var(--orange)}.ta-2{background:var(--blue)}.ta-3{background:var(--gold)}
+.ta-4{background:#7C3AED}.ta-5{background:var(--success)}.ta-6{background:var(--ink-2)}
+.testi-name{font-weight:800;font-size:.95rem}
+.testi-meta{font-size:.8rem;color:var(--ink-soft)}
+.sample-note{
+  margin-top:26px;text-align:center;font-size:.82rem;color:var(--ink-soft);
+  background:var(--surface);border:1px dashed var(--border);
+  border-radius:12px;padding:12px 18px;max-width:640px;margin-inline:auto;
+}
+/* ============ PROBLEM ============ */
+.problem{background:var(--white)}
+.problem-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:48px}
+.problem-card{
+  border:1px solid var(--border);border-radius:var(--radius);padding:34px 30px;
+  background:var(--white);position:relative;overflow:hidden;
+  transition:transform .2s,box-shadow .2s;
+}
+.problem-card:hover{transform:translateY(-4px);box-shadow:var(--shadow-md)}
+.problem-num{
+  font-family:var(--font-ui);font-size:3.4rem;font-weight:800;line-height:1;
+  color:var(--surface);-webkit-text-stroke:1.5px var(--border);
+  position:absolute;top:14px;left:20px;
+}
+.problem-ic{
+  width:52px;height:52px;border-radius:14px;background:#FEF3EC;color:var(--orange);
+  display:grid;place-items:center;margin-bottom:20px;
+}
+.problem-ic svg{width:24px;height:24px}
+.problem-card h3{font-size:1.15rem;font-weight:800;margin-bottom:10px}
+.problem-card p{color:var(--ink-soft);font-size:.95rem}
+/* ============ STATS ============ */
+.stats{background:var(--surface);border-block:1px solid var(--border)}
+.stats-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;text-align:center}
+.stat{padding:36px 20px;background:var(--white);border:1px solid var(--border);border-radius:var(--radius);box-shadow:var(--shadow-sm)}
+.stat-num{font-family:var(--font-ui);font-size:clamp(2.4rem,4vw,3.2rem);font-weight:800;color:var(--orange);line-height:1.1}
+.stat-num.gold{color:var(--gold)}
+.stat-label{font-weight:800;margin-top:6px}
+.stat-sub{color:var(--ink-soft);font-size:.85rem}
+/* ============ SOLUTION (DARK) ============ */
+.solution{background:var(--ink-2);color:var(--white)}
+.solution .section-title{color:var(--white)}
+.solution .section-sub{color:#D1D5DB}
+.solution-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:48px}
+.sol-card{
+  background:rgba(255,255,255,.045);border:1px solid rgba(255,255,255,.1);
+  border-radius:var(--radius);padding:34px 28px;transition:transform .2s,border-color .2s;
+}
+.sol-card:hover{transform:translateY(-4px);border-color:rgba(249,115,22,.5)}
+.sol-num{
+  font-family:var(--font-ui);font-weight:800;font-size:.8rem;color:var(--gold);
+  border:1px solid rgba(212,175,55,.4);border-radius:100px;padding:3px 14px;display:inline-block;margin-bottom:18px;
+}
+.sol-card h3{font-size:1.2rem;font-weight:800;margin-bottom:10px}
+.sol-card p{color:#D1D5DB;font-size:.95rem}
+/* ============ BEFORE / AFTER ============ */
+.ba-section{background:var(--white)}
+.ba-grid{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:48px}
+.ba-card{border-radius:var(--radius);padding:38px 34px;border:1px solid var(--border)}
+.ba-before{background:var(--surface)}
+.ba-after{background:var(--ink-2);color:var(--white);border-color:var(--ink-2)}
+.ba-label{
+  display:inline-flex;align-items:center;gap:8px;font-weight:800;font-size:.95rem;
+  padding:7px 18px;border-radius:100px;margin-bottom:24px;
+}
+.ba-before .ba-label{background:var(--border);color:var(--ink)}
+.ba-after .ba-label{background:var(--orange);color:var(--white)}
+.ba-list{list-style:none;display:flex;flex-direction:column;gap:14px}
+.ba-list li{display:flex;align-items:flex-start;gap:12px;font-size:.98rem}
+.ba-list svg{width:20px;height:20px;flex:none;margin-top:3px}
+.ba-before .ba-list svg{color:var(--danger)}
+.ba-after .ba-list svg{color:var(--success)}
+.ba-arrow{
+  width:52px;height:52px;border-radius:50%;background:var(--orange);color:var(--white);
+  display:grid;place-items:center;margin:34px auto 0;box-shadow:0 8px 22px rgba(249,115,22,.35);
+}
+.ba-arrow svg{width:24px;height:24px}
+/* ============ FOR YOU ============ */
+.foryou{background:var(--surface)}
+.foryou-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:48px}
+.fy-card{
+  background:var(--white);border:1px solid var(--border);border-radius:var(--radius);
+  padding:30px 26px;box-shadow:var(--shadow-sm);transition:transform .2s,box-shadow .2s;
+}
+.fy-card:hover{transform:translateY(-4px);box-shadow:var(--shadow-md)}
+.fy-ic{
+  width:46px;height:46px;border-radius:12px;display:grid;place-items:center;margin-bottom:18px;
+  background:#FEF3EC;color:var(--orange);
+}
+.fy-ic svg{width:22px;height:22px}
+.fy-card h3{font-size:1.08rem;font-weight:800;margin-bottom:8px}
+.fy-card p{color:var(--ink-soft);font-size:.92rem}
+/* ============ CURRICULUM ============ */
+.curriculum{background:var(--white)}
+.curr-summary{display:flex;gap:14px;flex-wrap:wrap;margin-bottom:40px}
+.curr-chip{
+  display:inline-flex;align-items:center;gap:8px;background:var(--surface);
+  border:1px solid var(--border);border-radius:100px;padding:8px 20px;
+  font-weight:800;font-size:.9rem;
+}
+.curr-chip svg{width:16px;height:16px;color:var(--orange)}
+.curr-layout{display:grid;grid-template-columns:320px 1fr;gap:28px;align-items:start}
+.curr-nav{position:sticky;top:96px;display:flex;flex-direction:column;gap:10px}
+.curr-nav-btn{
+  text-align:right;padding:16px 18px;border-radius:12px;border:1px solid var(--border);
+  background:var(--white);font-weight:800;font-size:.93rem;color:var(--ink-soft);
+  display:flex;align-items:center;gap:12px;transition:.18s;
+}
+.curr-nav-btn .mod-num{
+  width:30px;height:30px;border-radius:8px;background:var(--surface);color:var(--ink-2);
+  display:grid;place-items:center;font-size:.78rem;flex:none;font-family:var(--font-ui);font-weight:700;
+}
+.curr-nav-btn:hover{border-color:var(--amber)}
+.curr-nav-btn.active{background:var(--ink-2);color:var(--white);border-color:var(--ink-2)}
+.curr-nav-btn.active .mod-num{background:var(--orange);color:var(--white)}
+.curr-panel{
+  background:var(--white);border:1px solid var(--border);border-radius:var(--radius);
+  box-shadow:var(--shadow-sm);overflow:hidden;
+}
+.curr-panel-head{padding:28px 30px;background:var(--surface);border-bottom:1px solid var(--border)}
+.curr-panel-head .mod-kicker{font-size:.78rem;font-weight:800;color:var(--orange);font-family:var(--font-ui);margin-bottom:6px}
+.curr-panel-head h3{font-size:1.35rem;font-weight:800}
+.curr-panel-head p{color:var(--ink-soft);font-size:.93rem;margin-top:8px}
+.lesson{border-bottom:1px solid var(--surface)}
+.lesson:last-child{border-bottom:none}
+.lesson-btn{
+  width:100%;display:flex;align-items:center;gap:14px;padding:18px 30px;text-align:right;
+  transition:background .15s;
+}
+.lesson-btn:hover{background:#FFF9F4}
+.lesson-num{
+  width:34px;height:34px;border-radius:9px;background:var(--surface);color:var(--ink-soft);
+  display:grid;place-items:center;font-family:var(--font-ui);font-size:.78rem;font-weight:700;flex:none;
+}
+.lesson-btn[aria-expanded="true"] .lesson-num{background:var(--orange);color:var(--white)}
+.lesson-title{flex:1;font-weight:800;font-size:.97rem;color:var(--ink)}
+.lesson-toggle{width:20px;height:20px;color:var(--ink-soft);transition:transform .25s;flex:none}
+.lesson-btn[aria-expanded="true"] .lesson-toggle{transform:rotate(180deg);color:var(--orange)}
+.lesson-body{
+  max-height:0;overflow:hidden;transition:max-height .35s ease;
+}
+.lesson-body-inner{padding:4px 30px 24px 78px;color:var(--ink-soft);font-size:.93rem}
+.lesson-body-inner ul{list-style:none;display:flex;flex-direction:column;gap:8px;margin-top:6px}
+.lesson-body-inner li{display:flex;gap:10px;align-items:flex-start}
+.lesson-body-inner li::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--gold);flex:none;margin-top:11px}
+/* ============ OFFICIAL SOURCES ============ */
+.sources{background:var(--surface)}
+.src-grid{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:48px}
+.src-card{
+  background:var(--white);border:1px solid var(--border);border-radius:var(--radius);
+  padding:36px 32px;box-shadow:var(--shadow-sm);display:flex;flex-direction:column;gap:14px;
+}
+.src-badge{
+  align-self:flex-start;display:inline-flex;align-items:center;gap:7px;
+  background:#EFF6FF;color:var(--blue);font-size:.75rem;font-weight:800;
+  padding:5px 14px;border-radius:100px;font-family:var(--font-ui);
+}
+.src-badge svg{width:13px;height:13px}
+.src-card h3{font-size:1.25rem;font-weight:800}
+.src-card p{color:var(--ink-soft);font-size:.95rem;flex:1}
+.src-link{
+  display:inline-flex;align-items:center;gap:8px;color:var(--orange);font-weight:800;font-size:.95rem;
+  transition:gap .2s;
+}
+.src-link:hover{gap:12px}
+.src-link svg{width:17px;height:17px}
+/* ============ JOURNEY TIMELINE ============ */
+.journey{background:var(--white);overflow:hidden}
+.timeline{position:relative;max-width:760px;margin:56px auto 0}
+.timeline::before{
+  content:"";position:absolute;top:0;bottom:0;right:27px;width:3px;
+  background:linear-gradient(180deg,var(--gold),var(--orange));border-radius:3px;
+}
+.tl-step{display:flex;gap:24px;padding:16px 0;position:relative}
+.tl-dot{
+  width:56px;height:56px;border-radius:50%;flex:none;z-index:1;
+  background:var(--white);border:3px solid var(--orange);color:var(--orange);
+  display:grid;place-items:center;font-family:var(--font-ui);font-weight:800;font-size:.95rem;
+  box-shadow:0 4px 14px rgba(249,115,22,.18);
+}
+.tl-step:nth-child(even) .tl-dot{border-color:var(--gold);color:var(--gold)}
+.tl-card{
+  flex:1;background:var(--surface);border:1px solid var(--border);
+  border-radius:14px;padding:18px 24px;transition:transform .2s;
+}
+.tl-step:hover .tl-card{transform:translateX(-4px)}
+.tl-card h3{font-size:1.05rem;font-weight:800}
+.tl-card p{color:var(--ink-soft);font-size:.88rem;margin-top:4px}
+/* ============ CREDIBILITY ============ */
+.credibility{background:var(--ink-2);color:var(--white)}
+.cred-grid{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center}
+.cred-visual{border-radius:20px;overflow:hidden;border:1px solid rgba(255,255,255,.12);box-shadow:var(--shadow-lg);aspect-ratio:4/3}
+.cred-visual img{width:100%;height:100%;object-fit:cover}
+.cred-list{list-style:none;display:flex;flex-direction:column;gap:18px;margin-top:28px}
+.cred-list li{display:flex;gap:14px;align-items:flex-start}
+.cred-list .ci{
+  width:40px;height:40px;border-radius:10px;background:rgba(249,115,22,.14);color:var(--amber);
+  display:grid;place-items:center;flex:none;
+}
+.cred-list .ci svg{width:19px;height:19px}
+.cred-list strong{display:block;font-size:1rem}
+.cred-list span{color:#D1D5DB;font-size:.9rem}
+/* ============ BONUSES ============ */
+.bonuses{background:var(--surface)}
+.bonus-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:48px}
+.bonus-card{
+  background:var(--white);border:1px solid var(--border);border-radius:var(--radius);
+  overflow:hidden;box-shadow:var(--shadow-sm);display:flex;flex-direction:column;
+  transition:transform .2s,box-shadow .2s;
+}
+.bonus-card:hover{transform:translateY(-4px);box-shadow:var(--shadow-md)}
+.bonus-head{
+  background:linear-gradient(135deg,var(--ink-2),#2A3850);color:var(--white);
+  padding:24px 26px;display:flex;align-items:center;gap:14px;
+}
+.bonus-head .gi{
+  width:44px;height:44px;border-radius:11px;background:var(--orange);display:grid;place-items:center;flex:none;
+}
+.bonus-head .gi svg{width:21px;height:21px;color:var(--white)}
+.bonus-head small{display:block;font-size:.72rem;color:var(--amber);font-weight:800;font-family:var(--font-ui)}
+.bonus-head h3{font-size:1.05rem;font-weight:800}
+.bonus-body{padding:24px 26px;flex:1}
+.bonus-body p{color:var(--ink-soft);font-size:.92rem}
+/* ============ PROOF MOCKUPS ============ */
+.proof{background:var(--white)}
+.proof-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:24px;margin-top:48px}
+.mockup{
+  border:1px solid var(--border);border-radius:var(--radius);overflow:hidden;
+  box-shadow:var(--shadow-sm);background:var(--white);
+}
+.mockup-bar{
+  background:var(--surface);border-bottom:1px solid var(--border);
+  padding:10px 18px;display:flex;align-items:center;gap:8px;
+}
+.mockup-bar i{width:9px;height:9px;border-radius:50%;background:var(--border)}
+.mockup-bar i:first-child{background:var(--danger)}
+.mockup-bar i:nth-child(2){background:var(--gold)}
+.mockup-bar i:nth-child(3){background:var(--success)}
+.mockup-bar span{margin-right:auto;font-family:var(--font-ui);font-size:.72rem;color:var(--ink-soft);font-weight:600}
+.mockup-body{aspect-ratio:16/9.6;display:grid;place-items:center;background:var(--surface);padding:24px}
+.mockup-frame{
+  width:100%;height:100%;border:1.5px dashed var(--border);border-radius:12px;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;
+  color:var(--ink-soft);text-align:center;padding:16px;
+}
+.mockup-frame svg{width:30px;height:30px;color:var(--amber)}
+.mockup-frame strong{font-size:.92rem;color:var(--ink)}
+.mockup-frame small{font-size:.75rem}
+/* ============ OUTCOMES ============ */
+.outcomes{background:var(--surface)}
+.out-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:48px}
+.out-card{
+  background:var(--white);border:1px solid var(--border);border-radius:var(--radius);
+  padding:28px 26px;display:flex;gap:16px;align-items:flex-start;box-shadow:var(--shadow-sm);
+}
+.out-check{
+  width:36px;height:36px;border-radius:50%;background:#ECFDF3;color:var(--success);
+  display:grid;place-items:center;flex:none;
+}
+.out-check svg{width:18px;height:18px}
+.out-card p{font-weight:700;font-size:.96rem}
+/* ============ COMPARISON ============ */
+.compare{background:var(--white)}
+.compare-wrap{
+  border:1px solid var(--border);border-radius:var(--radius);overflow:hidden;
+  box-shadow:var(--shadow-md);margin-top:48px;
+}
+.compare-head,.compare-row{
+  display:grid;grid-template-columns:1fr 1fr 1fr;align-items:center;
+}
+.compare-head{background:var(--ink-2);color:var(--white)}
+.compare-head>div{padding:18px 24px;font-weight:800;font-size:.95rem;text-align:center}
+.compare-head>div:first-child{background:rgba(255,255,255,.06);font-size:.85rem;color:#D1D5DB}
+.compare-head .ms-col{background:var(--orange)}
+.compare-row{border-top:1px solid var(--surface)}
+.compare-row>div{padding:18px 24px;text-align:center;font-size:.92rem}
+.compare-row>div:first-child{font-weight:800;color:var(--ink-2);background:var(--surface);text-align:right}
+.compare-row>div:nth-child(2){color:var(--ink-soft)}
+.compare-row .ms-col{background:#FFF9F4;font-weight:700;color:var(--ink)}
+.ck{width:20px;height:20px;display:inline-block;vertical-align:-4px}
+.ck-yes{color:var(--orange)}.ck-no{color:var(--danger)}
+/* ============ GUARANTEE / START ============ */
+.startsec{background:var(--surface)}
+.start-box{
+  max-width:720px;margin:0 auto;background:var(--white);border:1px solid var(--border);
+  border-radius:22px;padding:52px 44px;text-align:center;box-shadow:var(--shadow-md);
+}
+.start-box .shield{
+  width:64px;height:64px;border-radius:16px;background:#FEF3EC;color:var(--orange);
+  display:grid;place-items:center;margin:0 auto 22px;
+}
+.start-box .shield svg{width:30px;height:30px}
+.start-box p{color:var(--ink-soft);max-width:520px;margin:14px auto 30px}
+/* ============ VALUE STACK ============ */
+.value{background:var(--white)}
+.value-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:40px;align-items:center;margin-top:48px}
+.value-list{list-style:none;display:flex;flex-direction:column;gap:14px}
+.value-item{
+  display:flex;gap:16px;align-items:center;background:var(--surface);
+  border:1px solid var(--border);border-radius:14px;padding:18px 22px;
+}
+.value-item .vi{
+  width:42px;height:42px;border-radius:11px;background:var(--white);border:1px solid var(--border);
+  display:grid;place-items:center;color:var(--orange);flex:none;
+}
+.value-item .vi svg{width:20px;height:20px}
+.value-item strong{display:block;font-size:.98rem}
+.value-item span{font-size:.84rem;color:var(--ink-soft)}
+.value-card{
+  background:var(--ink-2);color:var(--white);border-radius:22px;padding:44px 38px;
+  text-align:center;box-shadow:var(--shadow-lg);position:relative;overflow:hidden;
+}
+.value-card::before{
+  content:"";position:absolute;top:-60px;left:-60px;width:200px;height:200px;
+  background:radial-gradient(circle,rgba(249,115,22,.25),transparent 70%);
+}
+.value-card .vc-label{color:var(--amber);font-weight:800;font-size:.9rem}
+.value-card .vc-price{font-family:var(--font-ui);font-size:3rem;font-weight:800;margin:10px 0 4px}
+.value-card .vc-price small{font-size:1rem;font-weight:700;color:var(--border)}
+.value-card .vc-note{font-size:.85rem;color:#D1D5DB;margin-bottom:28px}
+.value-card .price-trust{justify-content:center;margin-top:16px}
+/* ============ FINAL EMOTIONAL ============ */
+.emotional{
+  background:
+    radial-gradient(circle at 85% 20%,rgba(249,115,22,.14),transparent 45%),
+    radial-gradient(circle at 10% 80%,rgba(212,175,55,.1),transparent 45%),
+    var(--ink-2);
+  color:var(--white);text-align:center;
+}
+.emotional .section-title{color:var(--white)}
+.emotional p{color:#D1D5DB;max-width:600px;margin:0 auto 20px;font-size:1.08rem}
+.emotional .big-line{
+  font-size:clamp(1.3rem,2.8vw,1.9rem);font-weight:800;color:var(--white);
+  max-width:760px;margin:26px auto 40px;line-height:1.6;
+}
+.emotional .big-line em{color:var(--amber);font-style:normal}
+/* ============ FAQ ============ */
+.faq{background:var(--surface)}
+.faq-list{max-width:820px;margin:48px auto 0;display:flex;flex-direction:column;gap:12px}
+.faq-item{background:var(--white);border:1px solid var(--border);border-radius:14px;overflow:hidden;transition:box-shadow .2s}
+.faq-item.open{box-shadow:var(--shadow-sm)}
+.faq-q{
+  width:100%;display:flex;align-items:center;justify-content:space-between;gap:16px;
+  padding:20px 26px;text-align:right;font-weight:800;font-size:1rem;color:var(--ink);
+}
+.faq-q .lesson-toggle{width:19px;height:19px}
+.faq-q[aria-expanded="true"] .lesson-toggle{transform:rotate(180deg);color:var(--orange)}
+.faq-a{max-height:0;overflow:hidden;transition:max-height .3s ease}
+.faq-a-inner{padding:0 26px 22px;color:var(--ink-soft);font-size:.94rem}
+/* ============ FINAL CTA ============ */
+.final-cta{
+  background:
+    radial-gradient(circle at 15% 20%,rgba(249,115,22,.16),transparent 45%),
+    var(--ink);
+  color:var(--white);text-align:center;
+}
+.final-cta .brand-label{
+  font-family:var(--font-ui);font-weight:800;color:var(--amber);letter-spacing:.08em;
+  font-size:.85rem;margin-bottom:16px;display:block;
+}
+.final-cta .section-title{color:var(--white)}
+.final-cta p{color:#D1D5DB;max-width:520px;margin:14px auto 36px}
+.final-cta .alt-link{
+  display:inline-block;margin-top:20px;color:var(--border);font-weight:700;font-size:.92rem;
+  border-bottom:1px solid var(--border);padding-bottom:2px;transition:color .15s;
+}
+.final-cta .alt-link:hover{color:var(--amber)}
+/* ============ REVEAL ANIMATION ============ */
+.reveal{opacity:0;transform:translateY(26px);transition:opacity .6s ease,transform .6s ease}
+.reveal.visible{opacity:1;transform:none}
+/* ============ RESPONSIVE ============ */
+@media (max-width:1024px){
+  .hero-grid{grid-template-columns:1fr;gap:44px}
+  .hero-visual{max-width:560px}
+  .fc-1{right:10px}.fc-2{left:10px}
+  .price-grid{grid-template-columns:1fr;text-align:center}
+  .price-note{margin-inline:auto}
+  .curr-layout{grid-template-columns:1fr}
+  .curr-nav{position:static;flex-direction:row;overflow-x:auto;padding-bottom:8px}
+  .curr-nav-btn{white-space:nowrap;flex:none}
+  .cred-grid,.value-grid{grid-template-columns:1fr}
+  .src-grid{grid-template-columns:1fr}
+}
+@media (max-width:820px){
+  .section-pad{padding:64px 0}
+  .testi-grid,.problem-grid,.solution-grid,.foryou-grid,.bonus-grid,.out-grid{grid-template-columns:1fr}
+  .ba-grid{grid-template-columns:1fr}
+  .stats-grid{grid-template-columns:1fr;gap:14px}
+  .proof-grid{grid-template-columns:1fr}
+  .foot-grid{grid-template-columns:1fr;gap:34px}
+  .compare-head>div,.compare-row>div{padding:14px 10px;font-size:.82rem}
+  .compare-row>div:first-child{font-size:.8rem}
+  .topbar .container{justify-content:center;text-align:center}
+  .cd-cell{min-width:64px;padding:10px 6px}
+  .cd-num{font-size:1.5rem}
+  .lesson-body-inner{padding-right:30px}
+  .hero{padding:52px 0 64px}
+  .btn-lg{width:100%}
+  .hero-actions .btn{width:100%}
+  .timeline::before{right:22px}
+  .tl-dot{width:46px;height:46px;font-size:.82rem}
+  .start-box{padding:40px 24px}
+  .value-card{padding:36px 26px}
+}
+</style>
+{% endblock %}
+
+{% block content %}
+
+<main id="top">
+
+<!-- ================= HERO ================= -->
+<section class="hero">
+  <div class="container hero-grid">
+    <div class="reveal">
+      <span class="badge"><span class="dot"></span> دورة عملية باللغة العربية</span>
+      <p class="hero-eyebrow">المنح الدراسية السعودية</p>
+      <h1>الدليل الشامل للتقديم على المنح الدراسية السعودية <span class="hl">من الصفر إلى التقديم<svg viewBox="0 0 200 12" preserveAspectRatio="none" fill="none"><path d="M2 9C60 3 140 3 198 9" stroke="currentColor" stroke-width="4" stroke-linecap="round"/></svg></span></h1>
+      <p class="hero-sub">تعلم كيف تفهم المنح السعودية، تعرف ما تحتاجه، تجهز ملفاتك، وتبدأ تقديم طلبك خطوة بخطوة دون أن تضيع بين المواقع والمعلومات المتفرقة.</p>
+      <p class="hero-audience">لكل طالب يريد الوصول إلى فرصة دراسية في السعودية ويحتاج إلى طريق واضح من البداية حتى التقديم.</p>
+      <div class="hero-actions">
+        <a href="#offer" class="btn btn-primary btn-lg js-cta">
+          ابدأ رحلتك نحو المنحة
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5"/><path d="m12 19-7-7 7-7"/></svg>
+        </a>
+        <a href="#curriculum" class="btn btn-ghost btn-lg">شاهد محتوى الدورة</a>
+      </div>
+      <p class="hero-trust">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
+        وصول فوري للمحتوى بعد تأكيد الاشتراك
+      </p>
+    </div>
+    <div class="hero-visual reveal">
+      <div class="hero-img">
+        <img src="https://images.unsplash.com/photo-1523240795612-9a054b0db644?auto=format&fit=crop&w=1200&q=80" alt="طالب يجمع وثائق التقديم على منحة دراسية أمام حاسوبه" loading="eager">
+      </div>
+      <div class="float-card fc-1">
+        <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg></span>
+        <span>5 وحدات<br><small style="color:var(--ink-soft);font-weight:600">15 درسًا عمليًا</small></span>
+      </div>
+      <div class="float-card fc-2">
+        <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="11" x="3" y="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg></span>
+        <span>من الصفر<br><small style="color:var(--ink-soft);font-weight:600">حتى إرسال الطلب</small></span>
+      </div>
+      <svg class="hero-accent" viewBox="0 0 100 100" fill="none"><circle cx="50" cy="50" r="48" stroke="#D4AF37" stroke-width="1.5" stroke-dasharray="4 6"/></svg>
+    </div>
+  </div>
+</section>
+
+<!-- ================= PRICE + COUNTDOWN ================= -->
+<section class="price-strip" id="offer">
+  <div class="container price-grid">
+    <div class="reveal">
+      <p class="price-label">سعر الإطلاق</p>
+      <p class="price-value"><span id="priceValue">700</span> <small id="priceCurrency">MRU</small></p>
+      <p class="price-old">1500 MRU</p>
+      <p class="price-note">دفعة واحدة تشمل الوصول الكامل إلى الدورة والمواد المرفقة. قد تختلف الشروط حسب الجامعة والبرنامج والمستوى الدراسي، لذلك يجب دائمًا مراجعة المصدر الرسمي للفرصة المحددة.</p>
+    </div>
+    <div class="price-right reveal">
+      <div class="countdown-box" id="countdownBox" hidden>
+        <p class="countdown-label">ينتهي عرض الإطلاق خلال</p>
+        <div class="countdown" role="timer" aria-label="العد التنازلي لانتهاء عرض الإطلاق">
+          <div class="cd-cell"><span class="cd-num" id="cdD">00</span><span class="cd-cap">يوم</span></div>
+          <span class="cd-sep">:</span>
+          <div class="cd-cell"><span class="cd-num" id="cdH">00</span><span class="cd-cap">ساعة</span></div>
+          <span class="cd-sep">:</span>
+          <div class="cd-cell"><span class="cd-num" id="cdM">00</span><span class="cd-cap">دقيقة</span></div>
+          <span class="cd-sep">:</span>
+          <div class="cd-cell"><span class="cd-num" id="cdS">00</span><span class="cd-cap">ثانية</span></div>
+        </div>
+      </div>
+      <a href="#" class="btn btn-primary btn-lg js-cta">
+        ابدأ رحلتك نحو المنحة
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5"/><path d="m12 19-7-7 7-7"/></svg>
+      </a>
+      <p class="price-trust">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
+        وصول فوري للمحتوى بعد تأكيد الاشتراك
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- ================= VIDEO ================= -->
+<section class="video-section section-pad">
+  <div class="container">
+    <div class="text-center reveal">
+      <p class="eyebrow">جولة داخل الدورة</p>
+      <h2 class="section-title">شاهد ماذا ستتعلم داخل الدورة</h2>
+      <p class="section-sub">جولة سريعة على طريقة عمل الدورة وكيف تأخذك خطوة بخطوة من أول سؤال إلى إرسال الطلب.</p>
+    </div>
+    <div class="video-shell reveal">
+      <div class="video-placeholder" id="videoPlaceholder" role="button" tabindex="0" aria-label="تشغيل فيديو تعريفي عن الدورة">
+        <span class="play-btn"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13l11-6.5z"/></svg></span>
+        <p>شاهد كيف تعمل الدورة</p>
+        <small>VIDEO_URL_HERE — placeholder</small>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= TESTIMONIALS 1 ================= -->
+<section class="section-pad" id="proof1">
+  <div class="container">
+    <div class="text-center reveal">
+      <p class="eyebrow">تجارب الطلاب</p>
+      <h2 class="section-title">طلاب بدأوا رحلتهم مع MouriScholar</h2>
+      <p class="section-sub">نماذج لطريقة عرض تجارب الطلاب — سيتم استبدالها بتجارب حقيقية موثقة.</p>
+    </div>
+    <div class="testi-grid">
+      <article class="testi-card reveal">
+        <span class="testi-tag">تجربة طالب — نموذج</span>
+        <p class="testi-quote">كنت أجمع معلومات من عشرات المنشورات وكل واحدة تقول شيئًا مختلفًا. بعد الدورة صار عندي ترتيب واضح لخطواتي وعرفت ماذا أجهز أولًا.</p>
+        <div class="testi-person">
+          <span class="testi-avatar ta-1">م</span>
+          <div><p class="testi-name">طالب — موريتانيا</p><p class="testi-meta">أنجز قائمة تجهيز الوثائق</p></div>
+        </div>
+      </article>
+      <article class="testi-card reveal">
+        <span class="testi-tag">تجربة طالب — نموذج</span>
+        <p class="testi-quote">أكثر شيء أفادني هو درس اختيار المنحة المناسبة؛ تعلمت كيف أقارن بين البرامج وأتحقق من الشروط من المصدر الرسمي بدل الاعتماد على المنشورات.</p>
+        <div class="testi-person">
+          <span class="testi-avatar ta-2">س</span>
+          <div><p class="testi-name">طالبة — السعودية</p><p class="testi-meta">قارنت بين أكثر من برنامج</p></div>
+        </div>
+      </article>
+      <article class="testi-card reveal">
+        <span class="testi-tag">تجربة طالب — نموذج</span>
+        <p class="testi-quote">قائمة المراجعة قبل الإرسال وحدها تستحق الاشتراك. اكتشفت أخطاء في ملفي كانت ستؤخر طلبي لو أرسلته بدون مراجعة.</p>
+        <div class="testi-person">
+          <span class="testi-avatar ta-3">أ</span>
+          <div><p class="testi-name">طالب — موريتانيا</p><p class="testi-meta">راجع طلبه قبل الإرسال</p></div>
+        </div>
+      </article>
+    </div>
+    <p class="sample-note">هذه البطاقات نماذج توضيحية لطريقة العرض فقط، وليست تجارب طلاب حقيقية. سيتم تحديثها بآراء موثقة عند توفرها.</p>
+  </div>
+</section>
+
+<!-- ================= PROBLEM ================= -->
+<section class="problem section-pad" id="problem">
+  <div class="container">
+    <div class="text-center reveal">
+      <p class="eyebrow">المشكلة الحقيقية</p>
+      <h2 class="section-title">أصعب جزء في التقديم على المنحة ليس الضغط على زر "تقديم"</h2>
+      <p class="section-sub" style="text-align:center;max-width:720px">المشكلة تبدأ قبل ذلك بكثير: أين تبحث؟ ماذا تحتاج؟ هل أنت مؤهل؟ كيف تجهز الملف؟ وكيف تتجنب الأخطاء التي قد تؤخر طلبك أو تضعفه؟</p>
+    </div>
+    <div class="problem-grid">
+      <article class="problem-card reveal">
+        <span class="problem-num">01</span>
+        <span class="problem-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg></span>
+        <h3>المعلومات مبعثرة</h3>
+        <p>بين المواقع الرسمية، صفحات الجامعات، شروط البرامج والوثائق، قد يصبح من الصعب معرفة ما الذي يجب فعله أولًا.</p>
+      </article>
+      <article class="problem-card reveal">
+        <span class="problem-num">02</span>
+        <span class="problem-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7.5z"/><path d="M14 2v6h6"/><path d="M9 15h6M9 11h2"/></svg></span>
+        <h3>تجهيز الملف بدون خطة</h3>
+        <p>الطالب يبدأ في جمع الوثائق بشكل عشوائي، ثم يكتشف لاحقًا أنه يحتاج مستندات أو صياغات أو بيانات إضافية.</p>
+      </article>
+      <article class="problem-card reveal">
+        <span class="problem-num">03</span>
+        <span class="problem-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="14" x="2" y="3" rx="2"/><path d="M8 21h8M12 17v4"/><path d="m9 8 2 2 4-4"/></svg></span>
+        <h3>التقديم بدون فهم</h3>
+        <p>قد يصل الطالب إلى نموذج التقديم وهو لا يعرف كيف يختار البرنامج أو كيف يملأ الحقول أو ما الذي يجب مراجعته قبل الإرسال.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ================= STATS ================= -->
+<section class="stats section-pad">
+  <div class="container">
+    <div class="text-center reveal">
+      <p class="eyebrow">الحل المختصر</p>
+      <h2 class="section-title">من المعلومات المبعثرة إلى مسار واضح</h2>
+      <p class="section-sub">بدل أن تجمع عشرات المنشورات والفيديوهات والروابط وتحاول بناء الخطة بنفسك، تجمع الدورة أهم مراحل الرحلة في مسار تعليمي واحد.</p>
+    </div>
+    <div class="stats-grid">
+      <div class="stat reveal"><p class="stat-num">5</p><p class="stat-label">وحدات رئيسية</p><p class="stat-sub">من المقدمة إلى ما بعد التقديم</p></div>
+      <div class="stat reveal"><p class="stat-num gold">15</p><p class="stat-label">درسًا عمليًا</p><p class="stat-sub">كل درس يغطي خطوة محددة</p></div>
+      <div class="stat reveal"><p class="stat-num">100%</p><p class="stat-label">من الصفر</p><p class="stat-sub">حتى التقديم خطوة بخطوة</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= SOLUTION ================= -->
+<section class="solution section-pad">
+  <div class="container">
+    <div class="text-center reveal">
+      <p class="eyebrow" style="color:var(--amber)">الحل</p>
+      <h2 class="section-title">مسار واحد يرافقك من أول سؤال إلى آخر خطوة في الطلب</h2>
+      <p class="section-sub">هذه الدورة لا تفترض أنك تعرف شيئًا مسبقًا. تبدأ معك من فهم فكرة المنح السعودية، ثم تنتقل إلى المتطلبات والوثائق، وبعدها إلى إنشاء الحساب وتجهيز الملف واختيار الفرصة المناسبة وبدء التقديم.</p>
+    </div>
+    <div class="solution-grid">
+      <article class="sol-card reveal">
+        <span class="sol-num">المرحلة 01</span>
+        <h3>افهم الفرصة</h3>
+        <p>تعرف على طبيعة المنح السعودية وكيف تبحث عن الفرص المناسبة لك من المصادر الصحيحة.</p>
+      </article>
+      <article class="sol-card reveal">
+        <span class="sol-num">المرحلة 02</span>
+        <h3>جهّز ملفك</h3>
+        <p>تعرف على الوثائق الأساسية وكيف تجهزها وتنظمها وتراجعها قبل استخدامها في أي تقديم.</p>
+      </article>
+      <article class="sol-card reveal">
+        <span class="sol-num">المرحلة 03</span>
+        <h3>ابدأ التقديم</h3>
+        <p>تتعلم طريقة التعامل مع منصة التقديم وخطوات الطلب بشكل عملي وواضح.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ================= BEFORE / AFTER ================= -->
+<section class="ba-section section-pad">
+  <div class="container">
+    <div class="text-center reveal">
+      <p class="eyebrow">التحول</p>
+      <h2 class="section-title">كيف ستتغير نظرتك للتقديم؟</h2>
+      <p class="section-sub">الدورة تعلّمك الطريقة والترتيب — القبول يبقى قرار الجهة المانحة، لكن الاستعداد يصبح في يدك.</p>
+    </div>
+    <div class="ba-grid">
+      <div class="ba-card ba-before reveal">
+        <span class="ba-label">قبل الدورة</span>
+        <ul class="ba-list">
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><path d="m15 9-6 6M9 9l6 6"/></svg> لا أعرف أين أبدأ</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><path d="m15 9-6 6M9 9l6 6"/></svg> معلومات متفرقة بين عشرات الصفحات</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><path d="m15 9-6 6M9 9l6 6"/></svg> لا أعرف الوثائق المطلوبة</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><path d="m15 9-6 6M9 9l6 6"/></svg> أخاف من أخطاء التقديم</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><path d="m15 9-6 6M9 9l6 6"/></svg> لا أعرف كيف أختار الفرصة</li>
+        </ul>
+      </div>
+      <div class="ba-card ba-after reveal">
+        <span class="ba-label">بعد الدورة</span>
+        <ul class="ba-list">
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></svg> لدي خريطة واضحة من البداية إلى الإرسال</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></svg> أعرف أين أبحث وما المصادر الرسمية</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></svg> أعرف ماذا أجهز وكيف أنظم ملفاتي</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></svg> أعرف كيف أراجع ملفي قبل الإرسال</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></svg> أعرف خطوات التقديم وما بعده</li>
+        </ul>
+      </div>
+    </div>
+    <div class="ba-arrow reveal" aria-hidden="true">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14"/><path d="m19 12-7 7-7-7"/></svg>
+    </div>
+  </div>
+</section>
+
+<!-- ================= FOR YOU ================= -->
+<section class="foryou section-pad">
+  <div class="container">
+    <div class="text-center reveal">
+      <p class="eyebrow">لمن هذه الدورة؟</p>
+      <h2 class="section-title">هذه الدورة لك إذا كنت…</h2>
+    </div>
+    <div class="foryou-grid">
+      <article class="fy-card reveal"><span class="fy-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09z"/><path d="m12 15-3-3a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.35 22.35 0 0 1-4 2z"/><path d="M9 12H4s.55-3.03 2-4c1.62-1.08 5 0 5 0"/><path d="M12 15v5s3.03-.55 4-2c1.08-1.62 0-5 0-5"/></svg></span><h3>تبدأ من الصفر</h3><p>ولا تعرف كيف تبدأ البحث عن منحة سعودية.</p></article>
+      <article class="fy-card reveal"><span class="fy-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg></span><h3>طالبًا جامعيًا</h3><p>وتريد معرفة الخيارات المتاحة لك للدراسة في السعودية.</p></article>
+      <article class="fy-card reveal"><span class="fy-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg></span><h3>تستعد للتقديم</h3><p>وتحتاج إلى تنظيم الوثائق والخطوات قبل إرسال الطلب.</p></article>
+      <article class="fy-card reveal"><span class="fy-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg></span><h3>تضيع بين المواقع</h3><p>وتريد معرفة المصادر الرسمية وكيف تستخدمها بثقة.</p></article>
+      <article class="fy-card reveal"><span class="fy-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></span><h3>تخاف من الخطأ</h3><p>وتريد قائمة مراجعة واضحة قبل تقديم طلبك.</p></article>
+      <article class="fy-card reveal"><span class="fy-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 2v6h-6"/><path d="M3 12a9 9 0 0 1 15-6.7L17 8"/><path d="M7 22v-6h6"/><path d="M21 12a9 9 0 0 1-15 6.7L7 16"/></svg></span><h3>تريد طريقة قابلة لإعادة الاستخدام</h3><p>تتعلم منهجية بحث وتقديم تصلح للمنح السعودية وغيرها من الفرص.</p></article>
+    </div>
+  </div>
+</section>
+
+<!-- ================= CURRICULUM ================= -->
+<section class="curriculum section-pad" id="curriculum">
+  <div class="container">
+    <div class="text-center reveal">
+      <p class="eyebrow">المنهج الكامل</p>
+      <h2 class="section-title">محتوى الدورة</h2>
+      <p class="section-sub">5 وحدات تأخذك من التعرف على الفرصة إلى فهم الخطوات التالية بعد التقديم.</p>
+      <div class="curr-summary" style="justify-content:center">
+        <span class="curr-chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg> 5 وحدات</span>
+        <span class="curr-chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="23 7 16 12 23 17 23 7"/><rect width="15" height="14" x="1" y="5" rx="2"/></svg> 15 درسًا</span>
+      </div>
+    </div>
+
+    <div class="curr-layout">
+      <div class="curr-nav reveal" role="tablist" aria-label="قائمة الوحدات">
+        <button class="curr-nav-btn active" data-module="0" role="tab" aria-selected="true"><span class="mod-num">01</span>مقدمة عن الدورة</button>
+        <button class="curr-nav-btn" data-module="1" role="tab" aria-selected="false"><span class="mod-num">02</span>المنح الدراسية السعودية</button>
+        <button class="curr-nav-btn" data-module="2" role="tab" aria-selected="false"><span class="mod-num">03</span>الوثائق المطلوبة</button>
+        <button class="curr-nav-btn" data-module="3" role="tab" aria-selected="false"><span class="mod-num">04</span>ابدأ التقديم</button>
+        <button class="curr-nav-btn" data-module="4" role="tab" aria-selected="false"><span class="mod-num">05</span>الخلاصة وماذا بعد؟</button>
+      </div>
+
+      <div class="curr-panel reveal" data-panel="0">
+        <div class="curr-panel-head">
+          <p class="mod-kicker">MODULE 01 — وحدة واحدة</p>
+          <h3>الوحدة 01 — مقدمة عن الدورة</h3>
+          <p>كيف تستخدم هذا الدليل وماذا تجهز قبل أن تبدأ.</p>
+        </div>
+
+        <div class="lesson">
+          <button class="lesson-btn" aria-expanded="false">
+            <span class="lesson-num">01</span>
+            <span class="lesson-title">مقدمة</span>
+            <svg class="lesson-toggle" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+          </button>
+          <div class="lesson-body"><div class="lesson-body-inner">
+            <ul>
+              <li>ما الذي تغطيه هذه الدورة وما الذي ستخرج به منها.</li>
+              <li>كيف تستخدم الدورة والخريطة المرافقة لها بالترتيب الصحيح.</li>
+              <li>ماذا يجب أن تجهز قبل البدء (ملفات، حساب بريد، وقت).</li>
+              <li>ما الذي تستطيع الدورة أن تضمنه وما الذي لا تستطيع — بصراحة كاملة.</li>
+            </ul>
+          </div></div>
+        </div>
+      </div>
+
+      <div class="curr-panel reveal" data-panel="1" hidden>
+        <div class="curr-panel-head">
+          <p class="mod-kicker">MODULE 02 — وحدتان</p>
+          <h3>الوحدة 02 — المنح الدراسية السعودية</h3>
+          <p>افهم الفرصة قبل أن تتعامل معها.</p>
+        </div>
+
+        <div class="lesson">
+          <button class="lesson-btn" aria-expanded="false">
+            <span class="lesson-num">02</span>
+            <span class="lesson-title">ما هي المنح الدراسية السعودية؟</span>
+            <svg class="lesson-toggle" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+          </button>
+          <div class="lesson-body"><div class="lesson-body-inner">
+            <ul>
+              <li>الفكرة العامة للمنح الدراسية السعودية وماذا تقدم للطالب الدولي.</li>
+              <li>الفرق بين أنواع المنح والبرامج المختلفة.</li>
+              <li>لماذا المصادر الرسمية هي المرجع الأول قبل أي معلومة أخرى.</li>
+            </ul>
+          </div></div>
+        </div>
+
+        <div class="lesson">
+          <button class="lesson-btn" aria-expanded="false">
+            <span class="lesson-num">03</span>
+            <span class="lesson-title">المتطلبات والشروط</span>
+            <svg class="lesson-toggle" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+          </button>
+          <div class="lesson-body"><div class="lesson-body-inner">
+            <ul>
+              <li>مفاهيم الأهلية الأساسية وكيف تفهمها.</li>
+              <li>المتطلبات الأكاديمية وما يعنيه كل منها.</li>
+              <li>المتطلبات الخاصة بكل برنامج وكيف تختلف من فرصة لأخرى.</li>
+              <li>لماذا يجب دائمًا التحقق من الشروط الحالية من المصدر الرسمي للفرصة المحددة.</li>
+            </ul>
+            <p style="margin-top:10px;font-size:.85rem"><strong>تنبيه:</strong> الشروط قد تختلف حسب الجامعة والبرنامج والمستوى الدراسي، ولا يوجد شرط واحد مطلق لجميع المنح.</p>
+          </div></div>
+        </div>
+      </div>
+
+      <div class="curr-panel reveal" data-panel="2" hidden>
+        <div class="curr-panel-head">
+          <p class="mod-kicker">MODULE 03 — خمسة دروس</p>
+          <h3>الوحدة 03 — الوثائق المطلوبة</h3>
+          <p>جهّز ملفك بشكل منظم قبل أي تقديم.</p>
+        </div>
+
+        <div class="lesson">
+          <button class="lesson-btn" aria-expanded="false">
+            <span class="lesson-num">04</span>
+            <span class="lesson-title">السيرة الذاتية</span>
+            <svg class="lesson-toggle" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+          </button>
+          <div class="lesson-body"><div class="lesson-body-inner">
+            <ul>
+              <li>ماذا يجب أن توصل السيرة الذاتية الخاصة بالمنح؟</li>
+              <li>البنية المقترحة: معلومات أكاديمية، مشاريع، أنشطة، إنجازات.</li>
+              <li>الأخطاء الشائعة التي تضعف السيرة الذاتية.</li>
+            </ul>
+          </div></div>
+        </div>
+
+        <div class="lesson">
+          <button class="lesson-btn" aria-expanded="false">
+            <span class="lesson-num">05</span>
+            <span class="lesson-title">خطابات التوصية</span>
+            <svg class="lesson-toggle" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+          </button>
+          <div class="lesson-body"><div class="lesson-body-inner">
+            <ul>
+              <li>الغرض من خطاب التوصية ومتى يُطلب.</li>
+              <li>من يمكنه كتابته وما الذي يجعله مفيدًا فعلًا.</li>
+              <li>كيف تطلبه بشكل احترافي ومتى تبدأ مبكرًا.</li>
+            </ul>
+          </div></div>
+        </div>
+
+        <div class="lesson">
+          <button class="lesson-btn" aria-expanded="false">
+            <span class="lesson-num">06</span>
+            <span class="lesson-title">مقترح الدراسة</span>
+            <svg class="lesson-toggle" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+          </button>
+          <div class="lesson-body"><div class="lesson-body-inner">
+            <ul>
+              <li>ما هو مقترح الدراسة ومتى يُطلب.</li>
+              <li>بنية واضحة يمكنك البناء عليها.</li>
+              <li>كيف تربط اهتماماتك الأكاديمية بالتخصص المختار بصدق ووضوح.</li>
+            </ul>
+          </div></div>
+        </div>
+
+        <div class="lesson">
+          <button class="lesson-btn" aria-expanded="false">
+            <span class="lesson-num">07</span>
+            <span class="lesson-title">إثبات اللغة</span>
+            <svg class="lesson-toggle" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+          </button>
+          <div class="lesson-body"><div class="lesson-body-inner">
+            <ul>
+              <li>مفاهيم إثبات إتقان اللغة الشائعة.</li>
+              <li>متى قد يُطلب اختبار لغة ومتى لا يُطلب.</li>
+              <li>لماذا يجب التحقق من متطلبات البرنامج المحدد — لا الاعتماد على تجارب الآخرين.</li>
+            </ul>
+          </div></div>
+        </div>
+
+        <div class="lesson">
+          <button class="lesson-btn" aria-expanded="false">
+            <span class="lesson-num">08</span>
+            <span class="lesson-title">المستندات الداعمة</span>
+            <svg class="lesson-toggle" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+          </button>
+          <div class="lesson-body"><div class="lesson-body-inner">
+            <ul>
+              <li>أنواع المستندات الداعمة وكيف تنظمها في ملف واحد مرتب.</li>
+              <li>تسمية الملفات وترتيبها ومسحها الضوئي بجودة مناسبة.</li>
+              <li>الترجمة أو التصديق حيثما ينطبق — حسب متطلبات البرنامج.</li>
+            </ul>
+            <p style="margin-top:10px;font-size:.85rem"><strong>تنبيه:</strong> لا يوجد مستند واحد مطلوب في كل المنح السعودية؛ المتطلبات تختلف حسب البرنامج والمؤسسة ويجب مراجعتها من المصدر الرسمي.</p>
+          </div></div>
+        </div>
+      </div>
+
+      <div class="curr-panel reveal" data-panel="3" hidden>
+        <div class="curr-panel-head">
+          <p class="mod-kicker">MODULE 04 — ستة دروس</p>
+          <h3>الوحدة 04 — ابدأ التقديم</h3>
+          <p>من اكتشاف المنصة الصحيحة إلى إرسال طلبك بثقة.</p>
+        </div>
+
+        <div class="lesson">
+          <button class="lesson-btn" aria-expanded="false">
+            <span class="lesson-num">09</span>
+            <span class="lesson-title">اكتشاف الموقع الصحيح</span>
+            <svg class="lesson-toggle" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+          </button>
+          <div class="lesson-body"><div class="lesson-body-inner">
+            <p>تتعلم التمييز بين:</p>
+            <ul>
+              <li>المنصات الرسمية للتقديم.</li>
+              <li>مواقع الجامعات الرسمية.</li>
+              <li>المواقع غير الرسمية ومنشورات التواصل الاجتماعي.</li>
+              <li>مواقع تجميع المنح (مصادر إرشادية وليست بديلًا عن الرسمي).</li>
+            </ul>
+            <p style="margin-top:12px">المصادر الرسمية التي نستخدمها في الشرح:</p>
+            <ul>
+              <li><a href="https://studyinsaudi.moe.gov.sa/" target="_blank" rel="noopener" style="color:var(--orange);font-weight:700">منصة Study in Saudi الرسمية</a></li>
+              <li><a href="https://www.moe.gov.sa/" target="_blank" rel="noopener" style="color:var(--orange);font-weight:700">وزارة التعليم السعودية</a></li>
+            </ul>
+          </div></div>
+        </div>
+
+        <div class="lesson">
+          <button class="lesson-btn" aria-expanded="false">
+            <span class="lesson-num">10</span>
+            <span class="lesson-title">إنشاء الحساب</span>
+            <svg class="lesson-toggle" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+          </button>
+          <div class="lesson-body"><div class="lesson-body-inner">
+            <ul>
+              <li>خطوات إنشاء الحساب بشكل مفهومي.</li>
+              <li>البريد الإلكتروني وكلمة المرور والتحقق.</li>
+              <li>كيف تحفظ بيانات الدخول بأمان وتتجنب مشاكل الوصول لاحقًا.</li>
+            </ul>
+          </div></div>
+        </div>
+
+        <div class="lesson">
+          <button class="lesson-btn" aria-expanded="false">
+            <span class="lesson-num">11</span>
+            <span class="lesson-title">إكمال الملف الشخصي</span>
+            <svg class="lesson-toggle" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+          </button>
+          <div class="lesson-body"><div class="lesson-body-inner">
+            <ul>
+              <li>المعلومات الشخصية والأكاديمية وبيانات التواصل.</li>
+              <li>بيانات جواز السفر حيثما ينطبق.</li>
+              <li>رفع الوثائق ومراجعة البيانات قبل الحفظ.</li>
+            </ul>
+          </div></div>
+        </div>
+
+        <div class="lesson">
+          <button class="lesson-btn" aria-expanded="false">
+            <span class="lesson-num">12</span>
+            <span class="lesson-title">اختيار المنحة المناسبة</span>
+            <svg class="lesson-toggle" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+          </button>
+          <div class="lesson-body"><div class="lesson-body-inner">
+            <p>منهجية المقارنة التي ستستخدمها قبل أي تقديم:</p>
+            <ul>
+              <li>المستوى الدراسي والجامعة والبرنامج.</li>
+              <li>الأهلية والوثائق المطلوبة.</li>
+              <li>موعد الإغلاق ونوع التمويل واللغة.</li>
+              <li>المتطلبات الخاصة بالبرنامج.</li>
+            </ul>
+            <p style="margin-top:10px;font-size:.85rem">لا توجد جامعة أو منحة واحدة "الأفضل للجميع" — الأفضل هو ما يناسب ملفك وأهدافك.</p>
+          </div></div>
+        </div>
+
+        <div class="lesson">
+          <button class="lesson-btn" aria-expanded="false">
+            <span class="lesson-num">13</span>
+            <span class="lesson-title">مشاكل وأمور يجب الانتباه إليها</span>
+            <svg class="lesson-toggle" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+          </button>
+          <div class="lesson-body"><div class="lesson-body-inner">
+            <ul>
+              <li>المعلومات غير الصحيحة أو غير المتطابقة.</li>
+              <li>الوثائق المفقودة أو المنتهية الصلاحية أو المرفوعة في المكان الخطأ.</li>
+              <li>الروابط غير الرسمية والفروقات بين متطلبات الجامعات.</li>
+              <li>المواعيد النهائية وحالة الطلب والتقديم المكرر حيث يُمنع.</li>
+            </ul>
+          </div></div>
+        </div>
+
+        <div class="lesson">
+          <button class="lesson-btn" aria-expanded="false">
+            <span class="lesson-num">14</span>
+            <span class="lesson-title">نصائح عملية</span>
+            <svg class="lesson-toggle" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+          </button>
+          <div class="lesson-body"><div class="lesson-body-inner">
+            <p>قائمة عملية تطبقها في كل تقديم:</p>
+            <ul>
+              <li>احفظ كل مستند مهم في أكثر من مكان.</li>
+              <li>احتفظ بنسخ من كل ما ترسله.</li>
+              <li>سجّل تواريخ التقديم وأرقام الطلبات.</li>
+              <li>افحص بريدك والمنصة الرسمية بانتظام.</li>
+              <li>أعد قراءة المتطلبات — ولا تعتمد أبدًا على منشور واحد.</li>
+            </ul>
+          </div></div>
+        </div>
+      </div>
+
+      <div class="curr-panel reveal" data-panel="4" hidden>
+        <div class="curr-panel-head">
+          <p class="mod-kicker">MODULE 05 — درس ختامي</p>
+          <h3>الوحدة 05 — الخلاصة وماذا بعد؟</h3>
+          <p>التقديم ليس النهاية — إنه بداية مرحلة جديدة.</p>
+        </div>
+
+        <div class="lesson">
+          <button class="lesson-btn" aria-expanded="false">
+            <span class="lesson-num">15</span>
+            <span class="lesson-title">ماذا بعد التقديم؟</span>
+            <svg class="lesson-toggle" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+          </button>
+          <div class="lesson-body"><div class="lesson-body-inner">
+            <ul>
+              <li>ماذا تفعل بعد إرسال الطلب مباشرة.</li>
+              <li>كيف تتابع حالة الطلب وتستجيب للطلبات الرسمية.</li>
+              <li>كيف تبقي وثائقك جاهزة للخطوات التالية.</li>
+              <li>كيف تستخدم نفس الطريقة للتقديم على منح أخرى.</li>
+              <li>كيف تحسّن طلباتك المستقبلية بعد كل تجربة.</li>
+            </ul>
+            <p style="margin-top:12px;font-weight:700;color:var(--ink-2)">التقديم ليس نهاية الرحلة؛ إنه بداية مرحلة جديدة من المتابعة والاستعداد.</p>
+          </div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= OFFICIAL SOURCES ================= -->
+<section class="sources section-pad" id="sources">
+  <div class="container">
+    <div class="text-center reveal">
+      <p class="eyebrow">المصادر الرسمية</p>
+      <h2 class="section-title">تعلم من المصادر الرسمية</h2>
+      <p class="section-sub">المنحة تتغير شروطها ومواعيدها حسب البرنامج والجامعة، لذلك نعلّمك كيف تصل إلى المصدر الرسمي وتتحقق من المعلومات بنفسك.</p>
+    </div>
+    <div class="src-grid">
+      <article class="src-card reveal">
+        <span class="src-badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/></svg> مصدر رسمي</span>
+        <h3>Study in Saudi</h3>
+        <p>المنصة الرسمية التي تتيح للطلاب الدوليين استكشاف فرص الدراسة في السعودية والتقديم عبر المسارات المتاحة.</p>
+        <a class="src-link" href="https://studyinsaudi.moe.gov.sa/" target="_blank" rel="noopener">زيارة Study in Saudi <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg></a>
+      </article>
+      <article class="src-card reveal">
+        <span class="src-badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/></svg> مصدر رسمي</span>
+        <h3>وزارة التعليم السعودية</h3>
+        <p>المصدر الرسمي للمعلومات والتعليمات والخدمات المتعلقة بالتعليم والمنح.</p>
+        <a class="src-link" href="https://www.moe.gov.sa/" target="_blank" rel="noopener">زيارة وزارة التعليم <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg></a>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ================= JOURNEY TIMELINE ================= -->
+<section class="journey section-pad">
+  <div class="container">
+    <div class="text-center reveal">
+      <p class="eyebrow">رحلة التقديم</p>
+      <h2 class="section-title">من أول سؤال إلى متابعة النتيجة</h2>
+      <p class="section-sub">هذا هو المسار الذي ستعرفه بالتفصيل داخل الدورة — تسع محطات مرتبة.</p>
+    </div>
+    <div class="timeline">
+      <div class="tl-step reveal"><span class="tl-dot">01</span><div class="tl-card"><h3>افهم الفرصة</h3><p>ما هي المنح السعودية وأنواعها وكيف تبحث عنها.</p></div></div>
+      <div class="tl-step reveal"><span class="tl-dot">02</span><div class="tl-card"><h3>تحقق من الشروط</h3><p>راجع الأهلية من المصدر الرسمي للفرصة المحددة.</p></div></div>
+      <div class="tl-step reveal"><span class="tl-dot">03</span><div class="tl-card"><h3>جهز الوثائق</h3><p>سيرة ذاتية، توصيات، مقترح دراسة، وما ينطبق من مستندات.</p></div></div>
+      <div class="tl-step reveal"><span class="tl-dot">04</span><div class="tl-card"><h3>أنشئ الحساب</h3><p>على المنصة الرسمية مع حفظ بيانات الدخول بأمان.</p></div></div>
+      <div class="tl-step reveal"><span class="tl-dot">05</span><div class="tl-card"><h3>أكمل الملف</h3><p>بيانات دقيقة ومتطابقة ووثائق مرفوعة بشكل صحيح.</p></div></div>
+      <div class="tl-step reveal"><span class="tl-dot">06</span><div class="tl-card"><h3>اختر البرنامج</h3><p>قارن بين الفرص بمنهجية واضحة لا بالعشوائية.</p></div></div>
+      <div class="tl-step reveal"><span class="tl-dot">07</span><div class="tl-card"><h3>راجع الطلب</h3><p>مراجعة نهائية بقائمة تحقق قبل أي إرسال.</p></div></div>
+      <div class="tl-step reveal"><span class="tl-dot">08</span><div class="tl-card"><h3>أرسل الطلب</h3><p>واحتفظ برقم الطلب ونسخة من كل ما أرسلته.</p></div></div>
+      <div class="tl-step reveal"><span class="tl-dot">09</span><div class="tl-card"><h3>تابع النتيجة</h3><p>راقب البريد والمنصة واستجب لأي طلبات رسمية.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= CREDIBILITY ================= -->
+<section class="credibility section-pad">
+  <div class="container cred-grid">
+    <div class="reveal">
+      <p class="eyebrow" style="color:var(--amber)">لماذا MouriScholar؟</p>
+      <h2 class="section-title">لماذا صممنا هذا الدليل؟</h2>
+      <p class="section-sub" style="color:#D1D5DB">وُلدت MouriScholar من ملاحظة بسيطة: الطالب العربي لا يعاني من نقص الفرص، بل من غياب الطريق الواضح إليها. معلومات مبعثرة، شروط متغيرة، وتجارب متضاربة تجعل البداية مرهقة.</p>
+      <ul class="cred-list">
+        <li><span class="ci"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg></span><div><strong>محتوى عملي لا نظري</strong><span>كل درس مبني على خطوة حقيقية في رحلة التقديم.</span></div></li>
+        <li><span class="ci"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/></svg></span><div><strong>انحياز للمصادر الرسمية</strong><span>نعلّمك التحقق بنفسك بدل حفظ معلومات قد تتغير.</span></div></li>
+        <li><span class="ci"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="m17 11 2 2 4-4"/></svg></span><div><strong>صراحة كاملة</strong><span>لا وعود قبول ولا أرقام مختلقة — طريقة واضحة ومسؤولية مشتركة.</span></div></li>
+      </ul>
+    </div>
+    <div class="cred-visual reveal">
+      <img src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&fit=crop&w=1200&q=80" alt="طلاب يعملون معًا على تجهيز ملفاتهم الدراسية" loading="lazy">
+    </div>
+  </div>
+</section>
+
+<!-- ================= BONUSES ================= -->
+<section class="bonuses section-pad">
+  <div class="container">
+    <div class="text-center reveal">
+      <p class="eyebrow">هدية مع الدورة</p>
+      <h2 class="section-title">وهذه ليست كل الأدوات التي ستحصل عليها</h2>
+      <p class="section-sub">أدوات عملية مرافقة تختصر عليك ساعات من التنظيم.</p>
+    </div>
+    <div class="bonus-grid">
+      <article class="bonus-card reveal">
+        <div class="bonus-head"><span class="gi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg></span><div><small>هدية 01</small><h3>قائمة تجهيز ملف المنحة</h3></div></div>
+        <div class="bonus-body"><p>قائمة تحقق عملية لجمع وتجهيز كل ما قد يحتاجه طلبك قبل أن تبدأ التقديم.</p></div>
+      </article>
+      <article class="bonus-card reveal">
+        <div class="bonus-head"><span class="gi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg></span><div><small>هدية 02</small><h3>قائمة مراجعة قبل الإرسال</h3></div></div>
+        <div class="bonus-body"><p>مراجعة نهائية منظمة لكل حقل وكل ملف قبل الضغط على زر الإرسال.</p></div>
+      </article>
+      <article class="bonus-card reveal">
+        <div class="bonus-head"><span class="gi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></span><div><small>هدية 03</small><h3>قائمة مصادر المنح الرسمية</h3></div></div>
+        <div class="bonus-body"><p>نقطة انطلاق منظمة للمصادر الرسمية التي تتحقق منها بنفسك قبل أي تقديم.</p></div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ================= PROOF / MOCKUPS ================= -->
+<section class="proof section-pad">
+  <div class="container">
+    <div class="text-center reveal">
+      <p class="eyebrow">داخل الدورة</p>
+      <h2 class="section-title">شاهد كيف تتحول الرحلة إلى خطوات واضحة</h2>
+      <p class="section-sub">لقطات من مادة الدورة والأدوات المرافقة.</p>
+    </div>
+    <div class="proof-grid">
+      <div class="mockup reveal">
+        <div class="mockup-bar"><i></i><i></i><i></i><span>mourischolar.com</span></div>
+        <div class="mockup-body"><div class="mockup-frame">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="11" x="3" y="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+          <strong>صورة سيتم استبدالها لاحقًا</strong>
+          <small>لقطة من واجهة الدورة — ضع هنا لقطة حقيقية من درس "ابدأ التقديم"</small>
+        </div></div>
+      </div>
+      <div class="mockup reveal">
+        <div class="mockup-bar"><i></i><i></i><i></i><span>mourischolar.com</span></div>
+        <div class="mockup-body"><div class="mockup-frame">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7.5z"/><path d="M14 2v6h6"/><path d="M9 15h6M9 11h2"/></svg>
+          <strong>صورة سيتم استبدالها لاحقًا</strong>
+          <small>نموذج من قوائم التجهيز والمراجعة المرفقة مع الدورة</small>
+        </div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= OUTCOMES ================= -->
+<section class="outcomes section-pad" id="outcomes">
+  <div class="container">
+    <div class="text-center reveal">
+      <p class="eyebrow">النتائج</p>
+      <h2 class="section-title">بنهاية الدورة ستكون قادرًا على…</h2>
+      <p class="section-sub">مهارات عملية تبقى معك في كل تقديم قادم.</p>
+    </div>
+    <div class="out-grid">
+      <div class="out-card reveal"><span class="out-check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><p>فهم أنواع وفرص المنح السعودية</p></div>
+      <div class="out-card reveal"><span class="out-check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><p>معرفة أين تبحث عن المعلومات الرسمية</p></div>
+      <div class="out-card reveal"><span class="out-check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><p>تجهيز ملفك بشكل منظم</p></div>
+      <div class="out-card reveal"><span class="out-check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><p>إعداد الوثائق الأساسية</p></div>
+      <div class="out-card reveal"><span class="out-check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><p>التعامل مع خطوات التقديم</p></div>
+      <div class="out-card reveal"><span class="out-check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><p>بناء طريقة قابلة لإعادة الاستخدام عند التقديم لمنح أخرى</p></div>
+    </div>
+    <p class="sample-note reveal" style="margin-top:36px">الدورة تعلّمك الطريقة؛ القبول يعتمد على الأهلية والمنافسة وقرار المؤسسة والمتطلبات الحالية للبرنامج.</p>
+  </div>
+</section>
+
+<!-- ================= COMPARISON ================= -->
+<section class="compare section-pad">
+  <div class="container">
+    <div class="text-center reveal">
+      <p class="eyebrow">المقارنة</p>
+      <h2 class="section-title">لماذا تحتاج إلى مسار كامل بدل جمع المعلومات من عشرات المصادر؟</h2>
+    </div>
+    <div class="compare-wrap reveal">
+      <div class="compare-head">
+        <div>المعيار</div>
+        <div>التعلم العشوائي</div>
+        <div class="ms-col">مسار MouriScholar</div>
+      </div>
+      <div class="compare-row"><div>المعلومات</div><div><svg class="ck ck-no" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><path d="m15 9-6 6M9 9l6 6"/></svg> متفرقة ومتضاربة</div><div class="ms-col"><svg class="ck ck-yes" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg> مرتبة في خطوات</div></div>
+      <div class="compare-row"><div>خطوات التقديم</div><div><svg class="ck ck-no" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><path d="m15 9-6 6M9 9l6 6"/></svg> تُكتشف أثناء التجربة</div><div class="ms-col"><svg class="ck ck-yes" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg> مشروحة مسبقًا</div></div>
+      <div class="compare-row"><div>تجهيز الوثائق</div><div><svg class="ck ck-no" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><path d="m15 9-6 6M9 9l6 6"/></svg> كل ملف على حدة</div><div class="ms-col"><svg class="ck ck-yes" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg> ضمن مسار واحد</div></div>
+      <div class="compare-row"><div>تنظيم المصادر</div><div><svg class="ck ck-no" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><path d="m15 9-6 6M9 9l6 6"/></svg> روابط مبعثرة</div><div class="ms-col"><svg class="ck ck-yes" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg> قائمة رسمية واحدة</div></div>
+      <div class="compare-row"><div>قائمة المراجعة</div><div><svg class="ck ck-no" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><path d="m15 9-6 6M9 9l6 6"/></svg> غالبًا تُنسى</div><div class="ms-col"><svg class="ck ck-yes" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg> مرحلة مراجعة واضحة</div></div>
+      <div class="compare-row"><div>متابعة الطلب</div><div><svg class="ck ck-no" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><path d="m15 9-6 6M9 9l6 6"/></svg> غير واضحة</div><div class="ms-col"><svg class="ck ck-yes" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg> قسم مخصص لما بعد التقديم</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= TESTIMONIALS 2 ================= -->
+<section class="section-pad" style="background:var(--surface)">
+  <div class="container">
+    <div class="text-center reveal">
+      <p class="eyebrow">آراء الطلاب</p>
+      <h2 class="section-title">ماذا يقول الطلاب؟</h2>
+    </div>
+    <div class="testi-grid">
+      <article class="testi-card reveal">
+        <span class="testi-tag">تجربة طالب — نموذج</span>
+        <p class="testi-quote">أفضل ما في الدورة أنها لا تعدك بالمستحيل، بل تعطيك طريقة. صرت أعرف كيف أتحقق من أي معلومة بنفسي.</p>
+        <div class="testi-person"><span class="testi-avatar ta-4">ي</span><div><p class="testi-name">طالب — موريتانيا</p><p class="testi-meta">جهّز ملفه للتقديم</p></div></div>
+      </article>
+      <article class="testi-card reveal">
+        <span class="testi-tag">تجربة طالب — نموذج</span>
+        <p class="testi-quote">درس المستندات الداعمة غيّر طريقة تنظيمي بالكامل؛ الآن كل ملف له اسم وترتيب ومكان واضح.</p>
+        <div class="testi-person"><span class="testi-avatar ta-5">ف</span><div><p class="testi-name">طالبة — موريتانيا</p><p class="testi-meta">نظمت وثائقها</p></div></div>
+      </article>
+      <article class="testi-card reveal">
+        <span class="testi-tag">تجربة طالب — نموذج</span>
+        <p class="testi-quote">كنت مترددًا في التقديم منذ سنة. بعد ما فهمت الخطوات بالترتيب أرسلت طلبي أخيرًا وأنا أعرف ماذا أفعل.</p>
+        <div class="testi-person"><span class="testi-avatar ta-6">ع</span><div><p class="testi-name">طالب — موريتانيا</p><p class="testi-meta">أرسل طلبه الأول</p></div></div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ================= START / PURCHASE INFO ================= -->
+<section class="startsec section-pad">
+  <div class="container">
+    <div class="start-box reveal">
+      <span class="shield"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></span>
+      <h2 class="section-title" style="font-size:1.7rem">اشترك وابدأ رحلتك التعليمية</h2>
+      <p>وصولك إلى المحتوى يتم بعد تأكيد الاشتراك. هذه الدورة تعليمية: تشرح طريقة البحث والاستعداد والتقديم، ولا تقدم ضمان قبول — فقرار القبول يعود للجهة المانحة وشروطها الحالية.</p>
+      <a href="#" class="btn btn-primary btn-lg js-cta">ابدأ الدورة الآن</a>
+      <p style="margin-top:18px;font-size:.83rem;color:var(--ink-soft)">قد تختلف شروط المنح حسب الجامعة والبرنامج — تحقق دائمًا من المصدر الرسمي قبل التقديم.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ================= VALUE STACK ================= -->
+<section class="value section-pad">
+  <div class="container">
+    <div class="text-center reveal">
+      <p class="eyebrow">عرض الدورة</p>
+      <h2 class="section-title">ماذا ستحصل عليه عند الاشتراك؟</h2>
+    </div>
+    <div class="value-grid">
+      <ul class="value-list reveal">
+        <li class="value-item"><span class="vi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg></span><div><strong>الدليل الشامل للتقديم على المنح السعودية</strong><span>5 وحدات + 15 درسًا عمليًا</span></div></li>
+        <li class="value-item"><span class="vi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg></span><div><strong>قائمة تجهيز الوثائق</strong><span>Checklist عملية لكل مستند</span></div></li>
+        <li class="value-item"><span class="vi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg></span><div><strong>قائمة مراجعة قبل الإرسال</strong><span>مراجعة نهائية لطلبك كاملًا</span></div></li>
+        <li class="value-item"><span class="vi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></span><div><strong>مصادر رسمية مختارة</strong><span>روابط مباشرة للتحقق بنفسك</span></div></li>
+      </ul>
+      <div class="value-card reveal">
+        <p class="vc-label">السعر الحالي</p>
+        <p class="vc-price"><span class="js-price">700</span> <small class="js-currency">MRU</small></p>
+        <p style="text-decoration:line-through;color:#9CA3AF">1500 MRU</p>
+        <p class="vc-note">دفعة واحدة • وصول كامل • تحديثات المحتوى</p>
+        <a href="#" class="btn btn-primary btn-lg js-cta" style="width:100%">ابدأ الدورة الآن</a>
+        <p class="price-trust"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg> وصولك إلى المحتوى يتم بعد تأكيد الاشتراك.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= FINAL EMOTIONAL ================= -->
+<section class="emotional section-pad">
+  <div class="container">
+    <div class="reveal">
+      <p class="eyebrow" style="color:var(--amber);justify-content:center;display:flex">كلمة أخيرة</p>
+      <h2 class="section-title">قد تكون الخطوة الأولى أصعب خطوة</h2>
+      <p>لكن عندما تعرف ماذا تفعل، وأين تبحث، وماذا تجهز، وكيف تراجع طلبك، تصبح الرحلة أوضح بكثير.</p>
+      <p class="big-line">ابدأ من الصفر. <em>افهم الطريق.</em> جهّز ملفك. <em>وابدأ التقديم بثقة.</em></p>
+      <a href="#" class="btn btn-primary btn-lg js-cta">ابدأ رحلتك الآن</a>
+    </div>
+  </div>
+</section>
+
+<!-- ================= FAQ ================= -->
+<section class="faq section-pad" id="faq">
+  <div class="container">
+    <div class="text-center reveal">
+      <p class="eyebrow">الأسئلة الشائعة</p>
+      <h2 class="section-title">لديك سؤال؟ لدينا الجواب</h2>
+    </div>
+    <div class="faq-list">
+      <div class="faq-item reveal">
+        <button class="faq-q" aria-expanded="false">هل الدورة مناسبة للمبتدئين؟<svg class="lesson-toggle" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></button>
+        <div class="faq-a"><div class="faq-a-inner">نعم، تبدأ الدورة من الأساسيات ولا تفترض معرفة مسبقة بطريقة التقديم.</div></div>
+      </div>
+      <div class="faq-item reveal">
+        <button class="faq-q" aria-expanded="false">هل الدورة تضمن الحصول على منحة؟<svg class="lesson-toggle" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></button>
+        <div class="faq-a"><div class="faq-a-inner">لا. الدورة تعليمية وتشرح طريقة البحث والاستعداد والتقديم. قرار القبول يعتمد على شروط الجهة والبرنامج والمنافسة والملف المقدم.</div></div>
+      </div>
+      <div class="faq-item reveal">
+        <button class="faq-q" aria-expanded="false">هل أحتاج إلى معرفة اللغة الإنجليزية؟<svg class="lesson-toggle" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></button>
+        <div class="faq-a"><div class="faq-a-inner">لا تحتاج إلى خبرة تقنية خاصة لاستخدام الدورة، لكن بعض برامج الدراسة والمصادر الرسمية قد تتطلب التعامل مع اللغة الإنجليزية حسب البرنامج — تحقق دائمًا من متطلبات الفرصة المحددة.</div></div>
+      </div>
+      <div class="faq-item reveal">
+        <button class="faq-q" aria-expanded="false">هل الشروط نفسها لكل الجامعات؟<svg class="lesson-toggle" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></button>
+        <div class="faq-a"><div class="faq-a-inner">لا. يجب دائمًا مراجعة شروط الجامعة والبرنامج المحدد من المصدر الرسمي، لأنها تختلف بين البرامج والمستويات الدراسية.</div></div>
+      </div>
+      <div class="faq-item reveal">
+        <button class="faq-q" aria-expanded="false">هل يمكنني استخدام الطريقة لمنح أخرى؟<svg class="lesson-toggle" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></button>
+        <div class="faq-a"><div class="faq-a-inner">نعم. الهدف من الدورة ليس حفظ موقع واحد، بل تعلم طريقة منظمة للبحث والتحقق والتجهيز والتقديم يمكن تطبيقها على فرص أخرى.</div></div>
+      </div>
+      <div class="faq-item reveal">
+        <button class="faq-q" aria-expanded="false">ماذا أفعل بعد إرسال الطلب؟<svg class="lesson-toggle" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></button>
+        <div class="faq-a"><div class="faq-a-inner">تتعلم في الوحدة الأخيرة كيف تتابع الطلب، تحفظ بيانات التقديم، تراقب الرسائل الرسمية، وتتعامل مع أي طلبات إضافية.</div></div>
+      </div>
+      <div class="faq-item reveal">
+        <button class="faq-q" aria-expanded="false">هل يمكن مشاهدة الدروس في أي وقت؟<svg class="lesson-toggle" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></button>
+        <div class="faq-a"><div class="faq-a-inner">تُحدَّث هذه الإجابة حسب سياسة الوصول الفعلية في MouriScholar — أضف هنا تفاصيل مدة الوصول عند اعتمادها.</div></div>
+      </div>
+      <div class="faq-item reveal">
+        <button class="faq-q" aria-expanded="false">متى أحصل على الوصول؟<svg class="lesson-toggle" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></button>
+        <div class="faq-a"><div class="faq-a-inner">يصلك الوصول بعد تأكيد الاشتراك — حسب آلية الدفع المعتمدة في MouriScholar.</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= FINAL CTA ================= -->
+<section class="final-cta section-pad">
+  <div class="container">
+    <div class="reveal">
+      <span class="brand-label">MOURISCHOLAR</span>
+      <h2 class="section-title">رحلتك نحو المنحة تبدأ بفهم الطريق</h2>
+      <p>لا تبدأ بجمع عشرات الروابط. ابدأ بخطة واضحة.</p>
+      <a href="#" class="btn btn-primary btn-lg js-cta">ابدأ الدورة الآن</a>
+      <br>
+      <a href="#curriculum" class="alt-link">شاهد محتوى الدورة</a>
+    </div>
+  </div>
+</section>
+
+</main>
+
+{% endblock %}
+
+{% block extra_scripts %}
+<script>
+/* ==========================================================
+   MOURISCHOLAR — CONFIGURATION
+   ========================================================== */
+
+// Replace this with the real MouriScholar course checkout URL.
+const CHECKOUT_URL = "#";
+
+// Real price display (used across the page). Keep in sync with your offer.
+const COURSE_PRICE = "700";
+const COURSE_CURRENCY = "MRU";
+
+// Real launch deadline — set to null to HIDE the countdown completely.
+// Example: "2026-12-31T23:59:59+03:00"
+const LAUNCH_DEADLINE = null;
+
+// Real course video URL — YouTube / Vimeo / direct MP4. Empty string = placeholder stays.
+const VIDEO_URL = "";
+
+/* ========================================================== */
+
+// Apply price
+document.getElementById("priceValue").textContent = COURSE_PRICE;
+document.getElementById("priceCurrency").textContent = COURSE_CURRENCY;
+document.querySelectorAll(".js-price").forEach(el => el.textContent = COURSE_PRICE);
+document.querySelectorAll(".js-currency").forEach(el => el.textContent = COURSE_CURRENCY);
+
+// Apply checkout URL to all CTAs
+document.querySelectorAll(".js-cta").forEach(a => { a.setAttribute("href", CHECKOUT_URL); });
+
+// ---- Countdown (only if a real deadline is configured) ----
+(function initCountdown(){
+  const box = document.getElementById("countdownBox");
+  if (!LAUNCH_DEADLINE) return; // hidden by default
+  const end = new Date(LAUNCH_DEADLINE).getTime();
+  if (isNaN(end)) return;
+  box.hidden = false;
+  const D = document.getElementById("cdD"), H = document.getElementById("cdH"),
+        M = document.getElementById("cdM"), S = document.getElementById("cdS");
+  function tick(){
+    const diff = end - Date.now();
+    if (diff <= 0) { box.hidden = true; return; }
+    const d = Math.floor(diff / 864e5),
+          h = Math.floor(diff / 36e5) % 24,
+          m = Math.floor(diff / 6e4) % 60,
+          s = Math.floor(diff / 1e3) % 60;
+    D.textContent = String(d).padStart(2,"0");
+    H.textContent = String(h).padStart(2,"0");
+    M.textContent = String(m).padStart(2,"0");
+    S.textContent = String(s).padStart(2,"0");
+  }
+  tick();
+  setInterval(tick, 1000);
+})();
+
+// ---- Curriculum: module switcher + lesson accordions ----
+const navBtns = document.querySelectorAll(".curr-nav-btn");
+const panels = document.querySelectorAll(".curr-panel");
+navBtns.forEach(btn => {
+  btn.addEventListener("click", () => {
+    navBtns.forEach(b => { b.classList.remove("active"); b.setAttribute("aria-selected","false"); });
+    btn.classList.add("active"); btn.setAttribute("aria-selected","true");
+    panels.forEach(p => { p.hidden = true; });
+    const panel = document.querySelector('[data-panel="' + btn.dataset.module + '"]');
+    panel.hidden = false;
+  });
+});
+
+document.querySelectorAll(".lesson-btn").forEach(btn => {
+  btn.addEventListener("click", () => {
+    const expanded = btn.getAttribute("aria-expanded") === "true";
+    const body = btn.nextElementSibling;
+    btn.setAttribute("aria-expanded", String(!expanded));
+    body.style.maxHeight = expanded ? "0" : body.scrollHeight + "px";
+  });
+});
+
+// ---- FAQ accordion ----
+document.querySelectorAll(".faq-q").forEach(btn => {
+  btn.addEventListener("click", () => {
+    const item = btn.parentElement;
+    const expanded = btn.getAttribute("aria-expanded") === "true";
+    // close others
+    document.querySelectorAll(".faq-item.open").forEach(o => {
+      o.classList.remove("open");
+      o.querySelector(".faq-q").setAttribute("aria-expanded","false");
+      o.querySelector(".faq-a").style.maxHeight = "0";
+    });
+    if (!expanded) {
+      item.classList.add("open");
+      btn.setAttribute("aria-expanded","true");
+      const body = item.querySelector(".faq-a");
+      body.style.maxHeight = body.scrollHeight + "px";
+    }
+  });
+});
+
+// ---- Video: real embed or placeholder ----
+(function initVideo(){
+  const shell = document.getElementById("videoPlaceholder");
+  if (!shell) return;
+  function embed(url){
+    let el;
+    const yt = url.match(/(?:youtube\.com\/(?:watch\?v=|embed\/|shorts\/)|youtu\.be\/)([\w-]{6,})/);
+    const vimeo = url.match(/vimeo\.com\/(\d+)/);
+    if (yt) {
+      el = document.createElement("iframe");
+      el.src = "https://www.youtube.com/embed/" + yt[1];
+      el.allow = "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture";
+      el.allowFullscreen = true;
+    } else if (vimeo) {
+      el = document.createElement("iframe");
+      el.src = "https://player.vimeo.com/video/" + vimeo[1];
+      el.allowFullscreen = true;
+    } else {
+      el = document.createElement("video");
+      el.src = url; el.controls = true;
+    }
+    shell.replaceWith(el);
+  }
+  if (VIDEO_URL) {
+    embed(VIDEO_URL);
+  } else {
+    shell.addEventListener("click", () => shell.querySelector("small").textContent = "استبدل VIDEO_URL في الإعدادات لعرض الفيديو الحقيقي");
+    shell.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); shell.click(); } });
+  }
+})();
+
+// ---- Scroll reveal ----
+(function initReveal(){
+  const els = document.querySelectorAll(".reveal");
+  if (!("IntersectionObserver" in window)) { els.forEach(e => e.classList.add("visible")); return; }
+  const io = new IntersectionObserver(entries => {
+    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add("visible"); io.unobserve(e.target); } });
+  }, { threshold: .12 });
+  els.forEach(e => io.observe(e));
+})();
+</script>
+{% endblock %}

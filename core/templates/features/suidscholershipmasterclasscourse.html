@@ -1,0 +1,1481 @@
+{% extends "features/base.html" %}
+{% load static %}
+{% block title %}MouriScholer — بوابتك إلى المنح الدراسية والدراسة في الخارج{% endblock %}
+
+{% block content %}
+<style>
+  /* ============================================================
+     MouriScholar — Pre-Sale Landing Page
+     Colors: Orange / White / Yellow (MouriScholar identity)
+  ============================================================ */
+  :root{
+    --ms-orange:#F97316;
+    --ms-orange-dark:#EA6A0E;
+    --ms-amber:#FB923C;
+    --ms-gold:#D4AF37;
+    --ms-gold-light:#F5D876;
+    --ms-yellow:#FACC15;
+    --ms-ink:#111827;
+    --ms-ink-soft:#4B5563;
+    --ms-cream:#FDFBF6;
+    --ms-surface:#F9FAFB;
+    --ms-border:#E5E7EB;
+    --ms-white:#FFFFFF;
+    --ms-success:#22C55E;
+
+    --ink:#111827;
+    --ink-soft:#4B5563;
+    --cream:#FDFBF6;
+    --surface:#F9FAFB;
+    --border:#E5E7EB;
+    --orange:#F97316;
+    --amber:#FB923C;
+    --gold:#D4AF37;
+    --white:#FFFFFF;
+    --header-bg:rgba(253,251,246,0.86);
+    --card-bg:#FFFFFF;
+    --font-head:'Cairo', sans-serif;
+    --font-body:'Cairo', sans-serif;
+    --radius:20px;
+    --radius-sm:12px;
+    --radius-lg:28px;
+    --radius-full:999px;
+    --shadow-sm:0 4px 12px rgba(0,0,0,0.03), 0 1px 3px rgba(0,0,0,0.02);
+    --shadow-md:0 12px 30px rgba(0,20,10,0.06), 0 4px 8px rgba(0,0,0,0.02);
+    --shadow-lg:0 25px 50px -12px rgba(0,30,15,0.15);
+    --container:1240px;
+  }
+
+  body.dark-mode{
+    --ink:#F9FAFB;
+    --ink-soft:#9CA3AF;
+    --cream:#0B1220;
+    --surface:#111827;
+    --border:#1F2937;
+    --white:#0B1220;
+    --header-bg:rgba(11,18,32,0.86);
+    --card-bg:#111827;
+  }
+
+  *{box-sizing:border-box; margin:0; padding:0; min-width:0;}
+  html{
+    scroll-behavior:smooth;
+    direction:rtl;
+    overflow-x:hidden;
+    max-width:100%;
+  }
+  body{
+    font-family:'Cairo','IBM Plex Sans Arabic','Inter',sans-serif;
+    background:var(--cream);
+    color:var(--ink);
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+    overflow-x:hidden;
+    max-width:100vw;
+    width:100%;
+    position:relative;
+    transition:background .3s ease, color .3s ease;
+  }
+
+  h1,h2,h3,h4{font-family:'Cairo',sans-serif; font-weight:700; line-height:1.3; letter-spacing:-0.01em;}
+  h1{font-size:clamp(2rem,5.5vw,3.6rem); font-weight:800; line-height:1.2;}
+  h2{font-size:clamp(1.6rem,4vw,2.6rem); font-weight:800; margin-bottom:.75rem;}
+  h3{font-size:clamp(1.2rem,3vw,1.55rem); font-weight:700;}
+  p{margin:0;}
+  img{max-width:100%; display:block;}
+  a{color:inherit; text-decoration:none;}
+
+  .container{max-width:var(--container); margin:0 auto; padding:0 1.5rem;}
+
+  .section-subhead{font-size:1.1rem; color:var(--ink-soft); max-width:720px; margin-bottom:2rem;}
+
+  /* ---------- BUTTONS ---------- */
+  .btn{
+    display:inline-flex; align-items:center; justify-content:center; gap:.6rem;
+    padding:.9rem 2rem; border-radius:var(--radius-full);
+    font-weight:700; font-size:1rem; transition:all .25s ease;
+    cursor:pointer; border:none; text-decoration:none; font-family:inherit;
+    line-height:1.4; white-space:nowrap;
+  }
+  .btn-primary{
+    background:var(--ms-orange); color:#fff;
+    box-shadow:0 8px 20px -8px rgba(249,115,22,.6);
+  }
+  .btn-primary:hover{
+    background:var(--ms-orange-dark);
+    transform:translateY(-2px);
+    box-shadow:0 12px 28px -8px rgba(249,115,22,.75);
+  }
+  .btn-outline{
+    background:transparent; border:2px solid var(--ms-orange);
+    color:var(--ms-orange);
+  }
+  .btn-outline:hover{
+    background:rgba(249,115,22,.08);
+    border-color:var(--ms-orange-dark);
+  }
+  .btn-gold{
+    background:var(--ms-gold); color:#fff;
+    box-shadow:0 8px 20px -8px rgba(212,175,55,.6);
+  }
+  .btn-gold:hover{
+    background:#b8962e; transform:translateY(-2px);
+  }
+  .btn-large{padding:1.1rem 2.8rem; font-size:1.125rem;}
+  .btn-block{width:100%;}
+
+  /* ---------- CARDS ---------- */
+  .card{
+    background:var(--card-bg); border-radius:var(--radius);
+    padding:2rem; box-shadow:var(--shadow-sm);
+    border:1px solid var(--border); transition:all .25s ease;
+  }
+
+  /* ---------- SECTIONS ---------- */
+  section{padding:4.5rem 0;}
+  .section-alt{background:var(--surface);}
+  .section-title{text-align:center; margin-bottom:1rem;}
+  .section-title h2{display:block; position:relative; max-width:100%; overflow-wrap:break-word;}
+  .section-title h2::after{
+    content:''; display:block; width:60px; height:4px;
+    background:var(--ms-orange); border-radius:2px; margin:1rem auto 0;
+  }
+  .section-title .section-subhead{margin-left:auto; margin-right:auto;}
+
+  /* ---------- GRID LAYOUTS ---------- */
+  .two-col{display:grid; grid-template-columns:1fr 1fr; gap:3.5rem; align-items:center;}
+  .three-col{display:grid; grid-template-columns:repeat(3,1fr); gap:1.8rem;}
+  .four-col{display:grid; grid-template-columns:repeat(4,1fr); gap:1.5rem;}
+
+  /* ---------- IMAGES ---------- */
+  .section-image{
+    border-radius:var(--radius-lg); overflow:hidden;
+    box-shadow:var(--shadow-md); width:100%;
+    aspect-ratio:16/10; object-fit:cover; display:block;
+  }
+  .section-image-tall{aspect-ratio:4/5;}
+
+  /* ---------- HERO ---------- */
+  .hero{
+    padding:4rem 0 5rem;
+    background:linear-gradient(145deg, #ffffff 0%, #fff9f0 100%);
+    position:relative; overflow:hidden;
+  }
+  .hero::before{
+    content:''; position:absolute; top:-20%; left:-10%;
+    width:min(520px, 90vw); height:min(520px, 90vw);
+    background:radial-gradient(circle, rgba(249,115,22,.08) 0%, transparent 70%);
+    border-radius:50%; pointer-events:none;
+  }
+  .hero-grid{
+    display:grid; grid-template-columns:1fr 1fr; gap:3rem;
+    align-items:center; position:relative; z-index:2;
+  }
+  .hero-badge{
+    display:inline-block; background:rgba(249,115,22,.12);
+    color:var(--ms-orange); padding:.4rem 1.2rem;
+    border-radius:var(--radius-full); font-weight:700;
+    font-size:.85rem; margin-bottom:1.5rem; letter-spacing:.3px;
+  }
+  .hero-price{
+    font-size:clamp(2rem,5vw,2.8rem); font-weight:800;
+    color:var(--ms-ink); margin:1.2rem 0 .25rem; line-height:1.2;
+    display:flex; align-items:baseline; gap:.6rem; flex-wrap:wrap;
+  }
+  .hero-price .old{
+    font-size:1.2rem; font-weight:600; color:#9CA3AF;
+    text-decoration:line-through;
+  }
+  .hero-price .new{
+    color:var(--ms-orange);
+  }
+  .hero-price small{
+    font-size:1rem; font-weight:500; color:var(--ms-ink-soft);
+    display:block; margin-top:.15rem;
+  }
+  .hero-status{
+    display:inline-flex; align-items:center; gap:.6rem;
+    font-weight:700; color:var(--ms-orange);
+    margin:1.2rem 0 .8rem; font-size:1.05rem;
+    background:rgba(249,115,22,.10); padding:.5rem 1.2rem;
+    border-radius:var(--radius-full);
+  }
+  .hero-actions{display:flex; flex-wrap:wrap; gap:1rem; margin:2rem 0 1.2rem;}
+  .trust-note{
+    font-size:.9rem; color:var(--ms-ink-soft);
+    background:var(--ms-surface); padding:.75rem 1.2rem;
+    border-radius:var(--radius-sm);
+    border-right:4px solid var(--ms-orange);
+    max-width:480px; margin-top:.5rem;
+  }
+  .trust-note i{color:var(--ms-orange); margin-left:.3rem;}
+  .hero-image{
+    border-radius:var(--radius-lg); overflow:hidden;
+    box-shadow:var(--shadow-lg); aspect-ratio:4/3;
+    width:100%; object-fit:cover; display:block;
+    transition:all .3s ease;
+  }
+  .hero-image:hover{transform:scale(1.01);}
+
+  /* ---------- WHO FOR CARDS ---------- */
+  .for-card{
+    background:var(--card-bg); padding:1.8rem 1.5rem;
+    border-radius:var(--radius); box-shadow:var(--shadow-sm);
+    border:1px solid var(--border); display:flex;
+    align-items:flex-start; gap:1rem; transition:all .25s ease;
+  }
+  .for-card:hover{
+    box-shadow:var(--shadow-md);
+    border-color:rgba(249,115,22,.25);
+  }
+  .for-card i{
+    font-size:1.6rem; color:var(--ms-orange);
+    background:rgba(249,115,22,.12);
+    padding:.7rem; border-radius:50%;
+    width:3.2rem; height:3.2rem;
+    display:flex; align-items:center; justify-content:center;
+    flex-shrink:0;
+  }
+  .for-card h4{font-size:1.05rem; font-weight:700; margin-bottom:.25rem;}
+  .for-card p{font-size:.9rem; color:var(--ink-soft);}
+
+  /* ---------- ACCORDION ---------- */
+  .accordion-item{
+    background:var(--card-bg); border-radius:var(--radius);
+    margin-bottom:1.2rem; box-shadow:var(--shadow-sm);
+    border:1px solid var(--border); overflow:hidden;
+    transition:all .25s ease;
+  }
+  .accordion-item:hover{box-shadow:var(--shadow-md);}
+  .accordion-header{
+    display:flex; align-items:center; justify-content:space-between;
+    padding:1.5rem 2rem; cursor:pointer;
+    user-select:none; transition:all .25s ease;
+  }
+  .accordion-header:hover{background:var(--surface);}
+  .accordion-header-left{
+    display:flex; align-items:center; gap:1.2rem; flex-wrap:wrap;
+  }
+  .module-number{
+    background:var(--ms-orange); color:#fff;
+    font-weight:800; font-size:1rem;
+    width:2.4rem; height:2.4rem; border-radius:50%;
+    display:flex; align-items:center; justify-content:center;
+    flex-shrink:0;
+  }
+  .accordion-header h3{font-size:1.15rem; font-weight:700; margin-bottom:.1rem;}
+  .lesson-count{
+    font-size:.85rem; color:var(--ink-soft);
+    background:var(--surface); padding:.2rem .8rem;
+    border-radius:var(--radius-full); white-space:nowrap;
+  }
+  .accordion-icon{
+    color:var(--ms-orange); font-size:1.1rem;
+    transition:transform .3s ease; flex-shrink:0;
+  }
+  .accordion-item.active .accordion-icon{transform:rotate(180deg);}
+  .accordion-body{
+    max-height:0; overflow:hidden;
+    transition:max-height .4s ease, padding .3s ease;
+    padding:0 2rem; background:#fffbf5;
+  }
+  .accordion-item.active .accordion-body{
+    max-height:800px; padding:0 2rem 1.8rem;
+  }
+  .accordion-body p{color:var(--ink-soft); font-size:.95rem; margin-bottom:1rem;}
+  .lesson-list{list-style:none;}
+  .lesson-list li{
+    display:flex; align-items:baseline; gap:.8rem;
+    padding:.7rem 0; border-bottom:1px solid var(--border);
+    font-size:.98rem;
+  }
+  .lesson-list li:last-child{border-bottom:none;}
+  .lesson-list li i{color:var(--ms-orange); font-size:.9rem; margin-top:.2rem;}
+  .lesson-list li strong{font-weight:700; color:var(--ink);}
+  .lesson-list li span{color:var(--ink-soft); font-weight:400;}
+
+  /* ---------- TIMELINE ---------- */
+  .timeline-grid{display:grid; grid-template-columns:1fr 1fr; gap:3rem; align-items:center;}
+  .timeline-steps{display:flex; flex-direction:column; gap:.5rem; position:relative;}
+  .timeline-step{
+    display:flex; align-items:flex-start; gap:1.5rem;
+    padding:1.2rem 0; position:relative; z-index:2;
+  }
+  .timeline-step:not(:last-child)::after{
+    content:''; position:absolute; right:2.1rem; top:4rem;
+    width:2px; height:calc(100% - 2rem);
+    background:rgba(249,115,22,.25); z-index:1;
+  }
+  .step-number{
+    background:var(--card-bg); border:2px solid var(--ms-orange);
+    color:var(--ms-orange); font-weight:800;
+    width:3.2rem; height:3.2rem; border-radius:50%;
+    display:flex; align-items:center; justify-content:center;
+    font-size:1.1rem; flex-shrink:0; z-index:2;
+    box-shadow:0 4px 10px rgba(249,115,22,.15);
+  }
+  .step-content h4{font-size:1.2rem; font-weight:700; margin-bottom:.2rem;}
+  .step-content p{color:var(--ink-soft); font-size:.92rem;}
+
+  /* ---------- CHECKLIST ---------- */
+  .checklist{display:grid; grid-template-columns:repeat(2,1fr); gap:.8rem 2rem; list-style:none;}
+  .checklist li{
+    display:flex; align-items:center; gap:.8rem;
+    padding:.6rem 0; font-size:1rem; color:var(--ink-soft);
+  }
+  .checklist li i{
+    color:#fff; background:var(--ms-orange);
+    padding:.3rem; border-radius:50%;
+    width:1.6rem; height:1.6rem;
+    display:flex; align-items:center; justify-content:center;
+    font-size:.7rem; flex-shrink:0;
+  }
+
+  /* ---------- PRICING ---------- */
+  .pricing-card{
+    background:var(--card-bg); border-radius:var(--radius-lg);
+    padding:3rem 2.5rem; text-align:center;
+    box-shadow:var(--shadow-lg);
+    border:2px solid rgba(249,115,22,.2);
+    max-width:640px; margin:0 auto; transition:all .25s ease;
+    position:relative;
+  }
+  .pricing-card:hover{
+    border-color:var(--ms-orange); transform:translateY(-4px);
+  }
+  .pricing-badge{
+    position:absolute; top:-14px; left:50%; transform:translateX(-50%);
+    background:var(--ms-gold); color:#fff;
+    padding:.4rem 1.2rem; border-radius:var(--radius-full);
+    font-weight:800; font-size:.8rem; letter-spacing:.05em;
+    box-shadow:0 6px 16px -6px rgba(212,175,55,.6);
+  }
+  .pricing-old{
+    font-size:1.4rem; font-weight:600; color:#9CA3AF;
+    text-decoration:line-through; margin-bottom:.25rem;
+  }
+  .pricing-amount{
+    font-size:clamp(3rem,8vw,4.2rem); font-weight:800;
+    color:var(--ms-orange); line-height:1.1;
+  }
+  .pricing-label{
+    font-size:1.1rem; color:var(--ink-soft);
+    margin-bottom:1.5rem; font-weight:500;
+  }
+  .pricing-note{
+    background:rgba(249,115,22,.10); color:var(--ms-orange);
+    padding:.8rem 1.5rem; border-radius:var(--radius-full);
+    font-weight:700; font-size:.95rem;
+    display:inline-block; margin-bottom:1.5rem;
+  }
+  .pricing-savings{
+    background:rgba(212,175,55,.12); color:#8a6d1a;
+    padding:.6rem 1.2rem; border-radius:var(--radius-full);
+    font-weight:700; font-size:.9rem;
+    display:inline-block; margin-bottom:1.5rem;
+  }
+  body.dark-mode .pricing-savings{color:var(--ms-gold-light); background:rgba(212,175,55,.2);}
+  .pricing-list{
+    list-style:none; text-align:right;
+    max-width:400px; margin:0 auto 2rem;
+  }
+  .pricing-list li{
+    display:flex; align-items:flex-start; gap:.8rem;
+    padding:.6rem 0; font-size:.98rem; color:var(--ink-soft);
+    text-align:right;
+  }
+  .pricing-list li i{
+    color:var(--ms-success); margin-top:.35rem; flex-shrink:0;
+  }
+  .scarcity-text{
+    font-size:.9rem; color:var(--ink-soft);
+    max-width:420px; margin:1.2rem auto 2rem;
+  }
+
+  /* ---------- PROCESS STEPS ---------- */
+  .process-steps{
+    display:grid; grid-template-columns:repeat(3,1fr);
+    gap:2rem; margin-top:2.5rem;
+  }
+  .process-step{
+    text-align:center; padding:2rem 1.5rem;
+    background:var(--card-bg); border-radius:var(--radius);
+    box-shadow:var(--shadow-sm); border:1px solid var(--border);
+    position:relative; transition:all .25s ease;
+  }
+  .process-step:hover{transform:translateY(-3px); box-shadow:var(--shadow-md);}
+  .process-step .step-badge{
+    background:var(--ms-orange); color:#fff;
+    width:3rem; height:3rem; border-radius:50%;
+    display:flex; align-items:center; justify-content:center;
+    font-weight:800; font-size:1.2rem; margin:0 auto 1.2rem;
+  }
+  .process-step h4{font-size:1.15rem; margin-bottom:.5rem; font-weight:700;}
+  .process-step p{color:var(--ink-soft); font-size:.92rem;}
+
+  /* ---------- FAQ ---------- */
+  .faq-item{
+    background:var(--card-bg); border-radius:var(--radius);
+    margin-bottom:1rem; box-shadow:var(--shadow-sm);
+    border:1px solid var(--border); overflow:hidden;
+  }
+  .faq-question{
+    display:flex; align-items:center; justify-content:space-between;
+    padding:1.3rem 2rem; cursor:pointer; font-weight:700;
+    font-size:1.05rem; transition:all .25s ease;
+  }
+  .faq-question:hover{background:var(--surface);}
+  .faq-question i{color:var(--ms-orange); transition:transform .3s ease;}
+  .faq-item.active .faq-question i{transform:rotate(180deg);}
+  .faq-answer{
+    max-height:0; overflow:hidden;
+    transition:max-height .35s ease, padding .3s ease;
+    padding:0 2rem; color:var(--ink-soft);
+    font-size:.98rem; background:#fffbf5;
+  }
+  .faq-item.active .faq-answer{max-height:300px; padding:0 2rem 1.5rem;}
+
+  /* ---------- FINAL CTA ---------- */
+  .final-cta{
+    background:linear-gradient(135deg, #111827 0%, #1f2937 100%);
+    color:#fff; text-align:center;
+    padding:5rem 0; position:relative; overflow:hidden;
+  }
+  .final-cta::before{
+    content:''; position:absolute; top:-40%; right:-10%;
+    width:min(520px, 90vw); height:min(520px, 90vw);
+    background:radial-gradient(circle, rgba(249,115,22,.35), transparent 65%);
+    pointer-events:none;
+  }
+  .final-cta::after{
+    content:''; position:absolute; bottom:-40%; left:-10%;
+    width:min(420px, 80vw); height:min(420px, 80vw);
+    background:radial-gradient(circle, rgba(212,175,55,.25), transparent 65%);
+    pointer-events:none;
+  }
+  .final-cta h2{color:#fff; font-size:clamp(1.8rem,5vw,3rem); margin-bottom:1rem; position:relative;}
+  .final-cta .price-large{
+    font-size:clamp(2rem,6vw,3rem); font-weight:800;
+    color:var(--ms-gold-light); margin:1.5rem 0;
+    position:relative;
+  }
+  .final-cta .btn-primary{
+    background:var(--ms-orange); color:#fff;
+    position:relative;
+    box-shadow:0 12px 30px rgba(249,115,22,.4);
+  }
+  .final-cta .btn-primary:hover{
+    background:var(--ms-orange-dark);
+    transform:translateY(-3px);
+    box-shadow:0 20px 40px rgba(249,115,22,.5);
+  }
+  .final-cta small{
+    display:block; margin-top:1.5rem; opacity:.75;
+    font-size:.88rem; position:relative;
+  }
+
+  /* ---------- FOUNDER ---------- */
+  .founder-grid{
+    display:grid; grid-template-columns:.85fr 1.15fr;
+    gap:3.5rem; align-items:start;
+  }
+  .founder-portrait{position:sticky; top:110px;}
+  .portrait-card{
+    background:linear-gradient(160deg, #111827, #1f2937);
+    border-radius:var(--radius-lg); padding:2rem;
+    color:#fff;
+  }
+  .portrait-photo{
+    width:100%; aspect-ratio:1/1;
+    border-radius:var(--radius); overflow:hidden;
+    position:relative;
+    background:linear-gradient(135deg, var(--ms-orange), var(--ms-gold));
+    display:flex; align-items:center; justify-content:center;
+    margin-bottom:1.4rem;
+  }
+  .portrait-photo img{
+    width:100%; height:100%; object-fit:cover; display:block;
+  }
+  .portrait-card h4{font-size:1.15rem; margin-bottom:.3rem; text-align:center; font-weight:700;}
+  .portrait-card .role{
+    color:var(--ms-gold-light); font-size:.85rem;
+    font-weight:700; margin-bottom:1rem; text-align:center;
+  }
+  .portrait-card .quote{
+    font-size:.9rem; color:#D1D5DB; line-height:1.75;
+    border-right:2px solid var(--ms-orange);
+    padding-right:14px;
+  }
+  .founder-copy .eyebrow{
+    display:inline-block; font-size:.72rem; font-weight:800;
+    letter-spacing:.08em; color:var(--ms-orange);
+    background:rgba(249,115,22,.10);
+    padding:6px 12px; border-radius:999px; margin-bottom:1.2rem;
+  }
+  .founder-copy p{
+    color:var(--ink-soft); font-size:1rem;
+    line-height:1.9; margin-bottom:1rem;
+  }
+  .founder-copy .founder-quote{
+    font-family:'Cairo',sans-serif; font-weight:700;
+    font-size:1.2rem; color:var(--ink);
+    line-height:1.75; margin:.5rem 0 1.5rem;
+    padding-right:16px;
+    border-right:3px solid var(--ms-orange);
+  }
+
+  /* ---------- SAUDI STORY ---------- */
+  .saudi-top{
+    display:grid; grid-template-columns:1fr 1fr;
+    gap:3.5rem; align-items:center;
+  }
+  .saudi-badge{
+    display:inline-flex; align-items:center; gap:.5rem;
+    background:rgba(249,115,22,.10);
+    border:1px solid rgba(249,115,22,.2);
+    padding:.5rem 1rem; border-radius:999px;
+    font-size:.8rem; font-weight:700;
+    color:var(--ms-orange); margin-bottom:1.2rem;
+  }
+  .saudi-badge svg{width:14px; height:14px;}
+  .saudi-note{
+    margin-top:1.5rem; padding:1rem 1.2rem;
+    border-right:3px solid var(--ms-gold);
+    background:rgba(212,175,55,.08);
+    border-radius:0 var(--radius-sm) var(--radius-sm) 0;
+    font-size:.9rem; color:var(--ink-soft);
+    line-height:1.7;
+  }
+  .gallery-grid{
+    display:grid; grid-template-columns:repeat(3,1fr);
+    gap:1.4rem; margin-top:3rem;
+  }
+  .gallery-card{
+    border:1px solid var(--border);
+    border-radius:var(--radius); overflow:hidden;
+    background:var(--surface); cursor:pointer;
+    transition:all .3s ease;
+  }
+  .gallery-card:hover{transform:translateY(-3px); box-shadow:var(--shadow-md);}
+  .gallery-card .thumb{
+    aspect-ratio:3/4; background:var(--surface);
+    position:relative; overflow:hidden;
+  }
+  .gallery-card .thumb img{
+    width:100%; height:100%; object-fit:cover;
+    object-position:top center; transition:transform .5s ease;
+  }
+  .gallery-card:hover .thumb img{transform:scale(1.04);}
+  .gallery-card .view-tag{
+    position:absolute; top:12px; left:12px;
+    background:rgba(17,24,39,.75); color:#fff;
+    font-size:.7rem; font-weight:700;
+    padding:.35rem .7rem; border-radius:999px;
+    backdrop-filter:blur(4px);
+    display:flex; align-items:center; gap:.3rem;
+  }
+  .gallery-card .view-tag svg{width:12px; height:12px;}
+  .gallery-meta{padding:1rem 1.1rem;}
+  .gallery-meta h4{font-size:.95rem; margin-bottom:.4rem; font-weight:700;}
+  .gallery-meta p{font-size:.83rem; color:var(--ink-soft); line-height:1.55;}
+
+  /* ---------- STORY TIMELINE (EMOTIONAL ROADMAP) ---------- */
+  .story-timeline{
+    display:grid; grid-template-columns:repeat(4,1fr);
+    gap:1rem; margin-top:3rem;
+  }
+  .story-step{
+    background:var(--card-bg); border:1px solid var(--border);
+    border-radius:var(--radius); padding:1.6rem 1.2rem;
+    text-align:center; position:relative;
+    transition:all .3s ease;
+  }
+  .story-step:hover{
+    transform:translateY(-3px);
+    box-shadow:var(--shadow-md);
+  }
+  .story-step.rejected{
+    border-top:4px solid #EF4444;
+  }
+  .story-step.accepted{
+    border-top:4px solid var(--ms-success);
+    background:linear-gradient(180deg, rgba(34,197,94,.04), transparent);
+  }
+  .story-step .year{
+    font-family:'Cairo',sans-serif; font-size:1.6rem;
+    font-weight:800; color:var(--ink);
+    margin-bottom:.5rem;
+  }
+  .story-step.rejected .year{color:#EF4444;}
+  .story-step.accepted .year{color:var(--ms-success);}
+  .story-step .story-label{
+    display:inline-block; font-size:.72rem; font-weight:800;
+    letter-spacing:.05em; padding:.3rem .8rem;
+    border-radius:999px; margin-bottom:.7rem;
+  }
+  .story-step.rejected .story-label{
+    background:rgba(239,68,68,.12); color:#DC2626;
+  }
+  .story-step.accepted .story-label{
+    background:rgba(34,197,94,.14); color:#15803D;
+  }
+  .story-step p{
+    font-size:.88rem; color:var(--ink-soft);
+    line-height:1.6;
+  }
+
+  /* ---------- GLOBAL OVERFLOW SAFETY ---------- */
+  section, header, footer, .container, .hero, .final-cta{
+    max-width:100%;
+    overflow-x:hidden;
+  }
+  img, svg, video, iframe{
+    max-width:100%;
+    height:auto;
+  }
+
+  /* ---------- RESPONSIVE ---------- */
+  @media (max-width: 1024px){
+    .hero-grid{grid-template-columns:1fr; gap:2rem;}
+    .hero-grid .hero-image-wrapper{order:-1; max-width:100%;}
+    .hero-image{max-width:100%; height:auto;}
+    .two-col{grid-template-columns:1fr; gap:2rem;}
+    .two-col .section-image{order:-1;}
+    .three-col{grid-template-columns:repeat(2,1fr);}
+    .four-col{grid-template-columns:repeat(2,1fr);}
+    .timeline-grid{grid-template-columns:1fr;}
+    .founder-grid{grid-template-columns:1fr;}
+    .founder-portrait{position:static; max-width:340px; margin:0 auto;}
+    .saudi-top{grid-template-columns:1fr;}
+    .gallery-grid{grid-template-columns:repeat(2,1fr);}
+    .story-timeline{grid-template-columns:repeat(2,1fr);}
+  }
+
+  @media (max-width: 768px){
+    section{padding:3rem 0;}
+    .container{padding:0 1rem; max-width:100%;}
+    .hero{padding:2rem 0 3rem;}
+    .hero-image{aspect-ratio:16/10;}
+    .hero-price{font-size:1.7rem;}
+    .three-col{grid-template-columns:1fr;}
+    .four-col{grid-template-columns:1fr;}
+    .two-col{grid-template-columns:1fr; gap:1.5rem;}
+    .checklist{grid-template-columns:1fr;}
+    .process-steps{grid-template-columns:1fr;}
+    .timeline-grid{grid-template-columns:1fr;}
+    .founder-grid{grid-template-columns:1fr; gap:2rem;}
+    .saudi-top{grid-template-columns:1fr; gap:1.5rem;}
+    .accordion-header{padding:1.2rem 1rem;}
+    .accordion-body{padding:0 1rem;}
+    .accordion-item.active .accordion-body{padding:0 1rem 1.5rem;}
+    .accordion-header-left{gap:.7rem;}
+    .pricing-card{padding:2rem 1.2rem;}
+    .pricing-amount{font-size:3rem;}
+    .faq-question{padding:1.1rem 1rem; font-size:.95rem;}
+    .faq-answer{padding:0 1rem;}
+    .faq-item.active .faq-answer{padding:0 1rem 1.3rem;}
+    .hero-actions{flex-direction:column;}
+    .hero-actions .btn{width:100%; justify-content:center; white-space:normal; padding:.9rem 1rem; font-size:.95rem;}
+    .btn-large{padding:1rem 1.5rem; font-size:1rem;}
+    .trust-note{max-width:100%;}
+    .gallery-grid{grid-template-columns:1fr;}
+    .story-timeline{grid-template-columns:1fr;}
+    .portrait-card{padding:1.5rem;}
+    .section-title h2{font-size:1.5rem;}
+    .final-cta{padding:3rem 0;}
+    .final-cta .price-large{font-size:1.8rem;}
+  }
+
+  @media (max-width: 480px){
+    .hero-price{font-size:2rem;}
+    .accordion-header-left{gap:.8rem;}
+    .module-number{width:2rem; height:2rem; font-size:.85rem;}
+    .accordion-header h3{font-size:1rem;}
+    .lesson-count{font-size:.75rem; padding:.15rem .6rem;}
+    .pricing-amount{font-size:2.6rem;}
+    .final-cta .price-large{font-size:2rem;}
+  }
+</style>
+
+<!-- ============================================================
+     HERO SECTION
+============================================================ -->
+<header class="hero">
+  <div class="container hero-grid">
+    <div class="hero-content">
+      <span class="hero-badge"><i class="fas fa-star" style="margin-left:.3rem;"></i> دورة قادمة — سعر الإطلاق</span>
+      <h1>الدليل الشامل للتقديم على المنح الدراسية في السعودية</h1>
+      <p style="font-size:1.15rem; color:var(--ink-soft); margin-top:1rem; max-width:560px;">
+        من الصفر إلى الاحتراف — تعلّم خطوة بخطوة كيف تستعد للتقديم، تجهّز ملفك، وتبدأ طلبك بطريقة منظمة وواضحة.
+      </p>
+
+      <div class="hero-price">
+        <span class="old">15,000</span>
+        <span class="new">750</span>
+        <small>أوقية جديدة — سعر التسجيل المسبق</small>
+      </div>
+
+      <div class="hero-status">
+        <i class="fas fa-clock"></i> فتح التسجيل قريبًا — السعر سيرتفع بعد الإطلاق
+      </div>
+
+      <p style="font-weight:700; color:var(--ms-ink); margin-bottom:.5rem;">
+        هل تريد شراء الدورة عند فتح التسجيل؟
+      </p>
+      <p style="color:var(--ink-soft); font-size:.95rem; max-width:480px;">
+        إذا كنت جادًا في الالتحاق بالدورة، سجّل اهتمامك الآن وسنكون أول من يخبرك عند فتح التسجيل — بسعر 750 أوقية بدل 15,000.
+      </p>
+
+      <div class="hero-actions">
+        <a href="https://forms.gle/RX8Acb6KNSjGkjZc7" target="_blank" rel="noopener" class="btn btn-primary btn-large">
+          <i class="fas fa-pen"></i> أريد الالتحاق بالدورة
+        </a>
+        <a href="#curriculum" class="btn btn-outline btn-large">
+          اكتشف محتوى الدورة
+        </a>
+      </div>
+
+      <div class="trust-note">
+        <i class="fas fa-info-circle"></i>
+        هذا التسجيل مخصص للراغبين فعليًا في شراء الدورة عند فتح التسجيل.
+      </div>
+    </div>
+
+    <div class="hero-image-wrapper">
+      <img
+        src="https://res.cloudinary.com/dobbzalqp/image/upload/v1791033319/z7mta2rygns5zysye21x.png"
+        alt="طالب يجهز ملف التقديم على المنح الدراسية باستخدام الحاسوب"
+        class="hero-image"
+        loading="eager"
+      >
+    </div>
+  </div>
+</header>
+
+<!-- ============================================================
+     SECTION 2 — WHAT IS THIS COURSE
+============================================================ -->
+<section id="what-is-course">
+  <div class="container two-col">
+    <div>
+      <h2>ما هي هذه الدورة؟</h2>
+      <p class="section-subhead" style="margin-bottom:1.5rem;">
+        هذه دورة عملية شاملة مصممة لتأخذك في رحلة التقديم على المنح الدراسية السعودية من فهم الفرصة إلى تجهيز المستندات وبدء الطلب.
+      </p>
+      <p style="color:var(--ink-soft); margin-bottom:1.5rem;">
+        الدورة منظمة في <strong>5 وحدات</strong> و <strong>15 درسًا</strong>، تغطي كل ما تحتاجه خطوة بخطوة:
+      </p>
+      <div style="display:flex; flex-wrap:wrap; gap:.8rem; margin-bottom:1.5rem;">
+        <span style="background:rgba(249,115,22,.10); color:var(--ms-orange); padding:.5rem 1.2rem; border-radius:999px; font-weight:600; font-size:.9rem;">فهم المنحة</span>
+        <span style="background:rgba(249,115,22,.10); color:var(--ms-orange); padding:.5rem 1.2rem; border-radius:999px; font-weight:600; font-size:.9rem;">تجهيز المستندات</span>
+        <span style="background:rgba(249,115,22,.10); color:var(--ms-orange); padding:.5rem 1.2rem; border-radius:999px; font-weight:600; font-size:.9rem;">إنشاء الحساب</span>
+        <span style="background:rgba(249,115,22,.10); color:var(--ms-orange); padding:.5rem 1.2rem; border-radius:999px; font-weight:600; font-size:.9rem;">اختيار المنحة</span>
+        <span style="background:rgba(249,115,22,.10); color:var(--ms-orange); padding:.5rem 1.2rem; border-radius:999px; font-weight:600; font-size:.9rem;">الخطوات التالية</span>
+      </div>
+      <p style="color:var(--ink-soft); font-size:.95rem;">
+        <i class="fas fa-arrow-left" style="color:var(--ms-orange); margin-left:.3rem;"></i>
+        كل درس مبني على الذي قبله لتتدرب على الرحلة كاملة قبل أن تبدأ التقديم الفعلي.
+      </p>
+
+      <div style="margin-top:2rem;">
+        <a href="#pre-sale-form" class="btn btn-primary">
+          <i class="fas fa-pen"></i> سجّل اهتمامك بسعر 750 أوقية
+        </a>
+      </div>
+    </div>
+    <div>
+      <img
+        src="https://res.cloudinary.com/dobbzalqp/image/upload/v1791033298/tfrywd2b7iyl2pvhssmp.jpg"
+        alt="مكتب منظم عليه وثائق وحاسوب محمول للتحضير للتقديم على المنحة"
+        class="section-image"
+        loading="lazy"
+      >
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     SECTION 3 — WHO IS THIS FOR
+============================================================ -->
+<section class="section-alt" id="who-for">
+  <div class="container">
+    <div class="section-title">
+      <h2>لمن هذه الدورة؟</h2>
+      <p class="section-subhead">
+        إذا كنت تريد أن تفهم العملية كاملة بدل البحث عن المعلومات المتفرقة في عشرات المصادر، فهذه الدورة مصممة لك.
+      </p>
+    </div>
+
+    <div class="three-col" style="margin-top:2rem;">
+      <div class="for-card">
+        <i class="fas fa-user-graduate"></i>
+        <div><h4>طالب يريد الدراسة في السعودية</h4><p>تبحث عن فرصة تعليمية في السعودية وتريد معرفة الخطوات الصحيحة.</p></div>
+      </div>
+      <div class="for-card">
+        <i class="fas fa-compass"></i>
+        <div><h4>شخص لا يعرف من أين يبدأ</h4><p>تحتاج إلى نقطة انطلاق واضحة بدلًا من البحث العشوائي.</p></div>
+      </div>
+      <div class="for-card">
+        <i class="fas fa-file-alt"></i>
+        <div><h4>شخص يريد فهم متطلبات المنح السعودية</h4><p>تريد معرفة الشروط والمستندات المطلوبة بدقة.</p></div>
+      </div>
+      <div class="for-card">
+        <i class="fas fa-folder-open"></i>
+        <div><h4>شخص يريد تجهيز ملفه بشكل أفضل</h4><p>تريد تحسين CV، خطاب التوصية، خطة الدراسة، وإثبات اللغة.</p></div>
+      </div>
+      <div class="for-card">
+        <i class="fas fa-list-check"></i>
+        <div><h4>شخص يريد معرفة خطوات التقديم عمليًا</h4><p>تريد تطبيق الخطوات على موقع التقديم خطوة بخطوة.</p></div>
+      </div>
+      <div class="for-card">
+        <i class="fas fa-triangle-exclamation"></i>
+        <div><h4>شخص يريد تجنب الأخطاء الشائعة</h4><p>تريد أن تتعلم من الأخطاء التي يقع فيها كثير من المتقدمين.</p></div>
+      </div>
+    </div>
+
+    <p style="text-align:center; margin-top:2.5rem; font-weight:700; color:var(--ms-ink); font-size:1.05rem; max-width:720px; margin-left:auto; margin-right:auto;">
+      <i class="fas fa-quote-right" style="color:var(--ms-orange); margin-left:.5rem;"></i>
+      هذه الدورة مناسبة لك إذا كنت تريد أن تفهم العملية كاملة بدل البحث عن المعلومات المتفرقة في عشرات المصادر.
+    </p>
+    <p style="text-align:center; color:var(--ink-soft); font-size:.9rem; margin-top:.5rem;">
+      * إكمال الدورة لا يضمن القبول في أي منحة. الدورة تعليمية بحتة.
+    </p>
+
+    <div style="text-align:center; margin-top:2rem;">
+      <a href="#pre-sale-form" class="btn btn-primary">
+        <i class="fas fa-pen"></i> نعم، هذه الدورة تناسبني — سجّل اهتمامي
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     SECTION 4 — CURRICULUM
+============================================================ -->
+<section id="curriculum">
+  <div class="container">
+    <div class="section-title">
+      <h2>ماذا ستتعلم داخل الدورة؟</h2>
+      <p class="section-subhead">
+        منهج كامل من 5 وحدات و 15 درسًا، مصمم ليأخذك من الأساسيات إلى التقديم الفعلي.
+      </p>
+    </div>
+
+    <div style="max-width:900px; margin:2rem auto 0;">
+
+      <div class="accordion-item active" id="module1">
+        <div class="accordion-header" onclick="toggleAccordion('module1')">
+          <div class="accordion-header-left">
+            <span class="module-number">1</span>
+            <div><h3>الوحدة الأولى: مقدمة عن الدورة</h3><span class="lesson-count">درس واحد</span></div>
+          </div>
+          <i class="fas fa-chevron-down accordion-icon"></i>
+        </div>
+        <div class="accordion-body">
+          <p>هذه الوحدة تقدم لك الدورة وهيكلها، رحلة التعلم، وما يجب أن تتوقعه من الدروس القادمة.</p>
+          <ul class="lesson-list">
+            <li><i class="fas fa-play-circle"></i><div><strong>الدرس 1:</strong> <span>مقدمة</span></div></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="accordion-item" id="module2">
+        <div class="accordion-header" onclick="toggleAccordion('module2')">
+          <div class="accordion-header-left">
+            <span class="module-number">2</span>
+            <div><h3>الوحدة الثانية: المنح الدراسية السعودية</h3><span class="lesson-count">درسان</span></div>
+          </div>
+          <i class="fas fa-chevron-down accordion-icon"></i>
+        </div>
+        <div class="accordion-body">
+          <p>تتعرف هنا على فوائد المنح الدراسية السعودية والمتطلبات والشروط الأساسية للتقديم.</p>
+          <ul class="lesson-list">
+            <li><i class="fas fa-play-circle"></i><div><strong>الدرس 2:</strong> <span>فوائد المنح الدراسية السعودية</span></div></li>
+            <li><i class="fas fa-play-circle"></i><div><strong>الدرس 3:</strong> <span>المتطلبات والشروط</span></div></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="accordion-item" id="module3">
+        <div class="accordion-header" onclick="toggleAccordion('module3')">
+          <div class="accordion-header-left">
+            <span class="module-number">3</span>
+            <div><h3>الوحدة الثالثة: الوثائق المطلوبة</h3><span class="lesson-count">5 دروس</span></div>
+          </div>
+          <i class="fas fa-chevron-down accordion-icon"></i>
+        </div>
+        <div class="accordion-body">
+          <p>الوحدة الأهم في تجهيز ملفك: CV، خطاب التوصية، خطة الدراسة، إثبات اللغة، وخطابات التوصية.</p>
+          <ul class="lesson-list">
+            <li><i class="fas fa-play-circle"></i><div><strong>الدرس 4:</strong> <span>السيرة الذاتية CV</span></div></li>
+            <li><i class="fas fa-play-circle"></i><div><strong>الدرس 5:</strong> <span>خطاب التوصية</span></div></li>
+            <li><i class="fas fa-play-circle"></i><div><strong>الدرس 6:</strong> <span>خطة الدراسة / Study Proposal</span></div></li>
+            <li><i class="fas fa-play-circle"></i><div><strong>الدرس 7:</strong> <span>إثبات مستوى اللغة</span></div></li>
+            <li><i class="fas fa-play-circle"></i><div><strong>الدرس 8:</strong> <span>خطابات التوصية</span></div></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="accordion-item" id="module4">
+        <div class="accordion-header" onclick="toggleAccordion('module4')">
+          <div class="accordion-header-left">
+            <span class="module-number">4</span>
+            <div><h3>الوحدة الرابعة: البدء في التقديم</h3><span class="lesson-count">6 دروس</span></div>
+          </div>
+          <i class="fas fa-chevron-down accordion-icon"></i>
+        </div>
+        <div class="accordion-body">
+          <p>ننتقل هنا إلى الجانب العملي: التعرف على موقع التقديم، إنشاء الحساب، استكمال الملف، اختيار المنحة المناسبة، حل المشكلات، ونصائح مهمة.</p>
+          <ul class="lesson-list">
+            <li><i class="fas fa-play-circle"></i><div><strong>الدرس 9:</strong> <span>التعرف على موقع التقديم</span></div></li>
+            <li><i class="fas fa-play-circle"></i><div><strong>الدرس 10:</strong> <span>إنشاء الحساب</span></div></li>
+            <li><i class="fas fa-play-circle"></i><div><strong>الدرس 11:</strong> <span>استكمال الملف الشخصي</span></div></li>
+            <li><i class="fas fa-play-circle"></i><div><strong>الدرس 12:</strong> <span>اختيار المنحة المناسبة</span></div></li>
+            <li><i class="fas fa-play-circle"></i><div><strong>الدرس 13:</strong> <span>المشاكل والأمور التي يجب أخذها بعين الاعتبار</span></div></li>
+            <li><i class="fas fa-play-circle"></i><div><strong>الدرس 14:</strong> <span>نصائح مهمة</span></div></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="accordion-item" id="module5">
+        <div class="accordion-header" onclick="toggleAccordion('module5')">
+          <div class="accordion-header-left">
+            <span class="module-number">5</span>
+            <div><h3>الوحدة الخامسة: ماذا بعد؟</h3><span class="lesson-count">درس واحد</span></div>
+          </div>
+          <i class="fas fa-chevron-down accordion-icon"></i>
+        </div>
+        <div class="accordion-body">
+          <p>الدرس الختامي: ماذا بعد التقديم، وكيف تطبق هذه الخطوات على منح أخرى.</p>
+          <ul class="lesson-list">
+            <li><i class="fas fa-play-circle"></i><div><strong>الدرس 15:</strong> <span>ماذا بعد؟ وكيف تطبق هذه الخطوات على منح أخرى؟</span></div></li>
+          </ul>
+        </div>
+      </div>
+
+    </div>
+
+    <div style="text-align:center; margin-top:2.5rem;">
+      <a href="#pre-sale-form" class="btn btn-primary btn-large">
+        <i class="fas fa-pen"></i> أريد هذا المحتوى — سجّل اهتمامي الآن
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     SECTION 5 — COURSE JOURNEY
+============================================================ -->
+<section class="section-alt" id="journey">
+  <div class="container">
+    <div class="section-title">
+      <h2>رحلة الدورة</h2>
+      <p class="section-subhead">خمس مراحل متسلسلة تنقلك من الفهم إلى التطبيق.</p>
+    </div>
+
+    <div class="timeline-grid">
+      <div class="timeline-steps">
+        <div class="timeline-step">
+          <span class="step-number">01</span>
+          <div class="step-content"><h4>افهم الفرصة</h4><p>تعرف على المنح الدراسية السعودية وأهميتها وما تقدمه لك.</p></div>
+        </div>
+        <div class="timeline-step">
+          <span class="step-number">02</span>
+          <div class="step-content"><h4>جهّز مستنداتك</h4><p>أعد CV، خطاب التوصية، خطة الدراسة، وإثبات اللغة.</p></div>
+        </div>
+        <div class="timeline-step">
+          <span class="step-number">03</span>
+          <div class="step-content"><h4>أنشئ ملفك</h4><p>تعلم كيفية إنشاء الحساب واستكمال الملف الشخصي بشكل صحيح.</p></div>
+        </div>
+        <div class="timeline-step">
+          <span class="step-number">04</span>
+          <div class="step-content"><h4>ابدأ التقديم</h4><p>اختر المنحة المناسبة وابدأ خطوات التقديم الفعلية.</p></div>
+        </div>
+        <div class="timeline-step">
+          <span class="step-number">05</span>
+          <div class="step-content"><h4>اعرف ماذا تفعل بعد ذلك</h4><p>استعد للخطوات التالية وطبّق نفس المهارات على منح أخرى.</p></div>
+        </div>
+      </div>
+
+      <div>
+        <img
+          src="https://res.cloudinary.com/dobbzalqp/image/upload/v1791033305/ffj0thkcwh5nrlskiose.png"
+          alt="طالب جامعي يدرس في بيئة أكاديمية"
+          class="section-image"
+          loading="lazy"
+        >
+      </div>
+    </div>
+
+    <div style="text-align:center; margin-top:2.5rem;">
+      <a href="#pre-sale-form" class="btn btn-primary">
+        <i class="fas fa-pen"></i> ابدأ رحلتك — سجّل اهتمامك
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     SECTION 6 — WHAT IS INCLUDED
+============================================================ -->
+<section id="included">
+  <div class="container">
+    <div class="section-title">
+      <h2>ماذا تحصل عليه عند التسجيل؟</h2>
+      <p class="section-subhead">محتوى منظم وعملي، بدون حشو أو وعود مبالغ فيها.</p>
+    </div>
+
+    <div style="max-width:800px; margin:0 auto;">
+      <ul class="checklist">
+        <li><i class="fas fa-check"></i> دورة منظمة من 5 وحدات</li>
+        <li><i class="fas fa-check"></i> 15 درسًا</li>
+        <li><i class="fas fa-check"></i> شرح رحلة التقديم من البداية</li>
+        <li><i class="fas fa-check"></i> شرح متطلبات المنح</li>
+        <li><i class="fas fa-check"></i> شرح الوثائق الأساسية</li>
+        <li><i class="fas fa-check"></i> شرح خطوات إنشاء الحساب والملف</li>
+        <li><i class="fas fa-check"></i> شرح اختيار المنحة المناسبة</li>
+        <li><i class="fas fa-check"></i> نصائح وأمور يجب الانتباه إليها</li>
+        <li><i class="fas fa-check"></i> طريقة التفكير في التقديم على منح أخرى</li>
+      </ul>
+    </div>
+
+    <div style="text-align:center; margin-top:2.5rem;">
+      <a href="#pricing" class="btn btn-outline">
+        <i class="fas fa-tag"></i> اطلع على السعر
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     SECTION 7 — WHY THIS COURSE EXISTS
+============================================================ -->
+<section class="section-alt" id="why">
+  <div class="container two-col">
+    <div>
+      <h2>لماذا أنشأنا هذه الدورة؟</h2>
+      <p style="font-size:1.05rem; color:var(--ink-soft); margin-bottom:1.2rem;">
+        معلومات المنح الدراسية غالبًا ما تكون متفرقة بين المواقع والإعلانات والوثائق ومصادر مختلفة.
+      </p>
+      <p style="color:var(--ink-soft); margin-bottom:1.2rem;">
+        الهدف من هذه الدورة هو تنظيم الرحلة في تجربة تعليمية واحدة منظمة، حتى يفهم الطالب ما يحتاجه قبل أن يبدأ التقديم.
+      </p>
+      <p style="color:var(--ink-soft);">
+        بدل أن تضيع الوقت في جمع المعلومات من عشرات المصادر، تجد هنا مسارًا واضحًا يرشدك خطوة بخطوة.
+      </p>
+
+      <div style="margin-top:1.8rem;">
+        <a href="#pre-sale-form" class="btn btn-primary">
+          <i class="fas fa-pen"></i> سجّل اهتمامك الآن
+        </a>
+      </div>
+    </div>
+    <div>
+      <img
+        src="https://res.cloudinary.com/dobbzalqp/image/upload/v1791033292/scft4wyfjnd6oyvvwht0.jpg"
+        alt="شخص يبحث عن فرص ومنح دراسية عبر الإنترنت باستخدام الحاسوب"
+        class="section-image"
+        loading="lazy"
+      >
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     SECTION 8 — FOUNDER (COURSE CREATOR)
+============================================================ -->
+<section id="founder">
+  <div class="container">
+    <div class="section-title">
+      <h2>من أنشأ هذه الدورة؟</h2>
+      <p class="section-subhead">تعرّف على القصة الحقيقية التي أدّت إلى إنشاء هذا الدليل الشامل.</p>
+    </div>
+
+    <div class="founder-grid" style="max-width:1000px; margin:2rem auto 0;">
+      <div class="founder-portrait">
+        <div class="portrait-card">
+          <div class="portrait-photo">
+            <img src="https://res.cloudinary.com/dobbzalqp/image/upload/v1788108648/tijaymgkcliv7yu2y2kx.jpg" alt="إنجيه سيد محمد عبد الرحمن — مؤسس MouriScholar">
+          </div>
+          <h4>Inejih Sid Mhamed Abderahman</h4>
+          <div class="role">المؤسس ورئيس MouriScholar</div>
+          <p class="quote">"من تجربتي الشخصية إلى تجارب الطلاب الموريتانيين."</p>
+        </div>
+      </div>
+      <div class="founder-copy">
+        <span class="eyebrow">قصة المؤسس</span>
+        <p class="founder-quote">"من تجربتي الشخصية إلى تجارب الطلاب الموريتانيين."</p>
+        <p>أنشأت MouriScholar لأنني أعرف مدى الارتباك الذي قد تشعر به عندما تحاول الدراسة في الخارج انطلاقًا من موريتانيا. لا أريد أن يسمع الطلاب فقط عن الفرص — أريدهم أن يفهموا كيف يسعون إليها.</p>
+        <p>إنجيه هو طالب موريتاني مر شخصيًا بمسار التقديم للمنح الدراسية والفرص الأكاديمية الدولية — من البحث عن الفرص، وفهم الأهلية، وتحضير الطلبات، إلى التعامل مع الوثائق والمواعيد النهائية، وحالة عدم اليقين التي ترافق التقديم للخارج.</p>
+        <p>هذه الدورة هي خلاصة سنوات من التجربة — بما فيها الرفض — حتى تختصر عليك الطريق وتتجنب الأخطاء التي وقعت فيها.</p>
+
+        <div style="margin-top:1.5rem;">
+          <a href="#pre-sale-form" class="btn btn-primary">
+            <i class="fas fa-pen"></i> تعلّم من تجربة حقيقية
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     SECTION 9 — SAUDI STORY (EMOTIONAL ROADMAP + GALLERY)
+============================================================ -->
+<section class="section-alt" id="saudi-story">
+  <div class="container">
+    <div class="section-title">
+      <h2>رحلتي نحو المنحة السعودية</h2>
+      <p class="section-subhead">قصة حقيقية — 3 رفض، ثم القبول في 2026.</p>
+    </div>
+
+    <div class="saudi-top" style="margin-top:2.5rem;">
+      <div>
+        <div class="saudi-badge">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2l3 6 7 1-5 5 1 7-6-3-6 3 1-7-5-5 7-1z"/></svg>
+          <span>قصة حقيقية موثّقة</span>
+        </div>
+        <h3 style="font-size:1.5rem; margin-bottom:1rem;">من الرفض المتكرر إلى القبول</h3>
+        <p style="color:var(--ink-soft); margin-bottom:1rem; line-height:1.8;">
+          إحدى التجارب التي ساهمت في تشكيل MouriScholar كانت رحلتي الشخصية نحو منحة دراسية في السعودية. تقدّمت بطلبي، تابعت المسار الرسمي، انتظرت خلال المراحل المختلفة، وحصلت في النهاية على قبول من جامعة الأمير سطام بن عبدالعزيز في 2026.
+        </p>
+        <p style="color:var(--ink-soft); margin-bottom:1rem; line-height:1.8;">
+          لكن الطريق لم يكن سهلاً. رُفض طلبي ثلاث مرات متتالية — في 2023، 2024، و2025. في كل مرة، كنت أتعلم شيئًا جديدًا، وأحسّن ملفي، وأعيد المحاولة. الرفض لم يكن نهاية الطريق، بل كان جزءًا من الرحلة.
+        </p>
+        <div class="saudi-note">
+          <span>هذا القسم يوثّق تجربة شخصية في التقديم للمنح الدراسية ويُعرض كتجربة حقيقية. تبقى قرارات القبول من مسؤولية الجامعة أو جهة المنحة المعنية.</span>
+        </div>
+
+        <div style="margin-top:1.5rem;">
+          <a href="#pre-sale-form" class="btn btn-primary">
+            <i class="fas fa-pen"></i> تعلّم من هذه الرحلة — سجّل اهتمامك
+          </a>
+        </div>
+      </div>
+      <div style="border-radius:var(--radius-lg); overflow:hidden; box-shadow:var(--shadow-lg);">
+        <img src="https://res.cloudinary.com/dobbzalqp/image/upload/v1788106999/erb33rxfjpuwuru5h8wx.jpg" alt="خطاب قبول جامعة الأمير سطام بن عبدالعزيز" style="width:100%; object-fit:cover;">
+      </div>
+    </div>
+
+    <!-- EMOTIONAL STORY TIMELINE -->
+    <div style="margin-top:3.5rem;">
+      <h3 style="text-align:center; font-size:1.3rem; margin-bottom:.5rem;">خط الزمن الحقيقي</h3>
+      <p style="text-align:center; color:var(--ink-soft); font-size:.95rem; margin-bottom:1rem;">3 سنوات من الرفض — ثم القبول.</p>
+
+      <div class="story-timeline">
+        <div class="story-step rejected">
+          <div class="year">2023</div>
+          <span class="story-label">مرفوض</span>
+          <p>أول محاولة. لم أكن أعرف ما أفعله بالضبط. تعلمت أن التقديم يحتاج تحضيرًا حقيقيًا.</p>
+        </div>
+        <div class="story-step rejected">
+          <div class="year">2024</div>
+          <span class="story-label">مرفوض</span>
+          <p>حسّنت ملفي، لكن كان لا يزال ينقصني الكثير. تعلمت أن التفاصيل الصغيرة تصنع الفرق.</p>
+        </div>
+        <div class="story-step rejected">
+          <div class="year">2025</div>
+          <span class="story-label">مرفوض</span>
+          <p>المحاولة الثالثة. كنت أقرب من أي وقت مضى، لكن القبول لم يأتِ بعد. تعلمت الصبر.</p>
+        </div>
+        <div class="story-step accepted">
+          <div class="year">2026</div>
+          <span class="story-label">مقبول ✓</span>
+          <p>النجاح! حصلت على القبول من جامعة الأمير سطام بن عبدالعزيز. كل رفض كان خطوة نحو هذا اليوم.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- ACCEPTANCE GALLERY -->
+    <div style="margin-top:3.5rem;">
+      <h3 style="text-align:center; font-size:1.3rem; margin-bottom:1.5rem;">وثائق القبول — دليل حقيقي</h3>
+
+      <div class="gallery-grid">
+        <div class="gallery-card">
+          <div class="thumb">
+            <img src="https://res.cloudinary.com/dobbzalqp/image/upload/v1788106999/erb33rxfjpuwuru5h8wx.jpg" alt="خطاب القبول الرسمي">
+            <div class="view-tag"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg> عرض</div>
+          </div>
+          <div class="gallery-meta"><h4>خطاب القبول الرسمي</h4><p>إشعار قبول صادر عن جامعة الأمير سطام بن عبدالعزيز.</p></div>
+        </div>
+        <div class="gallery-card">
+          <div class="thumb">
+            <img src="https://res.cloudinary.com/dobbzalqp/image/upload/v1788107592/wfbzwkrucrk9cjhwigix.jpg" alt="بريد القبول الأولي">
+            <div class="view-tag"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg> عرض</div>
+          </div>
+          <div class="gallery-meta"><h4>بريد القبول الأولي</h4><p>إشعار أولي بالقبول من الجامعة.</p></div>
+        </div>
+        <div class="gallery-card">
+          <div class="thumb">
+            <img src="https://res.cloudinary.com/dobbzalqp/image/upload/v1788107581/cdcn5tg4ndzynxnizpme.jpg" alt="بريد القبول النهائي">
+            <div class="view-tag"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg> عرض</div>
+          </div>
+          <div class="gallery-meta"><h4>بريد القبول النهائي</h4><p>تأكيد القبول النهائي من الجامعة.</p></div>
+        </div>
+      </div>
+    </div>
+
+    <div style="text-align:center; margin-top:3rem;">
+      <a href="#pre-sale-form" class="btn btn-primary btn-large">
+        <i class="fas fa-pen"></i> أريد أن أتعلم من هذه التجربة — سجّل اهتمامي
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     SECTION 10 — PRICING (with old price 15,000)
+============================================================ -->
+<section id="pricing">
+  <div class="container">
+    <div class="section-title">
+      <h2>سعر الدورة</h2>
+      <p class="section-subhead">استثمار واضح في مستقبلك الأكاديمي — بسعر خاص للتسجيل المسبق.</p>
+    </div>
+
+    <div class="pricing-card">
+      <span class="pricing-badge">🔥 سعر الإطلاق</span>
+
+      <div class="pricing-old">15,000 أوقية</div>
+      <div class="pricing-amount">750</div>
+      <div class="pricing-label">أوقية جديدة</div>
+
+      <div class="pricing-savings">
+        <i class="fas fa-piggy-bank"></i> وفّر 14,250 أوقية عند التسجيل المسبق
+      </div>
+
+      <div class="pricing-note">
+        <i class="fas fa-tag"></i> سعر الدورة عند فتح التسجيل الرسمي
+      </div>
+
+      <ul class="pricing-list">
+        <li><i class="fas fa-check"></i> وصول كامل إلى 5 وحدات و 15 درسًا</li>
+        <li><i class="fas fa-check"></i> شرح كامل لرحلة التقديم على المنح السعودية</li>
+        <li><i class="fas fa-check"></i> دليل الوثائق المطلوبة (CV، خطة الدراسة، خطابات التوصية)</li>
+        <li><i class="fas fa-check"></i> خطوات عملية لإنشاء الحساب واختيار المنحة</li>
+        <li><i class="fas fa-check"></i> نصائح لتجنب الأخطاء الشائعة</li>
+        <li><i class="fas fa-check"></i> طريقة تطبيق نفس الخطوات على منح أخرى</li>
+      </ul>
+
+      <p style="font-weight:700; color:var(--ms-ink); margin-bottom:.5rem;">
+        التسجيل المسبق مفتوح الآن للراغبين فعليًا في الالتحاق.
+      </p>
+
+      <p class="scarcity-text">
+        التسجيل المسبق محدود بالأشخاص المهتمين فعليًا بشراء الدورة عند فتح التسجيل. السعر سيرتفع إلى 15,000 أوقية بعد الإطلاق الرسمي.
+      </p>
+
+      <a href="https://forms.gle/RX8Acb6KNSjGkjZc7" target="_blank" rel="noopener" class="btn btn-primary btn-large btn-block">
+        <i class="fas fa-pen"></i> أريد أن أكون من أوائل المسجلين
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     SECTION 11 — REGISTRATION CTA (Google Form redirect)
+============================================================ -->
+<section class="section-alt" id="pre-sale-form">
+  <div class="container">
+    <div class="section-title">
+      <h2>هل تريد شراء الدورة؟</h2>
+      <p class="section-subhead" style="max-width:720px;">
+        إذا كنت مهتمًا فعليًا بشراء دورة <strong>Ultimate Guide to Applying to Saudi Scholarships</strong> بسعر <strong>750 أوقية جديدة</strong> عند فتح التسجيل، سجّل اهتمامك الآن عبر النموذج الرسمي.
+      </p>
+    </div>
+
+    <div class="card" style="max-width:680px; margin:0 auto; text-align:center; padding:3rem 2.5rem;">
+      <div style="font-size:3.5rem; color:var(--ms-orange); margin-bottom:1rem;">
+        <i class="fas fa-clipboard-list"></i>
+      </div>
+      <h3 style="font-size:1.3rem; margin-bottom:.8rem;">نموذج تسجيل الاهتمام المسبق</h3>
+      <p style="color:var(--ink-soft); font-size:.98rem; margin-bottom:1.8rem; line-height:1.75;">
+        سيتم توجيهك إلى نموذج Google الرسمي لتسجيل بياناتك. سيتم التواصل معك عند فتح التسجيل.
+      </p>
+
+      <a
+        href="https://forms.gle/RX8Acb6KNSjGkjZc7"
+        target="_blank"
+        rel="noopener"
+        class="btn btn-primary btn-large btn-block"
+        style="margin-bottom:1rem;"
+      >
+        <i class="fas fa-external-link-alt"></i> املأ نموذج التسجيل الآن
+      </a>
+
+      <div style="font-size:.88rem; color:var(--ink-soft); padding:.8rem; background:var(--surface); border-radius:var(--radius-sm);">
+        <i class="fas fa-info-circle" style="color:var(--ms-orange); margin-left:.3rem;"></i>
+        لن يتم اعتبار هذا الطلب عملية شراء. سيتم التواصل مع المهتمين عند فتح التسجيل.
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     SECTION 12 — WHAT HAPPENS AFTER
+============================================================ -->
+<section id="after-submit">
+  <div class="container">
+    <div class="section-title">
+      <h2>ماذا يحدث بعد التسجيل؟</h2>
+      <p class="section-subhead">ثلاث خطوات بسيطة وواضحة.</p>
+    </div>
+
+    <div class="process-steps">
+      <div class="process-step">
+        <div class="step-badge">01</div>
+        <h4>أرسل اهتمامك</h4>
+        <p>تشارك معلوماتك معنا عبر النموذج الرسمي للتعبير عن رغبتك الجادة في شراء الدورة.</p>
+      </div>
+      <div class="process-step">
+        <div class="step-badge">02</div>
+        <h4>نخبرك عند فتح التسجيل</h4>
+        <p>نتواصل معك عبر واتساب أو البريد الإلكتروني عند فتح باب التسجيل بسعر 750 أوقية.</p>
+      </div>
+      <div class="process-step">
+        <div class="step-badge">03</div>
+        <h4>تقوم بالشراء إذا كنت ما زلت ترغب</h4>
+        <p>إذا كنت لا تزال مهتمًا، يمكنك إتمام عملية الشراء والالتحاق بالدورة قبل ارتفاع السعر.</p>
+      </div>
+    </div>
+
+    <div style="text-align:center; margin-top:2.5rem;">
+      <a href="https://forms.gle/RX8Acb6KNSjGkjZc7" target="_blank" rel="noopener" class="btn btn-primary btn-large">
+        <i class="fas fa-pen"></i> سجّل اهتمامك الآن
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     SECTION 13 — FAQ
+============================================================ -->
+<section class="section-alt" id="faq">
+  <div class="container">
+    <div class="section-title">
+      <h2>الأسئلة الشائعة</h2>
+      <p class="section-subhead">كل ما تحتاج معرفته قبل تسجيل اهتمامك.</p>
+    </div>
+
+    <div style="max-width:800px; margin:0 auto;">
+      <div class="faq-item active" id="faq1">
+        <div class="faq-question" onclick="toggleFaq('faq1')">
+          <span>متى ستفتح الدورة؟</span>
+          <i class="fas fa-chevron-down"></i>
+        </div>
+        <div class="faq-answer">
+          سيتم الإعلان عن فتح التسجيل عبر MouriScholar والتواصل مع الأشخاص الذين سجلوا اهتمامهم مسبقًا.
+        </div>
+      </div>
+
+      <div class="faq-item" id="faq2">
+        <div class="faq-question" onclick="toggleFaq('faq2')">
+          <span>كم سعر الدورة؟</span>
+          <i class="fas fa-chevron-down"></i>
+        </div>
+        <div class="faq-answer">
+          سعر الدورة عند التسجيل المسبق هو 750 أوقية جديدة. بعد الإطلاق الرسمي، سيرتفع السعر إلى 15,000 أوقية جديدة.
+        </div>
+      </div>
+
+      <div class="faq-item" id="faq3">
+        <div class="faq-question" onclick="toggleFaq('faq3')">
+          <span>هل التسجيل في هذه الصفحة يعني أنني اشتريت الدورة؟</span>
+          <i class="fas fa-chevron-down"></i>
+        </div>
+        <div class="faq-answer">
+          لا. التسجيل هنا هو تسجيل اهتمام مسبق عبر Google Form، وسيتم التواصل معك عند فتح التسجيل.
+        </div>
+      </div>
+
+      <div class="faq-item" id="faq4">
+        <div class="faq-question" onclick="toggleFaq('faq4')">
+          <span>هل الدورة تضمن الحصول على منحة؟</span>
+          <i class="fas fa-chevron-down"></i>
+        </div>
+        <div class="faq-answer">
+          لا. الدورة تعليمية وتهدف إلى شرح خطوات الاستعداد والتقديم. لا يمكن لأي دورة أن تضمن القبول في منحة.
+        </div>
+      </div>
+
+      <div class="faq-item" id="faq5">
+        <div class="faq-question" onclick="toggleFaq('faq5')">
+          <span>هل الدورة مناسبة للمبتدئين؟</span>
+          <i class="fas fa-chevron-down"></i>
+        </div>
+        <div class="faq-answer">
+          نعم. تم تصميمها لتبدأ معك من الأساسيات وتنتقل تدريجيًا إلى خطوات التقديم.
+        </div>
+      </div>
+
+      <div class="faq-item" id="faq6">
+        <div class="faq-question" onclick="toggleFaq('faq6')">
+          <span>هل أحتاج إلى معرفة مسبقة؟</span>
+          <i class="fas fa-chevron-down"></i>
+        </div>
+        <div class="faq-answer">
+          لا توجد معرفة متقدمة مطلوبة.
+        </div>
+      </div>
+
+      <div class="faq-item" id="faq7">
+        <div class="faq-question" onclick="toggleFaq('faq7')">
+          <span>لماذا السعر 750 أوقية الآن و15,000 لاحقًا؟</span>
+          <i class="fas fa-chevron-down"></i>
+        </div>
+        <div class="faq-answer">
+          هذا عرض خاص للتسجيل المسبق فقط. نريد مكافأة الأشخاص الجادين الذين يسجلون اهتمامهم مبكرًا. بعد الإطلاق الرسمي، سيعود السعر إلى 15,000 أوقية جديدة.
+        </div>
+      </div>
+    </div>
+
+    <div style="text-align:center; margin-top:2.5rem;">
+      <a href="https://forms.gle/RX8Acb6KNSjGkjZc7" target="_blank" rel="noopener" class="btn btn-primary btn-large">
+        <i class="fas fa-pen"></i> لا تزال لديك أسئلة؟ سجّل اهتمامك وسنجيبك
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     SECTION 14 — FINAL CTA
+============================================================ -->
+<section class="final-cta">
+  <div class="container">
+    <h2>جاهز لتبدأ طريقك نحو التقديم على المنح السعودية؟</h2>
+    <p style="font-size:1.15rem; opacity:.9; max-width:600px; margin:1rem auto;">
+      تعلم الخطوات، جهّز ملفك، وافهم عملية التقديم قبل أن تبدأ.
+    </p>
+    <div class="price-large">750 أوقية جديدة</div>
+    <p style="font-size:1rem; opacity:.85; margin-bottom:1.5rem;">
+      بدل <span style="text-decoration:line-through;">15,000 أوقية</span> — وفّر 14,250 أوقية عند التسجيل المسبق
+    </p>
+    <a href="https://forms.gle/RX8Acb6KNSjGkjZc7" target="_blank" rel="noopener" class="btn btn-primary btn-large">
+      <i class="fas fa-pen"></i> أريد أن أكون من أوائل المسجلين
+    </a>
+    <small>
+      التسجيل المسبق مخصص للراغبين فعليًا في شراء الدورة عند فتح التسجيل. السعر سيرتفع بعد الإطلاق.
+    </small>
+  </div>
+</section>
+
+<!-- ============================================================
+     JAVASCRIPT
+============================================================ -->
+<script>
+  function toggleAccordion(id) {
+    const item = document.getElementById(id);
+    const isActive = item.classList.contains('active');
+    document.querySelectorAll('.accordion-item').forEach(el => el.classList.remove('active'));
+    if (!isActive) item.classList.add('active');
+  }
+
+  function toggleFaq(id) {
+    const item = document.getElementById(id);
+    const isActive = item.classList.contains('active');
+    document.querySelectorAll('.faq-item').forEach(el => el.classList.remove('active'));
+    if (!isActive) item.classList.add('active');
+  }
+</script>
+
+{% endblock %}

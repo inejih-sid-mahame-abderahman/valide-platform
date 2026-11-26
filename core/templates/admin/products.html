@@ -1,0 +1,745 @@
+{% extends "admin/admin_base.html" %}
+{% load static %}
+
+{% block title %}Products — MouriScholar Admin{% endblock %}
+{% block page_title %}Products{% endblock %}
+{% block page_sub %}{{ total_count }} digital product{{ total_count|pluralize }} across {{ categories|length }} categor{{ categories|length|pluralize:"y,ies" }}{% endblock %}
+
+{% block topbar_actions %}
+  <button class="btn btn-primary btn-sm" id="openAddDrawer" type="button">
+    <svg class="icon" viewBox="0 0 24 24" style="width:16px;height:16px"><path d="M12 5v14"/><path d="M5 12h14"/></svg>
+    Add product
+  </button>
+{% endblock %}
+
+{% block extra_head %}
+<style>
+  .filter-bar{ display:flex; align-items:center; gap:12px; background:#fff; border:1px solid var(--border); border-radius:14px; padding:14px 16px; margin-bottom:20px; flex-wrap:wrap; }
+  .search-box{ display:flex; align-items:center; gap:9px; background:var(--surface); border:1px solid var(--border); border-radius:10px; padding:9px 14px; flex:1; min-width:220px; }
+  .search-box svg{ width:17px; height:17px; color:var(--ink-soft); }
+  .search-box input{ border:none; background:none; outline:none; font-size:0.87rem; width:100%; }
+  select.filter-select{ border:1px solid var(--border); background:#fff; border-radius:10px; padding:9px 12px; font-size:0.85rem; color:var(--ink); font-weight:600; }
+  .filter-count{ font-size:0.82rem; color:var(--ink-soft); font-weight:600; margin-left:auto; }
+
+  .panel{ background:#fff; border:1px solid var(--border); border-radius:16px; overflow:hidden; padding:0; }
+  .table-wrap{ overflow-x:auto; }
+  thead th{ background:var(--surface); padding:14px 16px; }
+  tbody td{ padding:14px 16px; }
+  tbody tr:hover{ background:rgba(249,115,22,0.03); }
+  .cell-product{ display:flex; align-items:center; gap:12px; }
+  .cover-thumb{ width:46px; height:46px; border-radius:10px; flex-shrink:0; display:flex; align-items:center; justify-content:center; color:#fff; overflow:hidden; position:relative; }
+  .cover-thumb img{ width:100%; height:100%; object-fit:cover; position:absolute; inset:0; }
+  .cover-thumb svg{ width:19px; height:19px; position:relative; z-index:1; }
+  .p-title{ font-weight:700; font-size:0.89rem; }
+  .p-cat{ font-size:0.78rem; color:var(--ink-soft); }
+  .badge{ font-size:0.74rem; font-weight:700; padding:4px 10px; border-radius:999px; display:inline-flex; align-items:center; gap:5px; }
+  .badge.published{ background:rgba(34,197,94,0.12); color:#16A34A; }
+  .badge.draft{ background:rgba(107,114,128,0.12); color:#4B5563; }
+  .badge .dot{ width:6px; height:6px; border-radius:50%; background:currentColor; display:inline-block; }
+  .featured-star{ color:var(--gold); display:inline; vertical-align:-2px; }
+  .stars-mini{ display:flex; align-items:center; gap:4px; color:var(--gold); font-size:0.85rem; font-weight:700; }
+  .row-actions{ display:flex; align-items:center; gap:6px; }
+  .row-actions button, .row-actions a{ width:32px; height:32px; border-radius:8px; border:1px solid var(--border); background:#fff; display:flex; align-items:center; justify-content:center; color:var(--ink-soft); cursor:pointer; text-decoration:none; }
+  .row-actions button:hover, .row-actions a:hover{ background:var(--surface); color:var(--ink); }
+  .row-actions button.danger:hover{ background:rgba(220,38,38,0.08); color:var(--danger); border-color:rgba(220,38,38,0.3); }
+  .row-actions svg{ width:15px; height:15px; }
+
+  .pagination{ display:flex; align-items:center; justify-content:space-between; padding:16px; border-top:1px solid var(--border); }
+  .pagination .info{ font-size:0.82rem; color:var(--ink-soft); }
+
+  /* Drawer */
+  .overlay{ position:fixed; inset:0; background:rgba(17,24,39,0.45); backdrop-filter:blur(2px); opacity:0; pointer-events:none; transition:opacity .2s ease; z-index:99; }
+  .overlay.open{ opacity:1; pointer-events:auto; }
+  .drawer{ position:fixed; top:0; right:0; height:100vh; width:560px; max-width:94vw; background:#fff; z-index:100; box-shadow:-24px 0 60px -20px rgba(17,24,39,0.3); transform:translateX(100%); transition:transform .28s ease; display:flex; flex-direction:column; }
+  .drawer.open{ transform:translateX(0); }
+  .drawer-head{ padding:22px 26px; border-bottom:1px solid var(--border); display:flex; align-items:center; justify-content:space-between; }
+  .drawer-head h3{ font-size:1.12rem; font-weight:800; }
+  .drawer-head p{ font-size:0.82rem; color:var(--ink-soft); margin-top:2px; }
+  .drawer-close{ width:36px; height:36px; border-radius:9px; border:1px solid var(--border); background:#fff; display:flex; align-items:center; justify-content:center; color:var(--ink-soft); flex-shrink:0; cursor:pointer; }
+  .drawer-close:hover{ background:var(--surface); }
+  .drawer-body{ flex:1; overflow-y:auto; padding:24px 26px; }
+  .drawer-foot{ padding:18px 26px; border-top:1px solid var(--border); display:flex; gap:10px; }
+  .drawer-foot .btn{ flex:1; }
+
+  .field{ margin-bottom:18px; }
+  .field label{ display:block; font-size:0.83rem; font-weight:700; margin-bottom:8px; }
+  .field .hint{ font-size:0.76rem; color:var(--ink-soft); font-weight:500; margin-top:6px; }
+  .field input[type=text], .field input[type=number], .field select, .field textarea{
+    width:100%; padding:11px 13px; border:1.5px solid var(--border); border-radius:10px; font-size:0.89rem; color:var(--ink); background:#fff; outline:none; transition:border-color .15s ease, box-shadow .15s ease;
+  }
+  .field textarea{ resize:vertical; min-height:88px; font-family:inherit; }
+  .field input:focus, .field select:focus, .field textarea:focus{ border-color:var(--orange); box-shadow:0 0 0 4px rgba(249,115,22,0.12); }
+  .field-row-2{ display:grid; grid-template-columns:1fr 1fr; gap:14px; }
+
+  .toggle-row{ display:flex; align-items:center; justify-content:space-between; padding:14px 0; border-bottom:1px solid var(--border); }
+  .toggle-row:last-child{ border-bottom:none; }
+  .toggle-row .t{ font-size:0.88rem; font-weight:700; }
+  .toggle-row .s{ font-size:0.78rem; color:var(--ink-soft); margin-top:2px; }
+  .switch{ position:relative; width:42px; height:24px; flex-shrink:0; }
+  .switch input{ opacity:0; width:0; height:0; }
+  .switch .slider{ position:absolute; inset:0; background:var(--border); border-radius:999px; cursor:pointer; transition:background .2s; }
+  .switch .slider::before{ content:''; position:absolute; width:18px; height:18px; left:3px; top:3px; background:#fff; border-radius:50%; transition:transform .2s; }
+  .switch input:checked + .slider{ background:var(--orange); }
+  .switch input:checked + .slider::before{ transform:translateX(18px); }
+
+  .drawer-section-title{ font-size:0.76rem; font-weight:700; letter-spacing:0.05em; color:var(--ink-soft); margin:26px 0 14px; text-transform:uppercase; }
+  .drawer-section-title:first-child{ margin-top:0; }
+
+  /* ---------- Cloudinary upload tiles (JS-driven) ---------- */
+  .upload-tile{
+    border:2px dashed var(--border); border-radius:12px; padding:18px; text-align:center;
+    transition:all .25s ease; cursor:pointer; min-height:110px;
+    display:flex; flex-direction:column; align-items:center; justify-content:center;
+    background:var(--surface); position:relative;
+  }
+  .upload-tile:hover{ border-color:var(--orange); background:#fff7ed; }
+  .upload-tile.has-image{ border-color:#16A34A; background:#f0fdf4; border-style:solid; }
+  .upload-tile svg.placeholder-icon{ width:26px; height:26px; color:var(--ink-soft); margin-bottom:8px; stroke:currentColor; fill:none; stroke-width:1.8; }
+  .upload-tile .t{ font-size:0.86rem; font-weight:700; }
+  .upload-tile .s{ font-size:0.76rem; color:var(--ink-soft); margin-top:3px; }
+  .upload-tile img{ max-height:130px; max-width:100%; border-radius:8px; object-fit:contain; }
+  .upload-tile .progress-track{ width:100%; height:5px; background:#fff; border-radius:999px; margin-top:10px; overflow:hidden; }
+  .upload-tile .progress-fill{ height:100%; background:var(--orange); width:0%; transition:width .2s ease; }
+  .upload-tile .upload-status{ font-size:0.78rem; margin-top:6px; font-weight:600; }
+  .upload-tile .upload-status.success{ color:#16A34A; }
+  .upload-tile .upload-status.error{ color:var(--danger); }
+
+  @media (max-width: 780px){
+    .content{ padding:20px 16px 40px; }
+    .filter-bar{ flex-direction:column; align-items:stretch; }
+    .filter-count{ margin-left:0; }
+  }
+</style>
+{% endblock %}
+
+{% block content %}
+
+  {% if messages %}
+    <div style="margin-bottom:20px;">
+      {% for m in messages %}
+        <div style="padding:12px 16px;border-radius:10px;margin-bottom:8px;font-size:0.88rem;font-weight:600;
+          {% if m.tags == 'error' %}background:#FEF2F2;color:#991B1B;border:1px solid #FCA5A5;{% else %}background:#F0FDF4;color:#15803D;border:1px solid #86EFAC;{% endif %}">
+          {{ m }}
+        </div>
+      {% endfor %}
+    </div>
+  {% endif %}
+
+  <!-- FILTER BAR -->
+  <form method="GET" action="{% url 'core:admin_products' %}" class="filter-bar">
+    <div class="search-box">
+      <svg class="icon" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>
+      <input type="text" name="q" value="{{ search }}" placeholder="Search products by title…">
+    </div>
+    <select class="filter-select" name="category">
+      <option value="">All categories</option>
+      {% for c in categories %}
+        <option value="{{ c.slug }}" {% if category_filter == c.slug %}selected{% endif %}>{{ c.name }}</option>
+      {% endfor %}
+    </select>
+    <select class="filter-select" name="status">
+      <option value="">All statuses</option>
+      <option value="published" {% if status_filter == 'published' %}selected{% endif %}>Published</option>
+      <option value="draft" {% if status_filter == 'draft' %}selected{% endif %}>Draft</option>
+    </select>
+    <button type="submit" class="btn btn-outline btn-sm">Apply</button>
+    <span class="filter-count">{{ total_count }} product{{ total_count|pluralize }}</span>
+  </form>
+
+  <!-- PRODUCTS TABLE -->
+  <div class="panel">
+    <div class="table-wrap">
+      {% if products %}
+        <table>
+          <thead>
+            <tr>
+              <th>Product</th>
+              <th>Category</th>
+              <th>Price</th>
+              <th>Rating</th>
+              <th>Downloads</th>
+              <th>Status</th>
+              <th></th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for p in products %}
+              <tr>
+                <td>
+                  <div class="cell-product">
+                    <div class="cover-thumb" style="background:linear-gradient(135deg,{{ p.gradient_start }},{{ p.gradient_end }})">
+                      {% if p.image_1_url %}
+                        <img src="{{ p.image_1_url }}" alt="{{ p.name }}">
+                      {% else %}
+                        <svg class="icon" viewBox="0 0 24 24"><path d="M12 3 2 8l10 5 10-5-10-5Z"/></svg>
+                      {% endif %}
+                    </div>
+                    <div>
+                      <div class="p-title">
+                        {{ p.name }}
+                        {% if p.is_featured %}
+                          <svg class="icon featured-star" viewBox="0 0 24 24" fill="currentColor" stroke="none" style="width:13px;height:13px"><path d="m12 2 3.1 6.3 6.9 1-5 4.9 1.2 6.9-6.2-3.3-6.2 3.3 1.2-6.9-5-4.9 6.9-1L12 2Z"/></svg>
+                        {% endif %}
+                      </div>
+                      <div class="p-cat">{{ p.category.name }}</div>
+                    </div>
+                  </div>
+                </td>
+                <td>{{ p.category.name }}</td>
+                <td>
+                  <b>{{ p.price|floatformat:0 }} MRU</b>
+                  {% if p.old_price %}
+                    <span style="color:#9CA3AF;text-decoration:line-through;font-size:0.8rem;margin-left:6px;">
+                      {{ p.old_price|floatformat:0 }} MRU
+                    </span>
+                  {% endif %}
+                </td>
+                <td>
+                  <span class="stars-mini">★ {{ p.average_rating }}</span>
+                </td>
+                <td>{{ p.downloads|default:0 }}</td>
+                <td>
+                  {% if p.is_active %}
+                    <span class="badge published"><span class="dot"></span>Published</span>
+                  {% else %}
+                    <span class="badge draft"><span class="dot"></span>Draft</span>
+                  {% endif %}
+                </td>
+                <td>
+                  <div class="row-actions">
+                    <a href="{% url 'core:product_detail' p.pk %}" target="_blank" rel="noopener" aria-label="Preview" title="Preview on site">
+                      <svg class="icon" viewBox="0 0 24 24"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>
+                    </a>
+                    <button class="edit-btn"
+                            type="button"
+                            aria-label="Edit"
+                            data-id="{{ p.id }}"
+                            data-name="{{ p.name|escape }}"
+                            data-category-id="{{ p.category.id }}"
+                            data-price="{{ p.price|floatformat:0 }}"
+                            data-old-price="{{ p.old_price|floatformat:0|default:'' }}"
+                            data-description="{{ p.description|escape }}"
+                            data-language="{{ p.language|escape }}"
+                            data-format-info="{{ p.format_info|escape }}"
+                            data-pages="{{ p.pages|default:'' }}"
+                            data-included-files="{{ p.included_files|default:'' }}"
+                            data-gradient-start="{{ p.gradient_start }}"
+                            data-gradient-end="{{ p.gradient_end }}"
+                            data-is-active="{% if p.is_active %}1{% else %}0{% endif %}"
+                            data-is-featured="{% if p.is_featured %}1{% else %}0{% endif %}"
+                            data-is-bestseller="{% if p.is_bestseller %}1{% else %}0{% endif %}"
+                            data-features="{% for f in p.features %}{{ f }}{% if not forloop.last %}&#10;{% endif %}{% endfor %}"
+                            data-image-1="{{ p.image_1_url|default:'' }}"
+                            data-image-2="{{ p.image_2_url|default:'' }}"
+                            data-image-3="{{ p.image_3_url|default:'' }}">
+                      <svg class="icon" viewBox="0 0 24 24"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>
+                    </button>
+                    <form method="POST" action="{% url 'core:admin_products' %}" style="display:inline;" onsubmit="return confirm('Delete this product? This cannot be undone.');">
+                      {% csrf_token %}
+                      <input type="hidden" name="action" value="delete">
+                      <input type="hidden" name="product_id" value="{{ p.id }}">
+                      <button class="danger" type="submit" aria-label="Delete">
+                        <svg class="icon" viewBox="0 0 24 24"><path d="M3 6h18"/><path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/></svg>
+                      </button>
+                    </form>
+                  </div>
+                </td>
+              </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      {% else %}
+        <div class="empty-state" style="padding:60px 20px;">
+          <div style="font-size:1rem;font-weight:700;color:var(--ink);margin-bottom:6px;">No products yet</div>
+          <div style="font-size:0.88rem;">Click "Add product" above to create your first one.</div>
+        </div>
+      {% endif %}
+    </div>
+
+    <div class="pagination">
+      <span class="info">Showing {{ products|length }} of {{ total_count }} product{{ total_count|pluralize }}</span>
+    </div>
+  </div>
+
+  <!-- DRAWER -->
+  <div class="overlay" id="overlay"></div>
+  <div class="drawer" id="drawer">
+    <form method="POST" action="{% url 'core:admin_products' %}" enctype="multipart/form-data" id="productForm" style="display:flex;flex-direction:column;height:100%;">
+      {% csrf_token %}
+      <input type="hidden" name="action" value="save">
+      <input type="hidden" name="product_id" id="productIdField" value="">
+
+      <!-- JS-uploaded Cloudinary URLs (set by the client) -->
+      <input type="hidden" name="image_1_url" id="image1UrlField" value="">
+      <input type="hidden" name="image_2_url" id="image2UrlField" value="">
+      <input type="hidden" name="image_3_url" id="image3UrlField" value="">
+
+      <div class="drawer-head">
+        <div>
+          <h3 id="drawerTitle">Add new product</h3>
+          <p>All prices are in MRU. Images upload straight to Cloudinary.</p>
+        </div>
+        <button type="button" class="drawer-close" id="closeDrawer" aria-label="Close">
+          <svg class="icon" viewBox="0 0 24 24"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+        </button>
+      </div>
+
+      <div class="drawer-body">
+
+        <div class="drawer-section-title">Basic information</div>
+        <div class="field">
+          <label>Product name</label>
+          <input type="text" name="name" id="fieldName" placeholder="e.g. Saudi Scholarship Master Guide" required>
+        </div>
+        <div class="field-row-2">
+          <div class="field">
+            <label>Category</label>
+            <select name="category_id" id="fieldCategory" required>
+              {% for c in categories %}
+                <option value="{{ c.id }}">{{ c.name }}</option>
+              {% endfor %}
+            </select>
+          </div>
+          <div class="field">
+            <label>Price (MRU)</label>
+            <input type="number" name="price" id="fieldPrice" step="1" min="0" placeholder="5000" required>
+          </div>
+        </div>
+        <div class="field">
+          <label>Old price (MRU, optional)</label>
+          <input type="number" name="old_price" id="fieldOldPrice" step="1" min="0" placeholder="8000">
+        </div>
+        <div class="field">
+          <label>Description</label>
+          <textarea name="description" id="fieldDescription" placeholder="Long description shown on the product page."></textarea>
+        </div>
+        <div class="field">
+          <label>Features (one per line)</label>
+          <textarea name="features" id="fieldFeatures" placeholder="Instant PDF download&#10;Editable CV template&#10;WhatsApp consultation"></textarea>
+        </div>
+
+        <div class="field-row-2">
+          <div class="field">
+            <label>Pages</label>
+            <input type="number" name="pages" id="fieldPages" placeholder="64">
+          </div>
+          <div class="field">
+            <label>Included files</label>
+            <input type="number" name="included_files" id="fieldIncludedFiles" placeholder="6">
+          </div>
+        </div>
+        <div class="field-row-2">
+          <div class="field">
+            <label>Language</label>
+            <input type="text" name="language" id="fieldLanguage" placeholder="English, Arabic">
+          </div>
+          <div class="field">
+            <label>Format</label>
+            <input type="text" name="format_info" id="fieldFormatInfo" placeholder="PDF + editable DOCX">
+          </div>
+        </div>
+
+        <div class="drawer-section-title">Images — auto-uploaded to Cloudinary</div>
+
+        <!-- COVER (image_1) -->
+        <div class="field">
+          <label>Cover image</label>
+          <div class="upload-tile" id="tile1" data-target="image1UrlField" data-input="input1">
+            <div class="placeholder" id="placeholder1">
+              <svg class="placeholder-icon" viewBox="0 0 24 24"><path d="M12 16V4"/><path d="m7 9 5-5 5 5"/><path d="M3 16v3a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-3"/></svg>
+              <div class="t">Click or drop cover image</div>
+              <div class="s">JPG · PNG · WEBP — max 10MB</div>
+            </div>
+            <div class="preview" id="preview1" style="display:none;">
+              <img id="img1" src="" alt="cover">
+            </div>
+            <div class="progress-track" id="progress1" style="display:none;"><div class="progress-fill" id="progressFill1"></div></div>
+            <div class="upload-status" id="status1" style="display:none;"></div>
+          </div>
+          <input type="file" id="input1" accept="image/*" style="display:none;">
+          <div class="hint">Main cover shown on the product card. Leave empty to keep the current image when editing.</div>
+        </div>
+
+        <!-- GALLERY 2 (image_2) -->
+        <div class="field">
+          <label>Gallery image 2</label>
+          <div class="upload-tile" id="tile2" data-target="image2UrlField" data-input="input2">
+            <div class="placeholder" id="placeholder2">
+              <svg class="placeholder-icon" viewBox="0 0 24 24"><path d="M12 16V4"/><path d="m7 9 5-5 5 5"/><path d="M3 16v3a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-3"/></svg>
+              <div class="t">Click or drop gallery image</div>
+              <div class="s">JPG · PNG · WEBP — max 10MB</div>
+            </div>
+            <div class="preview" id="preview2" style="display:none;">
+              <img id="img2" src="" alt="gallery 2">
+            </div>
+            <div class="progress-track" id="progress2" style="display:none;"><div class="progress-fill" id="progressFill2"></div></div>
+            <div class="upload-status" id="status2" style="display:none;"></div>
+          </div>
+          <input type="file" id="input2" accept="image/*" style="display:none;">
+        </div>
+
+        <!-- GALLERY 3 (image_3) -->
+        <div class="field">
+          <label>Gallery image 3</label>
+          <div class="upload-tile" id="tile3" data-target="image3UrlField" data-input="input3">
+            <div class="placeholder" id="placeholder3">
+              <svg class="placeholder-icon" viewBox="0 0 24 24"><path d="M12 16V4"/><path d="m7 9 5-5 5 5"/><path d="M3 16v3a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-3"/></svg>
+              <div class="t">Click or drop gallery image</div>
+              <div class="s">JPG · PNG · WEBP — max 10MB</div>
+            </div>
+            <div class="preview" id="preview3" style="display:none;">
+              <img id="img3" src="" alt="gallery 3">
+            </div>
+            <div class="progress-track" id="progress3" style="display:none;"><div class="progress-fill" id="progressFill3"></div></div>
+            <div class="upload-status" id="status3" style="display:none;"></div>
+          </div>
+          <input type="file" id="input3" accept="image/*" style="display:none;">
+        </div>
+
+        <div class="drawer-section-title">Branding</div>
+        <div class="field-row-2">
+          <div class="field">
+            <label>Gradient start</label>
+            <input type="text" name="gradient_start" id="fieldGradientStart" placeholder="#F97316">
+          </div>
+          <div class="field">
+            <label>Gradient end</label>
+            <input type="text" name="gradient_end" id="fieldGradientEnd" placeholder="#FB923C">
+          </div>
+        </div>
+
+        <div class="drawer-section-title">Visibility</div>
+        <div class="toggle-row">
+          <div>
+            <div class="t">Published</div>
+            <div class="s">Visible to customers on the products page</div>
+          </div>
+          <label class="switch"><input type="checkbox" name="is_active" id="fieldIsActive" checked><span class="slider"></span></label>
+        </div>
+        <div class="toggle-row">
+          <div>
+            <div class="t">Featured</div>
+            <div class="s">Shown on the homepage featured grid</div>
+          </div>
+          <label class="switch"><input type="checkbox" name="is_featured" id="fieldIsFeatured"><span class="slider"></span></label>
+        </div>
+        <div class="toggle-row">
+          <div>
+            <div class="t">Bestseller</div>
+            <div class="s">Marked with a bestseller badge</div>
+          </div>
+          <label class="switch"><input type="checkbox" name="is_bestseller" id="fieldIsBestseller"><span class="slider"></span></label>
+        </div>
+
+      </div>
+
+      <div class="drawer-foot">
+        <button type="button" class="btn btn-outline" id="cancelDrawer">Cancel</button>
+        <button type="submit" class="btn btn-primary">Save product</button>
+      </div>
+    </form>
+  </div>
+
+{% endblock %}
+
+{% block extra_scripts %}
+<script>
+/* ============================================================
+   CLOUDINARY — PLAIN VANILLA JS (no SDK, no signing)
+   Preset must be UNSIGNED. Same values as the payments page.
+============================================================ */
+var CLOUDINARY_CLOUD_NAME    = 'dx9l4j9s3';
+var CLOUDINARY_UPLOAD_PRESET = 'almarbat_payments';
+var CLOUDINARY_UPLOAD_URL    = 'https://api.cloudinary.com/v1_1/' + CLOUDINARY_CLOUD_NAME + '/image/upload';
+var CLOUDINARY_FOLDER        = 'mourischolar/products';
+
+/* ---------------- Drawer open/close ---------------- */
+var drawer      = document.getElementById('drawer');
+var overlay     = document.getElementById('overlay');
+var drawerTitle = document.getElementById('drawerTitle');
+
+function openDrawer(){ drawer.classList.add('open'); overlay.classList.add('open'); }
+function closeDrawer(){ drawer.classList.remove('open'); overlay.classList.remove('open'); }
+
+/* ---------------- Element refs ---------------- */
+var productIdField  = document.getElementById('productIdField');
+var fieldName       = document.getElementById('fieldName');
+var fieldCategory   = document.getElementById('fieldCategory');
+var fieldPrice      = document.getElementById('fieldPrice');
+var fieldOldPrice   = document.getElementById('fieldOldPrice');
+var fieldDescription= document.getElementById('fieldDescription');
+var fieldFeatures   = document.getElementById('fieldFeatures');
+var fieldPages      = document.getElementById('fieldPages');
+var fieldIncluded   = document.getElementById('fieldIncludedFiles');
+var fieldLanguage   = document.getElementById('fieldLanguage');
+var fieldFormatInfo = document.getElementById('fieldFormatInfo');
+var fieldGradStart  = document.getElementById('fieldGradientStart');
+var fieldGradEnd    = document.getElementById('fieldGradientEnd');
+var fieldActive     = document.getElementById('fieldIsActive');
+var fieldFeatured   = document.getElementById('fieldIsFeatured');
+var fieldBestseller = document.getElementById('fieldIsBestseller');
+
+/* Hidden URL fields that get posted */
+var urlField1 = document.getElementById('image1UrlField');
+var urlField2 = document.getElementById('image2UrlField');
+var urlField3 = document.getElementById('image3UrlField');
+
+/* ============================================================
+   Upload tiles — wire up click + drag&drop + progress
+============================================================ */
+var tiles = [
+  { tile:'tile1', input:'input1', placeholder:'placeholder1', preview:'preview1', img:'img1', progress:'progress1', fill:'progressFill1', status:'status1', urlField:urlField1 },
+  { tile:'tile2', input:'input2', placeholder:'placeholder2', preview:'preview2', img:'img2', progress:'progress2', fill:'progressFill2', status:'status2', urlField:urlField2 },
+  { tile:'tile3', input:'input3', placeholder:'placeholder3', preview:'preview3', img:'img3', progress:'progress3', fill:'progressFill3', status:'status3', urlField:urlField3 },
+];
+
+tiles.forEach(function(cfg){
+  var tileEl   = document.getElementById(cfg.tile);
+  var fileEl   = document.getElementById(cfg.input);
+  var statusEl = document.getElementById(cfg.status);
+
+  tileEl.addEventListener('click', function(){ fileEl.click(); });
+
+  fileEl.addEventListener('change', function(e){
+    if (e.target.files[0]) uploadTile(cfg, e.target.files[0]);
+  });
+
+  tileEl.addEventListener('dragover', function(e){
+    e.preventDefault();
+    tileEl.style.borderColor = 'var(--orange)';
+  });
+  tileEl.addEventListener('dragleave', function(){
+    tileEl.style.borderColor = '';
+  });
+  tileEl.addEventListener('drop', function(e){
+    e.preventDefault();
+    tileEl.style.borderColor = '';
+    if (e.dataTransfer.files.length > 0) uploadTile(cfg, e.dataTransfer.files[0]);
+  });
+});
+
+function resetTile(cfg){
+  var tileEl   = document.getElementById(cfg.tile);
+  var phEl     = document.getElementById(cfg.placeholder);
+  var pvEl     = document.getElementById(cfg.preview);
+  var imgEl    = document.getElementById(cfg.img);
+  var progEl   = document.getElementById(cfg.progress);
+  var fillEl   = document.getElementById(cfg.fill);
+  var statusEl = document.getElementById(cfg.status);
+  var fileEl   = document.getElementById(cfg.input);
+
+  tileEl.classList.remove('has-image');
+  phEl.style.display     = 'block';
+  pvEl.style.display     = 'none';
+  imgEl.src              = '';
+  progEl.style.display   = 'none';
+  fillEl.style.width     = '0%';
+  statusEl.style.display = 'none';
+  statusEl.textContent   = '';
+  statusEl.className     = 'upload-status';
+  fileEl.value           = '';
+  cfg.urlField.value     = '';
+}
+
+function setTileImage(cfg, url){
+  var tileEl = document.getElementById(cfg.tile);
+  var phEl   = document.getElementById(cfg.placeholder);
+  var pvEl   = document.getElementById(cfg.preview);
+  var imgEl  = document.getElementById(cfg.img);
+
+  cfg.urlField.value = url;
+  if (url) {
+    imgEl.src            = url;
+    pvEl.style.display   = 'block';
+    phEl.style.display   = 'none';
+    tileEl.classList.add('has-image');
+  } else {
+    resetTile(cfg);
+  }
+}
+
+function uploadTile(cfg, file){
+  var validTypes = ['image/jpeg', 'image/png', 'image/gif', 'image/webp'];
+  if (validTypes.indexOf(file.type) === -1) {
+    alert('نوع الملف غير مسموح. استخدم JPG أو PNG أو GIF أو WEBP');
+    return;
+  }
+  if (file.size > 10 * 1024 * 1024) {
+    alert('حجم الملف كبير جداً — الحد 10MB');
+    return;
+  }
+
+  var progEl   = document.getElementById(cfg.progress);
+  var fillEl   = document.getElementById(cfg.fill);
+  var statusEl = document.getElementById(cfg.status);
+
+  progEl.style.display   = 'block';
+  statusEl.style.display = 'block';
+  statusEl.textContent   = 'جاري الرفع...';
+  statusEl.className     = 'upload-status';
+  fillEl.style.width     = '0%';
+
+  var formData = new FormData();
+  formData.append('file', file);
+  formData.append('upload_preset', CLOUDINARY_UPLOAD_PRESET);
+  formData.append('folder', CLOUDINARY_FOLDER);
+
+  var xhr = new XMLHttpRequest();
+  xhr.open('POST', CLOUDINARY_UPLOAD_URL, true);
+
+  xhr.upload.onprogress = function(e){
+    if (e.lengthComputable) {
+      fillEl.style.width = Math.round((e.loaded / e.total) * 100) + '%';
+    }
+  };
+
+  xhr.onload = function(){
+    if (xhr.status >= 200 && xhr.status < 300) {
+      var data;
+      try { data = JSON.parse(xhr.responseText); }
+      catch (err) {
+        statusEl.textContent = '❌ رد غير صالح من Cloudinary';
+        statusEl.className   = 'upload-status error';
+        return;
+      }
+      if (data.secure_url) {
+        setTileImage(cfg, data.secure_url);
+        fillEl.style.width   = '100%';
+        statusEl.textContent = '✅ تم الرفع بنجاح';
+        statusEl.className   = 'upload-status success';
+      } else {
+        statusEl.textContent = '❌ لم يتم استلام رابط الصورة';
+        statusEl.className   = 'upload-status error';
+      }
+    } else {
+      statusEl.textContent = '❌ فشل الرفع (HTTP ' + xhr.status + ')';
+      statusEl.className   = 'upload-status error';
+      console.error('Cloudinary error:', xhr.responseText);
+      alert('فشل رفع الصورة. تأكد أن الـ preset من نوع UNSIGNED ومن نفس الـ cloud name.');
+    }
+  };
+  xhr.onerror = function(){
+    statusEl.textContent = '❌ خطأ في الشبكة';
+    statusEl.className   = 'upload-status error';
+  };
+
+  xhr.send(formData);
+}
+
+/* ============================================================
+   Form helpers — reset / fill
+============================================================ */
+function resetForm(){
+  productIdField.value     = '';
+  fieldName.value          = '';
+  fieldPrice.value         = '';
+  fieldOldPrice.value      = '';
+  fieldDescription.value   = '';
+  fieldFeatures.value      = '';
+  fieldPages.value         = '';
+  fieldIncluded.value      = '';
+  fieldLanguage.value      = 'English, Arabic';
+  fieldFormatInfo.value    = 'PDF + editable DOCX';
+  fieldGradStart.value     = '#F97316';
+  fieldGradEnd.value       = '#FB923C';
+  fieldActive.checked      = true;
+  fieldFeatured.checked    = false;
+  fieldBestseller.checked  = false;
+
+  /* Reset all upload tiles */
+  tiles.forEach(resetTile);
+}
+
+function fillForm(d){
+  productIdField.value    = d.id;
+  fieldName.value         = d.name || '';
+  fieldCategory.value     = d.categoryId || '';
+  fieldPrice.value        = d.price || '';
+  fieldOldPrice.value     = d.oldPrice || '';
+  fieldDescription.value  = d.description || '';
+  fieldFeatures.value     = d.features || '';
+  fieldPages.value        = d.pages || '';
+  fieldIncluded.value     = d.includedFiles || '';
+  fieldLanguage.value     = d.language || 'English, Arabic';
+  fieldFormatInfo.value   = d.formatInfo || 'PDF + editable DOCX';
+  fieldGradStart.value    = d.gradientStart || '#F97316';
+  fieldGradEnd.value      = d.gradientEnd || '#FB923C';
+  fieldActive.checked     = d.isActive === '1';
+  fieldFeatured.checked   = d.isFeatured === '1';
+  fieldBestseller.checked = d.isBestseller === '1';
+
+  /* Pre-fill image tiles with existing Cloudinary URLs */
+  setTileImage(tiles[0], d.image1 || '');
+  setTileImage(tiles[1], d.image2 || '');
+  setTileImage(tiles[2], d.image3 || '');
+}
+
+/* ============================================================
+   Wire buttons
+============================================================ */
+var addBtn = document.getElementById('openAddDrawer');
+if (addBtn) addBtn.addEventListener('click', function(){
+  drawerTitle.textContent = 'Add new product';
+  resetForm();
+  openDrawer();
+});
+
+document.querySelectorAll('.edit-btn').forEach(function(btn){
+  btn.addEventListener('click', function(){
+    drawerTitle.textContent = 'Edit product';
+    fillForm({
+      id:            btn.dataset.id,
+      name:          btn.dataset.name,
+      categoryId:    btn.dataset.categoryId,
+      price:         btn.dataset.price,
+      oldPrice:      btn.dataset.oldPrice,
+      description:   btn.dataset.description,
+      features:      btn.dataset.features,
+      pages:         btn.dataset.pages,
+      includedFiles: btn.dataset.includedFiles,
+      language:      btn.dataset.language,
+      formatInfo:    btn.dataset.formatInfo,
+      gradientStart: btn.dataset.gradientStart,
+      gradientEnd:   btn.dataset.gradientEnd,
+      isActive:      btn.dataset.isActive,
+      isFeatured:    btn.dataset.isFeatured,
+      isBestseller:  btn.dataset.isBestseller,
+      image1:        btn.dataset.image1,
+      image2:        btn.dataset.image2,
+      image3:        btn.dataset.image3,
+    });
+    openDrawer();
+  });
+});
+
+document.getElementById('closeDrawer').addEventListener('click', function(){
+  resetForm();
+  closeDrawer();
+});
+document.getElementById('cancelDrawer').addEventListener('click', function(){
+  resetForm();
+  closeDrawer();
+});
+overlay.addEventListener('click', function(){
+  resetForm();
+  closeDrawer();
+});
+document.addEventListener('keydown', function(e){
+  if (e.key === 'Escape' && drawer.classList.contains('open')) {
+    resetForm();
+    closeDrawer();
+  }
+});
+
+/* ============================================================
+   Validate before submit
+============================================================ */
+document.getElementById('productForm').addEventListener('submit', function(e){
+  if (!fieldName.value.trim())     { e.preventDefault(); alert('أدخل اسم المنتج'); return; }
+  if (!fieldCategory.value)        { e.preventDefault(); alert('اختر فئة'); return; }
+  if (!fieldPrice.value || parseFloat(fieldPrice.value) < 0) {
+    e.preventDefault(); alert('أدخل سعراً صحيحاً بالـ MRU'); return;
+  }
+});
+</script>
+{% endblock %}

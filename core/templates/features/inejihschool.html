@@ -1,0 +1,1555 @@
+{% extends "features/base.html" %}
+{% load static %}
+{% block title %}Inejih School — دورة Vibe Coding الشاملة من الصفر إلى منتج حقيقي{% endblock %}
+
+{% block content %}
+<style>
+  /* ============================================================
+     Inejih School — Vibe Coding Course Landing Page
+     Palette: Soft Feminine (Rose / Lavender / Gold / Cream)
+  ============================================================ */
+  :root{
+    --inejih-rose:#E879A6;
+    --inejih-rose-dark:#D45C8E;
+    --inejih-lavender:#B794F6;
+    --inejih-lavender-dark:#9F7AEA;
+    --inejih-gold:#D4AF37;
+    --inejih-gold-light:#F5D876;
+    --inejih-blush:#FDF2F8;
+    --inejih-cream:#FFFBFC;
+    --inejih-surface:#FAF5FF;
+    --inejih-ink:#2D1B3D;
+    --inejih-ink-soft:#6B5B7A;
+    --inejih-border:#F3E8F5;
+    --inejih-success:#10B981;
+    --inejih-white:#FFFFFF;
+
+    --header-bg:rgba(255,251,252,0.88);
+    --card-bg:#FFFFFF;
+    --radius:22px;
+    --radius-sm:14px;
+    --radius-lg:32px;
+    --radius-full:999px;
+    --shadow-sm:0 4px 14px rgba(180,120,180,0.06), 0 1px 3px rgba(0,0,0,0.02);
+    --shadow-md:0 14px 34px rgba(180,120,180,0.10), 0 4px 10px rgba(0,0,0,0.02);
+    --shadow-lg:0 28px 55px -14px rgba(180,120,180,0.22);
+    --container:1240px;
+  }
+
+  body.dark-mode{
+    --inejih-ink:#F9FAFB;
+    --inejih-ink-soft:#B8A8C8;
+    --inejih-cream:#0F0818;
+    --inejih-surface:#1A1028;
+    --inejih-border:#2A1E3D;
+    --inejih-white:#0F0818;
+    --header-bg:rgba(15,8,24,0.88);
+    --card-bg:#1A1028;
+    --inejih-blush:#1F1430;
+  }
+
+  *{box-sizing:border-box; margin:0; padding:0; min-width:0;}
+  html{
+    scroll-behavior:smooth;
+    direction:rtl;
+    overflow-x:hidden;
+    max-width:100%;
+  }
+  body{
+    font-family:'Cairo','IBM Plex Sans Arabic','Tajawal','Inter',sans-serif;
+    background:var(--inejih-cream);
+    color:var(--inejih-ink);
+    line-height:1.7;
+    -webkit-font-smoothing:antialiased;
+    overflow-x:hidden;
+    max-width:100vw;
+    width:100%;
+    position:relative;
+    transition:background .3s ease, color .3s ease;
+  }
+
+  h1,h2,h3,h4{font-family:'Cairo',sans-serif; font-weight:700; line-height:1.3; letter-spacing:-0.01em;}
+  h1{font-size:clamp(2rem,5.5vw,3.7rem); font-weight:800; line-height:1.2;}
+  h2{font-size:clamp(1.6rem,4vw,2.7rem); font-weight:800; margin-bottom:.75rem;}
+  h3{font-size:clamp(1.2rem,3vw,1.6rem); font-weight:700;}
+  p{margin:0;}
+  img{max-width:100%; display:block;}
+  a{color:inherit; text-decoration:none;}
+
+  .container{max-width:var(--container); margin:0 auto; padding:0 1.5rem;}
+
+  .section-subhead{font-size:1.1rem; color:var(--inejih-ink-soft); max-width:760px; margin-bottom:2rem;}
+
+  /* ---------- BUTTONS ---------- */
+  .btn{
+    display:inline-flex; align-items:center; justify-content:center; gap:.6rem;
+    padding:.95rem 2.1rem; border-radius:var(--radius-full);
+    font-weight:700; font-size:1rem; transition:all .25s ease;
+    cursor:pointer; border:none; text-decoration:none; font-family:inherit;
+    line-height:1.4; white-space:nowrap;
+  }
+  .btn-primary{
+    background:linear-gradient(135deg, var(--inejih-rose), var(--inejih-lavender));
+    color:#fff;
+    box-shadow:0 10px 24px -8px rgba(232,121,166,.6);
+  }
+  .btn-primary:hover{
+    transform:translateY(-2px);
+    box-shadow:0 14px 32px -8px rgba(232,121,166,.75);
+    filter:brightness(1.05);
+  }
+  .btn-outline{
+    background:transparent; border:2px solid var(--inejih-rose);
+    color:var(--inejih-rose);
+  }
+  .btn-outline:hover{
+    background:rgba(232,121,166,.08);
+  }
+  .btn-gold{
+    background:linear-gradient(135deg, var(--inejih-gold), var(--inejih-gold-light));
+    color:#4A3800;
+    box-shadow:0 10px 24px -8px rgba(212,175,55,.6);
+  }
+  .btn-gold:hover{
+    transform:translateY(-2px);
+    box-shadow:0 14px 32px -8px rgba(212,175,55,.75);
+  }
+  .btn-large{padding:1.15rem 2.9rem; font-size:1.125rem;}
+  .btn-block{width:100%;}
+
+  /* ---------- CARDS ---------- */
+  .card{
+    background:var(--card-bg); border-radius:var(--radius);
+    padding:2rem; box-shadow:var(--shadow-sm);
+    border:1px solid var(--inejih-border); transition:all .25s ease;
+  }
+
+  /* ---------- SECTIONS ---------- */
+  section{padding:4.5rem 0;}
+  .section-alt{background:var(--inejih-surface);}
+  .section-blush{background:var(--inejih-blush);}
+  .section-title{text-align:center; margin-bottom:1rem;}
+  .section-title h2{display:block; position:relative; max-width:100%; overflow-wrap:break-word;}
+  .section-title h2::after{
+    content:''; display:block; width:70px; height:4px;
+    background:linear-gradient(90deg, var(--inejih-rose), var(--inejih-lavender));
+    border-radius:2px; margin:1rem auto 0;
+  }
+  .section-title .section-subhead{margin-left:auto; margin-right:auto;}
+
+  /* ---------- GRID LAYOUTS ---------- */
+  .two-col{display:grid; grid-template-columns:1fr 1fr; gap:3.5rem; align-items:center;}
+  .three-col{display:grid; grid-template-columns:repeat(3,1fr); gap:1.8rem;}
+  .four-col{display:grid; grid-template-columns:repeat(4,1fr); gap:1.5rem;}
+
+  /* ---------- IMAGES ---------- */
+  .section-image{
+    border-radius:var(--radius-lg); overflow:hidden;
+    box-shadow:var(--shadow-md); width:100%;
+    aspect-ratio:16/10; object-fit:cover; display:block;
+  }
+  .section-image-tall{aspect-ratio:4/5;}
+
+  /* ---------- HERO ---------- */
+  .hero{
+    padding:4rem 0 5rem;
+    background:linear-gradient(145deg, #FFFBFC 0%, #FDF2F8 55%, #F3E8FF 100%);
+    position:relative; overflow:hidden;
+  }
+  body.dark-mode .hero{
+    background:linear-gradient(145deg, #0F0818 0%, #1A1028 55%, #231540 100%);
+  }
+  .hero::before{
+    content:''; position:absolute; top:-20%; left:-10%;
+    width:min(520px, 90vw); height:min(520px, 90vw);
+    background:radial-gradient(circle, rgba(232,121,166,.14) 0%, transparent 70%);
+    border-radius:50%; pointer-events:none;
+  }
+  .hero::after{
+    content:''; position:absolute; bottom:-20%; right:-10%;
+    width:min(460px, 85vw); height:min(460px, 85vw);
+    background:radial-gradient(circle, rgba(183,148,246,.14) 0%, transparent 70%);
+    border-radius:50%; pointer-events:none;
+  }
+  .hero-grid{
+    display:grid; grid-template-columns:1.05fr .95fr; gap:3rem;
+    align-items:center; position:relative; z-index:2;
+  }
+  .hero-badge{
+    display:inline-flex; align-items:center; gap:.4rem;
+    background:rgba(232,121,166,.14);
+    color:var(--inejih-rose-dark); padding:.45rem 1.25rem;
+    border-radius:var(--radius-full); font-weight:700;
+    font-size:.85rem; margin-bottom:1.5rem; letter-spacing:.3px;
+  }
+  .hero-price{
+    font-size:clamp(2rem,5vw,2.8rem); font-weight:800;
+    color:var(--inejih-ink); margin:1.2rem 0 .25rem; line-height:1.2;
+    display:flex; align-items:baseline; gap:.8rem; flex-wrap:wrap;
+  }
+  .hero-price .old{
+    font-size:1.2rem; font-weight:600; color:#B0A0C0;
+    text-decoration:line-through;
+  }
+  .hero-price .new{
+    background:linear-gradient(135deg, var(--inejih-rose), var(--inejih-lavender));
+    -webkit-background-clip:text; background-clip:text;
+    -webkit-text-fill-color:transparent; color:transparent;
+  }
+  .hero-price small{
+    font-size:1rem; font-weight:500; color:var(--inejih-ink-soft);
+    display:block; margin-top:.15rem;
+  }
+  .hero-status{
+    display:inline-flex; align-items:center; gap:.6rem;
+    font-weight:700; color:var(--inejih-rose-dark);
+    margin:1.2rem 0 .8rem; font-size:1.02rem;
+    background:rgba(232,121,166,.12); padding:.55rem 1.3rem;
+    border-radius:var(--radius-full);
+  }
+  .hero-actions{display:flex; flex-wrap:wrap; gap:1rem; margin:2rem 0 1.2rem;}
+  .trust-note{
+    font-size:.9rem; color:var(--inejih-ink-soft);
+    background:var(--inejih-white); padding:.85rem 1.3rem;
+    border-radius:var(--radius-sm);
+    border-right:4px solid var(--inejih-rose);
+    max-width:500px; margin-top:.5rem;
+    box-shadow:var(--shadow-sm);
+  }
+  .trust-note i{color:var(--inejih-rose); margin-left:.3rem;}
+  .hero-image{
+    border-radius:var(--radius-lg); overflow:hidden;
+    box-shadow:var(--shadow-lg); aspect-ratio:4/3;
+    width:100%; object-fit:cover; display:block;
+    transition:all .3s ease;
+  }
+  .hero-image:hover{transform:scale(1.01);}
+
+  /* ---------- COUNTDOWN ---------- */
+  .countdown-box{
+    display:inline-flex; align-items:center; gap:.6rem;
+    background:var(--inejih-white);
+    border:1px solid var(--inejih-border);
+    padding:.55rem 1.1rem; border-radius:var(--radius-full);
+    font-weight:700; color:var(--inejih-rose-dark);
+    font-size:.95rem; margin-bottom:1rem;
+    box-shadow:var(--shadow-sm);
+  }
+  .countdown-box i{color:var(--inejih-rose);}
+
+  /* ---------- WHO FOR CARDS ---------- */
+  .for-card{
+    background:var(--card-bg); padding:1.8rem 1.5rem;
+    border-radius:var(--radius); box-shadow:var(--shadow-sm);
+    border:1px solid var(--inejih-border); display:flex;
+    align-items:flex-start; gap:1rem; transition:all .25s ease;
+  }
+  .for-card:hover{
+    box-shadow:var(--shadow-md);
+    border-color:rgba(232,121,166,.3);
+    transform:translateY(-2px);
+  }
+  .for-card i{
+    font-size:1.5rem; color:#fff;
+    background:linear-gradient(135deg, var(--inejih-rose), var(--inejih-lavender));
+    padding:.7rem; border-radius:50%;
+    width:3.1rem; height:3.1rem;
+    display:flex; align-items:center; justify-content:center;
+    flex-shrink:0;
+  }
+  .for-card h4{font-size:1.05rem; font-weight:700; margin-bottom:.25rem;}
+  .for-card p{font-size:.9rem; color:var(--inejih-ink-soft);}
+
+  /* ---------- ACCORDION ---------- */
+  .accordion-item{
+    background:var(--card-bg); border-radius:var(--radius);
+    margin-bottom:1.2rem; box-shadow:var(--shadow-sm);
+    border:1px solid var(--inejih-border); overflow:hidden;
+    transition:all .25s ease;
+  }
+  .accordion-item:hover{box-shadow:var(--shadow-md);}
+  .accordion-header{
+    display:flex; align-items:center; justify-content:space-between;
+    padding:1.5rem 2rem; cursor:pointer;
+    user-select:none; transition:all .25s ease;
+    gap:1rem;
+  }
+  .accordion-header:hover{background:var(--inejih-blush);}
+  body.dark-mode .accordion-header:hover{background:var(--inejih-surface);}
+  .accordion-header-left{
+    display:flex; align-items:center; gap:1.2rem; flex-wrap:wrap;
+  }
+  .module-number{
+    background:linear-gradient(135deg, var(--inejih-rose), var(--inejih-lavender));
+    color:#fff; font-weight:800; font-size:1rem;
+    width:2.5rem; height:2.5rem; border-radius:50%;
+    display:flex; align-items:center; justify-content:center;
+    flex-shrink:0;
+    box-shadow:0 6px 14px -4px rgba(232,121,166,.5);
+  }
+  .accordion-header h3{font-size:1.15rem; font-weight:700; margin-bottom:.1rem;}
+  .lesson-count{
+    font-size:.85rem; color:var(--inejih-ink-soft);
+    background:var(--inejih-surface); padding:.2rem .8rem;
+    border-radius:var(--radius-full); white-space:nowrap;
+  }
+  .accordion-icon{
+    color:var(--inejih-rose); font-size:1.1rem;
+    transition:transform .3s ease; flex-shrink:0;
+  }
+  .accordion-item.active .accordion-icon{transform:rotate(180deg);}
+  .accordion-body{
+    max-height:0; overflow:hidden;
+    transition:max-height .5s ease, padding .3s ease;
+    padding:0 2rem; background:var(--inejih-blush);
+  }
+  body.dark-mode .accordion-body{background:var(--inejih-surface);}
+  .accordion-item.active .accordion-body{
+    max-height:1400px; padding:0 2rem 1.8rem;
+  }
+  .accordion-body p{color:var(--inejih-ink-soft); font-size:.95rem; margin-bottom:1rem;}
+  .lesson-list{list-style:none;}
+  .lesson-list li{
+    display:flex; align-items:baseline; gap:.8rem;
+    padding:.7rem 0; border-bottom:1px solid var(--inejih-border);
+    font-size:.98rem;
+  }
+  .lesson-list li:last-child{border-bottom:none;}
+  .lesson-list li i{color:var(--inejih-rose); font-size:.9rem; margin-top:.2rem;}
+  .lesson-list li strong{font-weight:700; color:var(--inejih-ink);}
+  .lesson-list li span{color:var(--inejih-ink-soft); font-weight:400;}
+
+  /* ---------- TIMELINE ---------- */
+  .timeline-grid{display:grid; grid-template-columns:1fr 1fr; gap:3rem; align-items:center;}
+  .timeline-steps{display:flex; flex-direction:column; gap:.5rem; position:relative;}
+  .timeline-step{
+    display:flex; align-items:flex-start; gap:1.5rem;
+    padding:1.2rem 0; position:relative; z-index:2;
+  }
+  .timeline-step:not(:last-child)::after{
+    content:''; position:absolute; right:2.1rem; top:4rem;
+    width:2px; height:calc(100% - 2rem);
+    background:linear-gradient(180deg, rgba(232,121,166,.4), rgba(183,148,246,.4));
+    z-index:1;
+  }
+  .step-number{
+    background:var(--card-bg); border:2px solid var(--inejih-rose);
+    color:var(--inejih-rose-dark); font-weight:800;
+    width:3.2rem; height:3.2rem; border-radius:50%;
+    display:flex; align-items:center; justify-content:center;
+    font-size:1.1rem; flex-shrink:0; z-index:2;
+    box-shadow:0 4px 12px rgba(232,121,166,.2);
+  }
+  .step-content h4{font-size:1.2rem; font-weight:700; margin-bottom:.2rem;}
+  .step-content p{color:var(--inejih-ink-soft); font-size:.92rem;}
+
+  /* ---------- CHECKLIST ---------- */
+  .checklist{display:grid; grid-template-columns:repeat(2,1fr); gap:.8rem 2rem; list-style:none;}
+  .checklist li{
+    display:flex; align-items:center; gap:.8rem;
+    padding:.6rem 0; font-size:1rem; color:var(--inejih-ink-soft);
+  }
+  .checklist li i{
+    color:#fff;
+    background:linear-gradient(135deg, var(--inejih-rose), var(--inejih-lavender));
+    padding:.3rem; border-radius:50%;
+    width:1.6rem; height:1.6rem;
+    display:flex; align-items:center; justify-content:center;
+    font-size:.7rem; flex-shrink:0;
+  }
+
+  /* ---------- PRICING ---------- */
+  .pricing-card{
+    background:var(--card-bg); border-radius:var(--radius-lg);
+    padding:3rem 2.5rem; text-align:center;
+    box-shadow:var(--shadow-lg);
+    border:2px solid rgba(232,121,166,.25);
+    max-width:680px; margin:0 auto; transition:all .25s ease;
+    position:relative;
+  }
+  .pricing-card:hover{
+    border-color:var(--inejih-rose); transform:translateY(-4px);
+  }
+  .pricing-badge{
+    position:absolute; top:-16px; left:50%; transform:translateX(-50%);
+    background:linear-gradient(135deg, var(--inejih-rose), var(--inejih-lavender));
+    color:#fff;
+    padding:.45rem 1.4rem; border-radius:var(--radius-full);
+    font-weight:800; font-size:.82rem; letter-spacing:.05em;
+    box-shadow:0 8px 20px -6px rgba(232,121,166,.6);
+    white-space:nowrap;
+  }
+  .pricing-old{
+    font-size:1.5rem; font-weight:600; color:#B0A0C0;
+    text-decoration:line-through; margin-bottom:.25rem;
+  }
+  .pricing-amount{
+    font-size:clamp(3rem,8vw,4.4rem); font-weight:800;
+    background:linear-gradient(135deg, var(--inejih-rose), var(--inejih-lavender));
+    -webkit-background-clip:text; background-clip:text;
+    -webkit-text-fill-color:transparent; color:transparent;
+    line-height:1.1;
+  }
+  .pricing-label{
+    font-size:1.15rem; color:var(--inejih-ink-soft);
+    margin-bottom:1.5rem; font-weight:500;
+  }
+  .pricing-note{
+    background:rgba(232,121,166,.12); color:var(--inejih-rose-dark);
+    padding:.8rem 1.5rem; border-radius:var(--radius-full);
+    font-weight:700; font-size:.95rem;
+    display:inline-block; margin-bottom:1.5rem;
+  }
+  .pricing-savings{
+    background:rgba(212,175,55,.15); color:#8a6d1a;
+    padding:.65rem 1.3rem; border-radius:var(--radius-full);
+    font-weight:700; font-size:.92rem;
+    display:inline-block; margin-bottom:1.5rem;
+  }
+  body.dark-mode .pricing-savings{color:var(--inejih-gold-light); background:rgba(212,175,55,.22);}
+  .pricing-list{
+    list-style:none; text-align:right;
+    max-width:440px; margin:0 auto 2rem;
+  }
+  .pricing-list li{
+    display:flex; align-items:flex-start; gap:.8rem;
+    padding:.6rem 0; font-size:.98rem; color:var(--inejih-ink-soft);
+    text-align:right;
+  }
+  .pricing-list li i{
+    color:var(--inejih-success); margin-top:.35rem; flex-shrink:0;
+  }
+  .scarcity-text{
+    font-size:.9rem; color:var(--inejih-ink-soft);
+    max-width:440px; margin:1.2rem auto 2rem;
+  }
+
+  /* ---------- PROCESS STEPS ---------- */
+  .process-steps{
+    display:grid; grid-template-columns:repeat(3,1fr);
+    gap:2rem; margin-top:2.5rem;
+  }
+  .process-step{
+    text-align:center; padding:2rem 1.5rem;
+    background:var(--card-bg); border-radius:var(--radius);
+    box-shadow:var(--shadow-sm); border:1px solid var(--inejih-border);
+    position:relative; transition:all .25s ease;
+  }
+  .process-step:hover{transform:translateY(-3px); box-shadow:var(--shadow-md);}
+  .process-step .step-badge{
+    background:linear-gradient(135deg, var(--inejih-rose), var(--inejih-lavender));
+    color:#fff;
+    width:3.2rem; height:3.2rem; border-radius:50%;
+    display:flex; align-items:center; justify-content:center;
+    font-weight:800; font-size:1.2rem; margin:0 auto 1.2rem;
+    box-shadow:0 8px 18px -6px rgba(232,121,166,.5);
+  }
+  .process-step h4{font-size:1.15rem; margin-bottom:.5rem; font-weight:700;}
+  .process-step p{color:var(--inejih-ink-soft); font-size:.92rem;}
+
+  /* ---------- GIFTS ---------- */
+  .gift-card{
+    background:var(--card-bg); border-radius:var(--radius);
+    padding:1.8rem; box-shadow:var(--shadow-sm);
+    border:1px solid var(--inejih-border);
+    display:flex; flex-direction:column; gap:.8rem;
+    position:relative; transition:all .25s ease;
+  }
+  .gift-card:hover{
+    transform:translateY(-3px);
+    box-shadow:var(--shadow-md);
+    border-color:rgba(232,121,166,.3);
+  }
+  .gift-tag{
+    position:absolute; top:1rem; left:1rem;
+    background:linear-gradient(135deg, var(--inejih-gold), var(--inejih-gold-light));
+    color:#4A3800; font-size:.72rem; font-weight:800;
+    padding:.25rem .7rem; border-radius:var(--radius-full);
+    letter-spacing:.05em;
+  }
+  .gift-card i.gift-icon{
+    font-size:1.6rem; color:var(--inejih-rose);
+    background:rgba(232,121,166,.12);
+    padding:.8rem; border-radius:50%;
+    width:3.4rem; height:3.4rem;
+    display:flex; align-items:center; justify-content:center;
+  }
+  .gift-card h4{font-size:1.05rem; font-weight:700; color:var(--inejih-ink);}
+  .gift-card p{font-size:.9rem; color:var(--inejih-ink-soft); line-height:1.65;}
+  .gift-card .gift-value{
+    font-size:.85rem; font-weight:700;
+    color:var(--inejih-rose-dark);
+  }
+  .gift-card .gift-value s{color:#B0A0C0; font-weight:500; margin-left:.3rem;}
+
+  /* ---------- FAQ ---------- */
+  .faq-item{
+    background:var(--card-bg); border-radius:var(--radius);
+    margin-bottom:1rem; box-shadow:var(--shadow-sm);
+    border:1px solid var(--inejih-border); overflow:hidden;
+  }
+  .faq-question{
+    display:flex; align-items:center; justify-content:space-between;
+    padding:1.3rem 2rem; cursor:pointer; font-weight:700;
+    font-size:1.05rem; transition:all .25s ease;
+    gap:1rem;
+  }
+  .faq-question:hover{background:var(--inejih-blush);}
+  body.dark-mode .faq-question:hover{background:var(--inejih-surface);}
+  .faq-question i{color:var(--inejih-rose); transition:transform .3s ease; flex-shrink:0;}
+  .faq-item.active .faq-question i{transform:rotate(180deg);}
+  .faq-answer{
+    max-height:0; overflow:hidden;
+    transition:max-height .35s ease, padding .3s ease;
+    padding:0 2rem; color:var(--inejih-ink-soft);
+    font-size:.98rem; background:var(--inejih-blush);
+  }
+  body.dark-mode .faq-answer{background:var(--inejih-surface);}
+  .faq-item.active .faq-answer{max-height:400px; padding:0 2rem 1.5rem;}
+
+  /* ---------- FINAL CTA ---------- */
+  .final-cta{
+    background:linear-gradient(135deg, #2D1B3D 0%, #4A2860 100%);
+    color:#fff; text-align:center;
+    padding:5rem 0; position:relative; overflow:hidden;
+  }
+  .final-cta::before{
+    content:''; position:absolute; top:-40%; right:-10%;
+    width:min(520px, 90vw); height:min(520px, 90vw);
+    background:radial-gradient(circle, rgba(232,121,166,.45), transparent 65%);
+    pointer-events:none;
+  }
+  .final-cta::after{
+    content:''; position:absolute; bottom:-40%; left:-10%;
+    width:min(420px, 80vw); height:min(420px, 80vw);
+    background:radial-gradient(circle, rgba(212,175,55,.32), transparent 65%);
+    pointer-events:none;
+  }
+  .final-cta h2{color:#fff; font-size:clamp(1.8rem,5vw,3rem); margin-bottom:1rem; position:relative;}
+  .final-cta .price-large{
+    font-size:clamp(2rem,6vw,3rem); font-weight:800;
+    background:linear-gradient(135deg, var(--inejih-gold-light), var(--inejih-rose));
+    -webkit-background-clip:text; background-clip:text;
+    -webkit-text-fill-color:transparent; color:transparent;
+    margin:1.5rem 0;
+    position:relative;
+  }
+  .final-cta .btn-primary{
+    background:linear-gradient(135deg, var(--inejih-rose), var(--inejih-lavender));
+    color:#fff;
+    position:relative;
+    box-shadow:0 14px 32px rgba(232,121,166,.45);
+  }
+  .final-cta .btn-primary:hover{
+    transform:translateY(-3px);
+    box-shadow:0 20px 44px rgba(232,121,166,.55);
+  }
+  .final-cta small{
+    display:block; margin-top:1.5rem; opacity:.8;
+    font-size:.88rem; position:relative;
+  }
+
+  /* ---------- FOUNDER ---------- */
+  .founder-grid{
+    display:grid; grid-template-columns:.85fr 1.15fr;
+    gap:3.5rem; align-items:start;
+  }
+  .founder-portrait{position:sticky; top:110px;}
+  .portrait-card{
+    background:linear-gradient(160deg, #2D1B3D, #4A2860);
+    border-radius:var(--radius-lg); padding:2rem;
+    color:#fff;
+  }
+  .portrait-photo{
+    width:100%; aspect-ratio:1/1;
+    border-radius:var(--radius); overflow:hidden;
+    position:relative;
+    background:linear-gradient(135deg, var(--inejih-rose), var(--inejih-lavender));
+    display:flex; align-items:center; justify-content:center;
+    margin-bottom:1.4rem;
+  }
+  .portrait-photo img{
+    width:100%; height:100%; object-fit:cover; display:block;
+  }
+  .portrait-card h4{font-size:1.15rem; margin-bottom:.3rem; text-align:center; font-weight:700;}
+  .portrait-card .role{
+    color:var(--inejih-gold-light); font-size:.85rem;
+    font-weight:700; margin-bottom:1rem; text-align:center;
+  }
+  .portrait-card .quote{
+    font-size:.9rem; color:#E8DCF0; line-height:1.75;
+    border-right:2px solid var(--inejih-rose);
+    padding-right:14px;
+  }
+  .founder-copy .eyebrow{
+    display:inline-block; font-size:.72rem; font-weight:800;
+    letter-spacing:.08em; color:var(--inejih-rose-dark);
+    background:rgba(232,121,166,.12);
+    padding:6px 12px; border-radius:999px; margin-bottom:1.2rem;
+  }
+  .founder-copy p{
+    color:var(--inejih-ink-soft); font-size:1rem;
+    line-height:1.9; margin-bottom:1rem;
+  }
+  .founder-copy .founder-quote{
+    font-family:'Cairo',sans-serif; font-weight:700;
+    font-size:1.2rem; color:var(--inejih-ink);
+    line-height:1.75; margin:.5rem 0 1.5rem;
+    padding-right:16px;
+    border-right:3px solid var(--inejih-rose);
+  }
+
+  /* ---------- STORY TIMELINE ---------- */
+  .story-timeline{
+    display:grid; grid-template-columns:repeat(4,1fr);
+    gap:1rem; margin-top:3rem;
+  }
+  .story-step{
+    background:var(--card-bg); border:1px solid var(--inejih-border);
+    border-radius:var(--radius); padding:1.6rem 1.2rem;
+    text-align:center; position:relative;
+    transition:all .3s ease;
+  }
+  .story-step:hover{
+    transform:translateY(-3px);
+    box-shadow:var(--shadow-md);
+  }
+  .story-step.built{
+    border-top:4px solid var(--inejih-lavender);
+  }
+  .story-step.live{
+    border-top:4px solid var(--inejih-success);
+    background:linear-gradient(180deg, rgba(16,185,129,.05), transparent);
+  }
+  .story-step .year{
+    font-family:'Cairo',sans-serif; font-size:1.5rem;
+    font-weight:800; color:var(--inejih-ink);
+    margin-bottom:.5rem;
+  }
+  .story-step.built .year{color:var(--inejih-lavender-dark);}
+  .story-step.live .year{color:var(--inejih-success);}
+  .story-step .story-label{
+    display:inline-block; font-size:.72rem; font-weight:800;
+    letter-spacing:.05em; padding:.3rem .8rem;
+    border-radius:999px; margin-bottom:.7rem;
+  }
+  .story-step.built .story-label{
+    background:rgba(183,148,246,.15); color:#6B46C1;
+  }
+  .story-step.live .story-label{
+    background:rgba(16,185,129,.15); color:#047857;
+  }
+  .story-step p{
+    font-size:.88rem; color:var(--inejih-ink-soft);
+    line-height:1.6;
+  }
+
+  /* ---------- PROJECTS GALLERY ---------- */
+  .project-card{
+    background:var(--card-bg); border-radius:var(--radius);
+    overflow:hidden; border:1px solid var(--inejih-border);
+    box-shadow:var(--shadow-sm); transition:all .3s ease;
+  }
+  .project-card:hover{transform:translateY(-4px); box-shadow:var(--shadow-md);}
+  .project-card .thumb{
+    aspect-ratio:16/10; overflow:hidden; background:var(--inejih-surface);
+  }
+  .project-card .thumb img{
+    width:100%; height:100%; object-fit:cover; transition:transform .5s ease;
+  }
+  .project-card:hover .thumb img{transform:scale(1.05);}
+  .project-card .meta{padding:1.2rem 1.3rem;}
+  .project-card .meta h4{font-size:1.02rem; font-weight:700; margin-bottom:.3rem;}
+  .project-card .meta p{font-size:.88rem; color:var(--inejih-ink-soft); line-height:1.6;}
+
+  /* ---------- BONUS / GIFT SECTION ---------- */
+  .gift-grid{
+    display:grid; grid-template-columns:repeat(4,1fr);
+    gap:1.4rem; margin-top:2.5rem;
+  }
+
+  /* ---------- GLOBAL OVERFLOW SAFETY ---------- */
+  section, header, footer, .container, .hero, .final-cta{
+    max-width:100%;
+    overflow-x:hidden;
+  }
+  img, svg, video, iframe{
+    max-width:100%;
+    height:auto;
+  }
+
+  /* ---------- RESPONSIVE ---------- */
+  @media (max-width: 1024px){
+    .hero-grid{grid-template-columns:1fr; gap:2rem;}
+    .hero-grid .hero-image-wrapper{order:-1; max-width:100%;}
+    .hero-image{max-width:100%; height:auto;}
+    .two-col{grid-template-columns:1fr; gap:2rem;}
+    .two-col .section-image{order:-1;}
+    .three-col{grid-template-columns:repeat(2,1fr);}
+    .four-col{grid-template-columns:repeat(2,1fr);}
+    .timeline-grid{grid-template-columns:1fr;}
+    .founder-grid{grid-template-columns:1fr;}
+    .founder-portrait{position:static; max-width:340px; margin:0 auto;}
+    .gift-grid{grid-template-columns:repeat(2,1fr);}
+    .story-timeline{grid-template-columns:repeat(2,1fr);}
+  }
+
+  @media (max-width: 768px){
+    section{padding:3rem 0;}
+    .container{padding:0 1rem; max-width:100%;}
+    .hero{padding:2rem 0 3rem;}
+    .hero-image{aspect-ratio:16/10;}
+    .hero-price{font-size:1.8rem;}
+    .three-col{grid-template-columns:1fr;}
+    .four-col{grid-template-columns:1fr;}
+    .two-col{grid-template-columns:1fr; gap:1.5rem;}
+    .checklist{grid-template-columns:1fr;}
+    .process-steps{grid-template-columns:1fr;}
+    .timeline-grid{grid-template-columns:1fr;}
+    .founder-grid{grid-template-columns:1fr; gap:2rem;}
+    .accordion-header{padding:1.2rem 1rem;}
+    .accordion-body{padding:0 1rem;}
+    .accordion-item.active .accordion-body{padding:0 1rem 1.5rem;}
+    .accordion-header-left{gap:.7rem;}
+    .pricing-card{padding:2rem 1.2rem;}
+    .pricing-amount{font-size:3rem;}
+    .faq-question{padding:1.1rem 1rem; font-size:.95rem;}
+    .faq-answer{padding:0 1rem;}
+    .faq-item.active .faq-answer{padding:0 1rem 1.3rem;}
+    .hero-actions{flex-direction:column;}
+    .hero-actions .btn{width:100%; justify-content:center; white-space:normal; padding:.9rem 1rem; font-size:.95rem;}
+    .btn-large{padding:1rem 1.5rem; font-size:1rem;}
+    .trust-note{max-width:100%;}
+    .gift-grid{grid-template-columns:1fr;}
+    .story-timeline{grid-template-columns:1fr;}
+    .portrait-card{padding:1.5rem;}
+    .section-title h2{font-size:1.5rem;}
+    .final-cta{padding:3rem 0;}
+    .final-cta .price-large{font-size:1.8rem;}
+  }
+
+  @media (max-width: 480px){
+    .hero-price{font-size:2rem;}
+    .accordion-header-left{gap:.8rem;}
+    .module-number{width:2rem; height:2rem; font-size:.85rem;}
+    .accordion-header h3{font-size:1rem;}
+    .lesson-count{font-size:.75rem; padding:.15rem .6rem;}
+    .pricing-amount{font-size:2.6rem;}
+    .final-cta .price-large{font-size:2rem;}
+  }
+</style>
+
+<!-- ============================================================
+     HERO SECTION
+============================================================ -->
+<header class="hero">
+  <div class="container hero-grid">
+    <div class="hero-content">
+      <span class="hero-badge"><i class="fas fa-sparkles" style="margin-left:.3rem;"></i> دورة Vibe Coding الشاملة — Inejih School</span>
+      <h1>ابنِ مشروعك الكامل بالذكاء الاصطناعي — بدون كود وبدون ميزانية</h1>
+      <p style="font-size:1.15rem; color:var(--inejih-ink-soft); margin-top:1rem; max-width:560px;">
+        دورة عربية 100% مع دعم للإنجليزية، مصممة خصيصًا لكِ لتبني صفحات هبوط، فانلات، بورتفوليوهات، وSaaS حقيقي — من الصفر وبدون أي خبرة برمجية.
+      </p>
+
+      <div class="countdown-box">
+        <i class="fas fa-clock"></i>
+        <span>سعر الإطلاق ينتهي قريبًا — 500 أوقية فقط</span>
+      </div>
+
+      <div class="hero-price">
+        <span class="old">17,000</span>
+        <span class="new">500</span>
+        <small>أوقية جديدة — سعر الإطلاق للدورة كاملة</small>
+      </div>
+
+      <div class="hero-status">
+        <i class="fas fa-circle-check"></i> خبرة +4 سنوات — أدوات وبناء مشاريع حقيقية
+      </div>
+
+      <p style="font-weight:700; color:var(--inejih-ink); margin-bottom:.5rem;">
+        ماذا ستتعلمين في هذه الدورة؟
+      </p>
+      <p style="color:var(--inejih-ink-soft); font-size:.95rem; max-width:500px;">
+        من كتابة أول Prompt، إلى بناء مشروع كامل، إلى نشره مجانًا، إلى قياس سلوك المستخدم — كل ذلك بالعربي وبدون سطر كود واحد.
+      </p>
+
+      <div class="hero-actions">
+        <a href="#pricing" class="btn btn-primary btn-large">
+          <i class="fas fa-graduation-cap"></i> احصلي على الدورة الآن — 500 أوقية
+        </a>
+        <a href="#curriculum" class="btn btn-outline btn-large">
+          اكتشفي المحتوى الكامل
+        </a>
+      </div>
+
+      <div class="trust-note">
+        <i class="fas fa-info-circle"></i>
+        الدورة كاملة + هدايا مجانية بقيمة $350 عند الشراء. ضمان استرجاع خلال 7 أيام.
+      </div>
+    </div>
+
+    <div class="hero-image-wrapper">
+      <img
+        src="https://res.cloudinary.com/dobbzalqp/image/upload/v1791033319/z7mta2rygns5zysye21x.png"
+        alt="طالبة تبني مشروعًا باستخدام Vibe Coding"
+        class="hero-image"
+        loading="eager"
+      >
+    </div>
+  </div>
+</header>
+
+<!-- ============================================================
+     SECTION 2 — WHAT IS THIS COURSE
+============================================================ -->
+<section id="what-is-course">
+  <div class="container two-col">
+    <div>
+      <h2>ما هي هذه الدورة؟</h2>
+      <p class="section-subhead" style="margin-bottom:1.5rem;">
+        دورة Vibe Coding شاملة بالعربي — تعلّم كيف تبني صفحات هبوط، فانلات، بورتفوليوهات، وSaaS كامل باستخدام الذكاء الاصطناعي، بدون خبرة برمجية، وبدون ميزانية.
+      </p>
+      <p style="color:var(--inejih-ink-soft); margin-bottom:1.5rem;">
+        الدورة مقسمة إلى <strong>6 وحدات</strong> و <strong>25 درسًا</strong>، مصممة لتأخذكِ خطوة بخطوة من الفكرة إلى الإطلاق:
+      </p>
+      <div style="display:flex; flex-wrap:wrap; gap:.8rem; margin-bottom:1.5rem;">
+        <span style="background:rgba(232,121,166,.12); color:var(--inejih-rose-dark); padding:.5rem 1.2rem; border-radius:999px; font-weight:600; font-size:.9rem;">مقدمة الدورة</span>
+        <span style="background:rgba(232,121,166,.12); color:var(--inejih-rose-dark); padding:.5rem 1.2rem; border-radius:999px; font-weight:600; font-size:.9rem;">الذكاء الاصطناعي</span>
+        <span style="background:rgba(232,121,166,.12); color:var(--inejih-rose-dark); padding:.5rem 1.2rem; border-radius:999px; font-weight:600; font-size:.9rem;">هندسة الـPrompt</span>
+        <span style="background:rgba(232,121,166,.12); color:var(--inejih-rose-dark); padding:.5rem 1.2rem; border-radius:999px; font-weight:600; font-size:.9rem;">Vibe Coding</span>
+        <span style="background:rgba(232,121,166,.12); color:var(--inejih-rose-dark); padding:.5rem 1.2rem; border-radius:999px; font-weight:600; font-size:.9rem;">التطبيق العملي</span>
+        <span style="background:rgba(232,121,166,.12); color:var(--inejih-rose-dark); padding:.5rem 1.2rem; border-radius:999px; font-weight:600; font-size:.9rem;">المشروع والختام</span>
+      </div>
+      <p style="color:var(--inejih-ink-soft); font-size:.95rem;">
+        <i class="fas fa-arrow-left" style="color:var(--inejih-rose); margin-left:.3rem;"></i>
+        كل درس يبني على الذي قبله، لتخرجي من الدورة بمشروع حقيقي منشور على الإنترنت.
+      </p>
+
+      <div style="margin-top:2rem;">
+        <a href="#pricing" class="btn btn-primary">
+          <i class="fas fa-graduation-cap"></i> انضمي بسعر الإطلاق 500 أوقية
+        </a>
+      </div>
+    </div>
+    <div>
+      <img
+        src="https://res.cloudinary.com/dobbzalqp/image/upload/v1791033298/tfrywd2b7iyl2pvhssmp.jpg"
+        alt="مكتب منظم عليه حاسوب محمول لبناء المشاريع"
+        class="section-image"
+        loading="lazy"
+      >
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     SECTION 3 — WHO IS THIS FOR
+============================================================ -->
+<section class="section-alt" id="who-for">
+  <div class="container">
+    <div class="section-title">
+      <h2>لمن هذه الدورة؟</h2>
+      <p class="section-subhead">
+        إذا كنتِ تريدين بناء منتجك الأول بدون كود وبدون ميزانية، فهذه الدورة صُممت لكِ.
+      </p>
+    </div>
+
+    <div class="three-col" style="margin-top:2rem;">
+      <div class="for-card">
+        <i class="fas fa-lightbulb"></i>
+        <div><h4>صاحبة فكرة مشروع</h4><p>لديك فكرة موقع أو أداة وتريدين تنفيذها دون تعلم البرمجة.</p></div>
+      </div>
+      <div class="for-card">
+        <i class="fas fa-bullhorn"></i>
+        <div><h4>مسوّقة رقمية</h4><p>تريدين بناء صفحات هبوط وفانلات بسرعة وبدون تكاليف.</p></div>
+      </div>
+      <div class="for-card">
+        <i class="fas fa-briefcase"></i>
+        <div><h4>فريلانسر</h4><p>تريدين إضافة خدمة بناء المواقع إلى مهاراتك وزيادة دخلك.</p></div>
+      </div>
+      <div class="for-card">
+        <i class="fas fa-user-tie"></i>
+        <div><h4>صاحبة مشروع صغير</h4><p>تحتاجين موقعًا أو فانلًا لخدماتك بدون تكلفة مطور.</p></div>
+      </div>
+      <div class="for-card">
+        <i class="fas fa-palette"></i>
+        <div><h4>مصممة ويب</h4><p>تريدين تحويل تصاميمك إلى مشاريع حقيقية منشورة.</p></div>
+      </div>
+      <div class="for-card">
+        <i class="fas fa-seedling"></i>
+        <div><h4>رائدة أعمال</h4><p>تريدين إطلاق MVP بسرعة وقياس سلوك المستخدمين.</p></div>
+      </div>
+    </div>
+
+    <p style="text-align:center; margin-top:2.5rem; font-weight:700; color:var(--inejih-ink); font-size:1.05rem; max-width:760px; margin-left:auto; margin-right:auto;">
+      <i class="fas fa-quote-right" style="color:var(--inejih-rose); margin-left:.5rem;"></i>
+      هذه الدورة مناسبة لكِ إذا كنتِ تريدين تنفيذ فكرتك بنفسك، بدون انتظار مطور، وبدون ميزانية كبيرة.
+    </p>
+    <p style="text-align:center; color:var(--inejih-ink-soft); font-size:.9rem; margin-top:.5rem;">
+      * لا تحتاجين أي خبرة برمجية سابقة — فقط حاسوب واتصال بالإنترنت.
+    </p>
+
+    <div style="text-align:center; margin-top:2rem;">
+      <a href="#pricing" class="btn btn-primary">
+        <i class="fas fa-graduation-cap"></i> نعم، هذه الدورة تناسبني — احصلي عليها بـ500 أوقية
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     SECTION 4 — CURRICULUM (FULL)
+============================================================ -->
+<section id="curriculum">
+  <div class="container">
+    <div class="section-title">
+      <h2>ماذا ستتعلمين داخل الدورة؟</h2>
+      <p class="section-subhead">
+        منهج كامل من 6 وحدات و 25 درسًا — من الأساسيات إلى بناء مشروع حقيقي.
+      </p>
+    </div>
+
+    <div style="max-width:900px; margin:2rem auto 0;">
+
+      <!-- MODULE 1 -->
+      <div class="accordion-item active" id="module1">
+        <div class="accordion-header" onclick="toggleAccordion('module1')">
+          <div class="accordion-header-left">
+            <span class="module-number">1</span>
+            <div><h3>الوحدة الأولى: مقدمة عن الدورة</h3><span class="lesson-count">3 دروس</span></div>
+          </div>
+          <i class="fas fa-chevron-down accordion-icon"></i>
+        </div>
+        <div class="accordion-body">
+          <p>نبدأ الرحلة معًا: تهنئة على الاشتراك، نظرة على الخريطة الكاملة للدورة، والأدوات التي سنستخدمها.</p>
+          <ul class="lesson-list">
+            <li><i class="fas fa-play-circle"></i><div><strong>الدرس 1:</strong> <span>مقدمة — تهنئة وبداية الرحلة وما ستتعلمينه</span></div></li>
+            <li><i class="fas fa-play-circle"></i><div><strong>الدرس 2:</strong> <span>كيف تتابعين الدورة وتطبّقين كل شيء خطوة بخطوة</span></div></li>
+            <li><i class="fas fa-play-circle"></i><div><strong>الدرس 3:</strong> <span>كل الأدوات التي سنستخدمها وكيفية تحميلها</span></div></li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- MODULE 2 -->
+      <div class="accordion-item" id="module2">
+        <div class="accordion-header" onclick="toggleAccordion('module2')">
+          <div class="accordion-header-left">
+            <span class="module-number">2</span>
+            <div><h3>الوحدة الثانية: مقدمة عن الذكاء الاصطناعي</h3><span class="lesson-count">3 دروس</span></div>
+          </div>
+          <i class="fas fa-chevron-down accordion-icon"></i>
+        </div>
+        <div class="accordion-body">
+          <p>نفهم الفرق بين الذكاء الاصطناعي العادي وذكاء البرمجة، وما يمكنك بناؤه كمبرمجة Vibe Coding، وكيف يعمل الذكاء الاصطناعي من الداخل.</p>
+          <ul class="lesson-list">
+            <li><i class="fas fa-play-circle"></i><div><strong>الدرس 4:</strong> <span>الفرق بين الذكاء الاصطناعي العادي وذكاء البرمجة</span></div></li>
+            <li><i class="fas fa-play-circle"></i><div><strong>الدرس 5:</strong> <span>ماذا ستكونين قادرة على بنائه كمبرمجة Vibe Coding</span></div></li>
+            <li><i class="fas fa-play-circle"></i><div><strong>الدرس 6:</strong> <span>كيف يعمل الذكاء الاصطناعي</span></div></li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- MODULE 3 -->
+      <div class="accordion-item" id="module3">
+        <div class="accordion-header" onclick="toggleAccordion('module3')">
+          <div class="accordion-header-left">
+            <span class="module-number">3</span>
+            <div><h3>الوحدة الثالثة: هندسة الـPrompt</h3><span class="lesson-count">5 دروس</span></div>
+          </div>
+          <i class="fas fa-chevron-down accordion-icon"></i>
+        </div>
+        <div class="accordion-body">
+          <p>نتعلم كيف نكتب Prompts احترافية، ثم نطبّقها مباشرة على أنواع المشاريع الأربعة: صفحة هبوط، بورتفوليو، فانل، وSaaS.</p>
+          <ul class="lesson-list">
+            <li><i class="fas fa-play-circle"></i><div><strong>الدرس 7:</strong> <span>ما هي هندسة الـPrompt</span></div></li>
+            <li><i class="fas fa-play-circle"></i><div><strong>الدرس 8:</strong> <span>كيف تتفوقين في هندسة الـPrompt</span></div></li>
+            <li><i class="fas fa-play-circle"></i><div><strong>الدرس 9:</strong> <span>تطبيق عملي: كتابة Prompt احترافي لصفحة هبوط</span></div></li>
+            <li><i class="fas fa-play-circle"></i><div><strong>الدرس 10:</strong> <span>تطبيق عملي: كتابة Prompt للبورتفوليو</span></div></li>
+            <li><i class="fas fa-play-circle"></i><div><strong>الدرس 11:</strong> <span>تطبيق عملي: كتابة Prompt للفانل</span></div></li>
+            <li><i class="fas fa-play-circle"></i><div><strong>الدرس 12:</strong> <span>تطبيق عملي: كتابة Prompt للـSaaS</span></div></li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- MODULE 4 -->
+      <div class="accordion-item" id="module4">
+        <div class="accordion-header" onclick="toggleAccordion('module4')">
+          <div class="accordion-header-left">
+            <span class="module-number">4</span>
+            <div><h3>الوحدة الرابعة: Vibe Coding</h3><span class="lesson-count">5 دروس</span></div>
+          </div>
+          <i class="fas fa-chevron-down accordion-icon"></i>
+        </div>
+        <div class="accordion-body">
+          <p>ننتقل إلى قلب الدورة: ما هو Vibe Coding، كيف تتفوقين فيه، كيف تبني معمارية مشروعك، تجهّزين بيئتك، وتنشرين مشروعك مجانًا.</p>
+          <ul class="lesson-list">
+            <li><i class="fas fa-play-circle"></i><div><strong>الدرس 13:</strong> <span>ما هو Vibe Coding</span></div></li>
+            <li><i class="fas fa-play-circle"></i><div><strong>الدرس 14:</strong> <span>كيف تتفوقين في Vibe Coding</span></div></li>
+            <li><i class="fas fa-play-circle"></i><div><strong>الدرس 15:</strong> <span>كيف تنشئين معمارية مشروعك</span></div></li>
+            <li><i class="fas fa-play-circle"></i><div><strong>الدرس 16:</strong> <span>كيف تجهّزين بيئتك</span></div></li>
+            <li><i class="fas fa-play-circle"></i><div><strong>الدرس 17:</strong> <span>كيف تنشرين مشروعك مجانًا بالكامل</span></div></li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- MODULE 5 -->
+      <div class="accordion-item" id="module5">
+        <div class="accordion-header" onclick="toggleAccordion('module5')">
+          <div class="accordion-header-left">
+            <span class="module-number">5</span>
+            <div><h3>الوحدة الخامسة: التطبيق العملي</h3><span class="lesson-count">4 دروس</span></div>
+          </div>
+          <i class="fas fa-chevron-down accordion-icon"></i>
+        </div>
+        <div class="accordion-body">
+          <p>الوحدة الأهم — نبني معًا مشاريع حقيقية: بورتفوليو، صفحة هبوط لبيزنس، فانل، وSaaS كامل.</p>
+          <ul class="lesson-list">
+            <li><i class="fas fa-play-circle"></i><div><strong>الدرس 18:</strong> <span>ابنِ بورتفوليو الخاص بك</span></div></li>
+            <li><i class="fas fa-play-circle"></i><div><strong>الدرس 19:</strong> <span>ابنِ صفحة هبوط لبيزنسك</span></div></li>
+            <li><i class="fas fa-play-circle"></i><div><strong>الدرس 20:</strong> <span>ابنِ الفانل الخاص بك</span></div></li>
+            <li><i class="fas fa-play-circle"></i><div><strong>الدرس 21:</strong> <span>ابنِ SaaS الخاص بك</span></div></li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- MODULE 6 -->
+      <div class="accordion-item" id="module6">
+        <div class="accordion-header" onclick="toggleAccordion('module6')">
+          <div class="accordion-header-left">
+            <span class="module-number">6</span>
+            <div><h3>الوحدة السادسة: المشروع والختام</h3><span class="lesson-count">5 دروس</span></div>
+          </div>
+          <i class="fas fa-chevron-down accordion-icon"></i>
+        </div>
+        <div class="accordion-body">
+          <p>نختتم الرحلة: كيف تتعاملين مع الأخطاء، حدود الذكاء الاصطناعي، كيف تحوّلين عملك إلى دخل، وما هي الخطوة التالية.</p>
+          <ul class="lesson-list">
+            <li><i class="fas fa-play-circle"></i><div><strong>الدرس 22:</strong> <span>كيف تتعاملين مع الأخطاء باحترافية</span></div></li>
+            <li><i class="fas fa-play-circle"></i><div><strong>الدرس 23:</strong> <span>كيف تتعاملين مع حدود الذكاء الاصطناعي</span></div></li>
+            <li><i class="fas fa-play-circle"></i><div><strong>الدرس 24:</strong> <span>كيف تحوّلين عملك إلى دخل</span></div></li>
+            <li><i class="fas fa-play-circle"></i><div><strong>الدرس 25:</strong> <span>ماذا بعد؟</span></div></li>
+            <li><i class="fas fa-play-circle"></i><div><strong>الختام:</strong> <span>كلمة أخيرة وتهنئة</span></div></li>
+          </ul>
+        </div>
+      </div>
+
+    </div>
+
+    <div style="text-align:center; margin-top:2.5rem;">
+      <a href="#pricing" class="btn btn-primary btn-large">
+        <i class="fas fa-graduation-cap"></i> احصلي على الدورة كاملة — 500 أوقية
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     SECTION 5 — COURSE JOURNEY
+============================================================ -->
+<section class="section-alt" id="journey">
+  <div class="container">
+    <div class="section-title">
+      <h2>رحلتك داخل الدورة</h2>
+      <p class="section-subhead">ست مراحل متسلسلة تنقلكِ من الفكرة إلى منتج حقيقي منشور.</p>
+    </div>
+
+    <div class="timeline-grid">
+      <div class="timeline-steps">
+        <div class="timeline-step">
+          <span class="step-number">01</span>
+          <div class="step-content"><h4>افهمي الأدوات</h4><p>تعرفي على الذكاء الاصطناعي وأدوات Vibe Coding التي سنستخدمها.</p></div>
+        </div>
+        <div class="timeline-step">
+          <span class="step-number">02</span>
+          <div class="step-content"><h4>أتقني الـPrompt</h4><p>تعلمي كيف تكتبين Prompts احترافية لكل نوع مشروع.</p></div>
+        </div>
+        <div class="timeline-step">
+          <span class="step-number">03</span>
+          <div class="step-content"><h4>جهّزي بيئتك</h4><p>أنشئي معمارية مشروعك وجهّزي بيئة العمل.</p></div>
+        </div>
+        <div class="timeline-step">
+          <span class="step-number">04</span>
+          <div class="step-content"><h4>ابني مشاريعك</h4><p>بورتفوليو، صفحة هبوط، فانل، وSaaS — خطوة بخطوة.</p></div>
+        </div>
+        <div class="timeline-step">
+          <span class="step-number">05</span>
+          <div class="step-content"><h4>انشري مجانًا</h4><p>ارفعي مشروعك على الإنترنت بدون أي تكلفة.</p></div>
+        </div>
+        <div class="timeline-step">
+          <span class="step-number">06</span>
+          <div class="step-content"><h4>طوّري وارفحي دخلك</h4><p>تعلمي حل الأخطاء، تجاوز حدود AI، وتحويل عملك إلى دخل.</p></div>
+        </div>
+      </div>
+
+      <div>
+        <img
+          src="https://res.cloudinary.com/dobbzalqp/image/upload/v1791033305/ffj0thkcwh5nrlskiose.png"
+          alt="طالبة تبني مشروعًا رقميًا"
+          class="section-image"
+          loading="lazy"
+        >
+      </div>
+    </div>
+
+    <div style="text-align:center; margin-top:2.5rem;">
+      <a href="#pricing" class="btn btn-primary">
+        <i class="fas fa-graduation-cap"></i> ابدئي رحلتك الآن
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     SECTION 6 — WHAT IS INCLUDED
+============================================================ -->
+<section id="included">
+  <div class="container">
+    <div class="section-title">
+      <h2>ماذا تحصلين عليه عند التسجيل؟</h2>
+      <p class="section-subhead">محتوى منظم وعملي، بدون حشو أو وعود مبالغ فيها.</p>
+    </div>
+
+    <div style="max-width:800px; margin:0 auto;">
+      <ul class="checklist">
+        <li><i class="fas fa-check"></i> دورة كاملة من 6 وحدات</li>
+        <li><i class="fas fa-check"></i> 25 درسًا بالعربي</li>
+        <li><i class="fas fa-check"></i> شرح Vibe Coding من الصفر</li>
+        <li><i class="fas fa-check"></i> تطبيق عملي على 4 مشاريع</li>
+        <li><i class="fas fa-check"></i> بناء بورتفوليو احترافي</li>
+        <li><i class="fas fa-check"></i> بناء صفحات هبوط وفانلات</li>
+        <li><i class="fas fa-check"></i> بناء SaaS كامل</li>
+        <li><i class="fas fa-check"></i> النشر المجاني بالكامل</li>
+        <li><i class="fas fa-check"></i> التعامل مع الأخطاء وحدود AI</li>
+        <li><i class="fas fa-check"></i> تحويل المهارة إلى دخل</li>
+      </ul>
+    </div>
+
+    <div style="text-align:center; margin-top:2.5rem;">
+      <a href="#pricing" class="btn btn-outline">
+        <i class="fas fa-tag"></i> اطلعي على السعر
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     SECTION 7 — WHY THIS COURSE EXISTS
+============================================================ -->
+<section class="section-alt" id="why">
+  <div class="container two-col">
+    <div>
+      <h2>لماذا أنشأنا هذه الدورة؟</h2>
+      <p style="font-size:1.05rem; color:var(--inejih-ink-soft); margin-bottom:1.2rem;">
+        كثير من الفتيات لديهن أفكار مشاريع رائعة، لكن يتوقفن عند عائق واحد: “لا أعرف البرمجة”.
+      </p>
+      <p style="color:var(--inejih-ink-soft); margin-bottom:1.2rem;">
+        مع Vibe Coding، لم يعد هذا عائقًا. يمكنك بناء موقع، فانل، أو SaaS كامل — بدون كتابة سطر كود واحد.
+      </p>
+      <p style="color:var(--inejih-ink-soft);">
+        أنشأنا هذه الدورة بالعربي 100%، لتكون واضحة، عملية، وفي متناول كل فتاة عربية تريد بناء منتجها الأول.
+      </p>
+
+      <div style="margin-top:1.8rem;">
+        <a href="#pricing" class="btn btn-primary">
+          <i class="fas fa-graduation-cap"></i> انضمي الآن — 500 أوقية
+        </a>
+      </div>
+    </div>
+    <div>
+      <img
+        src="https://res.cloudinary.com/dobbzalqp/image/upload/v1791033292/scft4wyfjnd6oyvvwht0.jpg"
+        alt="فتاة تبني مشروعًا على الحاسوب"
+        class="section-image"
+        loading="lazy"
+      >
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     SECTION 8 — FOUNDER
+============================================================ -->
+<section id="founder">
+  <div class="container">
+    <div class="section-title">
+      <h2>من أنشأت هذه الدورة؟</h2>
+      <p class="section-subhead">تعرّفي على القصة الحقيقية وراء Inejih School.</p>
+    </div>
+
+    <div class="founder-grid" style="max-width:1000px; margin:2rem auto 0;">
+      <div class="founder-portrait">
+        <div class="portrait-card">
+          <div class="portrait-photo">
+            <img src="https://res.cloudinary.com/dobbzalqp/image/upload/v1788108648/tijaymgkcliv7yu2y2kx.jpg" alt="إنجيه سيد محمد — مؤسسة Inejih School">
+          </div>
+          <h4>إنجيه سيد محمد</h4>
+          <div class="role">مؤسسة Inejih School — +4 سنوات خبرة</div>
+          <p class="quote">"بنيت مشاريع حقيقية بالـVibe Coding — والآن أعلّمك كيف تبنيها بنفسك."</p>
+        </div>
+      </div>
+      <div class="founder-copy">
+        <span class="eyebrow">قصة المؤسسة</span>
+        <p class="founder-quote">"من تجربتي الشخصية إلى تجربة كل فتاة عربية."</p>
+        <p>أنا إنجيه سيد محمد، مؤسسة <strong>Inejih School</strong> — منصة تعليمية عربية متخصصة في تعليم بناء المشاريع الرقمية باستخدام Vibe Coding والذكاء الاصطناعي.</p>
+        <p>على مدى أكثر من <strong>4 سنوات</strong>، بنيت مشاريع حقيقية بالكامل باستخدام Vibe Coding بدون كتابة كود:</p>
+        <ul style="list-style:none; padding:0; margin:1rem 0; display:flex; flex-direction:column; gap:.5rem;">
+          <li style="display:flex; align-items:center; gap:.6rem; color:var(--inejih-ink-soft); font-size:.95rem;"><i class="fas fa-check-circle" style="color:var(--inejih-success);"></i> <strong>Tawjihi</strong> — منصة توجيه البكالوريا</li>
+          <li style="display:flex; align-items:center; gap:.6rem; color:var(--inejih-ink-soft); font-size:.95rem;"><i class="fas fa-check-circle" style="color:var(--inejih-success);"></i> <strong>موقعي الشخصي (Portfolio)</strong> — بورتفوليو احترافي</li>
+          <li style="display:flex; align-items:center; gap:.6rem; color:var(--inejih-ink-soft); font-size:.95rem;"><i class="fas fa-check-circle" style="color:var(--inejih-success);"></i> <strong>Funnel Design</strong> — فانل لجمع تقييمات العملاء</li>
+          <li style="display:flex; align-items:center; gap:.6rem; color:var(--inejih-ink-soft); font-size:.95rem;"><i class="fas fa-check-circle" style="color:var(--inejih-success);"></i> <strong>Landing Page</strong> — صفحة هبوط كاملة لبيزنس</li>
+          <li style="display:flex; align-items:center; gap:.6rem; color:var(--inejih-ink-soft); font-size:.95rem;"><i class="fas fa-check-circle" style="color:var(--inejih-success);"></i> والمزيد من المشاريع الحقيقية...</li>
+        </ul>
+        <p>أعرف بالضبط ما تحتاجينه للبدء — لأنني بدأت من نفس النقطة: بدون خبرة برمجية، وبدون ميزانية. والآن أشارك كل هذه الخبرة معك في دورة واحدة بـ500 أوقية فقط.</p>
+
+        <div style="margin-top:1.5rem;">
+          <a href="#pricing" class="btn btn-primary">
+            <i class="fas fa-graduation-cap"></i> تعلّمي من تجربة حقيقية
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     SECTION 9 — REAL PROJECTS BUILT WITH VIBE CODING
+============================================================ -->
+<section class="section-alt" id="real-projects">
+  <div class="container">
+    <div class="section-title">
+      <h2>مشاريع حقيقية بنيتها بالـVibe Coding</h2>
+      <p class="section-subhead">بدون كود، بدون ميزانية — فقط فكرة وأدوات صحيحة.</p>
+    </div>
+
+    <div class="story-timeline" style="grid-template-columns:repeat(4,1fr); margin-top:2.5rem;">
+      <div class="story-step built">
+        <div class="year">Tawjihi</div>
+        <span class="story-label">منصة تعليمية</span>
+        <p>منصة توجيه البكالوريا — ساعدت آلاف الطلاب في اختيار مسارهم الجامعي.</p>
+      </div>
+      <div class="story-step built">
+        <div class="year">Portfolio</div>
+        <span class="story-label">موقع شخصي</span>
+        <p>بورتفوليو احترافي يعرض كل مشاريعي وخبراتي في مكان واحد.</p>
+      </div>
+      <div class="story-step built">
+        <div class="year">Funnel</div>
+        <span class="story-label">تصميم فانل</span>
+        <p>فانل لجمع تقييمات العملاء — من أول زيارة إلى إتمام المراجعة.</p>
+      </div>
+      <div class="story-step live">
+        <div class="year">Business</div>
+        <span class="story-label">صفحة هبوط</span>
+        <p>صفحة هبوط كاملة لبيزنس — مصممة لجذب العملاء وتحويلهم.</p>
+      </div>
+    </div>
+
+    <div style="text-align:center; margin-top:3rem;">
+      <a href="#pricing" class="btn btn-primary btn-large">
+        <i class="fas fa-graduation-cap"></i> تعلّمي كيف تبينها بنفسك — 500 أوقية
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     SECTION 10 — PRICING (with old price 17,000)
+============================================================ -->
+<section id="pricing">
+  <div class="container">
+    <div class="section-title">
+      <h2>سعر الدورة</h2>
+      <p class="section-subhead">استثمار واضح في مستقبلك — بسعر إطلاق خاص.</p>
+    </div>
+
+    <div class="pricing-card">
+      <span class="pricing-badge">🌸 سعر الإطلاق — لفترة محدودة</span>
+
+      <div class="pricing-old">17,000 أوقية</div>
+      <div class="pricing-amount">500</div>
+      <div class="pricing-label">أوقية جديدة — سعر الدورة كاملة</div>
+
+      <div class="pricing-savings">
+        <i class="fas fa-piggy-bank"></i> وفّري 16,500 أوقية — السعر سيرتفع بعد الإطلاق
+      </div>
+
+      <div class="pricing-note">
+        <i class="fas fa-tag"></i> السعر الأصلي للدورة: 17,000 أوقية
+      </div>
+
+      <ul class="pricing-list">
+        <li><i class="fas fa-check"></i> وصول كامل إلى 6 وحدات و 25 درسًا</li>
+        <li><i class="fas fa-check"></i> شرح كامل لـ Vibe Coding بالعربي</li>
+        <li><i class="fas fa-check"></i> تطبيق عملي على 4 مشاريع كاملة</li>
+        <li><i class="fas fa-check"></i> دليل الأدوات المجانية والنشر</li>
+        <li><i class="fas fa-check"></i> استراتيجيات حل الأخطاء</li>
+        <li><i class="fas fa-check"></i> طرق تحويل المهارة إلى دخل</li>
+        <li><i class="fas fa-gift" style="color:var(--inejih-rose);"></i> <strong>7 هدايا مجانية بقيمة $350</strong></li>
+      </ul>
+
+      <p style="font-weight:700; color:var(--inejih-ink); margin-bottom:.5rem;">
+        انضمي الآن واحصلي على الدورة كاملة + كل الهدايا
+      </p>
+
+      <p class="scarcity-text">
+        عدد محدود من المقاعد بسعر الإطلاق. السعر سيرتفع إلى 17,000 أوقية بعد انتهاء العرض.
+      </p>
+
+      <a href="#" class="btn btn-primary btn-large btn-block">
+        <i class="fas fa-graduation-cap"></i> اشتركي الآن بـ500 أوقية فقط
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     SECTION 11 — FREE GIFTS (BONUSES)
+============================================================ -->
+<section class="section-blush" id="gifts">
+  <div class="container">
+    <div class="section-title">
+      <h2>7 هدايا مجانية عند الشراء 🎁</h2>
+      <p class="section-subhead">
+        بقيمة إجمالية <strong>$350</strong> — تحصلين عليها مجانًا مع الدورة.
+      </p>
+    </div>
+
+    <div class="gift-grid">
+      <div class="gift-card">
+        <span class="gift-tag">مجاناً</span>
+        <i class="fas fa-envelope gift-icon"></i>
+        <h4>خلّي منتجك يبعت إيميلات بنفسه</h4>
+        <p>اتعلمي إزاي تجهزي إرسال الإيميلات من مشروعك، بحيث يقدر يبعت رسالة للمستخدم عند حدث معين.</p>
+        <div class="gift-value"><s>$50</s> مجاناً</div>
+      </div>
+      <div class="gift-card">
+        <span class="gift-tag">مجاناً</span>
+        <i class="fas fa-bell gift-icon"></i>
+        <h4>خلّي تطبيقك ينبّه المستخدم في الوقت الصح</h4>
+        <p>أضيفي إشعارات داخل التطبيق في سيناريوهات محددة، ليعرف المستخدم الخطوة التالية.</p>
+        <div class="gift-value"><s>$50</s> مجاناً</div>
+      </div>
+      <div class="gift-card">
+        <span class="gift-tag">مجاناً</span>
+        <i class="fas fa-toolbox gift-icon"></i>
+        <h4>افتحي للـAI ترسانة مهارات جاهزة</h4>
+        <p>اكتشفي أفضل المهارات الجاهزة التي توسّع إمكانيات مساعدك الذكي، وكيف تختارين المناسب.</p>
+        <div class="gift-value"><s>$50</s> مجاناً</div>
+      </div>
+      <div class="gift-card">
+        <span class="gift-tag">مجاناً</span>
+        <i class="fas fa-code gift-icon"></i>
+        <h4>Claude Code على وضع Superpowers</h4>
+        <p>جهّزي Superpowers مع Claude Code، واستخدميه لتنظيم الفكرة ومراجعة ما تم بناؤه.</p>
+        <div class="gift-value"><s>$50</s> مجاناً</div>
+      </div>
+      <div class="gift-card">
+        <span class="gift-tag">مجاناً</span>
+        <i class="fas fa-terminal gift-icon"></i>
+        <h4>Codex على وضع Superpowers</h4>
+        <p>طبّقي نفس طريقة الشغل المنظّمة داخل Codex، بشرح مستقل خطوة بخطوة.</p>
+        <div class="gift-value"><s>$50</s> مجاناً</div>
+      </div>
+      <div class="gift-card">
+        <span class="gift-tag">مجاناً</span>
+        <i class="fas fa-credit-card gift-icon"></i>
+        <h4>خلّي منتجك يستقبل مدفوعات</h4>
+        <p>4 بوابات دفع مختلفة تختارين منها، مع شرح ربط Stripe خطوة بخطوة بمشروعك.</p>
+        <div class="gift-value"><s>$50</s> مجاناً</div>
+      </div>
+      <div class="gift-card">
+        <span class="gift-tag">مجاناً</span>
+        <i class="fas fa-users gift-icon"></i>
+        <h4>مجتمع خاص للمشتركات</h4>
+        <p>مجتمع مغلق للنقاش وتبادل المعلومات والملاحظات ومتابعة التقدّم في المشاريع.</p>
+        <div class="gift-value"><s>$50</s> مجاناً</div>
+      </div>
+    </div>
+
+    <p style="text-align:center; margin-top:2.5rem; font-weight:700; color:var(--inejih-rose-dark); font-size:1.05rem;">
+      <i class="fas fa-gift"></i> إجمالي قيمة الهدايا: <strong>$350</strong> — مجانًا مع الدورة
+    </p>
+
+    <div style="text-align:center; margin-top:2rem;">
+      <a href="#pricing" class="btn btn-gold btn-large">
+        <i class="fas fa-gift"></i> احصلي على الدورة + كل الهدايا
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     SECTION 12 — GUARANTEE
+============================================================ -->
+<section id="guarantee">
+  <div class="container">
+    <div class="section-title">
+      <h2>ضمان استرداد كامل لمدة 7 أيام</h2>
+      <p class="section-subhead">
+        إذا وجدتِ خلال أول 7 أيام أن الدورة لا تناسبك، يمكنك استرداد المبلغ كاملًا بكل بساطة.
+      </p>
+    </div>
+    <div style="text-align:center; margin-top:2rem;">
+      <div style="display:inline-flex; align-items:center; gap:1rem; background:var(--card-bg); border:2px solid rgba(16,185,129,.3); padding:1.2rem 2rem; border-radius:var(--radius-full); box-shadow:var(--shadow-sm);">
+        <i class="fas fa-shield-halved" style="font-size:2rem; color:var(--inejih-success);"></i>
+        <div style="text-align:right;">
+          <strong style="display:block; font-size:1.1rem; color:var(--inejih-ink);">ضمان استرداد 100%</strong>
+          <span style="font-size:.9rem; color:var(--inejih-ink-soft);">خلال 7 أيام من الشراء — بدون أسئلة</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     SECTION 13 — FAQ
+============================================================ -->
+<section class="section-alt" id="faq">
+  <div class="container">
+    <div class="section-title">
+      <h2>الأسئلة الشائعة</h2>
+      <p class="section-subhead">كل ما تحتاجين معرفته قبل الانضمام.</p>
+    </div>
+
+    <div style="max-width:800px; margin:0 auto;">
+      <div class="faq-item active" id="faq1">
+        <div class="faq-question" onclick="toggleFaq('faq1')">
+          <span>هل أحتاج خبرة برمجية سابقة؟</span>
+          <i class="fas fa-chevron-down"></i>
+        </div>
+        <div class="faq-answer">
+          لا، على الإطلاق. الدورة مصممة للمبتدئات تمامًا — لن تكتبي سطر كود واحد. كل شيء يتم بالذكاء الاصطناعي.
+        </div>
+      </div>
+
+      <div class="faq-item" id="faq2">
+        <div class="faq-question" onclick="toggleFaq('faq2')">
+          <span>هل الشرح بالعربي؟</span>
+          <i class="fas fa-chevron-down"></i>
+        </div>
+        <div class="faq-answer">
+          نعم، الشرح بالعربي 100% مع دعم للمصطلحات الإنجليزية عند الحاجة. لا تحتاجين إتقان الإنجليزية للبدء.
+        </div>
+      </div>
+
+      <div class="faq-item" id="faq3">
+        <div class="faq-question" onclick="toggleFaq('faq3')">
+          <span>هل أحتاج ميزانية لبناء المشاريع؟</span>
+          <i class="fas fa-chevron-down"></i>
+        </div>
+        <div class="faq-answer">
+          لا. الدورة تعلّمك كيف تبني وتنشر مشاريعك مجانًا بالكامل — بدون أي تكلفة إضافية.
+        </div>
+      </div>
+
+      <div class="faq-item" id="faq4">
+        <div class="faq-question" onclick="toggleFaq('faq4')">
+          <span>هل أحتاج أدوات أو برامج مدفوعة؟</span>
+          <i class="fas fa-chevron-down"></i>
+        </div>
+        <div class="faq-answer">
+          لا. كل الأدوات التي نستخدمها لها إصدارات مجانية كافية تمامًا لبناء مشاريعك الأولى.
+        </div>
+      </div>
+
+      <div class="faq-item" id="faq5">
+        <div class="faq-question" onclick="toggleFaq('faq5')">
+          <span>ماذا سأبني بالضبط في الدورة؟</span>
+          <i class="fas fa-chevron-down"></i>
+        </div>
+        <div class="faq-answer">
+          ستبنين 4 مشاريع كاملة: بورتفوليو احترافي، صفحة هبوط لبيزنس، فانل تسويقي، وSaaS كامل — كلها منشورة على الإنترنت.
+        </div>
+      </div>
+
+      <div class="faq-item" id="faq6">
+        <div class="faq-question" onclick="toggleFaq('faq6')">
+          <span>كم يستغرق إكمال الدورة؟</span>
+          <i class="fas fa-chevron-down"></i>
+        </div>
+        <div class="faq-answer">
+          يمكنك إكمال الدورة في 5 أيام إذا خصصتِ ساعتين يوميًا، أو على راحتك — الوصول مدى الحياة.
+        </div>
+      </div>
+
+      <div class="faq-item" id="faq7">
+        <div class="faq-question" onclick="toggleFaq('faq7')">
+          <span>لماذا السعر 500 أوقية فقط؟</span>
+          <i class="fas fa-chevron-down"></i>
+        </div>
+        <div class="faq-answer">
+          هذا سعر الإطلاق الترويجي. السعر الأصلي للدورة 17,000 أوقية، لكننا نريد أن نجعلها في متناول أكبر عدد من الفتيات العربيات. السعر سيرتفع بعد انتهاء العرض.
+        </div>
+      </div>
+
+      <div class="faq-item" id="faq8">
+        <div class="faq-question" onclick="toggleFaq('faq8')">
+          <span>هل يمكنني استرداد أموالي؟</span>
+          <i class="fas fa-chevron-down"></i>
+        </div>
+        <div class="faq-answer">
+          نعم، لديك 7 أيام كاملة لاسترداد المبلغ بالكامل إذا لم تناسبك الدورة — بدون أي أسئلة.
+        </div>
+      </div>
+
+      <div class="faq-item" id="faq9">
+        <div class="faq-question" onclick="toggleFaq('faq9')">
+          <span>ماذا سأحصل عليه بالضبط عند الشراء؟</span>
+          <i class="fas fa-chevron-down"></i>
+        </div>
+        <div class="faq-answer">
+          الدورة الكاملة (6 وحدات، 25 درسًا)، + 7 هدايا مجانية بقيمة $350، + ضمان استرداد 7 أيام، + مجتمع خاص للمشتركات.
+        </div>
+      </div>
+    </div>
+
+    <div style="text-align:center; margin-top:2.5rem;">
+      <a href="#pricing" class="btn btn-primary btn-large">
+        <i class="fas fa-graduation-cap"></i> لا تزال لديك أسئلة؟ اشتركي الآن — 500 أوقية
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     SECTION 14 — FINAL CTA
+============================================================ -->
+<section class="final-cta">
+  <div class="container">
+    <h2>جاهزة لتبني مشروعك الأول؟</h2>
+    <p style="font-size:1.15rem; opacity:.9; max-width:600px; margin:1rem auto;">
+      انضمي الآن واحصلي على الدورة كاملة + 7 هدايا مجانية بقيمة $350.
+    </p>
+    <div class="price-large">500 أوقية جديدة</div>
+    <p style="font-size:1rem; opacity:.85; margin-bottom:1.5rem;">
+      بدل <span style="text-decoration:line-through;">17,000 أوقية</span> — وفّري 16,500 أوقية
+    </p>
+    <a href="#" class="btn btn-primary btn-large">
+      <i class="fas fa-graduation-cap"></i> اشتركي الآن — سعر الإطلاق ينتهي قريبًا
+    </a>
+    <small>
+      ضمان استرداد كامل لمدة 7 أيام · وصول مدى الحياة · 7 هدايا مجانية
+    </small>
+  </div>
+</section>
+
+<!-- ============================================================
+     JAVASCRIPT
+============================================================ -->
+<script>
+  function toggleAccordion(id) {
+    const item = document.getElementById(id);
+    const isActive = item.classList.contains('active');
+    document.querySelectorAll('.accordion-item').forEach(el => el.classList.remove('active'));
+    if (!isActive) item.classList.add('active');
+  }
+
+  function toggleFaq(id) {
+    const item = document.getElementById(id);
+    const isActive = item.classList.contains('active');
+    document.querySelectorAll('.faq-item').forEach(el => el.classList.remove('active'));
+    if (!isActive) item.classList.add('active');
+  }
+</script>
+
+{% endblock %}

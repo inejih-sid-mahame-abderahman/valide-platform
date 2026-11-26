@@ -1,0 +1,396 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+  <title>{% block title %}مواريسكولار | MouriScholar — بوابتك إلى المنح الدراسية والدراسة في الخارج{% endblock %}</title>
+
+  <!-- Primary SEO -->
+  <meta name="description" content="مواريسكولار MouriScholar — أدلة عملية، نماذج حقيقية، ودعم مباشر للمنح الدراسية والدراسة في الخارج. Practical guides, real templates, and direct support for scholarships and studying abroad.">
+  <meta name="keywords" content="مواريسكولار, MouriScholar, منح دراسية, المنح الدراسية, الدراسة في الخارج, scholarships, study abroad, Mauritania scholarships, منح موريتانيا, منح السعودية, منح ممولة بالكامل, fully funded scholarships, bourses d'études, études à l'étranger">
+  <meta name="author" content="Inejih Sid Mhamed Abderahman — MouriScholar">
+  <meta name="robots" content="index, follow">
+  <meta name="language" content="Arabic, English, French">
+  <meta name="revisit-after" content="7 days">
+
+  <!-- Open Graph / Facebook -->
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://mourischoler.vercel.app/">
+  <meta property="og:title" content="مواريسكولار | MouriScholar — بوابتك إلى المنح الدراسية">
+  <meta property="og:description" content="أدلة عملية، نماذج حقيقية، ودعم مباشر للمنح الدراسية والدراسة في الخارج. Practical guides, real templates, and direct support for scholarships and studying abroad.">
+  <meta property="og:image" content="https://res.cloudinary.com/dobbzalqp/image/upload/v1788107004/pyylp772kgxzvyzq28vz.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:site_name" content="MouriScholar">
+  <meta property="og:locale" content="ar_MR">
+  <meta property="og:locale:alternate" content="en_US">
+  <meta property="og:locale:alternate" content="fr_FR">
+
+  <!-- Twitter -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:url" content="https://mourischoler.vercel.app/">
+  <meta name="twitter:title" content="مواريسكولار | MouriScholar">
+  <meta name="twitter:description" content="أدلة عملية، نماذج حقيقية، ودعم مباشر للمنح الدراسية والدراسة في الخارج.">
+  <meta name="twitter:image" content="https://res.cloudinary.com/dobbzalqp/image/upload/v1788107004/pyylp772kgxzvyzq28vz.jpg">
+
+  <!-- PWA / iOS -->
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="MouriScholar">
+  <link rel="apple-touch-icon" href="https://res.cloudinary.com/dobbzalqp/image/upload/v1788107004/pyylp772kgxzvyzq28vz.jpg">
+
+  <!-- PWA Manifest -->
+  <link rel="manifest" href="/manifest.json">
+
+  <!-- Theme color -->
+  <meta name="theme-color" content="#F97316">
+
+  <!-- Organization Schema -->
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Organization",
+      "name": "MouriScholar",
+      "alternateName": "مواريسكولار",
+      "description": "MouriScholar — practical guides, real templates, and direct support for scholarships and studying abroad.",
+      "url": "https://mourischoler.vercel.app/",
+      "logo": "https://res.cloudinary.com/dobbzalqp/image/upload/v1788107004/pyylp772kgxzvyzq28vz.jpg",
+      "founder": {
+        "@type": "Person",
+        "name": "Inejih Sid Mhamed Abderahman"
+      },
+      "foundingDate": "2024",
+      "sameAs": [
+        "https://wa.me/22231708835"
+      ],
+      "address": {
+        "@type": "PostalAddress",
+        "addressCountry": "MR",
+        "addressLocality": "Nouakchott",
+        "addressRegion": "Mauritanie"
+      }
+    }
+  </script>
+
+  <!-- Educational Organization Schema -->
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "EducationalOrganization",
+      "name": "MouriScholar",
+      "alternateName": "مواريسكولار",
+      "description": "A platform offering practical guides, templates, and direct support for students pursuing scholarships and studying abroad.",
+      "url": "https://mourischoler.vercel.app/",
+      "logo": "https://res.cloudinary.com/dobbzalqp/image/upload/v1788107004/pyylp772kgxzvyzq28vz.jpg",
+      "areaServed": {
+        "@type": "Country",
+        "name": "Mauritania"
+      }
+    }
+  </script>
+
+  <!-- Website Schema -->
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "WebSite",
+      "name": "MouriScholar",
+      "alternateName": "مواريسكولار",
+      "url": "https://mourischoler.vercel.app/",
+      "potentialAction": {
+        "@type": "SearchAction",
+        "target": "https://mourischoler.vercel.app/products/?q={search_term_string}",
+        "query-input": "required name=search_term_string"
+      }
+    }
+  </script>
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&family=Inter:wght@400;500;600;700&family=Cairo:wght@500;600;700;800&display=swap" rel="stylesheet">
+
+  <!-- Icons -->
+  <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.js"></script>
+
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+  <!-- Favicon -->
+  <link rel="icon" href="https://res.cloudinary.com/dobbzalqp/image/upload/v1788107004/pyylp772kgxzvyzq28vz.jpg" type="image/jpeg">
+  <link rel="apple-touch-icon" href="https://res.cloudinary.com/dobbzalqp/image/upload/v1788107004/pyylp772kgxzvyzq28vz.jpg">
+
+<style>
+  :root{
+    --ink:#111827; --ink-soft:#4B5563; --ink-2:#1c2536;
+    --surface:#F9FAFB; --border:#E5E7EB;
+    --orange:#F97316; --amber:#FB923C; --gold:#D4AF37;
+    --blue:#2563EB; --success:#22C55E; --danger:#DC2626;
+    --white:#FFFFFF;
+    --font-head:'Manrope', sans-serif; --font-body:'Inter', sans-serif;
+  }
+  *{box-sizing:border-box;}
+  body{ margin:0; font-family:var(--font-body); color:var(--ink); background:var(--surface); -webkit-font-smoothing:antialiased; }
+  a{color:inherit; text-decoration:none;}
+  button, input, select, textarea{font-family:inherit;}
+  h1,h2,h3,h4{font-family:var(--font-head); margin:0; letter-spacing:-0.01em;}
+  p{margin:0;}
+  .icon{width:19px; height:19px; stroke:currentColor; fill:none; stroke-width:1.8; stroke-linecap:round; stroke-linejoin:round; flex-shrink:0;}
+  ::-webkit-scrollbar{ width:8px; height:8px; }
+  ::-webkit-scrollbar-thumb{ background:#374151; border-radius:8px; }
+
+  /* ---------- SHELL ---------- */
+  .shell{ display:flex; min-height:100vh; }
+
+  /* ---------- SIDEBAR ---------- */
+  .sidebar{ width:260px; flex-shrink:0; background:var(--ink); color:#fff; display:flex; flex-direction:column; padding:22px 16px; position:sticky; top:0; height:100vh; overflow-y:auto; }
+  .side-brand{ display:flex; align-items:center; gap:10px; padding:8px 10px 26px; font-family:var(--font-head); font-weight:800; font-size:1.12rem; }
+  .brand-mark{ width:32px; height:32px; border-radius:9px; background:linear-gradient(140deg,var(--orange),var(--amber)); display:flex; align-items:center; justify-content:center; flex-shrink:0; }
+  .brand-mark svg{ width:17px; height:17px; stroke:#fff; }
+  .side-label{ font-size:0.7rem; font-weight:700; letter-spacing:0.06em; color:#6B7280; padding:16px 12px 8px; text-transform:uppercase; }
+  .side-nav{ display:flex; flex-direction:column; gap:3px; }
+  .side-nav a{ display:flex; align-items:center; gap:12px; padding:11px 12px; border-radius:10px; color:#9CA3AF; font-weight:600; font-size:0.89rem; transition:background .15s ease, color .15s ease; }
+  .side-nav a svg{ width:18px; height:18px; }
+  .side-nav a:hover{ background:rgba(255,255,255,0.06); color:#fff; }
+  .side-nav a.active{ background:rgba(249,115,22,0.16); color:#fff; }
+  .side-nav a.active svg{ color:var(--amber); }
+  .side-bottom{ margin-top:auto; }
+  .side-user{ display:flex; align-items:center; gap:11px; padding:14px 10px; border-top:1px solid rgba(255,255,255,0.08); margin-top:10px; }
+  .side-avatar{ width:36px; height:36px; border-radius:50%; background:linear-gradient(135deg,var(--orange),var(--gold)); display:flex; align-items:center; justify-content:center; font-family:var(--font-head); font-weight:800; font-size:0.82rem; flex-shrink:0; color:#fff; }
+  .side-user .name{ font-size:0.86rem; font-weight:700; }
+  .side-user .role{ font-size:0.74rem; color:#9CA3AF; }
+  .side-logout{ margin-left:auto; color:#9CA3AF; display:flex; }
+  .side-logout:hover{ color:#fff; }
+
+  /* ---------- MAIN ---------- */
+  .main{ flex:1; min-width:0; }
+  .topbar{ height:74px; background:#fff; border-bottom:1px solid var(--border); display:flex; align-items:center; justify-content:space-between; padding:0 32px; position:sticky; top:0; z-index:20; gap:16px; }
+  .topbar > .topbar-left{ display:flex; flex-direction:column; min-width:0; }
+  .topbar h1{ font-size:1.28rem; font-weight:800; }
+  .topbar .sub{ font-size:0.82rem; color:var(--ink-soft); font-weight:500; margin-top:1px; }
+  .top-right{ display:flex; align-items:center; gap:18px; flex-shrink:0; }
+  .top-search{ display:flex; align-items:center; gap:9px; background:var(--surface); border:1px solid var(--border); border-radius:10px; padding:9px 14px; width:260px; }
+  .top-search svg{ width:17px; height:17px; color:var(--ink-soft); }
+  .top-search input{ border:none; background:none; outline:none; font-size:0.87rem; width:100%; }
+  .icon-btn{ width:40px; height:40px; border-radius:10px; background:var(--surface); border:1px solid var(--border); display:flex; align-items:center; justify-content:center; color:var(--ink-soft); position:relative; cursor:pointer; }
+  .icon-btn .dot{ position:absolute; top:8px; right:9px; width:7px; height:7px; border-radius:50%; background:var(--orange); border:1.5px solid #fff; }
+  .top-avatar{ width:38px; height:38px; border-radius:50%; background:linear-gradient(135deg,var(--orange),var(--gold)); display:flex; align-items:center; justify-content:center; color:#fff; font-family:var(--font-head); font-weight:800; font-size:0.8rem; }
+
+  .content{ padding:30px 32px 60px; }
+
+  /* ---------- SHARED BUTTONS ---------- */
+  .btn{ display:inline-flex; align-items:center; justify-content:center; gap:8px; padding:11px 18px; border-radius:10px; font-weight:700; font-size:0.87rem; border:1.5px solid transparent; cursor:pointer; white-space:nowrap; transition:transform .15s ease, box-shadow .15s ease, background .15s ease; }
+  .btn:active{ transform:scale(0.97); }
+  .btn-primary{ background:var(--orange); color:#fff; box-shadow:0 8px 18px -8px rgba(249,115,22,0.55); }
+  .btn-primary:hover{ background:#EA6A0E; }
+  .btn-outline{ background:#fff; border-color:var(--border); color:var(--ink); }
+  .btn-outline:hover{ border-color:var(--ink); }
+  .btn-sm{ padding:9px 14px; font-size:0.84rem; }
+
+  /* ---------- SHARED COMPONENTS ---------- */
+  .stats-grid{ display:grid; grid-template-columns:repeat(4,1fr); gap:18px; margin-bottom:24px; }
+  .stat-card{ background:#fff; border:1px solid var(--border); border-radius:16px; padding:22px; }
+  .stat-top{ display:flex; align-items:center; justify-content:space-between; margin-bottom:16px; }
+  .stat-ic{ width:38px; height:38px; border-radius:10px; display:flex; align-items:center; justify-content:center; }
+  .stat-delta{ font-size:0.76rem; font-weight:700; padding:3px 8px; border-radius:999px; display:flex; align-items:center; gap:3px; }
+  .stat-delta.up{ background:rgba(34,197,94,0.12); color:#16A34A; }
+  .stat-delta.down{ background:rgba(220,38,38,0.1); color:var(--danger); }
+  .stat-delta.neutral{ background:var(--surface); color:var(--ink-soft); }
+  .stat-delta svg{ width:12px; height:12px; }
+  .stat-val{ font-family:var(--font-head); font-size:1.62rem; font-weight:800; margin-bottom:4px; }
+  .stat-lbl{ font-size:0.83rem; color:var(--ink-soft); font-weight:500; }
+
+  .stats-grid-sm{ display:grid; grid-template-columns:repeat(3,1fr); gap:18px; margin-bottom:28px; }
+  .mini-card{ background:#fff; border:1px solid var(--border); border-radius:16px; padding:20px 22px; display:flex; align-items:center; gap:14px; }
+  .mini-ic{ width:40px; height:40px; border-radius:10px; display:flex; align-items:center; justify-content:center; flex-shrink:0; }
+  .mini-val{ font-family:var(--font-head); font-weight:800; font-size:1.26rem; }
+  .mini-lbl{ font-size:0.8rem; color:var(--ink-soft); }
+
+  .panel{ background:#fff; border:1px solid var(--border); border-radius:16px; padding:24px; }
+  .panel-head{ display:flex; align-items:center; justify-content:space-between; margin-bottom:20px; }
+  .panel-head h3{ font-size:1rem; font-weight:700; }
+  .panel-head .tag{ font-size:0.78rem; color:var(--ink-soft); background:var(--surface); border:1px solid var(--border); padding:5px 11px; border-radius:999px; font-weight:600; }
+
+  .row-2{ display:grid; grid-template-columns:1.6fr 1fr; gap:18px; margin-bottom:28px; }
+  .row-flex{ display:grid; grid-template-columns:1.4fr 1fr; gap:18px; }
+
+  .bars{ display:flex; align-items:flex-end; gap:14px; height:190px; padding-top:10px; }
+  .bar-col{ flex:1; display:flex; flex-direction:column; align-items:center; justify-content:flex-end; height:100%; gap:8px; }
+  .bar{ width:100%; max-width:34px; border-radius:8px 8px 3px 3px; background:linear-gradient(180deg,var(--amber),var(--orange)); transition:opacity .15s; }
+  .bar-col .m{ font-size:0.72rem; color:var(--ink-soft); font-weight:600; }
+  .bar-col:hover .bar{ opacity:0.85; }
+
+  .donut-wrap{ display:flex; align-items:center; gap:22px; }
+  .donut{ width:132px; height:132px; border-radius:50%; flex-shrink:0; position:relative; }
+  .donut::after{ content:''; position:absolute; inset:18px; background:#fff; border-radius:50%; }
+  .donut-center{ position:absolute; inset:18px; display:flex; flex-direction:column; align-items:center; justify-content:center; z-index:1; }
+  .donut-center .v{ font-family:var(--font-head); font-weight:800; font-size:1.05rem; }
+  .donut-center .l{ font-size:0.66rem; color:var(--ink-soft); }
+  .legend{ display:flex; flex-direction:column; gap:11px; flex:1; }
+  .legend-item{ display:flex; align-items:center; gap:9px; font-size:0.85rem; }
+  .legend-item .sw{ width:9px; height:9px; border-radius:3px; flex-shrink:0; }
+  .legend-item .n{ font-weight:700; margin-left:auto; }
+
+  .table-wrap{ overflow-x:auto; }
+  table{ width:100%; border-collapse:collapse; }
+  thead th{ text-align:start; font-size:0.74rem; letter-spacing:0.04em; color:var(--ink-soft); font-weight:700; padding:0 14px 12px; border-bottom:1px solid var(--border); white-space:nowrap; text-transform:uppercase; }
+  tbody td{ padding:14px; border-bottom:1px solid var(--border); font-size:0.87rem; vertical-align:middle; white-space:nowrap; }
+  tbody tr:last-child td{ border-bottom:none; }
+  .cell-user{ display:flex; align-items:center; gap:10px; }
+  .row-avatar{ width:32px; height:32px; border-radius:50%; display:flex; align-items:center; justify-content:center; color:#fff; font-family:var(--font-head); font-weight:800; font-size:0.72rem; flex-shrink:0; }
+  .badge{ font-size:0.74rem; font-weight:700; padding:4px 10px; border-radius:999px; display:inline-block; }
+  .badge.success{ background:rgba(34,197,94,0.12); color:#16A34A; }
+  .badge.pending{ background:rgba(251,146,60,0.15); color:#C2410C; }
+  .badge.failed{ background:rgba(220,38,38,0.1); color:var(--danger); }
+  .stars-mini{ display:flex; gap:2px; color:var(--gold); }
+  .stars-mini svg{ width:12px; height:12px; }
+
+  .review-item{ display:flex; gap:12px; padding:14px 0; border-bottom:1px solid var(--border); }
+  .review-item:last-child{ border-bottom:none; padding-bottom:0; }
+  .review-item:first-child{ padding-top:0; }
+  .review-body{ flex:1; min-width:0; }
+  .review-top{ display:flex; align-items:center; justify-content:space-between; margin-bottom:4px; }
+  .review-name{ font-weight:700; font-size:0.87rem; }
+  .review-country{ font-size:0.76rem; color:var(--ink-soft); }
+  .review-text{ font-size:0.84rem; color:var(--ink-soft); line-height:1.5; margin-top:4px; }
+
+  .view-all{ font-size:0.83rem; font-weight:700; color:var(--orange); }
+  .view-all:hover{ text-decoration:underline; }
+
+  .empty-state{ text-align:center; padding:40px 20px; color:var(--ink-soft); font-size:0.88rem; }
+
+  @media (max-width: 1180px){
+    .stats-grid{ grid-template-columns:repeat(2,1fr); }
+    .stats-grid-sm{ grid-template-columns:1fr; }
+    .row-2, .row-flex{ grid-template-columns:1fr; }
+  }
+  @media (max-width: 780px){
+    .sidebar{ display:none; }
+    .top-search{ display:none; }
+    .content{ padding:22px 16px 40px; }
+    .stats-grid{ grid-template-columns:1fr; }
+    .topbar{ padding:0 16px; }
+  }
+</style>
+{% block extra_head %}{% endblock %}
+</head>
+<body>
+
+<div class="shell">
+
+  <!-- ============================================================
+       SIDEBAR
+  ============================================================ -->
+  <aside class="sidebar">
+    <a href="{% url 'core:home' %}" class="side-brand">
+      <span class="brand-mark">
+        <svg class="icon" viewBox="0 0 24 24"><path d="M22 10 12 4 2 10l10 6 10-6Z"/><path d="M6 12v5c0 1.5 3 3 6 3s6-1.5 6-3v-5"/></svg>
+      </span>
+      MouriScholar
+    </a>
+
+    <div class="side-label">Main</div>
+    <nav class="side-nav">
+      <a href="{% url 'core:admin_dashboard' %}" class="{% if active_page == 'dashboard' %}active{% endif %}">
+        <svg class="icon" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/></svg>
+        Dashboard
+      </a>
+      <a href="{% url 'core:admin_products' %}" class="{% if active_page == 'products' %}active{% endif %}">
+        <svg class="icon" viewBox="0 0 24 24"><path d="M12 3 2 8l10 5 10-5-10-5Z"/><path d="M6 10.5V16c0 1.5 2.7 3 6 3s6-1.5 6-3v-5.5"/></svg>
+        Products
+      </a>
+      <a href="{% url 'core:admin_payments' %}" class="{% if active_page == 'payments' %}active{% endif %}">
+        <svg class="icon" viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/></svg>
+        Payments
+      </a>
+      <a href="{% url 'core:admin_statistics' %}" class="{% if active_page == 'statistics' %}active{% endif %}">
+        <svg class="icon" viewBox="0 0 24 24"><path d="M3 3v18h18"/><path d="M18 17V9"/><path d="M13 17V5"/><path d="M8 17v-3"/></svg>
+        Statistics
+      </a>
+    </nav>
+
+    <div class="side-label">Courses</div>
+    <nav class="side-nav">
+      <a href="{% url 'core:admin_courses' %}" class="{% if active_page == 'courses' %}active{% endif %}">
+        <svg class="icon" viewBox="0 0 24 24"><path d="M4 4h11a3 3 0 0 1 3 3v13H7a3 3 0 0 1-3-3V4Z"/><path d="M18 7h2v13H7"/></svg>
+        Courses
+      </a>
+      <a href="{% url 'core:admin_lessons' 0 %}" class="{% if active_page == 'lessons' %}active{% endif %}">
+        <svg class="icon" viewBox="0 0 24 24"><path d="M4 5h13a3 3 0 0 1 3 3v11H7a3 3 0 0 1-3-3V5Z"/><path d="M8 9h8"/><path d="M8 13h6"/></svg>
+        Lessons
+      </a>
+      <a href="{% url 'core:admin_course_payments' %}" class="{% if active_page == 'course_payments' %}active{% endif %}">
+        <svg class="icon" viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/><path d="m9 15 2 2 4-4"/></svg>
+        Course Payments
+      </a>
+    </nav>
+
+    <div class="side-label">Content</div>
+    <nav class="side-nav">
+      <a href="{% url 'core:admin_reviews' %}" class="{% if active_page == 'reviews' %}active{% endif %}">
+        <svg class="icon" viewBox="0 0 24 24"><path d="M9.5 4C6 4 3 7 3 11.2c0 3.4 2 5.6 4.7 5.6 1.9 0 3.3-1.4 3.3-3.2 0-1.7-1.2-3-2.9-3-.3 0-.6 0-.8.1.2-2.4 2.2-4.3 4.7-4.6L11.5 4H9.5z"/></svg>
+        Reviews
+      </a>
+            <a href="{% url 'core:admin_users' %}" class="{% if active_page == 'users' %}active{% endif %}">
+        <svg class="icon" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 21c0-3.6 2.9-6.5 6.5-6.5s6.5 2.9 6.5 6.5"/><path d="M17 4.5a3.5 3.5 0 0 1 0 6.9"/><path d="M22 21c0-3-2-5.5-4.7-6.3"/></svg>
+        Users
+      </a>
+      <a href="#" class="{% if active_page == 'testimonials' %}active{% endif %}">
+        <svg class="icon" viewBox="0 0 24 24"><path d="m12 2 3.1 6.3 6.9 1-5 4.9 1.2 6.9-6.2-3.3-6.2 3.3 1.2-6.9-5-4.9 6.9-1L12 2Z"/></svg>
+        Testimonials
+      </a>
+      <a href="{% url 'core:admin_profile' %}" class="{% if active_page == 'profile' %}active{% endif %}">
+        <svg class="icon" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-8 8-8s8 3.6 8 8"/></svg>
+        Profile
+      </a>
+    </nav>
+
+    <div class="side-bottom">
+      <div class="side-user">
+        <div class="side-avatar">{{ admin_user.full_name|slice:":2"|upper|default:"AD" }}</div>
+        <div>
+          <div class="name">{{ admin_user.full_name|default:admin_user.username|default:"Admin" }}</div>
+          <div class="role">{{ admin_user.get_role_display|default:"Administrator" }}</div>
+        </div>
+        <a href="{% url 'core:admin_logout' %}" class="side-logout" aria-label="Log out" title="Log out">
+          <svg class="icon" viewBox="0 0 24 24"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="m16 17 5-5-5-5"/><path d="M21 12H9"/></svg>
+        </a>
+      </div>
+    </div>
+  </aside>
+
+  <!-- ============================================================
+       MAIN
+  ============================================================ -->
+  <div class="main">
+
+    <div class="topbar">
+      <div class="topbar-left">
+        <h1>{% block page_title %}Dashboard{% endblock %}</h1>
+        <div class="sub">{% block page_sub %}Welcome back — here's how MouriScholar is doing today.{% endblock %}</div>
+      </div>
+      <div class="top-right">
+        {% block topbar_actions %}{% endblock %}
+        <div class="top-search">
+          <svg class="icon" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>
+          <input type="text" placeholder="Search orders, products…">
+        </div>
+        <button class="icon-btn" aria-label="Notifications">
+          <svg class="icon" viewBox="0 0 24 24"><path d="M6 8a6 6 0 0 1 12 0c0 6 2 8 2 8H4s2-2 2-8"/><path d="M10 21a2 2 0 0 0 4 0"/></svg>
+          <span class="dot"></span>
+        </button>
+        <div class="top-avatar">{{ admin_user.full_name|slice:":2"|upper|default:"AD" }}</div>
+      </div>
+    </div>
+
+    <div class="content">
+      {% block content %}{% endblock %}
+    </div>
+
+  </div>
+</div>
+
+{% block extra_scripts %}{% endblock %}
+</body>
+</html>

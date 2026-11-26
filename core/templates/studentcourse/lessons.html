@@ -1,0 +1,326 @@
+{% extends "studentcourse/student_base.html" %}
+{% load static %}
+
+{% block title %}المنهاج — {{ course.title }}{% endblock %}
+
+{% block dashboard_content %}
+<div class="flex flex-col w-full gap-6">
+
+  <!-- Breadcrumbs -->
+  <nav class="flex items-center gap-2 text-[14px] text-on-surface-variant">
+    <a href="{% url 'core:student_dashboard' %}" class="hover:text-primary transition-colors">الرئيسية</a>
+    <span class="text-outline-variant">/</span>
+    <a href="{% url 'core:student_courses' %}" class="hover:text-primary transition-colors">الدورات</a>
+    <span class="text-outline-variant">/</span>
+    <a href="{% url 'core:student_course_detail' course.slug %}" class="hover:text-primary transition-colors truncate max-w-[180px]">{{ course.title }}</a>
+    <span class="text-outline-variant">/</span>
+    <span class="text-primary font-semibold">المنهاج</span>
+  </nav>
+
+  <!-- Course Header Card -->
+  <section class="bg-surface-container-lowest rounded-2xl p-6 lg:p-7 shadow-sm">
+
+    <div class="flex items-center gap-5">
+      <!-- Cover -->
+      <div class="w-20 h-20 rounded-2xl overflow-hidden shrink-0 relative
+                  bg-gradient-to-br from-primary-container via-surface-tint to-primary
+                  flex items-center justify-center">
+        {% if course.thumbnail_url %}
+          <img src="{{ course.thumbnail_url }}" alt="{{ course.title }}" class="absolute inset-0 w-full h-full object-cover">
+        {% else %}
+          <span class="material-symbols-outlined text-white text-[36px] opacity-70">school</span>
+        {% endif %}
+      </div>
+
+      <!-- Titles -->
+      <div class="flex-1 min-w-0">
+        <h1 class="text-[20px] lg:text-[24px] font-bold text-on-surface leading-tight mb-1">
+          {{ course.title }}
+        </h1>
+        <p class="text-[13px] text-on-surface-variant">
+          {{ total_lessons }} درس · {{ curriculum|length }} وحدات
+        </p>
+      </div>
+
+      <!-- Progress Big -->
+      <div class="text-left shrink-0 hidden sm:block">
+        <div class="text-[32px] font-bold text-secondary-container leading-none" dir="ltr">
+          {{ overall_pct }}%
+        </div>
+        <div class="text-[11px] text-on-surface-variant font-semibold mt-1">مكتمل</div>
+      </div>
+    </div>
+
+    <!-- Progress Bar -->
+    <div class="mt-5">
+      <div class="w-full h-2 rounded-full bg-surface-container-high overflow-hidden">
+        <div class="h-full rounded-full bg-gradient-to-l from-secondary-container via-tertiary to-tertiary-fixed transition-all"
+             style="width: {{ overall_pct }}%;"></div>
+      </div>
+      <p class="text-[12px] text-on-surface-variant mt-2">
+        أنجزت <strong class="text-on-surface">{{ completed_lessons }}</strong>
+        من <strong class="text-on-surface">{{ total_lessons }}</strong> درسًا
+      </p>
+    </div>
+
+    <!-- Quick CTA if current lesson exists -->
+    {% if current_lesson %}
+      <div class="mt-5 pt-5 border-t border-surface-container-high flex items-center justify-between gap-4 flex-wrap">
+        <div class="flex items-center gap-3 min-w-0">
+          <span class="material-symbols-outlined text-secondary-container text-[22px] shrink-0">play_circle</span>
+          <div class="min-w-0">
+            <p class="text-[11px] text-on-surface-variant font-semibold">الدرس الحالي</p>
+            <p class="text-[14px] font-bold text-on-surface truncate">{{ current_lesson.title }}</p>
+          </div>
+        </div>
+        <a href="{% url 'core:student_lesson_detail' course.slug current_lesson.id %}"
+           class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-secondary-container text-on-secondary font-semibold hover:bg-secondary transition-all shadow-sm shrink-0">
+          <span>تابع الدرس</span>
+          <span class="material-symbols-outlined text-[18px]">arrow_back</span>
+        </a>
+      </div>
+    {% endif %}
+
+  </section>
+
+  <!-- Tabs -->
+  <nav class="flex items-center gap-1 border-b border-surface-container-high overflow-x-auto">
+    <a href="{% url 'core:student_course_detail' course.slug %}"
+       class="px-4 py-3 text-[14px] font-semibold text-on-surface-variant hover:text-on-surface whitespace-nowrap transition-colors">
+      نظرة عامة
+    </a>
+    <a href="{% url 'core:student_course_learn' course.slug %}"
+       class="relative px-4 py-3 text-[14px] font-bold text-on-surface whitespace-nowrap">
+      الدروس
+      <span class="absolute bottom-0 left-3 right-3 h-[3px] rounded-t bg-secondary-container"></span>
+    </a>
+    <a href="#" class="px-4 py-3 text-[14px] font-semibold text-on-surface-variant hover:text-on-surface whitespace-nowrap transition-colors">
+      التقدم
+    </a>
+    <a href="#" class="px-4 py-3 text-[14px] font-semibold text-on-surface-variant hover:text-on-surface whitespace-nowrap transition-colors">
+      الشهادة
+    </a>
+  </nav>
+
+  <!-- Modules List -->
+  <section class="flex flex-col gap-3" id="modules-container">
+
+    {% for item in curriculum %}
+      <article class="module-card bg-surface-container-lowest border border-surface-container-high rounded-2xl overflow-hidden transition-all
+                      {% if item.is_current_module %}border-secondary-container/40 shadow-md{% endif %}"
+               data-module-id="{{ item.module.id }}">
+
+        <!-- Module Header -->
+        <button type="button"
+                class="module-header w-full flex items-center gap-4 px-5 py-4 text-right hover:bg-surface-container-low transition-colors">
+          <!-- Module Number / Status Icon -->
+          <span class="w-10 h-10 rounded-xl flex items-center justify-center font-bold text-[14px] shrink-0
+                       {% if item.is_completed %}bg-emerald-50 text-emerald-600{% elif item.is_current_module %}bg-primary text-tertiary-fixed{% else %}bg-surface-container-low text-on-surface{% endif %}">
+            {% if item.is_completed %}
+              <span class="material-symbols-outlined text-[20px]">check</span>
+            {% else %}
+              {{ forloop.counter|stringformat:"02d" }}
+            {% endif %}
+          </span>
+
+          <!-- Titles -->
+          <div class="flex-1 min-w-0">
+            <h3 class="text-[15px] font-bold text-on-surface truncate">{{ item.module.title }}</h3>
+            <p class="text-[12px] text-on-surface-variant">
+              {{ item.total_lessons }} دروس
+            </p>
+          </div>
+
+          <!-- Progress Bar Mini -->
+          <div class="hidden sm:flex items-center gap-2.5 shrink-0">
+            <div class="w-14 h-1.5 rounded-full bg-surface-container-high overflow-hidden">
+              <div class="h-full rounded-full {% if item.is_completed %}bg-emerald-500{% else %}bg-secondary-container{% endif %}"
+                   style="width: {{ item.percentage }}%;"></div>
+            </div>
+            <span class="text-[12px] font-bold {% if item.is_completed %}text-emerald-600{% else %}text-on-surface-variant{% endif %}"
+                  dir="ltr">{{ item.percentage }}%</span>
+          </div>
+
+          <!-- Chevron -->
+          <span class="material-symbols-outlined text-on-surface-variant chevron-icon shrink-0 text-[22px]">expand_more</span>
+        </button>
+
+        <!-- Module Body -->
+        <div class="module-body border-t border-surface-container-high bg-surface-container-low/30 hidden">
+          <ol class="flex flex-col">
+
+            {% for entry in item.lessons %}
+              <li class="border-b border-surface-container-high last:border-b-0">
+
+                {% if entry.is_allowed %}
+                  <a href="{% url 'core:student_lesson_detail' course.slug entry.lesson.id %}"
+                     class="lesson-row flex items-center gap-4 px-5 py-3.5 transition-colors relative
+                            {% if entry.is_current %}bg-secondary/5{% else %}hover:bg-surface-container-low{% endif %}">
+
+                    <!-- Side accent for current -->
+                    {% if entry.is_current %}
+                      <span class="absolute right-0 top-2.5 bottom-2.5 w-[3px] rounded-l bg-secondary-container"></span>
+                    {% endif %}
+
+                    <!-- Number -->
+                    <span class="w-6 text-center text-[13px] font-bold shrink-0
+                                 {% if entry.is_current %}text-secondary-container{% else %}text-on-surface-variant{% endif %}">
+                      {{ forloop.counter }}
+                    </span>
+
+                    <!-- Title -->
+                    <span class="flex-1 min-w-0 text-[14px] font-semibold truncate
+                                 {% if entry.is_completed %}text-on-surface-variant{% elif entry.is_current %}text-on-surface font-bold{% else %}text-on-surface{% endif %}">
+                      {{ entry.lesson.title }}
+                    </span>
+
+                    <!-- Duration -->
+                    {% if entry.duration %}
+                      <span class="shrink-0 text-[12px] text-on-surface-variant flex items-center gap-1">
+                        <span class="material-symbols-outlined text-[14px]">schedule</span>
+                        <span dir="ltr">{{ entry.duration }}</span>
+                        <span>د</span>
+                      </span>
+                    {% endif %}
+
+                    <!-- Status Icon -->
+                    <span class="w-7 h-7 rounded-full flex items-center justify-center shrink-0
+                                 {% if entry.is_completed %}bg-emerald-50 text-emerald-600
+                                 {% elif entry.is_current %}bg-secondary-container text-on-secondary
+                                 {% else %}bg-surface-container-high text-on-surface-variant{% endif %}">
+                      {% if entry.is_completed %}
+                        <span class="material-symbols-outlined text-[16px]">check</span>
+                      {% elif entry.is_current %}
+                        <span class="material-symbols-outlined text-[16px]">play_arrow</span>
+                      {% else %}
+                        <span class="material-symbols-outlined text-[16px]">play_arrow</span>
+                      {% endif %}
+                    </span>
+                  </a>
+                {% else %}
+                  <div class="lesson-row locked flex items-center gap-4 px-5 py-3.5 cursor-not-allowed"
+                       aria-disabled="true">
+                    <span class="w-6 text-center text-[13px] font-bold text-outline-variant shrink-0">
+                      {{ forloop.counter }}
+                    </span>
+                    <span class="flex-1 min-w-0 text-[14px] font-medium text-on-surface-variant truncate">
+                      {{ entry.lesson.title }}
+                    </span>
+                    {% if entry.duration %}
+                      <span class="shrink-0 text-[12px] text-outline-variant flex items-center gap-1">
+                        <span class="material-symbols-outlined text-[14px]">schedule</span>
+                        <span dir="ltr">{{ entry.duration }}</span>
+                        <span>د</span>
+                      </span>
+                    {% endif %}
+                    <span class="w-7 h-7 rounded-full bg-surface-container-high text-outline-variant flex items-center justify-center shrink-0">
+                      <span class="material-symbols-outlined text-[16px]">lock</span>
+                    </span>
+                  </div>
+                {% endif %}
+
+              </li>
+            {% endfor %}
+
+          </ol>
+        </div>
+      </article>
+    {% empty %}
+      <div class="bg-surface-container-lowest rounded-2xl p-12 text-center shadow-sm">
+        <span class="material-symbols-outlined text-[48px] text-outline-variant mb-3">menu_book</span>
+        <p class="text-on-surface-variant">لا توجد وحدات منشورة في هذا الكورس بعد.</p>
+      </div>
+    {% endfor %}
+
+  </section>
+
+  <!-- Support Banner -->
+  <section class="bg-surface-container-lowest rounded-3xl p-6 lg:p-8 shadow-sm flex flex-col md:flex-row items-center justify-between gap-6">
+    <div class="flex items-center gap-5">
+      <div class="w-14 h-14 rounded-2xl bg-secondary-fixed flex items-center justify-center text-on-secondary-fixed shrink-0">
+        <span class="material-symbols-outlined text-[28px]">support_agent</span>
+      </div>
+      <div class="flex flex-col gap-1">
+        <h3 class="text-[18px] font-bold text-primary">تحتاج مساعدة في الدروس؟</h3>
+        <p class="text-[14px] text-on-surface-variant">
+          فريق MouriScholer جاهز لمساعدتك في أي استفسار.
+        </p>
+      </div>
+    </div>
+    <a href="https://wa.me/22231708835" target="_blank" rel="noopener"
+       class="w-full md:w-auto inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl bg-primary text-on-primary font-semibold hover:bg-inverse-surface transition-all shadow-md">
+      <span class="material-symbols-outlined text-[18px] text-tertiary-fixed">chat</span>
+      <span>تواصل عبر واتساب</span>
+    </a>
+  </section>
+
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+(function() {
+  'use strict';
+
+  const STORAGE_KEY = 'ms_open_modules_{{ course.slug }}';
+
+  // Restore open/closed state
+  let openModules;
+  try {
+    openModules = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]');
+  } catch(e) { openModules = []; }
+
+  // On first load: if no stored state, open the module with the current lesson
+  if (!Array.isArray(openModules) || openModules.length === 0) {
+    openModules = [];
+    document.querySelectorAll('.module-card').forEach(function(card) {
+      if (card.classList.contains('border-secondary-container/40') || card.querySelector('.lesson-row.bg-secondary\\/5')) {
+        openModules.push(card.dataset.moduleId);
+      }
+    });
+    // Fallback: open first module
+    if (openModules.length === 0) {
+      const first = document.querySelector('.module-card');
+      if (first) openModules.push(first.dataset.moduleId);
+    }
+  }
+
+  function applyState() {
+    document.querySelectorAll('.module-card').forEach(function(card) {
+      const id = card.dataset.moduleId;
+      const body = card.querySelector('.module-body');
+      const chev = card.querySelector('.chevron-icon');
+      const isOpen = openModules.includes(id);
+
+      body.classList.toggle('hidden', !isOpen);
+      if (chev) chev.style.transform = isOpen ? 'rotate(180deg)' : '';
+    });
+  }
+
+  function saveState() {
+    try {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(openModules));
+    } catch(e) {}
+  }
+
+  document.querySelectorAll('.module-card .module-header').forEach(function(btn) {
+    btn.addEventListener('click', function() {
+      const card = btn.closest('.module-card');
+      const id = card.dataset.moduleId;
+      const idx = openModules.indexOf(id);
+
+      if (idx >= 0) {
+        openModules.splice(idx, 1);
+      } else {
+        openModules.push(id);
+      }
+      applyState();
+      saveState();
+    });
+  });
+
+  // Apply initial state
+  applyState();
+})();
+</script>
+{% endblock %}

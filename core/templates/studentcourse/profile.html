@@ -1,0 +1,590 @@
+{% extends "studentcourse/student_base.html" %}
+{% load static %}
+
+{% block title %}الملف الشخصي — MouriScholar{% endblock %}
+
+{% block extra_head %}
+<style>
+  .pf{ max-width: 1000px; margin: 0 auto; }
+  .pf a{ color: inherit; text-decoration: none; }
+  .pf svg{ display:block; flex-shrink:0; }
+
+  /* ---------- Page header ---------- */
+  .pf-head{ margin-bottom: 24px; }
+  .pf-title{
+    font-size:1.9rem; font-weight:800; letter-spacing:-0.02em;
+    margin:0 0 6px; color:#1b1c1a;
+  }
+  .pf-sub{
+    font-size:0.95rem; color:#45464c; margin:0; font-weight:500;
+  }
+
+  /* ---------- Profile hero card ---------- */
+  .pf-hero{
+    position:relative;
+    background: linear-gradient(135deg, #ffffff 0%, #fdfaf3 100%);
+    border:1px solid rgba(198,198,205,0.5);
+    border-radius:22px;
+    padding:28px 26px;
+    margin-bottom:22px;
+    overflow:hidden;
+    box-shadow:0 1px 2px rgba(17,24,39,0.03);
+  }
+  .pf-hero::before{
+    content:''; position:absolute; top:0; left:0; right:0; height:4px;
+    background:linear-gradient(90deg, #fd761a, #D4AF37);
+  }
+  .pf-hero-row{
+    display:flex; align-items:center; gap:20px; flex-wrap:wrap;
+  }
+  .pf-avatar{
+    width:88px; height:88px; border-radius:26px; flex:none;
+    background:linear-gradient(135deg, #fd761a, #D4AF37);
+    color:#fff; display:flex; align-items:center; justify-content:center;
+    font-family:'Cairo','Plus Jakarta Sans',sans-serif;
+    font-weight:800; font-size:1.7rem;
+    box-shadow:0 12px 24px -12px rgba(253,118,26,0.55);
+  }
+  .pf-hero-info{ flex:1; min-width:0; }
+  .pf-hero-name{
+    font-size:1.35rem; font-weight:800; margin:0 0 4px;
+    color:#1b1c1a; line-height:1.3;
+  }
+  .pf-hero-phone{
+    font-size:0.88rem; color:#45464c; margin:0 0 10px;
+    font-weight:600; direction:ltr; text-align:start;
+  }
+  .pf-hero-badges{
+    display:flex; flex-wrap:wrap; gap:8px;
+  }
+  .pf-chip{
+    display:inline-flex; align-items:center; gap:6px;
+    padding:5px 12px; border-radius:999px;
+    font-size:0.76rem; font-weight:700;
+    background:rgba(37,99,235,0.1); color:#2563EB;
+  }
+  .pf-chip.green{ background:rgba(34,197,94,0.12); color:#16A34A; }
+  .pf-chip.gold{ background:rgba(212,175,55,0.16); color:#8a6d00; }
+  .pf-chip svg{ width:13px; height:13px; }
+
+  /* ---------- Stats strip ---------- */
+  .pf-stats{
+    display:grid; grid-template-columns:repeat(4, 1fr);
+    gap:14px; margin-bottom:22px;
+  }
+  .pf-stat{
+    background:#fff; border:1px solid rgba(198,198,205,0.5);
+    border-radius:16px; padding:18px 16px;
+    display:flex; align-items:center; gap:12px;
+    transition:transform .15s, box-shadow .15s;
+  }
+  .pf-stat:hover{ transform:translateY(-2px); box-shadow:0 10px 22px -18px rgba(0,0,0,0.2); }
+  .pf-stat-ic{
+    width:42px; height:42px; border-radius:12px;
+    display:flex; align-items:center; justify-content:center;
+    flex-shrink:0;
+  }
+  .pf-stat-ic.orange{ background:rgba(253,118,26,0.12); color:#C2410C; }
+  .pf-stat-ic.gold  { background:rgba(212,175,55,0.18); color:#8a6d00; }
+  .pf-stat-ic.blue  { background:rgba(37,99,235,0.1);   color:#2563EB; }
+  .pf-stat-ic.green { background:rgba(22,163,74,0.12);  color:#16A34A; }
+  .pf-stat-ic svg{ width:20px; height:20px; }
+  .pf-stat-val{
+    font-size:1.45rem; font-weight:800; line-height:1;
+    margin:0 0 3px; font-variant-numeric:tabular-nums;
+    color:#1b1c1a;
+  }
+  .pf-stat-lbl{
+    font-size:0.75rem; color:#45464c;
+    font-weight:600; margin:0;
+  }
+
+  /* ---------- Progress bar (overall) ---------- */
+  .pf-progress{
+    background:#fff; border:1px solid rgba(198,198,205,0.5);
+    border-radius:16px; padding:20px 22px;
+    margin-bottom:22px;
+  }
+  .pf-progress-head{
+    display:flex; align-items:center; justify-content:space-between;
+    margin-bottom:12px; gap:12px;
+  }
+  .pf-progress-title{
+    font-size:0.95rem; font-weight:800; margin:0; color:#1b1c1a;
+    display:flex; align-items:center; gap:8px;
+  }
+  .pf-progress-title svg{ width:16px; height:16px; color:#fd761a; }
+  .pf-progress-pct{
+    font-family:'Cairo',sans-serif; font-weight:800;
+    font-size:1.05rem; color:#fd761a;
+    font-variant-numeric:tabular-nums;
+  }
+  .pf-progress-track{
+    width:100%; height:10px; border-radius:999px;
+    background:#f5f3ef; overflow:hidden;
+  }
+  .pf-progress-fill{
+    height:100%; border-radius:999px;
+    background:linear-gradient(90deg, #fd761a, #D4AF37);
+    transition:width .5s ease;
+  }
+  .pf-progress-note{
+    margin:10px 0 0; font-size:0.78rem;
+    color:#76777d; font-weight:600;
+  }
+
+  /* ---------- Two-column form area ---------- */
+  .pf-grid{
+    display:grid; grid-template-columns:1fr 1fr;
+    gap:18px;
+  }
+  .pf-panel{
+    background:#fff; border:1px solid rgba(198,198,205,0.5);
+    border-radius:18px; padding:24px 22px;
+  }
+  .pf-panel-head{
+    display:flex; align-items:flex-start; gap:12px;
+    margin-bottom:20px;
+  }
+  .pf-panel-ic{
+    width:40px; height:40px; border-radius:12px; flex-shrink:0;
+    display:flex; align-items:center; justify-content:center;
+    background:rgba(253,118,26,0.12); color:#C2410C;
+  }
+  .pf-panel-ic.gold{ background:rgba(212,175,55,0.18); color:#8a6d00; }
+  .pf-panel-ic svg{ width:20px; height:20px; }
+  .pf-panel-title{
+    font-size:1.02rem; font-weight:800; margin:0 0 3px;
+    color:#1b1c1a;
+  }
+  .pf-panel-desc{
+    font-size:0.8rem; color:#76777d; margin:0; font-weight:500;
+  }
+
+  .pf-field{ margin-bottom:14px; }
+  .pf-field label{
+    display:block; font-size:0.82rem; font-weight:700;
+    color:#1b1c1a; margin-bottom:7px;
+  }
+  .pf-field input{
+    width:100%; padding:11px 14px;
+    border:1.5px solid #eae8e4; border-radius:11px;
+    font-family:inherit; font-size:0.9rem;
+    background:#fff; color:#1b1c1a;
+    outline:none; transition:border-color .15s, box-shadow .15s;
+  }
+  .pf-field input:focus{
+    border-color:#fd761a;
+    box-shadow:0 0 0 3px rgba(253,118,26,0.1);
+  }
+  .pf-field input:disabled{
+    background:#f5f3ef; color:#76777d;
+    cursor:not-allowed;
+  }
+  .pf-field .hint{
+    font-size:0.74rem; color:#76777d;
+    margin-top:5px; font-weight:500;
+  }
+
+  /* Password field with eye toggle */
+  .pf-pass-wrap{ position:relative; }
+  .pf-pass-wrap input{ padding-left:44px; }
+  .pf-pass-toggle{
+    position:absolute; top:50%; left:8px; transform:translateY(-50%);
+    width:32px; height:32px; border:0; background:none;
+    display:flex; align-items:center; justify-content:center;
+    color:#76777d; cursor:pointer; border-radius:8px;
+    transition:background .15s, color .15s;
+  }
+  .pf-pass-toggle:hover{ background:#f5f3ef; color:#1b1c1a; }
+  .pf-pass-toggle svg{ width:17px; height:17px; }
+
+  /* Buttons */
+  .pf-btn{
+    width:100%; display:inline-flex; align-items:center; justify-content:center;
+    gap:8px; padding:13px 18px; border-radius:12px;
+    font-family:inherit; font-size:0.92rem; font-weight:800;
+    border:0; cursor:pointer;
+    transition:transform .12s, box-shadow .15s, background .15s;
+  }
+  .pf-btn svg{ width:16px; height:16px; }
+  .pf-btn.primary{
+    background:linear-gradient(135deg, #fd761a, #FB923C);
+    color:#fff;
+    box-shadow:0 10px 22px -12px rgba(253,118,26,0.6);
+  }
+  .pf-btn.primary:hover{ transform:translateY(-1px); }
+  .pf-btn.primary:active{ transform:translateY(0); }
+  .pf-btn.gold{
+    background:linear-gradient(135deg, #D4AF37, #B8941F);
+    color:#fff;
+    box-shadow:0 10px 22px -12px rgba(212,175,55,0.6);
+  }
+  .pf-btn.gold:hover{ transform:translateY(-1px); }
+  .pf-btn.gold:active{ transform:translateY(0); }
+
+  /* Session info panel */
+  .pf-info-list{
+    list-style:none; margin:0; padding:0;
+    display:flex; flex-direction:column;
+  }
+  .pf-info-item{
+    display:flex; align-items:center; justify-content:space-between;
+    padding:12px 0; border-bottom:1px solid #f5f3ef;
+    font-size:0.85rem; gap:12px;
+  }
+  .pf-info-item:last-child{ border-bottom:none; padding-bottom:0; }
+  .pf-info-item:first-child{ padding-top:0; }
+  .pf-info-lbl{
+    color:#76777d; font-weight:600;
+    display:flex; align-items:center; gap:8px;
+  }
+  .pf-info-lbl svg{ width:15px; height:15px; }
+  .pf-info-val{
+    font-weight:800; color:#1b1c1a;
+    direction:ltr; text-align:end;
+    font-variant-numeric:tabular-nums;
+  }
+
+  /* Danger zone */
+  .pf-danger{
+    margin-top:22px;
+    background:rgba(186,26,26,0.04);
+    border:1px solid rgba(186,26,26,0.2);
+    border-radius:16px; padding:18px 22px;
+    display:flex; align-items:center; justify-content:space-between;
+    gap:14px; flex-wrap:wrap;
+  }
+  .pf-danger-info{ flex:1; min-width:0; }
+  .pf-danger-title{
+    font-size:0.94rem; font-weight:800;
+    color:#ba1a1a; margin:0 0 3px;
+  }
+  .pf-danger-sub{
+    font-size:0.8rem; color:#45464c; margin:0;
+    font-weight:500;
+  }
+  .pf-danger-btn{
+    display:inline-flex; align-items:center; gap:8px;
+    padding:10px 18px; border-radius:10px;
+    background:#fff; color:#ba1a1a;
+    border:1.5px solid rgba(186,26,26,0.3);
+    font-family:inherit; font-size:0.85rem; font-weight:800;
+    cursor:pointer; text-decoration:none;
+    transition:background .15s, border-color .15s;
+  }
+  .pf-danger-btn:hover{ background:#ffdad6; border-color:#ba1a1a; }
+  .pf-danger-btn svg{ width:15px; height:15px; }
+
+  /* ---------- Responsive ---------- */
+  @media (max-width: 900px){
+    .pf-grid{ grid-template-columns:1fr; }
+    .pf-stats{ grid-template-columns:repeat(2, 1fr); }
+  }
+  @media (max-width: 560px){
+    .pf-title{ font-size:1.5rem; }
+    .pf-hero{ padding:22px 20px; border-radius:18px; }
+    .pf-avatar{ width:72px; height:72px; border-radius:22px; font-size:1.4rem; }
+    .pf-hero-name{ font-size:1.18rem; }
+    .pf-stats{ grid-template-columns:repeat(2, 1fr); gap:10px; }
+    .pf-stat{ padding:14px 12px; flex-direction:column; text-align:center; gap:8px; }
+    .pf-stat-val{ font-size:1.25rem; }
+    .pf-panel{ padding:20px 18px; }
+    .pf-danger{ padding:16px 18px; }
+  }
+</style>
+{% endblock %}
+
+{% block dashboard_content %}
+<div class="pf">
+
+  <!-- Page header -->
+  <div class="pf-head">
+    <h1 class="pf-title">الملف الشخصي</h1>
+    <p class="pf-sub">أدر معلوماتك الشخصية وكلمة المرور، وتابع إحصائيات تعلمك.</p>
+  </div>
+
+  <!-- Hero card -->
+  <div class="pf-hero">
+    <div class="pf-hero-row">
+      <div class="pf-avatar">{{ initials }}</div>
+      <div class="pf-hero-info">
+        <h2 class="pf-hero-name">{{ full_name }}</h2>
+        <p class="pf-hero-phone">{{ user.phone_number|default:user.username }}</p>
+        <div class="pf-hero-badges">
+          <span class="pf-chip green">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
+            حساب نشط
+          </span>
+          <span class="pf-chip">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-8 8-8s8 3.6 8 8"/></svg>
+            طالب
+          </span>
+          {% if total_certificates > 0 %}
+            <span class="pf-chip gold">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="6"/><path d="m15.477 12.89 1.515 8.526a.5.5 0 0 1-.81.47l-3.58-2.687a1 1 0 0 0-1.197 0l-3.586 2.686a.5.5 0 0 1-.81-.469l1.514-8.526"/></svg>
+              {{ total_certificates }} شهادة
+            </span>
+          {% endif %}
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Stats strip -->
+  <div class="pf-stats">
+    <div class="pf-stat">
+      <div class="pf-stat-ic orange">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h11a3 3 0 0 1 3 3v13H7a3 3 0 0 1-3-3V4Z"/><path d="M18 7h2v13H7"/></svg>
+      </div>
+      <div>
+        <p class="pf-stat-val">{{ total_courses }}</p>
+        <p class="pf-stat-lbl">دورات مسجلة</p>
+      </div>
+    </div>
+
+    <div class="pf-stat">
+      <div class="pf-stat-ic green">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><path d="M22 4 12 14.01l-3-3"/></svg>
+      </div>
+      <div>
+        <p class="pf-stat-val">{{ completed_courses }}</p>
+        <p class="pf-stat-lbl">دورات مكتملة</p>
+      </div>
+    </div>
+
+    <div class="pf-stat">
+      <div class="pf-stat-ic gold">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="6"/><path d="m15.477 12.89 1.515 8.526a.5.5 0 0 1-.81.47l-3.58-2.687a1 1 0 0 0-1.197 0l-3.586 2.686a.5.5 0 0 1-.81-.469l1.514-8.526"/></svg>
+      </div>
+      <div>
+        <p class="pf-stat-val">{{ total_certificates }}</p>
+        <p class="pf-stat-lbl">شهادات</p>
+      </div>
+    </div>
+
+    <div class="pf-stat">
+      <div class="pf-stat-ic blue">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+      </div>
+      <div>
+        <p class="pf-stat-val">{{ total_hours }}<span style="font-size:0.85rem;font-weight:700;color:#76777d;"> ساعة</span></p>
+        <p class="pf-stat-lbl">وقت التعلم</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Overall progress -->
+  <div class="pf-progress">
+    <div class="pf-progress-head">
+      <p class="pf-progress-title">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="M18 9l-4 4-3-3-5 5"/></svg>
+        التقدم العام
+      </p>
+      <span class="pf-progress-pct">{{ overall_pct }}%</span>
+    </div>
+    <div class="pf-progress-track">
+      <div class="pf-progress-fill" style="width: {{ overall_pct }}%;"></div>
+    </div>
+    <p class="pf-progress-note">
+      أنجزت {{ total_completed_lessons }} من {{ total_lessons_all }} درساً في جميع الدورات.
+    </p>
+  </div>
+
+  <!-- Two-column form grid -->
+  <div class="pf-grid">
+
+    <!-- ============================================================
+         Personal info
+    ============================================================ -->
+    <div class="pf-panel">
+      <div class="pf-panel-head">
+        <div class="pf-panel-ic">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-8 8-8s8 3.6 8 8"/></svg>
+        </div>
+        <div>
+          <h3 class="pf-panel-title">المعلومات الشخصية</h3>
+          <p class="pf-panel-desc">حدّث اسمك وبريدك الإلكتروني.</p>
+        </div>
+      </div>
+
+      <form method="post" action="{% url 'core:student_profile' %}">
+        {% csrf_token %}
+        <input type="hidden" name="action" value="update_profile">
+
+        <div class="pf-field">
+          <label for="fullName">الاسم الكامل</label>
+          <input type="text" id="fullName" name="full_name" required maxlength="150"
+                 value="{{ full_name }}" placeholder="مثال: أحمد محمد">
+        </div>
+
+        <div class="pf-field">
+          <label for="email">البريد الإلكتروني</label>
+          <input type="email" id="email" name="email" maxlength="200"
+                 value="{{ user.email|default:'' }}"
+                 placeholder="user@example.com" dir="ltr">
+          <p class="hint">اختياري — يُستخدم للتواصل والإشعارات.</p>
+        </div>
+
+        <div class="pf-field">
+          <label for="phone">رقم الهاتف</label>
+          <input type="text" id="phone" value="{{ user.phone_number|default:user.username }}" disabled dir="ltr">
+          <p class="hint">لا يمكن تغيير رقم الهاتف — تواصل مع الدعم إن كان هناك خطأ.</p>
+        </div>
+
+        <button type="submit" class="pf-btn primary">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
+          حفظ التغييرات
+        </button>
+      </form>
+    </div>
+
+    <!-- ============================================================
+         Change password
+    ============================================================ -->
+    <div class="pf-panel">
+      <div class="pf-panel-head">
+        <div class="pf-panel-ic gold">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2.5"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>
+        </div>
+        <div>
+          <h3 class="pf-panel-title">تغيير كلمة المرور</h3>
+          <p class="pf-panel-desc">اجعل حسابك أكثر أماناً بكلمة مرور قوية.</p>
+        </div>
+      </div>
+
+      <form method="post" action="{% url 'core:student_profile' %}">
+        {% csrf_token %}
+        <input type="hidden" name="action" value="change_password">
+
+        <div class="pf-field">
+          <label for="currentPass">كلمة المرور الحالية</label>
+          <div class="pf-pass-wrap">
+            <input type="password" id="currentPass" name="current_password"
+                   required minlength="6" placeholder="••••••••"
+                   autocomplete="current-password">
+            <button type="button" class="pf-pass-toggle" onclick="pfToggle('currentPass', this)">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>
+            </button>
+          </div>
+        </div>
+
+        <div class="pf-field">
+          <label for="newPass">كلمة المرور الجديدة</label>
+          <div class="pf-pass-wrap">
+            <input type="password" id="newPass" name="new_password"
+                   required minlength="6" placeholder="6 أحرف على الأقل"
+                   autocomplete="new-password">
+            <button type="button" class="pf-pass-toggle" onclick="pfToggle('newPass', this)">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>
+            </button>
+          </div>
+        </div>
+
+        <div class="pf-field">
+          <label for="confirmPass">تأكيد كلمة المرور الجديدة</label>
+          <div class="pf-pass-wrap">
+            <input type="password" id="confirmPass" name="confirm_password"
+                   required minlength="6" placeholder="أعد كتابة كلمة المرور"
+                   autocomplete="new-password">
+            <button type="button" class="pf-pass-toggle" onclick="pfToggle('confirmPass', this)">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>
+            </button>
+          </div>
+        </div>
+
+        <button type="submit" class="pf-btn gold">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2.5"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>
+          تحديث كلمة المرور
+        </button>
+      </form>
+    </div>
+
+  </div>
+
+  <!-- ============================================================
+       Session info panel
+  ============================================================ -->
+  <div class="pf-panel" style="margin-top:18px;">
+    <div class="pf-panel-head">
+      <div class="pf-panel-ic">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg>
+      </div>
+      <div>
+        <h3 class="pf-panel-title">معلومات الحساب</h3>
+        <p class="pf-panel-desc">تفاصيل عن حسابك ونشاطك.</p>
+      </div>
+    </div>
+
+    <ul class="pf-info-list">
+      <li class="pf-info-item">
+        <span class="pf-info-lbl">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+          تاريخ التسجيل
+        </span>
+        <span class="pf-info-val">{{ user.date_joined|date:"M j, Y" }}</span>
+      </li>
+      <li class="pf-info-item">
+        <span class="pf-info-lbl">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/></svg>
+          آخر تسجيل دخول
+        </span>
+        <span class="pf-info-val">
+          {% if user.last_login %}{{ user.last_login|date:"M j, Y · H:i" }}{% else %}—{% endif %}
+        </span>
+      </li>
+      <li class="pf-info-item">
+        <span class="pf-info-lbl">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+          محاولات الاختبارات
+        </span>
+        <span class="pf-info-val">
+          {{ passed_quiz_attempts }} نجاح من {{ total_quiz_attempts }}
+        </span>
+      </li>
+      <li class="pf-info-item">
+        <span class="pf-info-lbl">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h11a3 3 0 0 1 3 3v13H7a3 3 0 0 1-3-3V4Z"/><path d="M18 7h2v13H7"/></svg>
+          الدروس المكتملة
+        </span>
+        <span class="pf-info-val">
+          {{ total_completed_lessons }} درساً
+        </span>
+      </li>
+    </ul>
+  </div>
+
+  <!-- ============================================================
+       Danger zone — logout
+  ============================================================ -->
+  <div class="pf-danger">
+    <div class="pf-danger-info">
+      <p class="pf-danger-title">تسجيل الخروج</p>
+      <p class="pf-danger-sub">إنهاء الجلسة الحالية والعودة لصفحة تسجيل الدخول.</p>
+    </div>
+    <a href="{% url 'core:student_logout' %}" class="pf-danger-btn">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="m16 17 5-5-5-5"/><path d="M21 12H9"/></svg>
+      تسجيل الخروج
+    </a>
+  </div>
+
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+  // Password show/hide toggle
+  function pfToggle(inputId, btn){
+    const input = document.getElementById(inputId);
+    if(!input || !btn) return;
+
+    if(input.type === 'password'){
+      input.type = 'text';
+      btn.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24"/><path d="m1 1 22 22"/></svg>';
+    } else {
+      input.type = 'password';
+      btn.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>';
+    }
+  }
+</script>
+{% endblock %}

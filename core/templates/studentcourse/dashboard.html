@@ -1,0 +1,512 @@
+{% extends "studentcourse/student_base.html" %}
+{% load static %}
+
+{% block title %}الرئيسية — MouriScholer{% endblock %}
+
+{% block dashboard_content %}
+<div class="flex flex-col w-full gap-8">
+
+  <!-- ============================================================ -->
+  <!-- Top Greeting -->
+  <!-- ============================================================ -->
+  <section class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+    <div class="flex flex-col gap-1.5">
+      <div class="flex items-center gap-3">
+        <h1 class="text-[32px] font-bold text-on-surface tracking-tight">
+          مرحبًا، {{ user.first_name|default:user.phone_number }} 👋
+        </h1>
+        <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-secondary-fixed text-on-secondary-fixed text-[12px] font-semibold">
+          <span class="w-1.5 h-1.5 rounded-full bg-secondary"></span>
+          طالب نشط
+        </span>
+      </div>
+      <p class="text-[16px] text-on-surface-variant">
+        واصل التعلم من حيث توقفت. مسارك الأكاديمي يسير بوتيرة ممتازة.
+      </p>
+    </div>
+    <div class="flex items-center gap-2 self-start md:self-auto px-4 py-2 rounded-xl bg-surface-container-low text-on-surface-variant text-[14px]">
+      <span class="material-symbols-outlined text-[18px]">calendar_today</span>
+      <span>اليوم: {{ today|date:"l، j F Y" }}</span>
+    </div>
+  </section>
+
+  {% if current_course_data %}
+    <!-- ============================================================ -->
+    <!-- HERO — Continue Learning -->
+    <!-- ============================================================ -->
+    <section class="w-full bg-surface-container-lowest rounded-2xl shadow-sm p-6 lg:p-8 flex flex-col lg:flex-row items-stretch justify-between gap-8 transition-all hover:shadow-md">
+
+      <div class="flex-1 flex flex-col justify-between gap-6">
+        <div class="flex flex-col gap-3">
+
+          <div class="flex items-center gap-2.5">
+            <span class="inline-flex items-center px-3 py-1 rounded-lg bg-secondary/10 text-secondary text-[12px] font-semibold">
+              {{ current_course_data.course.title|truncatewords:5 }}
+            </span>
+            {% if current_course_data.next_lesson %}
+              <span class="text-[12px] text-on-surface-variant flex items-center gap-1">
+                <span class="material-symbols-outlined text-[16px] text-tertiary">schedule</span>
+                {{ current_course_data.next_lesson.duration_minutes }} دقيقة متبقية
+              </span>
+            {% endif %}
+          </div>
+
+          <h2 class="text-[26px] font-bold text-on-surface leading-tight">
+            {{ current_course_data.course.title }}
+          </h2>
+
+          {% if current_course_data.next_lesson %}
+            <div class="p-3.5 rounded-xl bg-surface-container-low flex items-start gap-3">
+              <span class="material-symbols-outlined text-secondary text-[22px] shrink-0 mt-0.5">play_circle</span>
+              <div class="flex flex-col">
+                <span class="text-[12px] text-on-surface-variant font-medium">الدرس الحالي</span>
+                <span class="text-[16px] text-on-surface font-semibold">
+                  {{ current_course_data.next_lesson.module.title }} · {{ current_course_data.next_lesson.title }}
+                </span>
+              </div>
+            </div>
+          {% endif %}
+
+        </div>
+
+        <div class="flex flex-col gap-3">
+          <div class="flex items-center justify-between text-[14px]">
+            <span class="text-on-surface-variant">معدل إنجاز المساق</span>
+            <span class="font-bold text-on-surface">{{ current_course_data.percentage }}% مكتمل</span>
+          </div>
+          <div class="w-full h-2 rounded-full bg-surface-container-high overflow-hidden">
+            <div class="h-full rounded-full bg-secondary-container transition-all duration-500"
+                 style="width: {{ current_course_data.percentage }}%;"></div>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-4 pt-2 flex-wrap">
+          {% if current_course_data.next_lesson %}
+            <a href="{% url 'core:student_lesson_detail' current_course_data.course.slug current_course_data.next_lesson.id %}"
+               class="inline-flex items-center gap-2.5 px-6 py-3 rounded-xl bg-secondary-container text-on-secondary font-semibold hover:bg-secondary transition-all shadow-sm">
+              <span>متابعة الدورة</span>
+              <span class="material-symbols-outlined text-[18px] rotate-180">arrow_forward</span>
+            </a>
+          {% else %}
+            <a href="{% url 'core:student_course_learn' current_course_data.course.slug %}"
+               class="inline-flex items-center gap-2.5 px-6 py-3 rounded-xl bg-secondary-container text-on-secondary font-semibold hover:bg-secondary transition-all shadow-sm">
+              <span>فتح المنهاج</span>
+              <span class="material-symbols-outlined text-[18px] rotate-180">arrow_forward</span>
+            </a>
+          {% endif %}
+          <a href="{% url 'core:student_course_learn' current_course_data.course.slug %}"
+             class="inline-flex items-center gap-1.5 px-4 py-3 rounded-xl text-on-surface-variant hover:bg-surface-container-high transition-all">
+            <span>عرض المنهاج الكامل</span>
+            <span class="material-symbols-outlined text-[18px]">format_list_bulleted</span>
+          </a>
+        </div>
+      </div>
+
+      <!-- Media Card -->
+      <div class="w-full lg:w-96 shrink-0 relative rounded-xl overflow-hidden bg-primary-container text-on-primary flex flex-col justify-between p-6 min-h-[240px]">
+        {% if current_course_data.course.thumbnail_url %}
+          <img src="{{ current_course_data.course.thumbnail_url }}" alt="{{ current_course_data.course.title }}"
+               class="absolute inset-0 w-full h-full object-cover opacity-40">
+        {% endif %}
+        <div class="absolute inset-0 opacity-20 bg-[radial-gradient(#dce2f7_1px,transparent_1px)] [background-size:16px_16px]"></div>
+        <div class="relative z-10 flex items-center justify-between">
+          <span class="px-2.5 py-1 rounded-md bg-white/15 backdrop-blur-md text-on-primary text-[12px]">
+            محاضرة تفاعلية
+          </span>
+          <div class="w-9 h-9 rounded-full bg-tertiary-fixed text-on-tertiary-fixed flex items-center justify-center shadow-sm">
+            <span class="material-symbols-outlined text-[20px]">school</span>
+          </div>
+        </div>
+        <div class="relative z-10 flex items-center justify-center my-auto py-4">
+          {% if current_course_data.next_lesson %}
+            <a href="{% url 'core:student_lesson_detail' current_course_data.course.slug current_course_data.next_lesson.id %}"
+               class="w-14 h-14 rounded-full bg-white text-primary flex items-center justify-center shadow-md hover:scale-105 transition-transform">
+              <span class="material-symbols-outlined text-[28px] text-secondary-container">play_arrow</span>
+            </a>
+          {% else %}
+            <a href="{% url 'core:student_course_learn' current_course_data.course.slug %}"
+               class="w-14 h-14 rounded-full bg-white text-primary flex items-center justify-center shadow-md hover:scale-105 transition-transform">
+              <span class="material-symbols-outlined text-[28px] text-secondary-container">play_arrow</span>
+            </a>
+          {% endif %}
+        </div>
+        <div class="relative z-10 flex items-center justify-between pt-4 border-t border-white/10 text-[12px] text-on-primary-container">
+          <span>MouriScholer Academy</span>
+          <span>جودة FHD 1080p</span>
+        </div>
+      </div>
+
+    </section>
+  {% else %}
+    <!-- Empty State -->
+    <section class="w-full bg-surface-container-lowest rounded-2xl shadow-sm p-10 text-center">
+      <div class="w-20 h-20 rounded-full bg-surface-container-low mx-auto flex items-center justify-center mb-4">
+        <span class="material-symbols-outlined text-[40px] text-secondary">school</span>
+      </div>
+      <h2 class="text-[24px] font-bold text-on-surface mb-2">لم تسجل في أي دورة بعد</h2>
+      <p class="text-on-surface-variant mb-6">
+        تصفح الدورات المتاحة أدناه وابدأ رحلتك الأكاديمية.
+      </p>
+      <a href="{% url 'core:student_courses' %}"
+         class="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-secondary-container text-on-secondary font-semibold hover:bg-secondary transition-all">
+        <span>تصفح الدورات المتاحة</span>
+        <span class="material-symbols-outlined text-[18px] rotate-180">arrow_forward</span>
+      </a>
+    </section>
+  {% endif %}
+
+  <!-- ============================================================ -->
+  <!-- Progress Metrics -->
+  <!-- ============================================================ -->
+  <section class="grid grid-cols-2 md:grid-cols-4 gap-4">
+    <div class="bg-surface-container-lowest rounded-xl p-4 shadow-sm flex items-center gap-3.5">
+      <div class="w-11 h-11 rounded-lg bg-surface-container-low flex items-center justify-center shrink-0">
+        <span class="material-symbols-outlined text-[22px]">check_circle</span>
+      </div>
+      <div class="flex flex-col min-w-0">
+        <span class="text-[12px] text-on-surface-variant truncate">الدورات المكتملة</span>
+        <span class="text-[18px] font-bold text-on-surface">
+          {{ completed_courses }} من {{ total_courses }}
+        </span>
+      </div>
+    </div>
+    <div class="bg-surface-container-lowest rounded-xl p-4 shadow-sm flex items-center gap-3.5">
+      <div class="w-11 h-11 rounded-lg bg-surface-container-low flex items-center justify-center shrink-0">
+        <span class="material-symbols-outlined text-[22px]">menu_book</span>
+      </div>
+      <div class="flex flex-col min-w-0">
+        <span class="text-[12px] text-on-surface-variant truncate">الدروس المنجزة</span>
+        <span class="text-[18px] font-bold text-on-surface">{{ total_completed_lessons }} درسًا</span>
+      </div>
+    </div>
+    <div class="bg-surface-container-lowest rounded-xl p-4 shadow-sm flex items-center gap-3.5">
+      <div class="w-11 h-11 rounded-lg bg-surface-container-low flex items-center justify-center shrink-0">
+        <span class="material-symbols-outlined text-[22px]">school</span>
+      </div>
+      <div class="flex flex-col min-w-0">
+        <span class="text-[12px] text-on-surface-variant truncate">الدورات المسجلة</span>
+        <span class="text-[18px] font-bold text-on-surface">{{ total_courses }}</span>
+      </div>
+    </div>
+    <div class="bg-surface-container-lowest rounded-xl p-4 shadow-sm flex items-center gap-3.5">
+      <div class="w-11 h-11 rounded-lg bg-tertiary-fixed/30 flex items-center justify-center text-tertiary shrink-0">
+        <span class="material-symbols-outlined text-[22px]">workspace_premium</span>
+      </div>
+      <div class="flex flex-col min-w-0">
+        <span class="text-[12px] text-on-surface-variant truncate">معدل الإنجاز العام</span>
+        <span class="text-[18px] font-bold text-tertiary">{{ overall_progress }}%</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================ -->
+  <!-- My Enrolled Courses -->
+  <!-- ============================================================ -->
+  <section class="flex flex-col gap-4">
+    <div class="flex items-center justify-between">
+      <div class="flex items-center gap-2">
+        <h2 class="text-[22px] font-bold text-on-surface">دوراتي المسجلة</h2>
+        <span class="px-2 py-0.5 rounded-full bg-surface-container-high text-on-surface-variant text-[12px]">
+          {{ total_courses }}
+        </span>
+      </div>
+      <a href="{% url 'core:student_courses' %}"
+         class="text-[14px] text-secondary hover:text-secondary-container font-semibold flex items-center gap-1 transition-colors">
+        <span>عرض كل الدورات</span>
+        <span class="material-symbols-outlined text-[16px] rotate-180">arrow_forward</span>
+      </a>
+    </div>
+
+    {% if courses_data %}
+      <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-5">
+        {% for c in courses_data %}
+          <div class="bg-surface-container-lowest rounded-xl p-5 shadow-sm flex flex-col justify-between gap-5 hover:shadow-md transition-all group">
+
+            <div class="flex flex-col gap-3">
+              <div class="h-32 rounded-lg bg-surface-container-low relative overflow-hidden flex items-center justify-center">
+                {% if c.course.thumbnail_url %}
+                  <img src="{{ c.course.thumbnail_url }}" alt="{{ c.course.title }}" class="w-full h-full object-cover">
+                {% else %}
+                  <span class="material-symbols-outlined text-outline-variant text-[44px]">menu_book</span>
+                {% endif %}
+
+                {% if c.status == 'completed' %}
+                  <span class="absolute top-2.5 right-2.5 px-2 py-0.5 rounded-md bg-tertiary-fixed text-on-tertiary-fixed text-[12px] font-semibold flex items-center gap-1">
+                    <span class="material-symbols-outlined text-[14px]">check</span>
+                    مكتملة
+                  </span>
+                {% elif c.status == 'in_progress' %}
+                  <span class="absolute top-2.5 right-2.5 px-2 py-0.5 rounded-md bg-secondary/10 text-secondary text-[12px] font-semibold">
+                    جارية
+                  </span>
+                {% else %}
+                  <span class="absolute top-2.5 right-2.5 px-2 py-0.5 rounded-md bg-surface-container-highest text-on-surface-variant text-[12px] font-semibold">
+                    جديدة
+                  </span>
+                {% endif %}
+              </div>
+
+              <div class="flex flex-col gap-1.5">
+                <span class="text-[12px] text-on-surface-variant">
+                  {{ c.course.total_modules }} وحدات · {{ c.total_lessons }} درس
+                </span>
+                <h3 class="text-[18px] font-bold text-on-surface line-clamp-2 leading-snug group-hover:text-secondary transition-colors">
+                  {{ c.course.title }}
+                </h3>
+              </div>
+            </div>
+
+            <div class="flex flex-col gap-3 pt-3 border-t border-surface-container-high">
+              <div class="flex items-center justify-between text-[12px]">
+                <span class="text-on-surface-variant">
+                  {% if c.status == 'completed' %}الحالة{% else %}التقدم{% endif %}
+                </span>
+                <span class="font-semibold
+                             {% if c.status == 'completed' %}text-tertiary{% else %}text-on-surface{% endif %}">
+                  {% if c.status == 'completed' %}100% مكتمل{% else %}{{ c.percentage }}%{% endif %}
+                </span>
+              </div>
+
+              <div class="w-full h-1.5 rounded-full bg-surface-container-high overflow-hidden">
+                <div class="h-full rounded-full
+                            {% if c.status == 'completed' %}bg-tertiary{% else %}bg-secondary-container{% endif %}"
+                     style="width: {{ c.percentage }}%;"></div>
+              </div>
+
+              {% if c.status == 'completed' %}
+                <a href="{% url 'core:student_course_learn' c.course.slug %}"
+                   class="w-full py-2.5 px-4 rounded-lg text-center font-semibold transition-all bg-surface-container-low hover:bg-surface-container-high text-on-surface">
+                  عرض المنهاج
+                </a>
+              {% elif c.next_lesson %}
+                <a href="{% url 'core:student_lesson_detail' c.course.slug c.next_lesson.id %}"
+                   class="w-full py-2.5 px-4 rounded-lg text-center font-semibold transition-all bg-secondary-container text-on-secondary hover:bg-secondary">
+                  متابعة التعلم
+                </a>
+              {% else %}
+                <a href="{% url 'core:student_course_learn' c.course.slug %}"
+                   class="w-full py-2.5 px-4 rounded-lg text-center font-semibold transition-all bg-primary text-on-primary hover:bg-primary-container">
+                  ابدأ الآن
+                </a>
+              {% endif %}
+            </div>
+
+          </div>
+        {% endfor %}
+      </div>
+    {% else %}
+      <div class="bg-surface-container-lowest rounded-xl p-10 text-center text-on-surface-variant">
+        <span class="material-symbols-outlined text-[40px] text-outline-variant mb-3">menu_book</span>
+        <p class="mb-4">لا توجد دورات مسجلة حتى الآن.</p>
+        <a href="{% url 'core:student_courses' %}"
+           class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-secondary-container text-on-secondary font-semibold hover:bg-secondary transition-all">
+          <span>تصفح الدورات المتاحة</span>
+        </a>
+      </div>
+    {% endif %}
+  </section>
+
+  <!-- ============================================================ -->
+  <!-- Available Courses (ما عنده وصول) -->
+  <!-- ============================================================ -->
+  {% if available_courses %}
+    <section class="flex flex-col gap-4">
+      <div class="flex items-center justify-between">
+        <div class="flex items-center gap-2">
+          <h2 class="text-[22px] font-bold text-on-surface">الدورات المتاحة</h2>
+          <span class="px-2 py-0.5 rounded-full bg-secondary/10 text-secondary text-[12px] font-semibold">
+            {{ available_count }} متاحة
+          </span>
+        </div>
+        <a href="{% url 'core:student_courses' %}"
+           class="text-[14px] text-secondary hover:text-secondary-container font-semibold flex items-center gap-1 transition-colors">
+          <span>عرض الكل</span>
+          <span class="material-symbols-outlined text-[16px] rotate-180">arrow_forward</span>
+        </a>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-5">
+        {% for a in available_courses %}
+          <div class="bg-surface-container-lowest rounded-xl p-5 shadow-sm flex flex-col justify-between gap-5 hover:shadow-md transition-all group border-2 border-dashed border-secondary-container/30">
+
+            <div class="flex flex-col gap-3">
+              <div class="h-32 rounded-lg bg-surface-container-low relative overflow-hidden flex items-center justify-center">
+                {% if a.course.thumbnail_url %}
+                  <img src="{{ a.course.thumbnail_url }}" alt="{{ a.course.title }}" class="w-full h-full object-cover">
+                {% else %}
+                  <span class="material-symbols-outlined text-outline-variant text-[44px]">school</span>
+                {% endif %}
+
+                <span class="absolute top-2.5 right-2.5 px-2 py-0.5 rounded-md bg-secondary-fixed text-on-secondary-fixed text-[12px] font-bold flex items-center gap-1">
+                  <span class="material-symbols-outlined text-[14px]">local_fire_department</span>
+                  متاحة
+                </span>
+              </div>
+
+              <div class="flex flex-col gap-1.5">
+                <span class="text-[12px] text-on-surface-variant">
+                  {{ a.total_modules }} وحدات · {{ a.total_lessons }} درس
+                </span>
+                <h3 class="text-[18px] font-bold text-on-surface line-clamp-2 leading-snug group-hover:text-secondary transition-colors">
+                  {{ a.course.title }}
+                </h3>
+                <p class="text-[13px] text-on-surface-variant line-clamp-2 leading-relaxed">
+                  {{ a.course.short_description|truncatewords:12 }}
+                </p>
+              </div>
+            </div>
+
+            <div class="flex flex-col gap-3 pt-3 border-t border-surface-container-high">
+              {% if a.course.old_price %}
+                <span class="text-[12px] text-outline line-through">
+                  {{ a.course.old_price|floatformat:0 }} أوقية
+                </span>
+              {% endif %}
+              <div class="flex items-baseline gap-1">
+                <span class="text-[20px] font-bold text-primary">{{ a.course.price|floatformat:0 }}</span>
+                <span class="text-[12px] text-on-surface-variant">أوقية جديدة</span>
+              </div>
+
+              <a href="{% url 'core:student_course_detail' a.course.slug %}"
+                 class="w-full py-2.5 px-4 rounded-lg text-center font-semibold transition-all bg-secondary-container text-on-secondary hover:bg-secondary">
+                اطّلع على الدورة
+              </a>
+            </div>
+
+          </div>
+        {% endfor %}
+      </div>
+    </section>
+  {% endif %}
+
+  <!-- ============================================================ -->
+  <!-- Bottom: Recent Activity + Resources & Tests -->
+  <!-- ============================================================ -->
+  <section class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+
+    <!-- Recent Activity (7 cols) -->
+    <div class="lg:col-span-7 bg-surface-container-lowest rounded-2xl p-6 shadow-sm flex flex-col gap-5">
+      <div class="flex items-center justify-between border-b border-surface-container-high pb-4">
+        <div class="flex items-center gap-2.5">
+          <span class="material-symbols-outlined text-secondary text-[22px]">history</span>
+          <h2 class="text-[22px] font-bold text-on-surface">النشاط الأخير</h2>
+        </div>
+        <span class="text-[12px] text-on-surface-variant">آخر التحديثات</span>
+      </div>
+
+      {% if recent_activity %}
+        <div class="flex flex-col gap-4">
+          {% for act in recent_activity %}
+            <a href="{% url 'core:student_lesson_detail' act.lesson.module.course.slug act.lesson.id %}"
+               class="flex items-start gap-3.5 p-3 rounded-xl hover:bg-surface-container-low transition-colors">
+              <div class="w-9 h-9 rounded-lg flex items-center justify-center shrink-0 mt-0.5
+                          {% if act.is_completed %}bg-secondary/10 text-secondary{% else %}bg-surface-container-high text-on-surface-variant{% endif %}">
+                <span class="material-symbols-outlined text-[18px]">
+                  {% if act.is_completed %}task_alt{% else %}play_lesson{% endif %}
+                </span>
+              </div>
+              <div class="flex flex-col gap-0.5 flex-1 min-w-0">
+                <span class="text-[14px] text-on-surface font-semibold truncate">
+                  {% if act.is_completed %}أكملت{% else %}شاهدت{% endif %}:
+                  {{ act.lesson.title }}
+                </span>
+                <span class="text-[12px] text-on-surface-variant">
+                  {{ act.lesson.module.course.title }} · {{ act.last_viewed_at|timesince }} مضت
+                  {% if act.is_completed and act.quiz_best_score %}· النتيجة: {{ act.quiz_best_score }}%{% endif %}
+                </span>
+              </div>
+            </a>
+          {% endfor %}
+        </div>
+      {% else %}
+        <p class="text-center text-on-surface-variant py-8">لا يوجد نشاط بعد.</p>
+      {% endif %}
+    </div>
+
+    <!-- Resources & Tests (5 cols) -->
+    <div class="lg:col-span-5 flex flex-col gap-5">
+
+      <!-- Resources Card -->
+      <div class="bg-surface-container-lowest rounded-2xl p-6 shadow-sm flex flex-col gap-4">
+        <div class="flex items-center justify-between border-b border-surface-container-high pb-3">
+          <div class="flex items-center gap-2.5">
+            <span class="material-symbols-outlined text-secondary text-[22px]">folder_open</span>
+            <h2 class="text-[18px] font-bold text-on-surface">ملفاتي ومواردي</h2>
+          </div>
+          <a href="#" class="text-[12px] text-secondary hover:underline font-semibold">عرض الكل</a>
+        </div>
+
+        <div class="flex flex-col gap-2.5">
+          <a href="#" class="flex items-center gap-3 p-3 rounded-xl bg-surface-container-low hover:bg-surface-container-high transition-colors">
+            <div class="w-9 h-9 rounded-lg bg-primary text-on-primary flex items-center justify-center shrink-0">
+              <span class="material-symbols-outlined text-[18px]">description</span>
+            </div>
+            <div class="flex flex-col min-w-0 flex-1">
+              <span class="text-[14px] font-semibold text-on-surface truncate">السيرة الذاتية الأكاديمية</span>
+              <span class="text-[12px] text-on-surface-variant">PDF · نموذج جاهز</span>
+            </div>
+            <span class="material-symbols-outlined text-on-surface-variant text-[18px]">download</span>
+          </a>
+
+          <a href="#" class="flex items-center gap-3 p-3 rounded-xl bg-surface-container-low hover:bg-surface-container-high transition-colors">
+            <div class="w-9 h-9 rounded-lg bg-secondary text-on-secondary flex items-center justify-center shrink-0">
+              <span class="material-symbols-outlined text-[18px]">article</span>
+            </div>
+            <div class="flex flex-col min-w-0 flex-1">
+              <span class="text-[14px] font-semibold text-on-surface truncate">نماذج خطابات الدافع</span>
+              <span class="text-[12px] text-on-surface-variant">DOCX · 5 نماذج</span>
+            </div>
+            <span class="material-symbols-outlined text-on-surface-variant text-[18px]">download</span>
+          </a>
+
+          <a href="#" class="flex items-center gap-3 p-3 rounded-xl bg-surface-container-low hover:bg-surface-container-high transition-colors">
+            <div class="w-9 h-9 rounded-lg bg-tertiary text-on-tertiary flex items-center justify-center shrink-0">
+              <span class="material-symbols-outlined text-[18px]">checklist</span>
+            </div>
+            <div class="flex flex-col min-w-0 flex-1">
+              <span class="text-[14px] font-semibold text-on-surface truncate">قائمة تحقق التقديم</span>
+              <span class="text-[12px] text-on-surface-variant">PDF · قابلة للطباعة</span>
+            </div>
+            <span class="material-symbols-outlined text-on-surface-variant text-[18px]">download</span>
+          </a>
+        </div>
+      </div>
+
+      <!-- Tests / Quizzes Card -->
+      <div class="bg-surface-container-lowest rounded-2xl p-6 shadow-sm flex flex-col gap-4">
+        <div class="flex items-center justify-between border-b border-surface-container-high pb-3">
+          <div class="flex items-center gap-2.5">
+            <span class="material-symbols-outlined text-tertiary text-[22px]">quiz</span>
+            <h2 class="text-[18px] font-bold text-on-surface">اختباراتي</h2>
+          </div>
+          <a href="#" class="text-[12px] text-secondary hover:underline font-semibold">عرض الكل</a>
+        </div>
+
+        <div class="flex flex-col gap-2.5">
+          <div class="p-3 rounded-xl bg-surface-container-low flex items-center justify-between">
+            <div class="flex flex-col min-w-0">
+              <span class="text-[14px] font-semibold text-on-surface truncate">اختبار الوحدة الأولى</span>
+              <span class="text-[12px] text-on-surface-variant">لم يُؤدَّ بعد</span>
+            </div>
+            <button class="px-3 py-1.5 rounded-lg bg-primary text-on-primary text-[12px] font-semibold hover:bg-primary-container transition-colors">
+              ابدأ
+            </button>
+          </div>
+
+          <div class="p-3 rounded-xl bg-surface-container-low flex items-center justify-between">
+            <div class="flex flex-col min-w-0">
+              <span class="text-[14px] font-semibold text-on-surface truncate">اختبار الوحدة الثانية</span>
+              <span class="text-[12px] text-tertiary font-semibold">✓ نجحت — 95%</span>
+            </div>
+            <button class="px-3 py-1.5 rounded-lg bg-surface-container-high text-on-surface text-[12px] font-semibold hover:bg-surface-container-highest transition-colors">
+              عرض
+            </button>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+</div>
+{% endblock %}

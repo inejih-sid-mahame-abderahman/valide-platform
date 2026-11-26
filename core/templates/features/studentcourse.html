@@ -1,0 +1,1656 @@
+{% extends "features/base.html" %}
+{% load static %}
+{% block title %}الإنجليزية لطلبة الجامعة — Mourilingo Academy{% endblock %}
+
+{% block content %}
+<style>
+  /* ============================================================
+     English for University Students — Pre-Sale Landing Page
+     Colors: Navy / Green / White (Mourilingo Academy identity)
+  ============================================================ */
+  :root{
+    --ml-navy:#0E1E3D;
+    --ml-navy-2:#152A54;
+    --ml-green:#12A454;
+    --ml-green-dark:#0A8A3F;
+    --ml-green-soft:#E3F8EA;
+    --ml-ink:#1B2A44;
+    --ml-muted:#5B6B85;
+    --ml-line:#E4E9F2;
+    --ml-bg:#FFFFFF;
+    --ml-bg-soft:#F6F8FB;
+    --ml-radius:16px;
+    --ml-radius-sm:12px;
+    --ml-radius-lg:24px;
+    --ml-shadow:0 10px 30px rgba(14,30,61,.08);
+    --ml-shadow-lg:0 24px 60px rgba(14,30,61,.14);
+    --ml-font-ar:'Tajawal','Cairo',system-ui,sans-serif;
+    --ml-font-en:'Manrope','Tajawal',system-ui,sans-serif;
+
+    --ink:#1B2A44;
+    --ink-soft:#5B6B85;
+    --cream:#FFFFFF;
+    --surface:#F6F8FB;
+    --border:#E4E9F2;
+    --white:#FFFFFF;
+    --header-bg:rgba(255,255,255,.92);
+    --card-bg:#FFFFFF;
+    --font-head:'Tajawal','Cairo',sans-serif;
+    --font-body:'Tajawal','Cairo',sans-serif;
+    --radius:16px;
+    --radius-sm:12px;
+    --radius-lg:24px;
+    --radius-full:999px;
+    --shadow-sm:0 4px 12px rgba(0,0,0,0.03), 0 1px 3px rgba(0,0,0,0.02);
+    --shadow-md:0 12px 30px rgba(14,30,61,.08), 0 4px 8px rgba(0,0,0,0.02);
+    --shadow-lg:0 24px 60px rgba(14,30,61,.14);
+    --container:1240px;
+  }
+
+  body.dark-mode{
+    --ink:#F9FAFB;
+    --ink-soft:#9CA3AF;
+    --cream:#0B1220;
+    --surface:#111827;
+    --border:#1F2937;
+    --white:#0B1220;
+    --header-bg:rgba(11,18,32,0.86);
+    --card-bg:#111827;
+  }
+
+  *{box-sizing:border-box; margin:0; padding:0; min-width:0;}
+  html{
+    scroll-behavior:smooth;
+    direction:rtl;
+    overflow-x:hidden;
+    max-width:100%;
+  }
+  body{
+    font-family:'Tajawal','Cairo','IBM Plex Sans Arabic','Inter',sans-serif;
+    background:var(--cream);
+    color:var(--ink);
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+    overflow-x:hidden;
+    max-width:100vw;
+    width:100%;
+    position:relative;
+    transition:background .3s ease, color .3s ease;
+  }
+
+  h1,h2,h3,h4{font-family:'Tajawal','Cairo',sans-serif; font-weight:700; line-height:1.3; letter-spacing:-0.01em;}
+  h1{font-size:clamp(2rem,5.5vw,3.6rem); font-weight:800; line-height:1.2;}
+  h2{font-size:clamp(1.6rem,4vw,2.6rem); font-weight:800; margin-bottom:.75rem;}
+  h3{font-size:clamp(1.2rem,3vw,1.55rem); font-weight:700;}
+  p{margin:0;}
+  img{max-width:100%; display:block;}
+  a{color:inherit; text-decoration:none;}
+
+  .container{max-width:var(--container); margin:0 auto; padding:0 1.5rem;}
+
+  .section-subhead{font-size:1.1rem; color:var(--ink-soft); max-width:720px; margin-bottom:2rem;}
+
+  /* ---------- BUTTONS ---------- */
+  .btn{
+    display:inline-flex; align-items:center; justify-content:center; gap:.6rem;
+    padding:.9rem 2rem; border-radius:var(--radius-full);
+    font-weight:700; font-size:1rem; transition:all .25s ease;
+    cursor:pointer; border:none; text-decoration:none; font-family:inherit;
+    line-height:1.4; white-space:nowrap;
+  }
+  .btn-primary{
+    background:var(--ml-green); color:#fff;
+    box-shadow:0 8px 20px -8px rgba(18,164,84,.6);
+  }
+  .btn-primary:hover{
+    background:var(--ml-green-dark);
+    transform:translateY(-2px);
+    box-shadow:0 12px 28px -8px rgba(18,164,84,.75);
+  }
+  .btn-outline{
+    background:transparent; border:2px solid var(--ml-green);
+    color:var(--ml-green);
+  }
+  .btn-outline:hover{
+    background:rgba(18,164,84,.08);
+    border-color:var(--ml-green-dark);
+  }
+  .btn-navy{
+    background:var(--ml-navy); color:#fff;
+    box-shadow:0 8px 20px -8px rgba(14,30,61,.6);
+  }
+  .btn-navy:hover{
+    background:var(--ml-navy-2); transform:translateY(-2px);
+  }
+  .btn-large{padding:1.1rem 2.8rem; font-size:1.125rem;}
+  .btn-block{width:100%;}
+
+  /* ---------- SOCIAL MEDIA BUTTONS ---------- */
+  .social-links{
+    display:flex; flex-wrap:wrap; gap:.8rem;
+    justify-content:center; margin-top:1.5rem;
+  }
+  .social-btn{
+    display:inline-flex; align-items:center; gap:.5rem;
+    padding:.7rem 1.3rem; border-radius:var(--radius-full);
+    font-weight:700; font-size:.9rem; transition:all .25s ease;
+    text-decoration:none; border:2px solid transparent;
+  }
+  .social-btn i{font-size:1.1rem;}
+  .social-btn.tiktok{
+    background:#000; color:#fff;
+  }
+  .social-btn.tiktok:hover{
+    background:#FE2C55; transform:translateY(-2px);
+  }
+  .social-btn.youtube{
+    background:#FF0000; color:#fff;
+  }
+  .social-btn.youtube:hover{
+    background:#CC0000; transform:translateY(-2px);
+  }
+  .social-btn.facebook{
+    background:#1877F2; color:#fff;
+  }
+  .social-btn.facebook:hover{
+    background:#0E5FCC; transform:translateY(-2px);
+  }
+
+  /* ---------- CARDS ---------- */
+  .card{
+    background:var(--card-bg); border-radius:var(--radius);
+    padding:2rem; box-shadow:var(--shadow-sm);
+    border:1px solid var(--border); transition:all .25s ease;
+  }
+
+  /* ---------- SECTIONS ---------- */
+  section{padding:4.5rem 0;}
+  .section-alt{background:var(--surface);}
+  .section-title{text-align:center; margin-bottom:1rem;}
+  .section-title h2{display:block; position:relative; max-width:100%; overflow-wrap:break-word;}
+  .section-title h2::after{
+    content:''; display:block; width:60px; height:4px;
+    background:var(--ml-green); border-radius:2px; margin:1rem auto 0;
+  }
+  .section-title .section-subhead{margin-left:auto; margin-right:auto;}
+
+  /* ---------- GRID LAYOUTS ---------- */
+  .two-col{display:grid; grid-template-columns:1fr 1fr; gap:3.5rem; align-items:center;}
+  .three-col{display:grid; grid-template-columns:repeat(3,1fr); gap:1.8rem;}
+  .four-col{display:grid; grid-template-columns:repeat(4,1fr); gap:1.5rem;}
+
+  /* ---------- IMAGES (FIXED: proper cover + consistent sizes) ---------- */
+  .section-image{
+    border-radius:var(--radius-lg); overflow:hidden;
+    box-shadow:var(--shadow-md); width:100%;
+    aspect-ratio:16/10; object-fit:cover; display:block;
+  }
+  .section-image-tall{aspect-ratio:4/5;}
+  .hero-image{
+    border-radius:var(--radius-lg); overflow:hidden;
+    box-shadow:var(--shadow-lg); aspect-ratio:4/3;
+    width:100%; object-fit:cover; display:block;
+    transition:all .3s ease;
+  }
+  .hero-image:hover{transform:scale(1.01);}
+  
+  /* ---------- PROOF IMAGE (for founder / story) ---------- */
+  .proof-image-wrapper{
+    border-radius:var(--radius-lg); overflow:hidden;
+    box-shadow:var(--shadow-lg); width:100%;
+    aspect-ratio:4/3; background:var(--surface);
+  }
+  .proof-image-wrapper img{
+    width:100%; height:100%; object-fit:cover; display:block;
+  }
+  
+  /* Story document image (taller, cover) */
+  .story-doc-wrapper{
+    border-radius:var(--radius-lg); overflow:hidden;
+    box-shadow:var(--shadow-lg); width:100%;
+    aspect-ratio:3/4; background:var(--surface);
+  }
+  .story-doc-wrapper img{
+    width:100%; height:100%; object-fit:cover;
+    object-position:center top; display:block;
+  }
+
+  /* ---------- HERO ---------- */
+  .hero{
+    padding:4rem 0 5rem;
+    background:linear-gradient(145deg, #ffffff 0%, #f0fdf4 100%);
+    position:relative; overflow:hidden;
+  }
+  .hero::before{
+    content:''; position:absolute; top:-20%; left:-10%;
+    width:min(520px, 90vw); height:min(520px, 90vw);
+    background:radial-gradient(circle, rgba(18,164,84,.08) 0%, transparent 70%);
+    border-radius:50%; pointer-events:none;
+  }
+  .hero-grid{
+    display:grid; grid-template-columns:1fr 1fr; gap:3rem;
+    align-items:center; position:relative; z-index:2;
+  }
+  .hero-badge{
+    display:inline-block; background:rgba(18,164,84,.12);
+    color:var(--ml-green-dark); padding:.4rem 1.2rem;
+    border-radius:var(--radius-full); font-weight:700;
+    font-size:.85rem; margin-bottom:1.5rem; letter-spacing:.3px;
+  }
+  .hero-price{
+    font-size:clamp(2rem,5vw,2.8rem); font-weight:800;
+    color:var(--ml-ink); margin:1.2rem 0 .25rem; line-height:1.2;
+    display:flex; align-items:baseline; gap:.6rem; flex-wrap:wrap;
+  }
+  .hero-price .new{color:var(--ml-green);}
+  .hero-price small{
+    font-size:1rem; font-weight:500; color:var(--ml-muted);
+    display:block; margin-top:.15rem;
+  }
+  .hero-status{
+    display:inline-flex; align-items:center; gap:.6rem;
+    font-weight:700; color:var(--ml-green);
+    margin:1.2rem 0 .8rem; font-size:1.05rem;
+    background:rgba(18,164,84,.10); padding:.5rem 1.2rem;
+    border-radius:var(--radius-full);
+  }
+  .hero-actions{display:flex; flex-wrap:wrap; gap:1rem; margin:2rem 0 1.2rem;}
+  .trust-note{
+    font-size:.9rem; color:var(--ml-muted);
+    background:var(--surface); padding:.75rem 1.2rem;
+    border-radius:var(--radius-sm);
+    border-right:4px solid var(--ml-green);
+    max-width:480px; margin-top:.5rem;
+  }
+  .trust-note i{color:var(--ml-green); margin-left:.3rem;}
+
+  /* ---------- WHO FOR CARDS ---------- */
+  .for-card{
+    background:var(--card-bg); padding:1.8rem 1.5rem;
+    border-radius:var(--radius); box-shadow:var(--shadow-sm);
+    border:1px solid var(--border); display:flex;
+    align-items:flex-start; gap:1rem; transition:all .25s ease;
+  }
+  .for-card:hover{
+    box-shadow:var(--shadow-md);
+    border-color:rgba(18,164,84,.25);
+  }
+  .for-card i{
+    font-size:1.6rem; color:var(--ml-green);
+    background:rgba(18,164,84,.12);
+    padding:.7rem; border-radius:50%;
+    width:3.2rem; height:3.2rem;
+    display:flex; align-items:center; justify-content:center;
+    flex-shrink:0;
+  }
+  .for-card h4{font-size:1.05rem; font-weight:700; margin-bottom:.25rem;}
+  .for-card p{font-size:.9rem; color:var(--ink-soft);}
+
+  /* ---------- ACCORDION ---------- */
+  .accordion-item{
+    background:var(--card-bg); border-radius:var(--radius);
+    margin-bottom:1.2rem; box-shadow:var(--shadow-sm);
+    border:1px solid var(--border); overflow:hidden;
+    transition:all .25s ease;
+  }
+  .accordion-item:hover{box-shadow:var(--shadow-md);}
+  .accordion-header{
+    display:flex; align-items:center; justify-content:space-between;
+    padding:1.5rem 2rem; cursor:pointer;
+    user-select:none; transition:all .25s ease;
+  }
+  .accordion-header:hover{background:var(--surface);}
+  .accordion-header-left{
+    display:flex; align-items:center; gap:1.2rem; flex-wrap:wrap;
+  }
+  .module-number{
+    background:var(--ml-navy); color:#fff;
+    font-weight:800; font-size:1rem;
+    width:2.4rem; height:2.4rem; border-radius:50%;
+    display:flex; align-items:center; justify-content:center;
+    flex-shrink:0;
+  }
+  .accordion-header h3{font-size:1.15rem; font-weight:700; margin-bottom:.1rem;}
+  .lesson-count{
+    font-size:.85rem; color:var(--ink-soft);
+    background:var(--surface); padding:.2rem .8rem;
+    border-radius:var(--radius-full); white-space:nowrap;
+  }
+  .accordion-icon{
+    color:var(--ml-green); font-size:1.1rem;
+    transition:transform .3s ease; flex-shrink:0;
+  }
+  .accordion-item.active .accordion-icon{transform:rotate(180deg);}
+  .accordion-body{
+    max-height:0; overflow:hidden;
+    transition:max-height .4s ease, padding .3s ease;
+    padding:0 2rem; background:#f8fdf9;
+  }
+  .accordion-item.active .accordion-body{
+    max-height:900px; padding:0 2rem 1.8rem;
+  }
+  .accordion-body p{color:var(--ink-soft); font-size:.95rem; margin-bottom:1rem;}
+  .lesson-list{list-style:none;}
+  .lesson-list li{
+    display:flex; align-items:baseline; gap:.8rem;
+    padding:.7rem 0; border-bottom:1px solid var(--border);
+    font-size:.98rem;
+  }
+  .lesson-list li:last-child{border-bottom:none;}
+  .lesson-list li i{color:var(--ml-green); font-size:.9rem; margin-top:.2rem;}
+  .lesson-list li strong{font-weight:700; color:var(--ink);}
+  .lesson-list li span{color:var(--ink-soft); font-weight:400;}
+  .lesson-group-title{
+    font-size:.8rem; font-weight:800; color:var(--ml-green-dark);
+    letter-spacing:.3px; margin:1rem 0 .4rem;
+    display:flex; align-items:center; gap:.8rem;
+  }
+  .lesson-group-title::after{content:""; flex:1; height:1px; background:var(--border);}
+
+  /* ---------- TIMELINE ---------- */
+  .timeline-grid{display:grid; grid-template-columns:1fr 1fr; gap:3rem; align-items:center;}
+  .timeline-steps{display:flex; flex-direction:column; gap:.5rem; position:relative;}
+  .timeline-step{
+    display:flex; align-items:flex-start; gap:1.5rem;
+    padding:1.2rem 0; position:relative; z-index:2;
+  }
+  .timeline-step:not(:last-child)::after{
+    content:''; position:absolute; right:2.1rem; top:4rem;
+    width:2px; height:calc(100% - 2rem);
+    background:rgba(18,164,84,.25); z-index:1;
+  }
+  .step-number{
+    background:var(--card-bg); border:2px solid var(--ml-green);
+    color:var(--ml-green); font-weight:800;
+    width:3.2rem; height:3.2rem; border-radius:50%;
+    display:flex; align-items:center; justify-content:center;
+    font-size:1.1rem; flex-shrink:0; z-index:2;
+    box-shadow:0 4px 10px rgba(18,164,84,.15);
+  }
+  .step-content h4{font-size:1.2rem; font-weight:700; margin-bottom:.2rem;}
+  .step-content p{color:var(--ink-soft); font-size:.92rem;}
+
+  /* ---------- CHECKLIST ---------- */
+  .checklist{display:grid; grid-template-columns:repeat(2,1fr); gap:.8rem 2rem; list-style:none;}
+  .checklist li{
+    display:flex; align-items:center; gap:.8rem;
+    padding:.6rem 0; font-size:1rem; color:var(--ink-soft);
+  }
+  .checklist li i{
+    color:#fff; background:var(--ml-green);
+    padding:.3rem; border-radius:50%;
+    width:1.6rem; height:1.6rem;
+    display:flex; align-items:center; justify-content:center;
+    font-size:.7rem; flex-shrink:0;
+  }
+
+  /* ---------- PRICING ---------- */
+  .pricing-card{
+    background:var(--card-bg); border-radius:var(--radius-lg);
+    padding:3rem 2.5rem; text-align:center;
+    box-shadow:var(--shadow-lg);
+    border:2px solid rgba(18,164,84,.2);
+    max-width:640px; margin:0 auto; transition:all .25s ease;
+    position:relative;
+  }
+  .pricing-card:hover{
+    border-color:var(--ml-green); transform:translateY(-4px);
+  }
+  .pricing-badge{
+    position:absolute; top:-14px; left:50%; transform:translateX(-50%);
+    background:var(--ml-green); color:#fff;
+    padding:.4rem 1.2rem; border-radius:var(--radius-full);
+    font-weight:800; font-size:.8rem; letter-spacing:.05em;
+    box-shadow:0 6px 16px -6px rgba(18,164,84,.6);
+  }
+  .pricing-amount{
+    font-size:clamp(3rem,8vw,4.2rem); font-weight:800;
+    color:var(--ml-green); line-height:1.1;
+  }
+  .pricing-label{
+    font-size:1.1rem; color:var(--ink-soft);
+    margin-bottom:1.5rem; font-weight:500;
+  }
+  .pricing-note{
+    background:rgba(18,164,84,.10); color:var(--ml-green-dark);
+    padding:.8rem 1.5rem; border-radius:var(--radius-full);
+    font-weight:700; font-size:.95rem;
+    display:inline-block; margin-bottom:1.5rem;
+  }
+  .pricing-savings{
+    background:rgba(18,164,84,.12); color:#0A5C2C;
+    padding:.6rem 1.2rem; border-radius:var(--radius-full);
+    font-weight:700; font-size:.9rem;
+    display:inline-block; margin-bottom:1.5rem;
+  }
+  .pricing-list{
+    list-style:none; text-align:right;
+    max-width:400px; margin:0 auto 2rem;
+  }
+  .pricing-list li{
+    display:flex; align-items:flex-start; gap:.8rem;
+    padding:.6rem 0; font-size:.98rem; color:var(--ink-soft);
+    text-align:right;
+  }
+  .pricing-list li i{
+    color:var(--ml-green); margin-top:.35rem; flex-shrink:0;
+  }
+  .scarcity-text{
+    font-size:.9rem; color:var(--ink-soft);
+    max-width:420px; margin:1.2rem auto 2rem;
+  }
+
+  /* ---------- PROCESS STEPS ---------- */
+  .process-steps{
+    display:grid; grid-template-columns:repeat(3,1fr);
+    gap:2rem; margin-top:2.5rem;
+  }
+  .process-step{
+    text-align:center; padding:2rem 1.5rem;
+    background:var(--card-bg); border-radius:var(--radius);
+    box-shadow:var(--shadow-sm); border:1px solid var(--border);
+    position:relative; transition:all .25s ease;
+  }
+  .process-step:hover{transform:translateY(-3px); box-shadow:var(--shadow-md);}
+  .process-step .step-badge{
+    background:var(--ml-navy); color:#fff;
+    width:3rem; height:3rem; border-radius:50%;
+    display:flex; align-items:center; justify-content:center;
+    font-weight:800; font-size:1.2rem; margin:0 auto 1.2rem;
+  }
+  .process-step h4{font-size:1.15rem; margin-bottom:.5rem; font-weight:700;}
+  .process-step p{color:var(--ink-soft); font-size:.92rem;}
+
+  /* ---------- FAQ ---------- */
+  .faq-item{
+    background:var(--card-bg); border-radius:var(--radius);
+    margin-bottom:1rem; box-shadow:var(--shadow-sm);
+    border:1px solid var(--border); overflow:hidden;
+  }
+  .faq-question{
+    display:flex; align-items:center; justify-content:space-between;
+    padding:1.3rem 2rem; cursor:pointer; font-weight:700;
+    font-size:1.05rem; transition:all .25s ease;
+  }
+  .faq-question:hover{background:var(--surface);}
+  .faq-question i{color:var(--ml-green); transition:transform .3s ease;}
+  .faq-item.active .faq-question i{transform:rotate(180deg);}
+  .faq-answer{
+    max-height:0; overflow:hidden;
+    transition:max-height .35s ease, padding .3s ease;
+    padding:0 2rem; color:var(--ink-soft);
+    font-size:.98rem; background:#f8fdf9;
+  }
+  .faq-item.active .faq-answer{max-height:300px; padding:0 2rem 1.5rem;}
+
+  /* ---------- FINAL CTA ---------- */
+  .final-cta{
+    background:linear-gradient(135deg, var(--ml-navy) 0%, var(--ml-navy-2) 100%);
+    color:#fff; text-align:center;
+    padding:5rem 0; position:relative; overflow:hidden;
+  }
+  .final-cta::before{
+    content:''; position:absolute; top:-40%; right:-10%;
+    width:min(520px, 90vw); height:min(520px, 90vw);
+    background:radial-gradient(circle, rgba(18,164,84,.35), transparent 65%);
+    pointer-events:none;
+  }
+  .final-cta::after{
+    content:''; position:absolute; bottom:-40%; left:-10%;
+    width:min(420px, 80vw); height:min(420px, 80vw);
+    background:radial-gradient(circle, rgba(18,164,84,.25), transparent 65%);
+    pointer-events:none;
+  }
+  .final-cta h2{color:#fff; font-size:clamp(1.8rem,5vw,3rem); margin-bottom:1rem; position:relative;}
+  .final-cta .price-large{
+    font-size:clamp(2rem,6vw,3rem); font-weight:800;
+    color:#7BE0A3; margin:1.5rem 0;
+    position:relative;
+  }
+  .final-cta .btn-primary{
+    background:var(--ml-green); color:#fff;
+    position:relative;
+    box-shadow:0 12px 30px rgba(18,164,84,.4);
+  }
+  .final-cta .btn-primary:hover{
+    background:var(--ml-green-dark);
+    transform:translateY(-3px);
+    box-shadow:0 20px 40px rgba(18,164,84,.5);
+  }
+  .final-cta small{
+    display:block; margin-top:1.5rem; opacity:.75;
+    font-size:.88rem; position:relative;
+  }
+
+  /* ---------- FOUNDER ---------- */
+  .founder-grid{
+    display:grid; grid-template-columns:.85fr 1.15fr;
+    gap:3.5rem; align-items:start;
+  }
+  .founder-portrait{position:sticky; top:110px;}
+  .portrait-card{
+    background:linear-gradient(160deg, var(--ml-navy), var(--ml-navy-2));
+    border-radius:var(--radius-lg); padding:2rem;
+    color:#fff;
+  }
+  .portrait-photo{
+    width:100%; aspect-ratio:1/1;
+    border-radius:var(--radius); overflow:hidden;
+    position:relative;
+    background:linear-gradient(135deg, var(--ml-green), var(--ml-navy));
+    display:flex; align-items:center; justify-content:center;
+    margin-bottom:1.4rem;
+  }
+  .portrait-photo img{
+    width:100%; height:100%; object-fit:cover; display:block;
+  }
+  .portrait-card h4{font-size:1.15rem; margin-bottom:.3rem; text-align:center; font-weight:700;}
+  .portrait-card .role{
+    color:#7BE0A3; font-size:.85rem;
+    font-weight:700; margin-bottom:1rem; text-align:center;
+  }
+  .portrait-card .quote{
+    font-size:.9rem; color:#D1D5DB; line-height:1.75;
+    border-right:2px solid var(--ml-green);
+    padding-right:14px;
+  }
+  .founder-copy .eyebrow{
+    display:inline-block; font-size:.72rem; font-weight:800;
+    letter-spacing:.08em; color:var(--ml-green-dark);
+    background:rgba(18,164,84,.10);
+    padding:6px 12px; border-radius:999px; margin-bottom:1.2rem;
+  }
+  .founder-copy p{
+    color:var(--ink-soft); font-size:1rem;
+    line-height:1.9; margin-bottom:1rem;
+  }
+  .founder-copy .founder-quote{
+    font-family:'Tajawal','Cairo',sans-serif; font-weight:700;
+    font-size:1.2rem; color:var(--ink);
+    line-height:1.75; margin:.5rem 0 1.5rem;
+    padding-right:16px;
+    border-right:3px solid var(--ml-green);
+  }
+
+  /* ---------- STORY SECTION ---------- */
+  .saudi-top{
+    display:grid; grid-template-columns:1fr 1fr;
+    gap:3.5rem; align-items:center;
+  }
+  .saudi-badge{
+    display:inline-flex; align-items:center; gap:.5rem;
+    background:rgba(18,164,84,.10);
+    border:1px solid rgba(18,164,84,.2);
+    padding:.5rem 1rem; border-radius:999px;
+    font-size:.8rem; font-weight:700;
+    color:var(--ml-green-dark); margin-bottom:1.2rem;
+  }
+  .saudi-badge svg{width:14px; height:14px;}
+  .saudi-note{
+    margin-top:1.5rem; padding:1rem 1.2rem;
+    border-right:3px solid var(--ml-navy);
+    background:rgba(14,30,61,.06);
+    border-radius:0 var(--radius-sm) var(--radius-sm) 0;
+    font-size:.9rem; color:var(--ink-soft);
+    line-height:1.7;
+  }
+
+  /* ---------- GALLERY (PROOF) ---------- */
+  .gallery-grid{
+    display:grid; grid-template-columns:repeat(3,1fr);
+    gap:1.4rem; margin-top:3rem;
+  }
+  .gallery-card{
+    border:1px solid var(--border);
+    border-radius:var(--radius); overflow:hidden;
+    background:var(--surface); cursor:pointer;
+    transition:all .3s ease;
+  }
+  .gallery-card:hover{transform:translateY(-3px); box-shadow:var(--shadow-md);}
+  .gallery-card .thumb{
+    aspect-ratio:3/4; background:var(--surface);
+    position:relative; overflow:hidden;
+  }
+  .gallery-card .thumb img{
+    width:100%; height:100%; object-fit:cover;
+    object-position:center top; transition:transform .5s ease;
+  }
+  .gallery-card:hover .thumb img{transform:scale(1.04);}
+  .gallery-card .view-tag{
+    position:absolute; top:12px; left:12px;
+    background:rgba(14,30,61,.75); color:#fff;
+    font-size:.7rem; font-weight:700;
+    padding:.35rem .7rem; border-radius:999px;
+    backdrop-filter:blur(4px);
+    display:flex; align-items:center; gap:.3rem;
+  }
+  .gallery-card .view-tag svg{width:12px; height:12px;}
+  .gallery-meta{padding:1rem 1.1rem;}
+  .gallery-meta h4{font-size:.95rem; margin-bottom:.4rem; font-weight:700;}
+  .gallery-meta p{font-size:.83rem; color:var(--ink-soft); line-height:1.55;}
+
+  /* ---------- STORY TIMELINE (EMOTIONAL ROADMAP) ---------- */
+  .story-timeline{
+    display:grid; grid-template-columns:repeat(4,1fr);
+    gap:1rem; margin-top:3rem;
+  }
+  .story-step{
+    background:var(--card-bg); border:1px solid var(--border);
+    border-radius:var(--radius); padding:1.6rem 1.2rem;
+    text-align:center; position:relative;
+    transition:all .3s ease;
+  }
+  .story-step:hover{
+    transform:translateY(-3px);
+    box-shadow:var(--shadow-md);
+  }
+  .story-step.rejected{
+    border-top:4px solid #EF4444;
+  }
+  .story-step.accepted{
+    border-top:4px solid var(--ml-green);
+    background:linear-gradient(180deg, rgba(18,164,84,.04), transparent);
+  }
+  .story-step .year{
+    font-family:'Tajawal','Cairo',sans-serif; font-size:1.6rem;
+    font-weight:800; color:var(--ink);
+    margin-bottom:.5rem;
+  }
+  .story-step.rejected .year{color:#EF4444;}
+  .story-step.accepted .year{color:var(--ml-green);}
+  .story-step .story-label{
+    display:inline-block; font-size:.72rem; font-weight:800;
+    letter-spacing:.05em; padding:.3rem .8rem;
+    border-radius:999px; margin-bottom:.7rem;
+  }
+  .story-step.rejected .story-label{
+    background:rgba(239,68,68,.12); color:#DC2626;
+  }
+  .story-step.accepted .story-label{
+    background:rgba(18,164,84,.14); color:#0A5C2C;
+  }
+  .story-step p{
+    font-size:.88rem; color:var(--ink-soft);
+    line-height:1.6;
+  }
+
+  /* ---------- SOCIAL MEDIA SECTION ---------- */
+  .social-section{
+    text-align:center;
+    padding:3rem 0;
+  }
+  .social-section h3{
+    font-size:1.4rem; margin-bottom:.5rem;
+    color:var(--ml-ink);
+  }
+  .social-section p{
+    color:var(--ink-soft); max-width:600px;
+    margin:0 auto 1.5rem; font-size:1rem;
+  }
+
+  /* ---------- GLOBAL OVERFLOW SAFETY ---------- */
+  section, header, footer, .container, .hero, .final-cta{
+    max-width:100%;
+    overflow-x:hidden;
+  }
+  img, svg, video, iframe{
+    max-width:100%;
+    height:auto;
+  }
+
+  /* ---------- RESPONSIVE ---------- */
+  @media (max-width: 1024px){
+    .hero-grid{grid-template-columns:1fr; gap:2rem;}
+    .hero-grid .hero-image-wrapper{order:-1; max-width:100%;}
+    .hero-image{max-width:100%; height:auto;}
+    .two-col{grid-template-columns:1fr; gap:2rem;}
+    .two-col .section-image{order:-1;}
+    .three-col{grid-template-columns:repeat(2,1fr);}
+    .four-col{grid-template-columns:repeat(2,1fr);}
+    .timeline-grid{grid-template-columns:1fr;}
+    .founder-grid{grid-template-columns:1fr;}
+    .founder-portrait{position:static; max-width:340px; margin:0 auto;}
+    .saudi-top{grid-template-columns:1fr;}
+    .gallery-grid{grid-template-columns:repeat(2,1fr);}
+    .story-timeline{grid-template-columns:repeat(2,1fr);}
+  }
+
+  @media (max-width: 768px){
+    section{padding:3rem 0;}
+    .container{padding:0 1rem; max-width:100%;}
+    .hero{padding:2rem 0 3rem;}
+    .hero-image{aspect-ratio:16/10;}
+    .hero-price{font-size:1.7rem;}
+    .three-col{grid-template-columns:1fr;}
+    .four-col{grid-template-columns:1fr;}
+    .two-col{grid-template-columns:1fr; gap:1.5rem;}
+    .checklist{grid-template-columns:1fr;}
+    .process-steps{grid-template-columns:1fr;}
+    .timeline-grid{grid-template-columns:1fr;}
+    .founder-grid{grid-template-columns:1fr; gap:2rem;}
+    .saudi-top{grid-template-columns:1fr; gap:1.5rem;}
+    .accordion-header{padding:1.2rem 1rem;}
+    .accordion-body{padding:0 1rem;}
+    .accordion-item.active .accordion-body{padding:0 1rem 1.5rem;}
+    .accordion-header-left{gap:.7rem;}
+    .pricing-card{padding:2rem 1.2rem;}
+    .pricing-amount{font-size:3rem;}
+    .faq-question{padding:1.1rem 1rem; font-size:.95rem;}
+    .faq-answer{padding:0 1rem;}
+    .faq-item.active .faq-answer{padding:0 1rem 1.3rem;}
+    .hero-actions{flex-direction:column;}
+    .hero-actions .btn{width:100%; justify-content:center; white-space:normal; padding:.9rem 1rem; font-size:.95rem;}
+    .btn-large{padding:1rem 1.5rem; font-size:1rem;}
+    .trust-note{max-width:100%;}
+    .gallery-grid{grid-template-columns:1fr;}
+    .story-timeline{grid-template-columns:1fr;}
+    .portrait-card{padding:1.5rem;}
+    .section-title h2{font-size:1.5rem;}
+    .final-cta{padding:3rem 0;}
+    .final-cta .price-large{font-size:1.8rem;}
+    .social-btn{width:100%; justify-content:center;}
+    .story-doc-wrapper{aspect-ratio:4/3;}
+  }
+
+  @media (max-width: 480px){
+    .hero-price{font-size:2rem;}
+    .accordion-header-left{gap:.8rem;}
+    .module-number{width:2rem; height:2rem; font-size:.85rem;}
+    .accordion-header h3{font-size:1rem;}
+    .lesson-count{font-size:.75rem; padding:.15rem .6rem;}
+    .pricing-amount{font-size:2.6rem;}
+    .final-cta .price-large{font-size:2rem;}
+  }
+</style>
+
+<!-- ============================================================
+     HERO SECTION
+============================================================ -->
+<header class="hero">
+  <div class="container hero-grid">
+    <div class="hero-content">
+      <span class="hero-badge"><i class="fas fa-star" style="margin-left:.3rem;"></i> دورة جديدة — سعر الإطلاق</span>
+      <h1>الإنجليزية لطلبة الجامعة: تعلّمها لتستخدمها</h1>
+      <p style="font-size:1.15rem; color:var(--ink-soft); margin-top:1rem; max-width:560px;">
+        دورة عملية ومنظمة تساعدك على بناء أساس حقيقي في الإنجليزية، ثم نقلها إلى حياتك الجامعية: مفردات تخصصك، الكتابة، الاستماع، التحدث، القراءة، والبحث والتعلّم باللغة الإنجليزية.
+      </p>
+
+      <div class="hero-price">
+        <span class="new">600</span>
+        <small>أوقية جديدة — سعر الدورة كاملة</small>
+      </div>
+
+      <div class="hero-status">
+        <i class="fas fa-clock"></i> التسجيل المسبق مفتوح — الأماكن محدودة
+      </div>
+
+      <p style="font-weight:700; color:var(--ml-ink); margin-bottom:.5rem;">
+        هل تريد أن تكون من المهتمين بالدورة؟
+      </p>
+      <p style="color:var(--ink-soft); font-size:.95rem; max-width:480px;">
+        إذا كنت جادًا في الالتحاق بالدورة، سجّل اهتمامك الآن وسنتواصل معك بالتفاصيل المتعلقة بالتسجيل.
+      </p>
+
+      <div class="hero-actions">
+        <a href="https://forms.gle/RX8Acb6KNSjGkjZc7" target="_blank" rel="noopener" class="btn btn-primary btn-large">
+          <i class="fas fa-pen"></i> سجّل اهتمامك بالدورة
+        </a>
+        <a href="#curriculum" class="btn btn-outline btn-large">
+          اكتشف محتوى الدورة
+        </a>
+      </div>
+
+      <div class="trust-note">
+        <i class="fas fa-info-circle"></i>
+        هذا التسجيل مخصص للراغبين فعليًا في الالتحاق بالدورة عند فتح التسجيل.
+      </div>
+    </div>
+
+    <div class="hero-image-wrapper">
+      <img
+        src="https://res.cloudinary.com/dobbzalqp/image/upload/v1791223273/cgtdddkch0rj5cyzi7vf.jpg"
+        alt="طالب جامعي يستخدم اللغة الإنجليزية في دراسته"
+        class="hero-image"
+        loading="eager"
+      >
+    </div>
+  </div>
+</header>
+
+<!-- ============================================================
+     SECTION 2 — WHAT IS THIS COURSE
+============================================================ -->
+<section id="what-is-course">
+  <div class="container two-col">
+    <div>
+      <h2>ما هي هذه الدورة؟</h2>
+      <p class="section-subhead" style="margin-bottom:1.5rem;">
+        هذه دورة عملية شاملة مصممة لتأخذك من أساسيات الإنجليزية إلى استخدامها الحقيقي في حياتك الجامعية.
+      </p>
+      <p style="color:var(--ink-soft); margin-bottom:1.5rem;">
+        الدورة منظمة في <strong>6 وحدات</strong> و <strong>32 درسًا</strong>، تغطي كل ما تحتاجه خطوة بخطوة:
+      </p>
+      <div style="display:flex; flex-wrap:wrap; gap:.8rem; margin-bottom:1.5rem;">
+        <span style="background:rgba(18,164,84,.10); color:var(--ml-green-dark); padding:.5rem 1.2rem; border-radius:999px; font-weight:600; font-size:.9rem;">الأساسيات</span>
+        <span style="background:rgba(18,164,84,.10); color:var(--ml-green-dark); padding:.5rem 1.2rem; border-radius:999px; font-weight:600; font-size:.9rem;">تخصصك</span>
+        <span style="background:rgba(18,164,84,.10); color:var(--ml-green-dark); padding:.5rem 1.2rem; border-radius:999px; font-weight:600; font-size:.9rem;">الكتابة</span>
+        <span style="background:rgba(18,164,84,.10); color:var(--ml-green-dark); padding:.5rem 1.2rem; border-radius:999px; font-weight:600; font-size:.9rem;">الاستماع</span>
+        <span style="background:rgba(18,164,84,.10); color:var(--ml-green-dark); padding:.5rem 1.2rem; border-radius:999px; font-weight:600; font-size:.9rem;">التحدث</span>
+        <span style="background:rgba(18,164,84,.10); color:var(--ml-green-dark); padding:.5rem 1.2rem; border-radius:999px; font-weight:600; font-size:.9rem;">القراءة</span>
+      </div>
+      <p style="color:var(--ink-soft); font-size:.95rem;">
+        <i class="fas fa-arrow-left" style="color:var(--ml-green); margin-left:.3rem;"></i>
+        كل وحدة مبنية على التي قبلها لتتدرب على الرحلة كاملة من الأساسيات إلى الاستخدام الجامعي.
+      </p>
+
+      <div style="margin-top:2rem;">
+        <a href="#pre-sale-form" class="btn btn-primary">
+          <i class="fas fa-pen"></i> سجّل اهتمامك بسعر 600 أوقية
+        </a>
+      </div>
+    </div>
+    <div>
+      <img
+        src="https://res.cloudinary.com/dobbzalqp/image/upload/v1791223282/vtq2zwxttnmmxyzg5sfi.jpg"
+        alt="طالب جامعي يدرس اللغة الإنجليزية"
+        class="section-image"
+        loading="lazy"
+      >
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     SECTION 3 — WHO IS THIS FOR
+============================================================ -->
+<section class="section-alt" id="who-for">
+  <div class="container">
+    <div class="section-title">
+      <h2>لمن هذه الدورة؟</h2>
+      <p class="section-subhead">
+        إذا كنت طالبًا جامعيًّا وتريد أن تصبح الإنجليزية أداة تستخدمها في دراستك، فهذه الدورة مصممة لك.
+      </p>
+    </div>
+
+    <div class="three-col" style="margin-top:2rem;">
+      <div class="for-card">
+        <i class="fas fa-user-graduate"></i>
+        <div><h4>طالب جامعي</h4><p>أنت في بداية مشوارك الجامعي أو في منتصفه، وتعلم أن الإنجليزية ستظل معك في كل مرحلة قادمة.</p></div>
+      </div>
+      <div class="for-card">
+        <i class="fas fa-book-open"></i>
+        <div><h4>تتعامل مع الإنجليزية</h4><p>تواجه مصادر ومراجع ومحاضرات بالإنجليزية، وتريد أن تتعامل معها بثقة بدل أن تتجنبها.</p></div>
+      </div>
+      <div class="for-card">
+        <i class="fas fa-comments"></i>
+        <div><h4>تريد التعبير عن أفكارك</h4><p>عندك أفكار وتريد أن تكتبها وتقولها بالإنجليزية بوضوح، في الدراسة وخارجها.</p></div>
+      </div>
+      <div class="for-card">
+        <i class="fas fa-chart-line"></i>
+        <div><h4>تريد تطوير نفسك</h4><p>تبحث عن مسار منظم وواقعي يرافقك خطوة بخطوة، بدون وعود مبالغ فيها أو طرق تعلم عشوائية.</p></div>
+      </div>
+      <div class="for-card">
+        <i class="fas fa-microscope"></i>
+        <div><h4>تريد ربط الإنجليزية بتخصصك</h4><p>سواء كنت في الطب أو الهندسة أو القانون أو الاقتصاد، ستبني مفردات مرتبطة بمجالك.</p></div>
+      </div>
+      <div class="for-card">
+        <i class="fas fa-globe"></i>
+        <div><h4>تريد التعلم الذاتي</h4><p>تريد أن تتعلم كيف تتعلم بنفسك، باستخدام أدوات مثل الذكاء الاصطناعي ويوتيوب بذكاء.</p></div>
+      </div>
+    </div>
+
+    <p style="text-align:center; margin-top:2.5rem; font-weight:700; color:var(--ml-ink); font-size:1.05rem; max-width:720px; margin-left:auto; margin-right:auto;">
+      <i class="fas fa-quote-right" style="color:var(--ml-green); margin-left:.5rem;"></i>
+      هذه الدورة مناسبة لك إذا كنت تريد أن تصبح الإنجليزية أداة تستخدمها في دراستك وحياتك الجامعية.
+    </p>
+
+    <div style="text-align:center; margin-top:2rem;">
+      <a href="#pre-sale-form" class="btn btn-primary">
+        <i class="fas fa-pen"></i> نعم، هذه الدورة تناسبني — سجّل اهتمامي
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     SECTION 4 — CURRICULUM
+============================================================ -->
+<section id="curriculum">
+  <div class="container">
+    <div class="section-title">
+      <h2>ماذا ستتعلم داخل الدورة؟</h2>
+      <p class="section-subhead">
+        منهج كامل من 6 وحدات و 32 درسًا، مصمم ليأخذك من الأساسيات إلى الاستخدام الحقيقي في الجامعة.
+      </p>
+    </div>
+
+    <div style="max-width:900px; margin:2rem auto 0;">
+
+      <div class="accordion-item active" id="module1">
+        <div class="accordion-header" onclick="toggleAccordion('module1')">
+          <div class="accordion-header-left">
+            <span class="module-number">1</span>
+            <div><h3>الوحدة الأولى: المقدمة</h3><span class="lesson-count">درسان</span></div>
+          </div>
+          <i class="fas fa-chevron-down accordion-icon"></i>
+        </div>
+        <div class="accordion-body">
+          <p>هذه الوحدة تقدم لك الدورة وهيكلها، وكيف تتمرن على كل ما تتعلمه.</p>
+          <ul class="lesson-list">
+            <li><i class="fas fa-play-circle"></i><div><strong>الدرس 1:</strong> <span>المقدمة</span></div></li>
+            <li><i class="fas fa-play-circle"></i><div><strong>الدرس 2:</strong> <span>كيف تشاهد وتتمرّن على كل ما تتعلمه في الدورة</span></div></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="accordion-item" id="module2">
+        <div class="accordion-header" onclick="toggleAccordion('module2')">
+          <div class="accordion-header-left">
+            <span class="module-number">2</span>
+            <div><h3>الوحدة الثانية: أساسيات الإنجليزية</h3><span class="lesson-count">9 دروس</span></div>
+          </div>
+          <i class="fas fa-chevron-down accordion-icon"></i>
+        </div>
+        <div class="accordion-body">
+          <p>تتعرف هنا على المفردات الجامعية، الجمل، الأزمنة الأساسية، وبناء الفقرة.</p>
+          <ul class="lesson-list">
+            <li><i class="fas fa-play-circle"></i><div><strong>الدرس 3:</strong> <span>هدف كتابة فقرة صغيرة في نهاية الدورة</span></div></li>
+            <li><i class="fas fa-play-circle"></i><div><strong>الدرس 4:</strong> <span>المفردات الجامعية</span></div></li>
+            <li><i class="fas fa-play-circle"></i><div><strong>الدرس 5:</strong> <span>الجمل</span></div></li>
+            <li><i class="fas fa-play-circle"></i><div><strong>الدرس 6:</strong> <span>المضارع</span></div></li>
+            <li><i class="fas fa-play-circle"></i><div><strong>الدرس 7:</strong> <span>الماضي</span></div></li>
+            <li><i class="fas fa-play-circle"></i><div><strong>الدرس 8:</strong> <span>المستقبل</span></div></li>
+            <li><i class="fas fa-play-circle"></i><div><strong>الدرس 9:</strong> <span>بناء الجملة</span></div></li>
+            <li><i class="fas fa-play-circle"></i><div><strong>الدرس 10:</strong> <span>العبارات</span></div></li>
+            <li><i class="fas fa-play-circle"></i><div><strong>الدرس 11:</strong> <span>بناء الفقرة</span></div></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="accordion-item" id="module3">
+        <div class="accordion-header" onclick="toggleAccordion('module3')">
+          <div class="accordion-header-left">
+            <span class="module-number">3</span>
+            <div><h3>الوحدة الثالثة: الإنجليزية وتخصصك</h3><span class="lesson-count">3 دروس</span></div>
+          </div>
+          <i class="fas fa-chevron-down accordion-icon"></i>
+        </div>
+        <div class="accordion-body">
+          <p>تبني مفردات مرتبطة بتخصصك، وتتعلم كيف تراجعها وتحفظها بانتظام.</p>
+          <ul class="lesson-list">
+            <li><i class="fas fa-play-circle"></i><div><strong>الدرس 12:</strong> <span>مفردات تخصصك وكيف تحصل عليها باستخدام الذكاء الاصطناعي</span></div></li>
+            <li><i class="fas fa-play-circle"></i><div><strong>الدرس 13:</strong> <span>كيف تراجع هذه المفردات</span></div></li>
+            <li><i class="fas fa-play-circle"></i><div><strong>الدرس 14:</strong> <span>مخططك الأسبوعي لحفظ 5 إلى 10 مفردات في الأسبوع</span></div></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="accordion-item" id="module4">
+        <div class="accordion-header" onclick="toggleAccordion('module4')">
+          <div class="accordion-header-left">
+            <span class="module-number">4</span>
+            <div><h3>الوحدة الرابعة: مهارات الإنجليزية الأربع للجامعة</h3><span class="lesson-count">12 درسًا</span></div>
+          </div>
+          <i class="fas fa-chevron-down accordion-icon"></i>
+        </div>
+        <div class="accordion-body">
+          <p>الوحدة الأهم: الكتابة، الاستماع، التحدث، والقراءة — كلها مربوطة بحياتك الجامعية.</p>
+          <div class="lesson-group-title">قسم الكتابة</div>
+          <ul class="lesson-list">
+            <li><i class="fas fa-play-circle"></i><div><strong>الدرس 15:</strong> <span>الكتابة للجامعة</span></div></li>
+            <li><i class="fas fa-play-circle"></i><div><strong>الدرس 16:</strong> <span>الملاحظات والرسائل والكتابة الأكاديمية القصيرة</span></div></li>
+            <li><i class="fas fa-play-circle"></i><div><strong>الدرس 17:</strong> <span>من فقرة الوحدة الثانية إلى رد أكاديمي قصير</span></div></li>
+          </ul>
+          <div class="lesson-group-title">قسم الاستماع</div>
+          <ul class="lesson-list">
+            <li><i class="fas fa-play-circle"></i><div><strong>الدرس 18:</strong> <span>كيف تستمع</span></div></li>
+            <li><i class="fas fa-play-circle"></i><div><strong>الدرس 19:</strong> <span>تحسين الإنجليزية باستخدام يوتيوب</span></div></li>
+            <li><i class="fas fa-play-circle"></i><div><strong>الدرس 20:</strong> <span>الاستماع + الجزء الأول</span></div></li>
+          </ul>
+          <div class="lesson-group-title">قسم التحدث</div>
+          <ul class="lesson-list">
+            <li><i class="fas fa-play-circle"></i><div><strong>الدرس 21:</strong> <span>كيف تتحدث</span></div></li>
+            <li><i class="fas fa-play-circle"></i><div><strong>الدرس 22:</strong> <span>التحدث في الجامعة</span></div></li>
+            <li><i class="fas fa-play-circle"></i><div><strong>الدرس 23:</strong> <span>التعبير عن الأفكار والآراء + الجزء الثاني</span></div></li>
+          </ul>
+          <div class="lesson-group-title">قسم القراءة</div>
+          <ul class="lesson-list">
+            <li><i class="fas fa-play-circle"></i><div><strong>الدرس 24:</strong> <span>كيف تقرأ</span></div></li>
+            <li><i class="fas fa-play-circle"></i><div><strong>الدرس 25:</strong> <span>القراءة في الجامعة</span></div></li>
+            <li><i class="fas fa-play-circle"></i><div><strong>الدرس 26:</strong> <span>القراءة + الجزء الثالث</span></div></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="accordion-item" id="module5">
+        <div class="accordion-header" onclick="toggleAccordion('module5')">
+          <div class="accordion-header-left">
+            <span class="module-number">5</span>
+            <div><h3>الوحدة الخامسة: الجانب العملي للدورة</h3><span class="lesson-count">3 دروس</span></div>
+          </div>
+          <i class="fas fa-chevron-down accordion-icon"></i>
+        </div>
+        <div class="accordion-body">
+          <p>ننتقل هنا إلى الجانب العملي: الدراسة والبحث والتعلّم باللغة الإنجليزية، وأول عرض تقديمي.</p>
+          <ul class="lesson-list">
+            <li><i class="fas fa-play-circle"></i><div><strong>الدرس 27:</strong> <span>الدراسة باللغة الإنجليزية</span></div></li>
+            <li><i class="fas fa-play-circle"></i><div><strong>الدرس 28:</strong> <span>البحث والدراسة والتعلّم باللغة الإنجليزية</span></div></li>
+            <li><i class="fas fa-play-circle"></i><div><strong>الدرس 29:</strong> <span>أول عرض تقديمي صغير باللغة الإنجليزية</span></div></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="accordion-item" id="module6">
+        <div class="accordion-header" onclick="toggleAccordion('module6')">
+          <div class="accordion-header-left">
+            <span class="module-number">6</span>
+            <div><h3>الوحدة السادسة: المرحلة النهائية وما بعد الدورة</h3><span class="lesson-count">3 دروس</span></div>
+          </div>
+          <i class="fas fa-chevron-down accordion-icon"></i>
+        </div>
+        <div class="accordion-body">
+          <p>الوحدة الختامية: نصائح لمواصلة تعلّم الإنجليزية، والخطة الكاملة، وماذا بعد الدورة.</p>
+          <ul class="lesson-list">
+            <li><i class="fas fa-play-circle"></i><div><strong>الدرس 30:</strong> <span>نصائح لمواصلة تعلّم الإنجليزية</span></div></li>
+            <li><i class="fas fa-play-circle"></i><div><strong>الدرس 31:</strong> <span>الخطة الكاملة لتعلّم الإنجليزية</span></div></li>
+            <li><i class="fas fa-play-circle"></i><div><strong>الدرس 32:</strong> <span>الخاتمة وما بعد الدورة</span></div></li>
+          </ul>
+        </div>
+      </div>
+
+    </div>
+
+    <div style="text-align:center; margin-top:2.5rem;">
+      <a href="#pre-sale-form" class="btn btn-primary btn-large">
+        <i class="fas fa-pen"></i> أريد هذا المحتوى — سجّل اهتمامي الآن
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     SECTION 5 — COURSE JOURNEY
+============================================================ -->
+<section class="section-alt" id="journey">
+  <div class="container">
+    <div class="section-title">
+      <h2>رحلة الدورة</h2>
+      <p class="section-subhead">ست مراحل متسلسلة تنقلك من الأساسيات إلى الاستخدام الحقيقي.</p>
+    </div>
+
+    <div class="timeline-grid">
+      <div class="timeline-steps">
+        <div class="timeline-step">
+          <span class="step-number">01</span>
+          <div class="step-content"><h4>ابدأ من الأساسيات</h4><p>الجمل، الأزمنة الأساسية، وبناء الفقرة.</p></div>
+        </div>
+        <div class="timeline-step">
+          <span class="step-number">02</span>
+          <div class="step-content"><h4>اربطها بتخصصك</h4><p>مفردات مرتبطة بمجالك وطريقة منظمة لحفظها.</p></div>
+        </div>
+        <div class="timeline-step">
+          <span class="step-number">03</span>
+          <div class="step-content"><h4>طوّر المهارات الأربع</h4><p>الكتابة، الاستماع، التحدث، والقراءة للجامعة.</p></div>
+        </div>
+        <div class="timeline-step">
+          <span class="step-number">04</span>
+          <div class="step-content"><h4>استخدمها جامعيًا</h4><p>الدراسة والبحث والتعلّم باللغة الإنجليزية.</p></div>
+        </div>
+        <div class="timeline-step">
+          <span class="step-number">05</span>
+          <div class="step-content"><h4>قدّم عرضًا تقديميًا</h4><p>أول عرض تقديمي صغير باللغة الإنجليزية.</p></div>
+        </div>
+        <div class="timeline-step">
+          <span class="step-number">06</span>
+          <div class="step-content"><h4>اعرف ماذا تفعل بعد ذلك</h4><p>خطة واضحة لمواصلة التعلم بعد الدرس 32.</p></div>
+        </div>
+      </div>
+
+      <div>
+        <img
+          src="https://res.cloudinary.com/dobbzalqp/image/upload/v1791223277/enlp5wa6539ywq0u12lo.jpg"
+          alt="طالب جامعي يدرس في بيئة أكاديمية"
+          class="section-image"
+          loading="lazy"
+        >
+      </div>
+    </div>
+
+    <div style="text-align:center; margin-top:2.5rem;">
+      <a href="#pre-sale-form" class="btn btn-primary">
+        <i class="fas fa-pen"></i> ابدأ رحلتك — سجّل اهتمامك
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     SECTION 6 — WHAT IS INCLUDED
+============================================================ -->
+<section id="included">
+  <div class="container">
+    <div class="section-title">
+      <h2>ماذا تحصل عليه عند التسجيل؟</h2>
+      <p class="section-subhead">محتوى منظم وعملي، بدون حشو أو وعود مبالغ فيها.</p>
+    </div>
+
+    <div style="max-width:800px; margin:0 auto;">
+      <ul class="checklist">
+        <li><i class="fas fa-check"></i> دورة منظمة من 6 وحدات</li>
+        <li><i class="fas fa-check"></i> 32 درسًا متدرجًا</li>
+        <li><i class="fas fa-check"></i> مفردات مرتبطة بتخصصك</li>
+        <li><i class="fas fa-check"></i> الكتابة للاستخدام الجامعي</li>
+        <li><i class="fas fa-check"></i> الاستماع والتحدث خطوة بخطوة</li>
+        <li><i class="fas fa-check"></i> قراءة المراجع والمصادر بفهم</li>
+        <li><i class="fas fa-check"></i> البحث والدراسة باللغة الإنجليزية</li>
+        <li><i class="fas fa-check"></i> أول عرض تقديمي باللغة الإنجليزية</li>
+        <li><i class="fas fa-check"></i> خطة واضحة لمواصلة التعلم بعد الدورة</li>
+      </ul>
+    </div>
+
+    <div style="text-align:center; margin-top:2.5rem;">
+      <a href="#pricing" class="btn btn-outline">
+        <i class="fas fa-tag"></i> اطلع على السعر
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     SECTION 7 — WHY THIS COURSE EXISTS
+============================================================ -->
+<section class="section-alt" id="why">
+  <div class="container two-col">
+    <div>
+      <h2>لماذا أنشأنا هذه الدورة؟</h2>
+      <p style="font-size:1.05rem; color:var(--ink-soft); margin-bottom:1.2rem;">
+        الجامعة تحتاج منك أكثر من حفظ الكلمات. كثير من المراجع والمحاضرات والمصادر التي ستواجهها في مسارك الجامعي بالإنجليزية.
+      </p>
+      <p style="color:var(--ink-soft); margin-bottom:1.2rem;">
+        الهدف من هذه الدورة هو أن تصبح الإنجليزية أداة تستخدمها كطالب جامعي: في المحاضرات، والمراجع، ومشروعك، وتخصصك.
+      </p>
+      <p style="color:var(--ink-soft);">
+        بدل أن تضيع الوقت في طرق تعلم عشوائية، تجد هنا مسارًا واضحًا يرشدك خطوة بخطوة.
+      </p>
+
+      <div style="margin-top:1.8rem;">
+        <a href="#pre-sale-form" class="btn btn-primary">
+          <i class="fas fa-pen"></i> سجّل اهتمامك الآن
+        </a>
+      </div>
+    </div>
+    <div>
+      <img
+        src="https://res.cloudinary.com/dobbzalqp/image/upload/v1791223247/fnq7es9hrvaqxdufth0g.jpg"
+        alt="شخص يتعلم اللغة الإنجليزية عبر الإنترنت"
+        class="section-image"
+        loading="lazy"
+      >
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     SECTION 8 — FOUNDER (COURSE CREATOR)
+============================================================ -->
+<section id="founder">
+  <div class="container">
+    <div class="section-title">
+      <h2>من أنشأ هذه الدورة؟</h2>
+      <p class="section-subhead">تعرّف على القصة الحقيقية التي أدّت إلى إنشاء هذا المسار.</p>
+    </div>
+
+    <div class="founder-grid" style="max-width:1000px; margin:2rem auto 0;">
+      <div class="founder-portrait">
+        <div class="portrait-card">
+          <div class="portrait-photo">
+            <img src="https://res.cloudinary.com/dobbzalqp/image/upload/v1791222146/oxgnnfodvp3oxrlmdc3x.png" alt="Inejih Sid Mhamed Abderahman — مؤسس Mourilingo Academy">
+          </div>
+          <h4>Inejih Sid Mhamed Abderahman</h4>
+          <div class="role">المؤسس ورئيس Mourilingo Academy</div>
+          <p class="quote">"من تجربتي الشخصية إلى تجارب الطلاب الموريتانيين."</p>
+
+          <!-- SOCIAL LINKS FOR FOUNDER -->
+          <div class="social-links" style="margin-top:1.2rem;">
+            <a href="https://www.tiktok.com/@english.with.inejih" target="_blank" rel="noopener" class="social-btn tiktok" style="font-size:.78rem; padding:.5rem 1rem;">
+              <i class="fab fa-tiktok"></i> TikTok
+            </a>
+            <a href="https://youtube.com/@learnenglishwithinejih" target="_blank" rel="noopener" class="social-btn youtube" style="font-size:.78rem; padding:.5rem 1rem;">
+              <i class="fab fa-youtube"></i> YouTube
+            </a>
+            <a href="https://www.facebook.com/profile.php?id=61551569716815" target="_blank" rel="noopener" class="social-btn facebook" style="font-size:.78rem; padding:.5rem 1rem;">
+              <i class="fab fa-facebook-f"></i> Facebook
+            </a>
+          </div>
+        </div>
+      </div>
+      <div class="founder-copy">
+        <span class="eyebrow">قصة المؤسس</span>
+        <p class="founder-quote">"من تجربتي الشخصية إلى تجارب الطلاب الموريتانيين."</p>
+        <p>أنشأت Mourilingo Academy لأنني أعرف مدى الصعوبة التي يواجهها الطالب الموريتاني عندما يحاول تعلم الإنجليزية بطريقة منظمة. لا أريد أن يتعلم الطلاب فقط — أريدهم أن يستخدموا ما تعلموه.</p>
+        <p>بدأت رحلتي مع الإنجليزية من سن مبكرة، ومررت بكل التحديات التي يمر بها الطالب الموريتاني: نقص المصادر، عدم وجود مسار واضح، وصعوبة ربط ما تتعلمه بما تحتاجه فعلًا في الجامعة.</p>
+        <p>هذه الدورة هي خلاصة سنوات من التجربة والتعلم — حتى تختصر عليك الطريق وتبدأ من حيث انتهى الآخرون.</p>
+
+        <div style="margin-top:1.5rem;">
+          <a href="#pre-sale-form" class="btn btn-primary">
+            <i class="fas fa-pen"></i> تعلّم من تجربة حقيقية
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     SECTION 9 — STORY (EMOTIONAL ROADMAP + PROOF GALLERY)
+============================================================ -->
+<section class="section-alt" id="saudi-story">
+  <div class="container">
+    <div class="section-title">
+      <h2>رحلتي مع الإنجليزية</h2>
+      <p class="section-subhead">قصة حقيقية — من التحدي إلى الاستخدام الحقيقي.</p>
+    </div>
+
+    <div class="saudi-top" style="margin-top:2.5rem;">
+      <div>
+        <div class="saudi-badge">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2l3 6 7 1-5 5 1 7-6-3-6 3 1-7-5-5 7-1z"/></svg>
+          <span>قصة حقيقية موثّقة</span>
+        </div>
+        <h3 style="font-size:1.5rem; margin-bottom:1rem;">من التعلم الذاتي إلى الأكاديمية</h3>
+        <p style="color:var(--ink-soft); margin-bottom:1rem; line-height:1.8;">
+          بدأت رحلتي مع الإنجليزية من سن مبكرة، وواجهت كل التحديات التي يواجهها الطالب الموريتاني: نقص المصادر، عدم وجود مسار واضح، وصعوبة ربط ما تتعلمه بما تحتاجه فعلًا في الجامعة.
+        </p>
+        <p style="color:var(--ink-soft); margin-bottom:1rem; line-height:1.8;">
+          مررت بمراحل مختلفة: من التعلم الذاتي العشوائي، إلى بناء نظام منظم، إلى استخدام الإنجليزية في الدراسة والبحث. كل مرحلة كانت درسًا جديدًا.
+        </p>
+        <div class="saudi-note">
+          <span>هذا القسم يوثّق تجربة شخصية في تعلم اللغة الإنجليزية. النتائج تختلف من شخص لآخر حسب الجهد والالتزام.</span>
+        </div>
+
+        <div style="margin-top:1.5rem;">
+          <a href="#pre-sale-form" class="btn btn-primary">
+            <i class="fas fa-pen"></i> تعلّم من هذه الرحلة — سجّل اهتمامك
+          </a>
+        </div>
+      </div>
+      <div class="story-doc-wrapper">
+        <img src="https://res.cloudinary.com/dobbzalqp/image/upload/v1791222011/mty9hpqzn7a7nbtijljo.jpg" alt="وثيقة تعلم اللغة الإنجليزية — دليل حقيقي">
+      </div>
+    </div>
+
+    <!-- EMOTIONAL STORY TIMELINE -->
+    <div style="margin-top:3.5rem;">
+      <h3 style="text-align:center; font-size:1.3rem; margin-bottom:.5rem;">خط الزمن الحقيقي</h3>
+      <p style="text-align:center; color:var(--ink-soft); font-size:.95rem; margin-bottom:1rem;">من التعلم الذاتي إلى الأكاديمية.</p>
+
+      <div class="story-timeline">
+        <div class="story-step rejected">
+          <div class="year">البداية</div>
+          <span class="story-label">تحدي</span>
+          <p>تعلمت من الصفر. لم أكن أعرف من أين أبدأ. كل شيء كان يبدو صعبًا.</p>
+        </div>
+        <div class="story-step rejected">
+          <div class="year">التعلم الذاتي</div>
+          <span class="story-label">محاولات</span>
+          <p>جربت طرقًا مختلفة. بعضها نجح، والكثير فشل. تعلمت أن النظام هو المفتاح.</p>
+        </div>
+        <div class="story-step rejected">
+          <div class="year">الجامعة</div>
+          <span class="story-label">تطبيق</span>
+          <p>بدأت أستخدم الإنجليزية في دراستي. واجهت صعوبات، لكنني تعلمت من كل تجربة.</p>
+        </div>
+        <div class="story-step accepted">
+          <div class="year">Mourilingo Academy</div>
+          <span class="story-label">إنجاز ✓</span>
+          <p>أنشأت الأكاديمية لأشارك خلاصة تجربتي مع الطلاب الموريتانيين. كل تحدٍ كان خطوة نحو هذا اليوم.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- PROOF GALLERY (Learning Documents) -->
+    <div style="margin-top:3.5rem;">
+      <h3 style="text-align:center; font-size:1.3rem; margin-bottom:1.5rem;">وثائق تعلم اللغة — دليل حقيقي</h3>
+
+      <div class="gallery-grid">
+        <div class="gallery-card">
+          <div class="thumb">
+            <img src="https://res.cloudinary.com/dobbzalqp/image/upload/v1791222007/bwmpwhuoxkkcdsl8d6up.jpg" alt="شهادة إتمام دورة في اللغة الإنجليزية">
+            <div class="view-tag"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg> عرض</div>
+          </div>
+          <div class="gallery-meta">
+            <h4>شهادة إتمام دورة</h4>
+            <p>شهادة إتمام دورة في اللغة الإنجليزية معتمدة.</p>
+          </div>
+        </div>
+        <div class="gallery-card">
+          <div class="thumb">
+            <img src="https://res.cloudinary.com/dobbzalqp/image/upload/v1791222001/hdmyl1kbuovvh7odd9ko.jpg" alt="نتيجة اختبار مستوى اللغة الإنجليزية">
+            <div class="view-tag"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg> عرض</div>
+          </div>
+          <div class="gallery-meta">
+            <h4>نتيجة اختبار</h4>
+            <p>نتيجة اختبار مستوى اللغة الإنجليزية.</p>
+          </div>
+        </div>
+        <div class="gallery-card">
+          <div class="thumb">
+            <img src="https://res.cloudinary.com/dobbzalqp/image/upload/v1791221996/moxbfrybukw9tsxp41sn.jpg" alt="نموذج مشروع كتابة باللغة الإنجليزية">
+            <div class="view-tag"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg> عرض</div>
+          </div>
+          <div class="gallery-meta">
+            <h4>مشروع كتابة</h4>
+            <p>نموذج من مشاريع الكتابة باللغة الإنجليزية.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div style="text-align:center; margin-top:3rem;">
+      <a href="#pre-sale-form" class="btn btn-primary btn-large">
+        <i class="fas fa-pen"></i> أريد أن أتعلم من هذه التجربة — سجّل اهتمامي
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     SECTION 9.5 — SOCIAL MEDIA (Follow English with Inejih)
+============================================================ -->
+<section id="social-media" style="background:var(--surface);">
+  <div class="container">
+    <div class="section-title">
+      <h2>تابع رحلتنا على السوشيال ميديا</h2>
+      <p class="section-subhead">
+        شاهد دروسًا مجانية، ونصائح يومية، وقصص نجاح حقيقية — على قنواتنا الرسمية.
+      </p>
+    </div>
+
+    <div class="social-section">
+      <h3>English with Inejih</h3>
+      <p>تعلم الإنجليزية مع إنجيه — دروس مجانية، نصائح، وقصص حقيقية.</p>
+
+      <div class="social-links">
+        <a href="https://www.tiktok.com/@english.with.inejih" target="_blank" rel="noopener" class="social-btn tiktok">
+          <i class="fab fa-tiktok"></i> TikTok — english.with.inejih
+        </a>
+        <a href="https://youtube.com/@learnenglishwithinejih" target="_blank" rel="noopener" class="social-btn youtube">
+          <i class="fab fa-youtube"></i> YouTube — Learn English with Inejih
+        </a>
+        <a href="https://www.facebook.com/profile.php?id=61551569716815" target="_blank" rel="noopener" class="social-btn facebook">
+          <i class="fab fa-facebook-f"></i> Facebook — Learn English with Inejih
+        </a>
+      </div>
+
+      <p style="margin-top:1.5rem; font-size:.9rem; color:var(--ink-soft);">
+        اضغط على أي من الروابط أعلاه لمتابعة القناة والاطلاع على المحتوى المجاني.
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     SECTION 10 — PRICING
+============================================================ -->
+<section id="pricing">
+  <div class="container">
+    <div class="section-title">
+      <h2>سعر الدورة</h2>
+      <p class="section-subhead">استثمار واضح في مستقبلك الأكاديمي — بسعر خاص للتسجيل المسبق.</p>
+    </div>
+
+    <div class="pricing-card">
+      <span class="pricing-badge">🔥 سعر الإطلاق</span>
+
+      <div class="pricing-amount">600</div>
+      <div class="pricing-label">أوقية جديدة</div>
+
+      <div class="pricing-savings">
+        <i class="fas fa-piggy-bank"></i> سعر الدورة كاملة — بدون رسوم خفية
+      </div>
+
+      <div class="pricing-note">
+        <i class="fas fa-tag"></i> سعر واضح يشمل المسار كاملًا
+      </div>
+
+      <ul class="pricing-list">
+        <li><i class="fas fa-check"></i> وصول كامل إلى 6 وحدات و 32 درسًا</li>
+        <li><i class="fas fa-check"></i> مفردات مرتبطة بتخصصك</li>
+        <li><i class="fas fa-check"></i> الكتابة والاستماع والتحدث والقراءة</li>
+        <li><i class="fas fa-check"></i> الدراسة والبحث باللغة الإنجليزية</li>
+        <li><i class="fas fa-check"></i> أول عرض تقديمي باللغة الإنجليزية</li>
+        <li><i class="fas fa-check"></i> خطة واضحة لمواصلة التعلم بعد الدورة</li>
+      </ul>
+
+      <p style="font-weight:700; color:var(--ml-ink); margin-bottom:.5rem;">
+        التسجيل المسبق مفتوح الآن للراغبين فعليًا في الالتحاق.
+      </p>
+
+      <p class="scarcity-text">
+        التسجيل المسبق محدود بالأشخاص المهتمين فعليًا بالالتحاق بالدورة.
+      </p>
+
+      <a href="https://forms.gle/RX8Acb6KNSjGkjZc7" target="_blank" rel="noopener" class="btn btn-primary btn-large btn-block">
+        <i class="fas fa-pen"></i> أريد أن أكون من أوائل المسجلين
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     SECTION 11 — REGISTRATION CTA (Google Form redirect)
+============================================================ -->
+<section class="section-alt" id="pre-sale-form">
+  <div class="container">
+    <div class="section-title">
+      <h2>هل تريد الالتحاق بالدورة؟</h2>
+      <p class="section-subhead" style="max-width:720px;">
+        إذا كنت مهتمًا فعليًا بشراء دورة <strong>الإنجليزية لطلبة الجامعة</strong> بسعر <strong>600 أوقية جديدة</strong>، سجّل اهتمامك الآن عبر النموذج الرسمي.
+      </p>
+    </div>
+
+    <div class="card" style="max-width:680px; margin:0 auto; text-align:center; padding:3rem 2.5rem;">
+      <div style="font-size:3.5rem; color:var(--ml-green); margin-bottom:1rem;">
+        <i class="fas fa-clipboard-list"></i>
+      </div>
+      <h3 style="font-size:1.3rem; margin-bottom:.8rem;">نموذج تسجيل الاهتمام المسبق</h3>
+      <p style="color:var(--ink-soft); font-size:.98rem; margin-bottom:1.8rem; line-height:1.75;">
+        سيتم توجيهك إلى نموذج Google الرسمي لتسجيل بياناتك. سيتم التواصل معك عند فتح التسجيل.
+      </p>
+
+      <a
+        href="https://forms.gle/RX8Acb6KNSjGkjZc7"
+        target="_blank"
+        rel="noopener"
+        class="btn btn-primary btn-large btn-block"
+        style="margin-bottom:1rem;"
+      >
+        <i class="fas fa-external-link-alt"></i> املأ نموذج التسجيل الآن
+      </a>
+
+      <div style="font-size:.88rem; color:var(--ink-soft); padding:.8rem; background:var(--surface); border-radius:var(--radius-sm);">
+        <i class="fas fa-info-circle" style="color:var(--ml-green); margin-left:.3rem;"></i>
+        لن يتم اعتبار هذا الطلب عملية شراء. سيتم التواصل مع المهتمين عند فتح التسجيل.
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     SECTION 12 — WHAT HAPPENS AFTER
+============================================================ -->
+<section id="after-submit">
+  <div class="container">
+    <div class="section-title">
+      <h2>ماذا يحدث بعد التسجيل؟</h2>
+      <p class="section-subhead">ثلاث خطوات بسيطة وواضحة.</p>
+    </div>
+
+    <div class="process-steps">
+      <div class="process-step">
+        <div class="step-badge">01</div>
+        <h4>أرسل اهتمامك</h4>
+        <p>تشارك معلوماتك معنا عبر النموذج الرسمي للتعبير عن رغبتك الجادة في الالتحاق بالدورة.</p>
+      </div>
+      <div class="process-step">
+        <div class="step-badge">02</div>
+        <h4>نتواصل معك</h4>
+        <p>يتواصل معك فريق Mourilingo Academy بالتفاصيل المتعلقة بالتسجيل والالتحاق والدفع.</p>
+      </div>
+      <div class="process-step">
+        <div class="step-badge">03</div>
+        <h4>ابدأ التعلم</h4>
+        <p>بعد إتمام التسجيل النهائي، تبدأ رحلتك عبر الوحدات الست خطوة بخطوة.</p>
+      </div>
+    </div>
+
+    <div style="text-align:center; margin-top:2.5rem;">
+      <a href="https://forms.gle/RX8Acb6KNSjGkjZc7" target="_blank" rel="noopener" class="btn btn-primary btn-large">
+        <i class="fas fa-pen"></i> سجّل اهتمامك الآن
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     SECTION 13 — FAQ
+============================================================ -->
+<section class="section-alt" id="faq">
+  <div class="container">
+    <div class="section-title">
+      <h2>الأسئلة الشائعة</h2>
+      <p class="section-subhead">كل ما تحتاج معرفته قبل تسجيل اهتمامك.</p>
+    </div>
+
+    <div style="max-width:800px; margin:0 auto;">
+      <div class="faq-item active" id="faq1">
+        <div class="faq-question" onclick="toggleFaq('faq1')">
+          <span>لمن صُممت هذه الدورة؟</span>
+          <i class="fas fa-chevron-down"></i>
+        </div>
+        <div class="faq-answer">
+          صُممت أساسًا للطالب الجامعي الموريتاني الذي يتعامل مع الإنجليزية في دراسته، سواء كان في بداية مشواره أو في منتصفه.
+        </div>
+      </div>
+
+      <div class="faq-item" id="faq2">
+        <div class="faq-question" onclick="toggleFaq('faq2')">
+          <span>هل الدورة تركز على القواعد فقط؟</span>
+          <i class="fas fa-chevron-down"></i>
+        </div>
+        <div class="faq-answer">
+          لا. القواعد والأساسيات جزء منها فقط. الدورة تتجاوز ذلك إلى مفردات تخصصك، والكتابة، والاستماع، والتحدث، والقراءة، والبحث والدراسة باللغة الإنجليزية.
+        </div>
+      </div>
+
+      <div class="faq-item" id="faq3">
+        <div class="faq-question" onclick="toggleFaq('faq3')">
+          <span>كم عدد الوحدات والدروس؟</span>
+          <i class="fas fa-chevron-down"></i>
+        </div>
+        <div class="faq-answer">
+          الدورة مكوّنة من 6 وحدات تضم 32 درسًا، تنتقل بالتدريج من المقدمة والأساسيات، إلى الإنجليزية وتخصصك، ثم المهارات الأربع، فالجانب العملي، وانتهاءً بخطة ما بعد الدورة.
+        </div>
+      </div>
+
+      <div class="faq-item" id="faq4">
+        <div class="faq-question" onclick="toggleFaq('faq4')">
+          <span>كم سعر الدورة؟</span>
+          <i class="fas fa-chevron-down"></i>
+        </div>
+        <div class="faq-answer">
+          سعر الدورة كاملة هو 600 أوقية جديدة (MRU)، بدون رسوم خفية أو مستلزمات إضافية.
+        </div>
+      </div>
+
+      <div class="faq-item" id="faq5">
+        <div class="faq-question" onclick="toggleFaq('faq5')">
+          <span>هل التسجيل في النموذج يعني أنني اشتريت الدورة؟</span>
+          <i class="fas fa-chevron-down"></i>
+        </div>
+        <div class="faq-answer">
+          لا. نموذج تسجيل الاهتمام هو خطوة تواصل فقط: تترك بياناتك، ثم نتواصل معك بالتفاصيل المتعلقة بالتسجيل والالتحاق.
+        </div>
+      </div>
+
+      <div class="faq-item" id="faq6">
+        <div class="faq-question" onclick="toggleFaq('faq6')">
+          <span>هل تنتهي رحلة التعلم عند الدرس 32؟</span>
+          <i class="fas fa-chevron-down"></i>
+        </div>
+        <div class="faq-answer">
+          لا. الوحدة الأخيرة مخصصة بالكامل لما بعد الدورة: نصائح للمواصلة، والخطة الكاملة لتعلّم الإنجليزية، بحيث تخرج بخطة واضحة.
+        </div>
+      </div>
+
+      <div class="faq-item" id="faq7">
+        <div class="faq-question" onclick="toggleFaq('faq7')">
+          <span>هل أحتاج إلى معرفة مسبقة؟</span>
+          <i class="fas fa-chevron-down"></i>
+        </div>
+        <div class="faq-answer">
+          لا توجد معرفة متقدمة مطلوبة. الدورة تبدأ معك من الأساسيات.
+        </div>
+      </div>
+
+      <div class="faq-item" id="faq8">
+        <div class="faq-question" onclick="toggleFaq('faq8')">
+          <span>أين أجد محتوى مجاني للإنجليزية؟</span>
+          <i class="fas fa-chevron-down"></i>
+        </div>
+        <div class="faq-answer">
+          تابع قنوات English with Inejih الرسمية على TikTok وYouTube وFacebook. تجد فيها دروسًا مجانية ونصائح يومية وقصصًا حقيقية.
+        </div>
+      </div>
+    </div>
+
+    <div style="text-align:center; margin-top:2.5rem;">
+      <a href="https://forms.gle/RX8Acb6KNSjGkjZc7" target="_blank" rel="noopener" class="btn btn-primary btn-large">
+        <i class="fas fa-pen"></i> لا تزال لديك أسئلة؟ سجّل اهتمامك وسنجيبك
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     SECTION 14 — FINAL CTA
+============================================================ -->
+<section class="final-cta">
+  <div class="container">
+    <h2>جاهز تجعل الإنجليزية جزءًا من حياتك الجامعية؟</h2>
+    <p style="font-size:1.15rem; opacity:.9; max-width:600px; margin:1rem auto;">
+      ابدأ من الأساسيات، اربط الإنجليزية بتخصصك، وطوّر مهاراتك الأربع، ثم استخدمها في الدراسة والبحث والتعلّم.
+    </p>
+    <div class="price-large">600 أوقية جديدة</div>
+    <p style="font-size:1rem; opacity:.85; margin-bottom:1.5rem;">
+      سعر الدورة كاملة — بدون رسوم خفية
+    </p>
+    <a href="https://forms.gle/RX8Acb6KNSjGkjZc7" target="_blank" rel="noopener" class="btn btn-primary btn-large">
+      <i class="fas fa-pen"></i> سجّل اهتمامك الآن
+    </a>
+    <small>
+      التسجيل المسبق مخصص للراغبين فعليًا في الالتحاق بالدورة عند فتح التسجيل.
+    </small>
+  </div>
+</section>
+
+<!-- ============================================================
+     JAVASCRIPT
+============================================================ -->
+<script>
+  function toggleAccordion(id) {
+    const item = document.getElementById(id);
+    const isActive = item.classList.contains('active');
+    document.querySelectorAll('.accordion-item').forEach(el => el.classList.remove('active'));
+    if (!isActive) item.classList.add('active');
+  }
+
+  function toggleFaq(id) {
+    const item = document.getElementById(id);
+    const isActive = item.classList.contains('active');
+    document.querySelectorAll('.faq-item').forEach(el => el.classList.remove('active'));
+    if (!isActive) item.classList.add('active');
+  }
+</script>
+
+{% endblock %}

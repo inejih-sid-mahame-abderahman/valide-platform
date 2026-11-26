@@ -1,0 +1,461 @@
+{% extends "studentcourse/student_base.html" %}
+{% load static %}
+
+{% block title %}إتمام الدفع — {{ course.title }}{% endblock %}
+
+{% block dashboard_content %}
+<div class="flex flex-col w-full gap-6">
+
+  <!-- Breadcrumbs -->
+  <nav class="flex items-center gap-2 text-[14px] text-on-surface-variant">
+    <a href="{% url 'core:student_dashboard' %}" class="hover:text-primary transition-colors">الرئيسية</a>
+    <span class="text-outline-variant">/</span>
+    <a href="{% url 'core:student_courses' %}" class="hover:text-primary transition-colors">الدورات</a>
+    <span class="text-outline-variant">/</span>
+    <a href="{% url 'core:student_course_detail' course.slug %}" class="hover:text-primary transition-colors truncate max-w-[200px]">{{ course.title }}</a>
+    <span class="text-outline-variant">/</span>
+    <span class="text-primary font-semibold">إتمام الدفع</span>
+  </nav>
+
+  <!-- Step Indicator -->
+  <section class="bg-surface-container-lowest rounded-2xl p-5 shadow-sm">
+    <div class="max-w-3xl mx-auto flex items-center justify-between">
+      <!-- Step 1: Completed -->
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-full bg-emerald-500 text-white flex items-center justify-center font-bold shadow-md">
+          <span class="material-symbols-outlined text-[20px]">check</span>
+        </div>
+        <div class="hidden sm:block">
+          <p class="text-[11px] font-bold text-emerald-700">الخطوة الأولى</p>
+          <p class="text-[13px] font-extrabold text-on-surface">اختيار الدورة</p>
+        </div>
+      </div>
+      <div class="flex-1 h-1 mx-3 bg-emerald-500 rounded-full"></div>
+      <!-- Step 2: Active -->
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-full bg-secondary-container text-on-secondary flex items-center justify-center font-bold shadow-md ring-4 ring-orange-100">٢</div>
+        <div class="hidden sm:block">
+          <p class="text-[11px] font-bold text-secondary">الخطوة الحالية</p>
+          <p class="text-[13px] font-extrabold text-on-surface">طريقة الدفع</p>
+        </div>
+      </div>
+      <div class="flex-1 h-1 mx-3 bg-surface-container-high rounded-full"></div>
+      <!-- Step 3: Inactive -->
+      <div class="flex items-center gap-3 opacity-60">
+        <div class="w-10 h-10 rounded-full bg-surface-container-high text-on-surface-variant flex items-center justify-center font-bold">٣</div>
+        <div class="hidden sm:block">
+          <p class="text-[11px] font-bold text-on-surface-variant">الخطوة الأخيرة</p>
+          <p class="text-[13px] font-extrabold text-on-surface-variant">إرسال الإيصال</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Main Grid -->
+  <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 items-start">
+
+    <!-- LEFT: Payment Methods (2/3) -->
+    <div class="lg:col-span-2 flex flex-col gap-5">
+
+      <!-- Header Card -->
+      <div class="bg-surface-container-lowest rounded-2xl p-6 lg:p-7 shadow-sm">
+        <div class="flex items-start justify-between gap-4 pb-4 border-b border-surface-container-high mb-5">
+          <div>
+            <h1 class="text-[22px] font-bold text-on-surface mb-1">تأكيد الدفع</h1>
+            <p class="text-[14px] text-on-surface-variant leading-relaxed">
+              اختر طريقة الدفع، اضغط على زر <strong class="text-on-surface">"نسخ الرقم"</strong> لنسخ رقم الحساب مباشرة، ثم حوّل المبلغ وأرسل لقطة الشاشة عبر واتساب.
+            </p>
+          </div>
+          <div class="hidden sm:flex w-12 h-12 rounded-xl bg-orange-50 border border-orange-100 text-secondary-container items-center justify-center shrink-0">
+            <span class="material-symbols-outlined text-[26px]">account_balance_wallet</span>
+          </div>
+        </div>
+
+        <!-- Info Banner -->
+        <div class="bg-blue-50 border border-blue-200/80 rounded-xl p-4 flex items-start gap-3 mb-6">
+          <span class="material-symbols-outlined text-blue-600 text-[22px] shrink-0 mt-0.5">verified</span>
+          <p class="text-[13px] text-blue-900 leading-relaxed">
+            جميع الحسابات البنكية الموضحة أدناه مسجلة ومعتمدة باسم المؤسس والمشرف الأكاديمي
+            <strong>إنجيه سيد محمد عبد الرحمن</strong> لضمان أمان وموثوقية المعاملة.
+          </p>
+        </div>
+
+        <!-- Payment Methods Grid (2x2) -->
+        <div class="mb-6">
+          <label class="block text-[12px] font-bold text-on-surface-variant uppercase tracking-wider mb-3">
+            اختر وسيلة الدفع البنكية المناسبة:
+          </label>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5" id="payment-methods-container">
+            {% for method in payment_methods %}
+              <div class="payment-card cursor-pointer rounded-xl border-2 border-surface-container-high bg-white hover:border-secondary-container p-4 transition-all"
+                   id="card-{{ method.key }}"
+                   data-key="{{ method.key }}"
+                   data-account="{{ method.account }}"
+                   data-name="{{ method.name }}"
+                   onclick="selectMethod('{{ method.key }}')">
+
+                <div class="flex items-center justify-between gap-3">
+                  <div class="flex items-center gap-3.5 min-w-0">
+                    <!-- Radio -->
+                    <div class="radio-circle w-5 h-5 rounded-full border-2 border-surface-container-high bg-transparent flex items-center justify-center shrink-0">
+                      <div class="radio-inner w-2 h-2 rounded-full bg-transparent opacity-0 scale-50 transition-all"></div>
+                    </div>
+
+                    <!-- Logo -->
+                    <div class="w-12 h-12 rounded-lg bg-white border border-surface-container-high p-1 flex items-center justify-center overflow-hidden shrink-0">
+                      <img src="{{ method.logo }}" alt="{{ method.name_en }}" class="w-full h-full object-contain"
+                           onerror="this.style.display='none'; this.parentElement.innerHTML='<span class=\'material-symbols-outlined text-secondary-container\'>account_balance</span>';">
+                    </div>
+
+                    <!-- Name + Account -->
+                    <div class="min-w-0">
+                      <h3 class="text-[14px] font-bold text-on-surface truncate">{{ method.name }}</h3>
+                      <p class="font-mono text-[13px] font-bold text-on-surface-variant tracking-wider" dir="ltr">{{ method.account }}</p>
+                    </div>
+                  </div>
+
+                  <!-- Copy Button -->
+                  <button type="button"
+                          onclick="event.stopPropagation(); copyNumber('{{ method.account }}', this)"
+                          class="copy-btn shrink-0 px-2.5 py-1.5 rounded-lg text-[11px] font-bold bg-surface-container-low hover:bg-secondary-container hover:text-on-secondary text-on-surface border border-surface-container-high transition-all flex items-center gap-1.5">
+                    <span class="material-symbols-outlined text-[16px]">content_copy</span>
+                    <span>نسخ</span>
+                  </button>
+                </div>
+              </div>
+            {% endfor %}
+          </div>
+        </div>
+
+        <!-- Live Account Panel -->
+        <div class="rounded-xl border border-orange-200/90 bg-orange-50/40 p-5 mb-6">
+          <div class="flex items-center justify-between mb-4">
+            <span class="text-[12px] font-extrabold text-secondary flex items-center gap-1.5">
+              <span class="material-symbols-outlined text-[18px]">info</span>
+              بيانات ومعلومات التحويل المعتمدة
+              (<span id="active-bank-title">بنكيلي - Bankily</span>)
+            </span>
+            <span class="text-[10px] font-bold text-emerald-800 bg-emerald-100 border border-emerald-300 px-2.5 py-0.5 rounded-full">
+              معتمد ومؤكد
+            </span>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+            <!-- Account Number -->
+            <div class="bg-white rounded-lg p-3.5 border border-orange-100 flex flex-col justify-between">
+              <span class="text-[11px] text-on-surface-variant font-semibold mb-1">رقم الحساب:</span>
+              <div class="flex items-center justify-between gap-2">
+                <span class="font-mono text-[16px] font-extrabold text-on-surface tracking-wider" id="active-acc-display" dir="ltr">31708835</span>
+                <button type="button" onclick="copyActiveNumber()" class="text-[11px] text-secondary hover:text-secondary-container font-bold flex items-center gap-0.5 bg-orange-50 px-2 py-1 rounded">
+                  <span class="material-symbols-outlined text-[14px]">content_copy</span>
+                  <span id="copy-panel-label">نسخ</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- Recipient Name -->
+            <div class="bg-white rounded-lg p-3.5 border border-orange-100 flex flex-col justify-between">
+              <span class="text-[11px] text-on-surface-variant font-semibold mb-1">اسم المستفيد:</span>
+              <span class="text-[13px] font-bold text-on-surface">إنجيه سيد محمد عبد الرحمن</span>
+            </div>
+
+            <!-- Amount -->
+            <div class="bg-white rounded-lg p-3.5 border border-orange-100 flex flex-col justify-between">
+              <span class="text-[11px] text-on-surface-variant font-semibold mb-1">المبلغ المطلوب:</span>
+              <div class="flex items-baseline gap-1">
+                <span class="font-mono text-[16px] font-extrabold text-secondary-container">{{ amount }}</span>
+                <span class="text-[11px] font-bold text-on-surface-variant">أوقية</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Action Info -->
+        <div class="rounded-xl bg-surface-container-low border border-surface-container-high p-4 mb-5 flex items-start gap-3">
+          <span class="material-symbols-outlined text-on-surface-variant text-[20px] shrink-0 mt-0.5">info</span>
+          <p class="text-[13px] text-on-surface leading-relaxed">
+            بعد إتمام التحويل في تطبيق الدفع، اضغط على الزر الأخضر أدناه لإرسال لقطة الشاشة (Screenshot) عبر واتساب وتفعيل اشتراكك فورًا.
+          </p>
+        </div>
+
+        <!-- WhatsApp CTA -->
+        <div class="flex flex-col gap-3">
+          <a href="https://wa.me/{{ whatsapp_number }}?text={{ whatsapp_base_message|urlencode }}"
+             target="_blank" rel="noopener"
+             id="whatsapp-cta-link"
+             class="w-full py-4 px-6 rounded-xl bg-[#25D366] hover:bg-[#1EBE5D] text-white font-extrabold text-[16px] flex items-center justify-center gap-3 shadow-lg shadow-emerald-500/25 transition-all">
+            <!-- WhatsApp Icon -->
+            <svg class="w-6 h-6 fill-current" viewBox="0 0 24 24">
+              <path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.312.045-.694.072-2.124-.515-1.505-.618-2.484-2.138-2.56-2.238-.076-.101-.617-.82-.617-1.562 0-.742.39-1.108.528-1.258.139-.15.304-.187.406-.187.102 0 .204.001.293.006.094.005.219-.036.342.261.127.306.434 1.059.472 1.136.038.077.064.167.013.268-.051.102-.077.165-.153.255-.076.09-.16.201-.229.27-.077.077-.157.161-.068.314.09.153.398.656.855 1.062.588.523 1.084.685 1.238.761.153.077.243.064.333-.038.09-.102.383-.446.485-.599.102-.153.204-.128.343-.077.139.051.884.417 1.036.493.153.076.255.115.293.179.038.064.038.37-.106.775zM12 2C6.477 2 2 6.477 2 12c0 1.891.527 3.66 1.443 5.176L2 22l4.981-1.396A9.957 9.957 0 0012 22c5.523 0 10-4.477 10-10S17.523 2 12 2zm0 18.2c-1.637 0-3.15-.47-4.437-1.282l-.318-.201-2.96.829.838-2.903-.207-.327A8.158 8.158 0 013.8 12c0-4.522 3.678-8.2 8.2-8.2 4.521 0 8.2 3.678 8.2 8.2 0 4.522-3.679 8.2-8.2 8.2z"/>
+            </svg>
+            <span>إرسال الإيصال عبر واتساب</span>
+          </a>
+          <p class="text-[12px] text-center text-on-surface-variant flex items-center justify-center gap-1.5">
+            <span class="material-symbols-outlined text-[16px] text-emerald-600">lock</span>
+            <span>سيتم فتح واتساب مباشرة مع رسالة جاهزة باسمك ورقم هاتفك واسم الدورة.</span>
+          </p>
+        </div>
+
+      </div>
+
+      <!-- Back Link -->
+      <div class="flex items-center justify-between pt-2">
+        <a href="{% url 'core:student_course_detail' course.slug %}"
+           class="inline-flex items-center gap-2 text-[14px] font-bold text-on-surface-variant hover:text-on-surface transition-colors">
+          <span class="material-symbols-outlined text-[18px]">arrow_forward</span>
+          <span>العودة إلى تفاصيل الدورة</span>
+        </a>
+      </div>
+    </div>
+
+    <!-- RIGHT: Order Summary (1/3) -->
+    <div class="lg:col-span-1 sticky top-20 flex flex-col gap-5">
+
+      <!-- Summary Card -->
+      <div class="bg-surface-container-lowest rounded-2xl p-6 shadow-sm flex flex-col gap-5">
+
+        <div class="flex items-center justify-between pb-3 border-b border-surface-container-high">
+          <h3 class="text-[16px] font-bold text-on-surface">ملخص الطلب</h3>
+          <span class="text-[11px] font-bold text-secondary-container bg-orange-50 border border-orange-200/80 px-2.5 py-0.5 rounded-full">
+            دورة أكاديمية
+          </span>
+        </div>
+
+        <!-- Course Item -->
+        <div class="rounded-xl bg-surface-container-low border border-surface-container-high p-3.5 flex gap-3.5 items-start">
+          <div class="w-14 h-14 rounded-lg bg-primary overflow-hidden shrink-0 relative">
+            {% if course.thumbnail_url %}
+              <img src="{{ course.thumbnail_url }}" alt="{{ course.title }}" class="w-full h-full object-cover">
+            {% else %}
+              <div class="w-full h-full flex items-center justify-center">
+                <span class="material-symbols-outlined text-white text-[24px]">school</span>
+              </div>
+            {% endif %}
+          </div>
+          <div class="min-w-0 flex-1">
+            <h4 class="text-[13px] font-bold text-on-surface leading-snug line-clamp-2">
+              {{ course.title }}
+            </h4>
+            <p class="text-[11px] text-on-surface-variant mt-1">
+              {{ course.total_modules }} وحدات · {{ course.total_lessons }} درس
+            </p>
+          </div>
+        </div>
+
+        <!-- Breakdown -->
+        <div class="space-y-3 text-[13px] border-b border-surface-container-high pb-4">
+          <div class="flex justify-between items-center text-on-surface-variant">
+            <span>سعر الدورة:</span>
+            <span class="font-mono font-bold text-on-surface" dir="ltr">{{ amount }} MRU</span>
+          </div>
+          <div class="flex justify-between items-center text-on-surface-variant">
+            <span>رسوم التفعيل:</span>
+            <span class="font-bold text-emerald-600">مجانًا</span>
+          </div>
+          <div class="flex justify-between items-center text-on-surface-variant">
+            <span>الوصول:</span>
+            <span class="font-bold text-on-surface">مدى الحياة</span>
+          </div>
+        </div>
+
+        <!-- Total -->
+        <div class="flex justify-between items-baseline">
+          <div>
+            <span class="text-[12px] text-on-surface-variant font-semibold block">المبلغ الإجمالي:</span>
+            <span class="text-[11px] text-outline">دفع لمرة واحدة</span>
+          </div>
+          <div class="text-left flex items-baseline gap-1">
+            <span class="font-mono text-[24px] font-black text-on-surface" dir="ltr">{{ amount }}</span>
+            <span class="text-[12px] font-bold text-on-surface-variant">أوقية</span>
+          </div>
+        </div>
+
+        <!-- Trust -->
+        <div class="rounded-xl bg-surface-container-low border border-surface-container-high p-3.5 flex items-center gap-3">
+          <div class="w-9 h-9 rounded-lg bg-emerald-100 text-emerald-700 flex items-center justify-center shrink-0">
+            <span class="material-symbols-outlined text-[20px]">verified_user</span>
+          </div>
+          <div>
+            <p class="text-[12px] font-bold text-on-surface">دفع آمن وموثوق 100%</p>
+            <p class="text-[11px] text-on-surface-variant">تحقق يدوي وتفعيل معتمد من MouriScholer</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Perks Card -->
+      <div class="bg-surface-container-lowest rounded-2xl p-5 shadow-sm flex flex-col gap-2.5">
+        <p class="font-bold text-[13px] text-on-surface mb-1">ما ستحصل عليه فور التفعيل:</p>
+        <div class="flex items-center gap-2 text-[12px] text-on-surface">
+          <span class="material-symbols-outlined text-[16px] text-emerald-500">check_circle</span>
+          <span>وصول كامل لجميع الدروس والملفات</span>
+        </div>
+        <div class="flex items-center gap-2 text-[12px] text-on-surface">
+          <span class="material-symbols-outlined text-[16px] text-emerald-500">check_circle</span>
+          <span>نماذج وقوالب قابلة للتعديل</span>
+        </div>
+        <div class="flex items-center gap-2 text-[12px] text-on-surface">
+          <span class="material-symbols-outlined text-[16px] text-emerald-500">check_circle</span>
+          <span>اختبارات تفاعلية بعد كل درس</span>
+        </div>
+        <div class="flex items-center gap-2 text-[12px] text-on-surface">
+          <span class="material-symbols-outlined text-[16px] text-emerald-500">check_circle</span>
+          <span>شهادة إتمام معتمدة</span>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+</div>
+
+<!-- Copy Toast -->
+<div id="copy-toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 rounded-full bg-on-surface text-white px-5 py-2.5 text-[13px] font-bold flex items-center gap-2 shadow-2xl opacity-0 pointer-events-none transition-all duration-300 translate-y-3">
+  <span class="material-symbols-outlined text-[18px] text-emerald-400">check_circle</span>
+  <span id="toast-text">تم نسخ رقم الحساب بنجاح</span>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+(function() {
+  'use strict';
+
+  // Payment methods data (from server)
+  const METHOD_DATA = {
+    {% for method in payment_methods %}
+      '{{ method.key }}': {
+        name: '{{ method.name }}',
+        title: '{{ method.name }} - {{ method.name_en }}',
+        account: '{{ method.account }}',
+      }{% if not forloop.last %},{% endif %}
+    {% endfor %}
+  };
+
+  let currentSelected = '{{ payment_methods.0.key }}';
+
+  // ============ SELECT METHOD ============
+  window.selectMethod = function(key) {
+    currentSelected = key;
+    const data = METHOD_DATA[key];
+    if (!data) return;
+
+    // Update card visuals
+    document.querySelectorAll('.payment-card').forEach(card => {
+      const cardKey = card.dataset.key;
+      const radioCircle = card.querySelector('.radio-circle');
+      const radioInner = card.querySelector('.radio-inner');
+
+      if (cardKey === key) {
+        card.classList.add('border-secondary-container', 'bg-orange-50/40');
+        card.classList.remove('border-surface-container-high');
+        radioCircle.classList.add('border-secondary-container', 'bg-secondary-container');
+        radioCircle.classList.remove('border-surface-container-high', 'bg-transparent');
+        radioInner.classList.remove('opacity-0', 'scale-50');
+        radioInner.classList.add('opacity-100', 'scale-100', 'bg-white');
+      } else {
+        card.classList.remove('border-secondary-container', 'bg-orange-50/40');
+        card.classList.add('border-surface-container-high');
+        radioCircle.classList.remove('border-secondary-container', 'bg-secondary-container');
+        radioCircle.classList.add('border-surface-container-high', 'bg-transparent');
+        radioInner.classList.add('opacity-0', 'scale-50');
+        radioInner.classList.remove('opacity-100', 'scale-100', 'bg-white');
+      }
+    });
+
+    // Update live panel
+    document.getElementById('active-bank-title').textContent = data.title;
+    document.getElementById('active-acc-display').textContent = data.account;
+
+    // Update WhatsApp message
+    updateWhatsAppLink(data.name, data.account);
+  };
+
+  // ============ UPDATE WHATSAPP LINK ============
+  function updateWhatsAppLink(bankName, accountNumber) {
+    const studentName = '{{ student_name|escapejs }}';
+    const studentPhone = '{{ student_phone|escapejs }}';
+    const courseTitle = '{{ course.title|escapejs }}';
+    const amount = '{{ amount }}';
+
+    const msg =
+      'السلام عليكم،\n\n' +
+      'أرغب في الاشتراك في: ' + courseTitle + '\n' +
+      'المبلغ: ' + amount + ' أوقية جديدة\n' +
+      'طريقة الدفع: ' + bankName + ' — الحساب: ' + accountNumber + '\n\n' +
+      '👤 الاسم: ' + studentName + '\n' +
+      '📞 الهاتف: ' + studentPhone + '\n\n' +
+      'سأرسل لقطة شاشة التحويل بعد قليل.';
+
+    const url = 'https://wa.me/{{ whatsapp_number }}?text=' + encodeURIComponent(msg);
+    document.getElementById('whatsapp-cta-link').href = url;
+  }
+
+  // ============ COPY NUMBER ============
+  window.copyNumber = function(text, btnElement) {
+    const doCopy = () => {
+      showToast('تم نسخ رقم الحساب: ' + text);
+
+      if (btnElement) {
+        const original = btnElement.innerHTML;
+        btnElement.innerHTML = '<span class="material-symbols-outlined text-[16px] text-emerald-600">check</span><span class="text-emerald-700">تم</span>';
+        btnElement.classList.add('bg-emerald-50', 'border-emerald-300');
+        setTimeout(() => {
+          btnElement.innerHTML = original;
+          btnElement.classList.remove('bg-emerald-50', 'border-emerald-300');
+        }, 1600);
+      }
+    };
+
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(doCopy).catch(() => {
+        fallbackCopy(text); doCopy();
+      });
+    } else {
+      fallbackCopy(text); doCopy();
+    }
+  };
+
+  function fallbackCopy(text) {
+    const ta = document.createElement('textarea');
+    ta.value = text;
+    ta.style.position = 'fixed';
+    ta.style.opacity = '0';
+    document.body.appendChild(ta);
+    ta.select();
+    try { document.execCommand('copy'); } catch(e) {}
+    document.body.removeChild(ta);
+  }
+
+  window.copyActiveNumber = function() {
+    const data = METHOD_DATA[currentSelected];
+    if (!data) return;
+    copyNumber(data.account, null);
+
+    const label = document.getElementById('copy-panel-label');
+    const originalLabel = label.textContent;
+    label.textContent = 'تم!';
+    setTimeout(() => { label.textContent = originalLabel; }, 1600);
+  };
+
+  // ============ TOAST ============
+  function showToast(msg) {
+    const toast = document.getElementById('copy-toast');
+    const toastText = document.getElementById('toast-text');
+    toastText.textContent = msg;
+    toast.classList.remove('opacity-0', 'pointer-events-none', 'translate-y-3');
+    toast.classList.add('opacity-100', 'translate-y-0');
+    setTimeout(() => {
+      toast.classList.remove('opacity-100', 'translate-y-0');
+      toast.classList.add('opacity-0', 'pointer-events-none', 'translate-y-3');
+    }, 2200);
+  }
+
+  // ============ INIT ============
+  // Select first method on load
+  const firstKey = Object.keys(METHOD_DATA)[0];
+  if (firstKey) selectMethod(firstKey);
+
+})();
+</script>
+{% endblock %}

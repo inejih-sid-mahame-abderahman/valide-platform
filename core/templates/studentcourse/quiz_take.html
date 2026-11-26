@@ -1,0 +1,263 @@
+{% extends "studentcourse/student_base.html" %}
+{% load static %}
+
+{% block title %}اختبار: {{ lesson.title }} — Mouriligo Academy{% endblock %}
+
+{% block extra_head %}
+<style>
+  /* Scoped to .qz — Quiz Take page */
+  .qz{
+    --qz-ink:#111827;
+    --qz-soft:#4B5563;
+    --qz-orange:#F97316;
+    --qz-gold:#D4AF37;
+    --qz-border:#E7E2D9;
+    --qz-surface:#F6F3EC;
+    --qz-muted:#9CA3AF;
+    max-width:820px; margin:0 auto;
+  }
+  .qz a{ color:inherit; text-decoration:none; }
+
+  /* Top bar */
+  .qz-top{
+    display:flex; align-items:center; gap:12px;
+    margin-bottom:18px; padding:10px 14px;
+    background:#fff; border:1px solid var(--qz-border);
+    border-radius:14px;
+  }
+  .qz-back{
+    display:flex; align-items:center; gap:6px;
+    font-size:.88rem; font-weight:700; color:var(--qz-soft);
+    padding:6px 10px; border-radius:10px;
+    transition:background .15s;
+  }
+  .qz-back:hover{ background:var(--qz-surface); color:var(--qz-ink); }
+  .qz-back svg{ width:16px; height:16px; }
+  .qz-crumb{
+    font-size:.82rem; color:var(--qz-muted); font-weight:600;
+    overflow:hidden; text-overflow:ellipsis; white-space:nowrap;
+  }
+
+  /* Header card */
+  .qz-head{
+    background:#fff; border:1px solid var(--qz-border);
+    border-radius:20px; padding:22px 24px; margin-bottom:20px;
+    box-shadow:0 1px 2px rgba(17,24,39,.04);
+  }
+  .qz-chip{
+    display:inline-flex; align-items:center; gap:6px;
+    padding:5px 12px; border-radius:999px;
+    background:rgba(249,115,22,.08); color:var(--qz-orange);
+    font-size:.74rem; font-weight:800;
+    letter-spacing:.3px; text-transform:uppercase;
+    margin-bottom:12px;
+  }
+  .qz-chip svg{ width:14px; height:14px; }
+  .qz-title{
+    font-size:1.35rem; font-weight:800; margin:0 0 6px;
+    line-height:1.4;
+  }
+  .qz-sub{
+    font-size:.88rem; color:var(--qz-soft); margin:0 0 16px;
+    font-weight:500;
+  }
+  .qz-meta{
+    display:flex; flex-wrap:wrap; gap:10px;
+    padding-top:16px; border-top:1px solid var(--qz-border);
+  }
+  .qz-meta-item{
+    display:flex; align-items:center; gap:6px;
+    font-size:.8rem; font-weight:700; color:var(--qz-soft);
+    background:var(--qz-surface); padding:6px 12px;
+    border-radius:10px;
+  }
+  .qz-meta-item svg{ width:14px; height:14px; color:var(--qz-orange); }
+  .qz-meta-item b{ color:var(--qz-ink); }
+
+  /* Questions */
+  .qz-form{ display:flex; flex-direction:column; gap:16px; }
+  .qz-q{
+    background:#fff; border:1px solid var(--qz-border);
+    border-radius:18px; padding:20px 22px;
+    transition:border-color .15s;
+  }
+  .qz-q:focus-within{ border-color:rgba(249,115,22,.4); }
+  .qz-q-head{
+    display:flex; align-items:flex-start; gap:12px;
+    margin-bottom:16px;
+  }
+  .qz-q-num{
+    width:32px; height:32px; flex:none; border-radius:10px;
+    background:var(--qz-surface); color:var(--qz-ink);
+    display:flex; align-items:center; justify-content:center;
+    font-weight:800; font-size:.9rem;
+    font-variant-numeric:tabular-nums;
+  }
+  .qz-q-text{
+    flex:1; font-size:1rem; font-weight:700;
+    line-height:1.6; margin:0;
+  }
+
+  /* Options */
+  .qz-opts{ display:flex; flex-direction:column; gap:8px; }
+  .qz-opt{
+    position:relative; display:flex; align-items:center; gap:12px;
+    padding:13px 16px; border-radius:12px;
+    border:1.5px solid var(--qz-border); background:#fff;
+    cursor:pointer; transition:all .15s ease;
+    font-size:.94rem; font-weight:600; line-height:1.5;
+  }
+  .qz-opt:hover{
+    border-color:rgba(249,115,22,.4);
+    background:rgba(249,115,22,.03);
+  }
+  .qz-opt input{
+    position:absolute; opacity:0; pointer-events:none;
+  }
+  .qz-opt-key{
+    width:28px; height:28px; flex:none; border-radius:50%;
+    background:var(--qz-surface); color:var(--qz-soft);
+    display:flex; align-items:center; justify-content:center;
+    font-weight:800; font-size:.82rem;
+    transition:all .15s ease;
+  }
+  .qz-opt-txt{ flex:1; }
+
+  .qz-opt input:checked ~ .qz-opt-key{
+    background:var(--qz-orange); color:#fff;
+  }
+  .qz-opt:has(input:checked){
+    border-color:var(--qz-orange);
+    background:rgba(249,115,22,.06);
+    box-shadow:0 0 0 3px rgba(249,115,22,.08);
+  }
+
+  /* Submit */
+  .qz-submit{
+    margin-top:12px; display:flex; flex-direction:column; gap:10px;
+  }
+  .qz-btn{
+    width:100%; padding:16px 20px; border:0; border-radius:14px;
+    background:linear-gradient(135deg, var(--qz-orange), #FB923C);
+    color:#fff; font-family:inherit; font-size:1rem; font-weight:800;
+    cursor:pointer; transition:transform .12s, box-shadow .15s;
+    box-shadow:0 8px 20px -10px rgba(249,115,22,.6);
+    display:flex; align-items:center; justify-content:center; gap:8px;
+  }
+  .qz-btn:hover{ transform:translateY(-1px); box-shadow:0 12px 24px -10px rgba(249,115,22,.7); }
+  .qz-btn:active{ transform:translateY(0); }
+  .qz-btn svg{ width:18px; height:18px; }
+  .qz-note{
+    text-align:center; font-size:.78rem;
+    color:var(--qz-muted); font-weight:600; margin:0;
+  }
+
+  @media (max-width:640px){
+    .qz-head{ padding:18px 18px; border-radius:16px; }
+    .qz-title{ font-size:1.15rem; }
+    .qz-q{ padding:16px 16px; border-radius:14px; }
+    .qz-opt{ padding:12px 14px; font-size:.9rem; }
+  }
+</style>
+{% endblock %}
+
+{% block dashboard_content %}
+<div class="qz">
+
+  <!-- Top bar -->
+  <div class="qz-top">
+    <a class="qz-back"
+       href="{% url 'core:student_lesson_detail' course.slug lesson.id %}">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>
+      رجوع للدرس
+    </a>
+    <span class="qz-crumb">{{ course.title }} • {{ lesson.title }}</span>
+  </div>
+
+  <!-- Header -->
+  <div class="qz-head">
+    <span class="qz-chip">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+      اختبار الدرس
+    </span>
+    <h1 class="qz-title">{{ quiz.title }}</h1>
+    {% if quiz.description %}
+      <p class="qz-sub">{{ quiz.description }}</p>
+    {% else %}
+      <p class="qz-sub">أجب على كل الأسئلة ثم اضغط "إرسال الإجابات". تحتاج {{ quiz.pass_percentage }}% للنجاح.</p>
+    {% endif %}
+
+    <div class="qz-meta">
+      <span class="qz-meta-item">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+        عدد الأسئلة: <b>{{ questions|length }}</b>
+      </span>
+      <span class="qz-meta-item">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
+        نسبة النجاح: <b>{{ quiz.pass_percentage }}%</b>
+      </span>
+      {% if quiz.max_attempts > 0 %}
+      <span class="qz-meta-item">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 9-9"/><path d="M3 4v5h5"/></svg>
+        المحاولات: <b>{{ attempts_count }} / {{ quiz.max_attempts }}</b>
+      </span>
+      {% else %}
+      <span class="qz-meta-item">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 9-9"/><path d="M3 4v5h5"/></svg>
+        المحاولات: <b>غير محدودة</b>
+      </span>
+      {% endif %}
+    </div>
+  </div>
+
+  <!-- Form -->
+  <form class="qz-form" method="post" action="">
+    {% csrf_token %}
+
+    {% for q in questions %}
+    <div class="qz-q">
+      <div class="qz-q-head">
+        <span class="qz-q-num">{{ forloop.counter }}</span>
+        <p class="qz-q-text">{{ q.question_text }}</p>
+      </div>
+
+      <div class="qz-opts">
+        <label class="qz-opt">
+          <input type="radio" name="q_{{ q.id }}" value="a" required>
+          <span class="qz-opt-key">A</span>
+          <span class="qz-opt-txt">{{ q.option_a }}</span>
+        </label>
+        <label class="qz-opt">
+          <input type="radio" name="q_{{ q.id }}" value="b">
+          <span class="qz-opt-key">B</span>
+          <span class="qz-opt-txt">{{ q.option_b }}</span>
+        </label>
+        {% if q.option_c %}
+        <label class="qz-opt">
+          <input type="radio" name="q_{{ q.id }}" value="c">
+          <span class="qz-opt-key">C</span>
+          <span class="qz-opt-txt">{{ q.option_c }}</span>
+        </label>
+        {% endif %}
+        {% if q.option_d %}
+        <label class="qz-opt">
+          <input type="radio" name="q_{{ q.id }}" value="d">
+          <span class="qz-opt-key">D</span>
+          <span class="qz-opt-txt">{{ q.option_d }}</span>
+        </label>
+        {% endif %}
+      </div>
+    </div>
+    {% endfor %}
+
+    <div class="qz-submit">
+      <button class="qz-btn" type="submit">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M22 2 11 13"/><path d="M22 2 15 22l-4-9-9-4Z"/></svg>
+        إرسال الإجابات
+      </button>
+      <p class="qz-note">تأكد من الإجابة على جميع الأسئلة قبل الإرسال.</p>
+    </div>
+  </form>
+
+</div>
+{% endblock %}

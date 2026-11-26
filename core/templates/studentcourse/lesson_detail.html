@@ -1,0 +1,599 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{ lesson.title }} — {{ course.title }}</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com"></script>
+
+<script>
+tailwind.config = {
+  darkMode: "class",
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#000000',
+        'primary-container': '#141b2b',
+        'on-primary': '#ffffff',
+        'secondary': '#9d4300',
+        'secondary-container': '#fd761a',
+        'on-secondary': '#ffffff',
+        'secondary-fixed': '#ffdbca',
+        'on-secondary-fixed': '#341100',
+        'tertiary': '#735c00',
+        'tertiary-fixed': '#ffe088',
+        'on-tertiary-fixed': '#241a00',
+        'surface': '#fbf9f5',
+        'surface-container-lowest': '#ffffff',
+        'surface-container-low': '#f5f3ef',
+        'surface-container': '#efeeea',
+        'surface-container-high': '#eae8e4',
+        'on-surface': '#1b1c1a',
+        'on-surface-variant': '#45464c',
+        'outline': '#76777d',
+        'outline-variant': '#c6c6cd',
+        'error': '#ba1a1a',
+        'error-container': '#ffdad6',
+      },
+      fontFamily: {
+        cairo: ['Cairo', 'Plus Jakarta Sans', 'sans-serif'],
+      },
+    }
+  }
+}
+</script>
+
+<style>
+  html, body { margin: 0; padding: 0; }
+  body {
+    font-family: 'Cairo', 'Plus Jakarta Sans', sans-serif;
+    background: #fbf9f5;
+    color: #1b1c1a;
+  }
+  ::-webkit-scrollbar { width: 6px; height: 6px; }
+  ::-webkit-scrollbar-thumb { background: #c6c6cd; border-radius: 3px; }
+  .material-symbols-outlined { font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24; }
+
+  /* Sidebar accordion animation */
+  .curriculum-module .lessons-list { max-height: 0; overflow: hidden; transition: max-height .3s ease; }
+  .curriculum-module.open .lessons-list { max-height: 2000px; }
+  .curriculum-module.open .chev-icon { transform: rotate(180deg); }
+  .chev-icon { transition: transform .25s ease; }
+
+  /* Prose (content) */
+  .prose { line-height: 2; font-size: 1.05rem; color: #1F2937; }
+  .prose p { margin: 0 0 18px; }
+  .prose h2 { font-size: 1.4rem; font-weight: 800; margin: 32px 0 12px; color: #111827; }
+  .prose h3 { font-size: 1.15rem; font-weight: 700; margin: 24px 0 10px; color: #111827; }
+  .prose ul, .prose ol { margin: 0 0 18px; padding-inline-start: 24px; }
+  .prose li { margin-bottom: 8px; }
+  .prose strong { color: #111827; font-weight: 700; }
+  .prose blockquote {
+    margin: 20px 0;
+    padding: 14px 20px;
+    border-inline-start: 4px solid #D4AF37;
+    background: rgba(212,175,55,.08);
+    border-radius: 0 12px 12px 0;
+    color: #4B5563;
+    font-style: normal;
+  }
+  .prose code {
+    background: #f3f4f6;
+    padding: 2px 8px;
+    border-radius: 6px;
+    font-family: ui-monospace, monospace;
+    font-size: .9em;
+    direction: ltr;
+    unicode-bidi: isolate;
+  }
+  .prose pre {
+    background: #111827;
+    color: #E5E7EB;
+    padding: 16px 20px;
+    border-radius: 14px;
+    overflow-x: auto;
+    direction: ltr;
+    text-align: left;
+    font-size: .9rem;
+  }
+</style>
+</head>
+<body class="min-h-screen">
+
+<!-- ============================================================ -->
+<!-- TOPBAR                                                        -->
+<!-- ============================================================ -->
+<header class="sticky top-0 z-40 bg-white border-b border-surface-container-high">
+  <div class="h-16 flex items-center gap-3 px-4 lg:px-6">
+
+    <!-- Back to curriculum -->
+    <a href="{% url 'core:student_course_learn' course.slug %}"
+       class="w-9 h-9 rounded-lg flex items-center justify-center text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface transition-all shrink-0"
+       title="عرض المنهاج الكامل">
+      <span class="material-symbols-outlined text-[22px]">menu_open</span>
+    </a>
+
+    <!-- Logo with Image -->
+    <a href="{% url 'core:student_dashboard' %}" class="flex items-center gap-2 shrink-0">
+      <div class="w-9 h-9 rounded-lg overflow-hidden bg-white border border-surface-container-high flex items-center justify-center shrink-0">
+        <img
+          src="https://res.cloudinary.com/dobbzalqp/image/upload/v1788107004/pyylp772kgxzvyzq28vz.jpg"
+          alt="MouriScholer"
+          class="w-full h-full object-cover"
+          onerror="this.style.display='none'; this.parentElement.innerHTML='<span class=&quot;material-symbols-outlined text-tertiary-fixed text-[20px]&quot;>school</span>'; this.parentElement.classList.add('bg-primary');"
+        >
+      </div>
+      <span class="hidden md:block text-[16px] font-bold text-on-surface">MouriScholer</span>
+    </a>
+
+    <span class="w-px h-6 bg-surface-container-high hidden md:block"></span>
+
+    <!-- Course Title -->
+    <div class="flex-1 min-w-0">
+      <p class="text-[13px] text-on-surface-variant truncate hidden md:block">
+        {{ course.title }}
+      </p>
+      <p class="text-[13px] font-bold text-on-surface truncate md:hidden">
+        {{ lesson.title }}
+      </p>
+    </div>
+
+    <!-- Progress (desktop) -->
+    <div class="hidden md:flex items-center gap-3 shrink-0">
+      <div class="w-32 h-1.5 rounded-full bg-surface-container-high overflow-hidden">
+        <div id="topProgressBar" class="h-full rounded-full bg-secondary-container transition-all"
+             style="width: {{ overall_pct }}%;"></div>
+      </div>
+      <span id="topProgressText" class="text-[13px] font-bold text-on-surface-variant" dir="ltr">{{ overall_pct }}%</span>
+    </div>
+
+    <!-- Mobile: curriculum toggle -->
+    <button type="button"
+            onclick="toggleMobileCurriculum()"
+            class="lg:hidden w-9 h-9 rounded-lg flex items-center justify-center text-on-surface-variant hover:bg-surface-container-low transition-all shrink-0">
+      <span class="material-symbols-outlined text-[22px]">list</span>
+    </button>
+
+    <!-- User -->
+    <div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center shrink-0">
+      <span class="material-symbols-outlined text-on-primary text-[16px]">person</span>
+    </div>
+
+  </div>
+</header>
+
+<!-- ============================================================ -->
+<!-- MAIN LAYOUT: Sidebar + Content                                -->
+<!-- ============================================================ -->
+<div class="flex min-h-screen">
+
+  <!-- ======================================================== -->
+  <!-- SIDEBAR — Curriculum                                     -->
+  <!-- ======================================================== -->
+  <aside id="curriculumSidebar"
+         class="fixed lg:sticky top-16 right-0 lg:top-16 lg:h-[calc(100vh-4rem)] z-30
+                w-[85vw] max-w-[340px] lg:w-[340px]
+                bg-white border-l border-surface-container-high
+                transform translate-x-full lg:translate-x-0 transition-transform duration-300
+                flex flex-col">
+
+    <!-- Sidebar Header -->
+    <div class="px-5 py-4 border-b border-surface-container-high shrink-0">
+      <div class="flex items-center justify-between mb-2">
+        <h2 class="text-[15px] font-bold text-on-surface">محتوى الدورة</h2>
+        <button type="button"
+                onclick="toggleMobileCurriculum()"
+                class="lg:hidden text-on-surface-variant hover:text-on-surface">
+          <span class="material-symbols-outlined text-[20px]">close</span>
+        </button>
+      </div>
+      <p class="text-[12px] text-on-surface-variant">
+        <span id="sidebarDoneText">{{ completed_lessons }}</span> /
+        <span>{{ total_lessons }}</span> دروس
+      </p>
+    </div>
+
+    <!-- Sidebar Body -->
+    <div class="flex-1 overflow-y-auto py-2">
+
+      {% for item in curriculum %}
+        <div class="curriculum-module {% if item.is_current_module %}open{% endif %}">
+
+          <!-- Module Button -->
+          <button type="button"
+                  onclick="this.closest('.curriculum-module').classList.toggle('open')"
+                  class="w-full flex items-center gap-3 px-4 py-3 text-right hover:bg-surface-container-low transition-colors">
+            <span class="w-7 h-7 rounded-lg flex items-center justify-center font-bold text-[12px] shrink-0
+                         {% if item.is_completed %}bg-emerald-50 text-emerald-600{% elif item.is_current_module %}bg-primary text-tertiary-fixed{% else %}bg-surface-container-low text-on-surface-variant{% endif %}">
+              {% if item.is_completed %}
+                <span class="material-symbols-outlined text-[14px]">check</span>
+              {% else %}
+                {{ forloop.counter|stringformat:"02d" }}
+              {% endif %}
+            </span>
+            <span class="flex-1 min-w-0 text-[13px] font-bold text-on-surface truncate">
+              {{ item.module.title }}
+            </span>
+            <span class="text-[11px] font-bold text-on-surface-variant shrink-0" dir="ltr">
+              {{ item.completed_lessons }}/{{ item.total_lessons }}
+            </span>
+            <span class="material-symbols-outlined text-on-surface-variant chev-icon text-[18px] shrink-0">expand_more</span>
+          </button>
+
+          <!-- Lessons -->
+          <div class="lessons-list">
+            {% for entry in item.lessons %}
+              <div class="border-t border-surface-container-high/50">
+                {% if entry.is_allowed %}
+                  <a href="{% url 'core:student_lesson_detail' course.slug entry.lesson.id %}"
+                     class="flex items-center gap-3 px-4 py-2.5 pr-6 relative transition-colors
+                            {% if entry.is_current %}bg-secondary/5{% else %}hover:bg-surface-container-low{% endif %}">
+
+                    {% if entry.is_current %}
+                      <span class="absolute right-0 top-2 bottom-2 w-[3px] rounded-l bg-secondary-container"></span>
+                    {% endif %}
+
+                    <span class="w-5 text-center text-[11px] font-bold shrink-0
+                                 {% if entry.is_current %}text-secondary-container{% else %}text-on-surface-variant{% endif %}">
+                      {{ forloop.counter }}
+                    </span>
+
+                    <span class="flex-1 min-w-0 text-[12.5px] truncate
+                                 {% if entry.is_completed %}text-on-surface-variant
+                                 {% elif entry.is_current %}text-on-surface font-bold
+                                 {% else %}text-on-surface{% endif %}">
+                      {{ entry.lesson.title }}
+                    </span>
+
+                    <span class="w-5 h-5 rounded-full flex items-center justify-center shrink-0
+                                 {% if entry.is_completed %}bg-emerald-50 text-emerald-600
+                                 {% elif entry.is_current %}bg-secondary-container text-on-secondary
+                                 {% else %}bg-surface-container-low text-on-surface-variant{% endif %}">
+                      {% if entry.is_completed %}
+                        <span class="material-symbols-outlined text-[12px]">check</span>
+                      {% elif entry.is_current %}
+                        <span class="material-symbols-outlined text-[12px]">play_arrow</span>
+                      {% else %}
+                        <span class="material-symbols-outlined text-[12px]">play_arrow</span>
+                      {% endif %}
+                    </span>
+                  </a>
+                {% else %}
+                  <div class="flex items-center gap-3 px-4 py-2.5 pr-6 cursor-not-allowed">
+                    <span class="w-5 text-center text-[11px] font-bold text-outline-variant shrink-0">
+                      {{ forloop.counter }}
+                    </span>
+                    <span class="flex-1 min-w-0 text-[12.5px] text-on-surface-variant truncate">
+                      {{ entry.lesson.title }}
+                    </span>
+                    <span class="w-5 h-5 rounded-full bg-surface-container-low text-outline-variant flex items-center justify-center shrink-0">
+                      <span class="material-symbols-outlined text-[12px]">lock</span>
+                    </span>
+                  </div>
+                {% endif %}
+              </div>
+            {% endfor %}
+          </div>
+        </div>
+      {% endfor %}
+
+    </div>
+  </aside>
+
+  <!-- Backdrop (mobile) -->
+  <div id="sidebarBackdrop"
+       onclick="toggleMobileCurriculum()"
+       class="fixed inset-0 bg-black/40 z-20 hidden lg:hidden"></div>
+
+  <!-- ======================================================== -->
+  <!-- MAIN CONTENT                                             -->
+  <!-- ======================================================== -->
+  <main class="flex-1 min-w-0 px-4 lg:px-12 py-6 lg:py-10">
+
+    <div class="max-w-[820px] mx-auto">
+
+      <!-- Breadcrumbs -->
+      <nav class="flex items-center gap-2 mb-5 text-[12px] text-on-surface-variant flex-wrap">
+        <span>{{ lesson.module.title }}</span>
+        <span class="text-outline-variant">•</span>
+        <span>الدرس {{ lesson_position }} من {{ module_lessons_count }}</span>
+        {% if lesson.duration_minutes %}
+          <span class="text-outline-variant">•</span>
+          <span>{{ lesson.duration_minutes }} دقيقة</span>
+        {% endif %}
+      </nav>
+
+      <!-- ============================================================ -->
+      <!-- 🎬 VIDEO PLAYER — Google Drive / YouTube / Direct            -->
+      <!-- ============================================================ -->
+      <div class="rounded-2xl overflow-hidden bg-black aspect-video relative mb-8 shadow-xl">
+        {% if video_embed_url %}
+
+          {% if video_source == 'youtube' %}
+            {# YouTube Embed #}
+            <iframe
+              src="{{ video_embed_url }}"
+              class="w-full h-full"
+              frameborder="0"
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+              referrerpolicy="strict-origin-when-cross-origin"
+              allowfullscreen>
+            </iframe>
+
+          {% elif video_source == 'gdrive' %}
+            {# Google Drive Embed #}
+            <iframe
+              src="{{ video_embed_url }}"
+              class="w-full h-full"
+              frameborder="0"
+              allow="autoplay; encrypted-media"
+              allowfullscreen>
+            </iframe>
+
+          {% elif video_source == 'direct' %}
+            {# Direct video file (Cloudinary / mp4 / webm / ...) #}
+            <video
+              src="{{ video_embed_url }}"
+              controls
+              controlsList="nodownload"
+              preload="metadata"
+              class="w-full h-full object-contain"
+              {% if course.thumbnail_url %}poster="{{ course.thumbnail_url }}"{% endif %}>
+              متصفحك لا يدعم تشغيل الفيديو.
+            </video>
+
+          {% else %}
+            {# فيديو مضمّن عام #}
+            <iframe
+              src="{{ video_embed_url }}"
+              class="w-full h-full"
+              frameborder="0"
+              allow="autoplay; encrypted-media"
+              allowfullscreen>
+            </iframe>
+
+          {% endif %}
+
+        {% else %}
+          {# لا يوجد فيديو #}
+          <div class="absolute inset-0 flex items-center justify-center bg-gradient-to-br from-primary-container to-primary">
+            <div class="text-center">
+              <span class="material-symbols-outlined text-white text-[64px] opacity-60">play_circle</span>
+              <p class="text-white/70 text-[14px] mt-2">لا يوجد فيديو لهذا الدرس</p>
+            </div>
+          </div>
+        {% endif %}
+      </div>
+
+      <!-- Lesson Title -->
+      <h1 class="text-[26px] lg:text-[32px] font-bold text-on-surface leading-tight mb-6">
+        {{ lesson.title }}
+      </h1>
+
+      {% if lesson.description %}
+        <p class="text-[16px] text-on-surface-variant leading-relaxed mb-6">
+          {{ lesson.description }}
+        </p>
+      {% endif %}
+
+      <!-- Content HTML -->
+      {% if lesson.content_html %}
+        <div class="prose mb-10">
+          {{ lesson.content_html|safe }}
+        </div>
+      {% endif %}
+
+      <!-- Attachments -->
+      {% if lesson.attachment_urls %}
+        <div class="bg-surface-container-lowest rounded-2xl border border-surface-container-high p-6 mb-8">
+          <h3 class="text-[16px] font-bold text-on-surface flex items-center gap-2 mb-4">
+            <span class="material-symbols-outlined text-secondary-container">attach_file</span>
+            المرفقات
+          </h3>
+          <div class="flex flex-col gap-2">
+            {% for att in lesson.attachment_urls %}
+              <a href="{{ att }}" target="_blank" rel="noopener"
+                 class="flex items-center gap-3 px-4 py-3 rounded-xl bg-surface-container-low hover:bg-surface-container-high transition-colors">
+                <span class="material-symbols-outlined text-secondary-container">description</span>
+                <span class="flex-1 text-[14px] font-semibold text-on-surface truncate">
+                  {{ att|truncatechars:60 }}
+                </span>
+                <span class="material-symbols-outlined text-on-surface-variant text-[20px]">download</span>
+              </a>
+            {% endfor %}
+          </div>
+        </div>
+      {% endif %}
+
+      <!-- Complete Section -->
+      <section class="rounded-2xl bg-surface-container-lowest border border-surface-container-high p-5 lg:p-6 mb-6 flex items-center justify-between gap-4 flex-wrap">
+        <div class="flex-1 min-w-0">
+          <p class="text-[14px] text-on-surface-variant">
+            <strong class="block text-[15px] font-bold text-on-surface mb-0.5"
+                    id="completeTitle">
+              {% if is_current_completed %}أكملت هذا الدرس ✓{% else %}أنهيت هذا الدرس؟{% endif %}
+            </strong>
+            <span id="completeHint">
+              {% if has_quiz and not is_current_completed %}
+                يجب اجتياز اختبار الدرس أولاً.
+              {% elif is_current_completed %}
+                يمكنك الانتقال إلى الدرس التالي.
+              {% else %}
+                عند التعليم كمكتمل، يُفتح الدرس التالي ويُحفظ تقدمك.
+              {% endif %}
+            </span>
+          </p>
+        </div>
+
+        {% if has_quiz and not is_current_completed %}
+          <a href="{% url 'core:student_quiz_take' course.slug lesson.id %}"
+             class="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-primary text-on-primary font-bold hover:bg-primary-container transition-all shrink-0">
+            <span class="material-symbols-outlined text-[18px]">quiz</span>
+            <span>ابدأ الاختبار</span>
+          </a>
+        {% else %}
+          <button type="button"
+                  id="btnComplete"
+                  data-lesson-id="{{ lesson.id }}"
+                  data-course-slug="{{ course.slug }}"
+                  data-complete-url="{% url 'core:student_mark_lesson_complete' course.slug lesson.id %}"
+                  aria-pressed="{% if is_current_completed %}true{% else %}false{% endif %}"
+                  class="inline-flex items-center gap-2 px-5 py-3 rounded-xl font-bold transition-all shrink-0
+                         {% if is_current_completed %}bg-emerald-50 text-emerald-700 border border-emerald-200 hover:bg-emerald-100{% else %}bg-secondary-container text-on-secondary hover:bg-secondary{% endif %}">
+            <span class="material-symbols-outlined text-[18px] check-icon"
+                  style="display: {% if is_current_completed %}inline{% else %}none{% endif %};">check</span>
+            <span id="btnLabel">
+              {% if is_current_completed %}الدرس مكتمل{% else %}تحديد كمكتمل{% endif %}
+            </span>
+          </button>
+        {% endif %}
+      </section>
+
+      <!-- Prev/Next -->
+      <nav class="grid grid-cols-1 md:grid-cols-2 gap-3 mt-4">
+        {% if prev_lesson %}
+          <a href="{% url 'core:student_lesson_detail' course.slug prev_lesson.id %}"
+             class="flex items-center gap-3 px-5 py-4 rounded-2xl bg-white border border-surface-container-high hover:border-secondary-container/40 hover:shadow-md transition-all">
+            <span class="material-symbols-outlined text-on-surface-variant">arrow_forward</span>
+            <div class="min-w-0 flex-1">
+              <p class="text-[11px] text-on-surface-variant">الدرس السابق</p>
+              <p class="text-[13px] font-bold text-on-surface truncate">{{ prev_lesson.title }}</p>
+            </div>
+          </a>
+        {% else %}
+          <div></div>
+        {% endif %}
+
+        {% if next_lesson %}
+          {% if next_is_allowed %}
+            <a href="{% url 'core:student_lesson_detail' course.slug next_lesson.id %}"
+               class="flex items-center gap-3 px-5 py-4 rounded-2xl bg-primary text-on-primary hover:bg-primary-container transition-all justify-between">
+              <div class="min-w-0 flex-1 text-left">
+                <p class="text-[11px] text-tertiary-fixed">الدرس التالي</p>
+                <p class="text-[13px] font-bold truncate">{{ next_lesson.title }}</p>
+              </div>
+              <span class="material-symbols-outlined text-white">arrow_back</span>
+            </a>
+          {% else %}
+            <div class="flex items-center gap-3 px-5 py-4 rounded-2xl bg-surface-container-high text-on-surface-variant cursor-not-allowed justify-between">
+              <div class="min-w-0 flex-1 text-left">
+                <p class="text-[11px] opacity-70">الدرس التالي</p>
+                <p class="text-[13px] font-bold truncate">{{ next_lesson.title }}</p>
+              </div>
+              <span class="material-symbols-outlined text-outline-variant">lock</span>
+            </div>
+          {% endif %}
+        {% endif %}
+      </nav>
+
+    </div>
+  </main>
+
+</div>
+
+<script>
+(function() {
+  'use strict';
+
+  // ============ MOBILE CURRICULUM ============
+  window.toggleMobileCurriculum = function() {
+    const sidebar = document.getElementById('curriculumSidebar');
+    const backdrop = document.getElementById('sidebarBackdrop');
+    const isOpen = sidebar.classList.contains('translate-x-0');
+    if (isOpen) {
+      sidebar.classList.remove('translate-x-0');
+      sidebar.classList.add('translate-x-full');
+      backdrop.classList.add('hidden');
+    } else {
+      sidebar.classList.remove('translate-x-full');
+      sidebar.classList.add('translate-x-0');
+      backdrop.classList.remove('hidden');
+    }
+  };
+
+  // ============ COMPLETE LESSON (AJAX) ============
+  const btn = document.getElementById('btnComplete');
+  if (btn) {
+    btn.addEventListener('click', function() {
+      const url = btn.dataset.completeUrl;
+      const csrf = getCookie('csrftoken');
+
+      btn.disabled = true;
+      const originalLabel = document.getElementById('btnLabel').textContent;
+      document.getElementById('btnLabel').textContent = '...';
+
+      fetch(url, {
+        method: 'POST',
+        headers: {
+          'X-CSRFToken': csrf,
+          'X-Requested-With': 'XMLHttpRequest',
+        },
+      })
+      .then(r => r.json())
+      .then(data => {
+        btn.disabled = false;
+
+        if (!data.success) {
+          alert(data.error || 'حدث خطأ');
+          document.getElementById('btnLabel').textContent = originalLabel;
+          return;
+        }
+
+        if (data.is_completed) {
+          btn.setAttribute('aria-pressed', 'true');
+          btn.className = btn.className
+            .replace('bg-secondary-container', 'bg-emerald-50')
+            .replace('text-on-secondary', 'text-emerald-700')
+            .replace('hover:bg-secondary', 'hover:bg-emerald-100');
+          btn.classList.add('border', 'border-emerald-200');
+          document.querySelector('.check-icon').style.display = 'inline';
+          document.getElementById('btnLabel').textContent = 'الدرس مكتمل';
+          document.getElementById('completeTitle').textContent = 'أكملت هذا الدرس ✓';
+          document.getElementById('completeHint').textContent = 'يمكنك الانتقال إلى الدرس التالي.';
+
+          const topBar = document.getElementById('topProgressBar');
+          const topTxt = document.getElementById('topProgressText');
+          if (topBar) topBar.style.width = data.percentage + '%';
+          if (topTxt) topTxt.textContent = data.percentage + '%';
+
+          setTimeout(() => { window.location.reload(); }, 400);
+        } else {
+          btn.setAttribute('aria-pressed', 'false');
+          btn.className = btn.className
+            .replace('bg-emerald-50', 'bg-secondary-container')
+            .replace('text-emerald-700', 'text-on-secondary')
+            .replace('hover:bg-emerald-100', 'hover:bg-secondary');
+          btn.classList.remove('border', 'border-emerald-200');
+          document.querySelector('.check-icon').style.display = 'none';
+          document.getElementById('btnLabel').textContent = 'تحديد كمكتمل';
+          document.getElementById('completeTitle').textContent = 'أنهيت هذا الدرس؟';
+          document.getElementById('completeHint').textContent = 'عند التعليم كمكتمل، يُفتح الدرس التالي ويُحفظ تقدمك.';
+        }
+      })
+      .catch(err => {
+        btn.disabled = false;
+        document.getElementById('btnLabel').textContent = originalLabel;
+        console.error(err);
+        alert('حدث خطأ في الاتصال');
+      });
+    });
+  }
+
+  function getCookie(name) {
+    const value = `; ${document.cookie}`;
+    const parts = value.split(`; ${name}=`);
+    if (parts.length === 2) return parts.pop().split(';').shift();
+    return '';
+  }
+
+})();
+</script>
+
+</body>
+</html>

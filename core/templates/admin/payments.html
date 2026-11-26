@@ -1,0 +1,719 @@
+{% extends "admin/admin_base.html" %}
+{% load static %}
+
+{% block title %}Payments — MouriScholar Admin{% endblock %}
+{% block page_title %}Payments{% endblock %}
+{% block page_sub %}Manual payment records — all amounts in MRU{% endblock %}
+
+{% block topbar_actions %}
+  <button class="btn btn-primary btn-sm" id="openAddDrawer" type="button">
+    <svg class="icon" viewBox="0 0 24 24" style="width:16px;height:16px"><path d="M12 5v14"/><path d="M5 12h14"/></svg>
+    Add payment
+  </button>
+{% endblock %}
+
+{% block extra_head %}
+<style>
+  .kpi-strip{ display:grid; grid-template-columns:repeat(4,1fr); gap:18px; margin-bottom:20px; }
+  .kpi-card{ background:#fff; border:1px solid var(--border); border-radius:16px; padding:20px 22px; }
+  .kpi-lbl{ font-size:0.8rem; color:var(--ink-soft); font-weight:600; margin-bottom:8px; }
+  .kpi-val{ font-family:var(--font-head); font-size:1.5rem; font-weight:800; }
+  .kpi-val .unit{ font-size:0.85rem; color:var(--ink-soft); font-weight:600; margin-left:4px; }
+
+  .filter-bar{ display:flex; align-items:center; gap:12px; background:#fff; border:1px solid var(--border); border-radius:14px; padding:14px 16px; margin-bottom:20px; flex-wrap:wrap; }
+  .search-box{ display:flex; align-items:center; gap:9px; background:var(--surface); border:1px solid var(--border); border-radius:10px; padding:9px 14px; flex:1; min-width:200px; }
+  .search-box svg{ width:17px; height:17px; color:var(--ink-soft); }
+  .search-box input{ border:none; background:none; outline:none; font-size:0.87rem; width:100%; }
+  select.filter-select{ border:1px solid var(--border); background:#fff; border-radius:10px; padding:9px 12px; font-size:0.85rem; color:var(--ink); font-weight:600; }
+  .filter-spacer{ margin-left:auto; display:flex; gap:10px; }
+
+  .panel{ background:#fff; border:1px solid var(--border); border-radius:16px; overflow:hidden; padding:0; }
+  .table-wrap{ overflow-x:auto; }
+  thead th{ background:var(--surface); padding:14px 16px; }
+  tbody td{ padding:14px 16px; }
+  tbody tr:hover{ background:rgba(249,115,22,0.03); }
+  .u-name{ font-weight:700; }
+  .u-sub{ font-size:0.76rem; color:var(--ink-soft); }
+  .badge .dot{ width:6px; height:6px; border-radius:50%; background:currentColor; display:inline-block; margin-right:4px; vertical-align:middle; }
+  .method-pill{ display:inline-flex; align-items:center; gap:6px; font-size:0.82rem; font-weight:600; }
+  .method-pill .sw{ width:8px; height:8px; border-radius:50%; }
+  .shot-thumb{ width:36px; height:36px; border-radius:8px; background:var(--surface); border:1px solid var(--border); display:inline-flex; align-items:center; justify-content:center; color:var(--ink-soft); }
+  .shot-thumb svg{ width:16px; height:16px; }
+  .delivered-check{ display:inline-flex; align-items:center; justify-content:center; width:24px; height:24px; border-radius:6px; }
+  .delivered-check.yes{ background:rgba(34,197,94,0.14); color:#16A34A; }
+  .delivered-check.no{ background:var(--surface); color:var(--ink-soft); border:1px solid var(--border); }
+  .delivered-check svg{ width:14px; height:14px; stroke:currentColor; fill:none; stroke-width:2.4; stroke-linecap:round; stroke-linejoin:round; }
+
+  /* Action buttons in the row */
+  .row-actions{ display:flex; gap:6px; }
+  .row-btn{
+    width:34px; height:34px; border-radius:9px;
+    display:inline-flex; align-items:center; justify-content:center;
+    border:1px solid var(--border); background:#fff; cursor:pointer;
+    color:var(--ink-soft); transition:all .15s ease;
+  }
+  .row-btn svg{ width:15px; height:15px; stroke:currentColor; fill:none; stroke-width:2; stroke-linecap:round; stroke-linejoin:round; }
+  .row-btn:hover{ background:var(--surface); color:var(--ink); }
+  .row-btn.edit:hover{ color:#F97316; border-color:#F97316; background:#fff7ed; }
+  .row-btn.delete:hover{ color:#DC2626; border-color:#DC2626; background:#FEF2F2; }
+
+  .pagination{ display:flex; align-items:center; justify-content:space-between; padding:16px; border-top:1px solid var(--border); }
+  .pagination .info{ font-size:0.82rem; color:var(--ink-soft); }
+
+  /* Overlay + Drawer */
+  .overlay{ position:fixed; inset:0; background:rgba(17,24,39,0.45); backdrop-filter:blur(2px); opacity:0; pointer-events:none; transition:opacity .2s ease; z-index:99; }
+  .overlay.open{ opacity:1; pointer-events:auto; }
+  .drawer{ position:fixed; top:0; right:0; height:100vh; width:520px; max-width:92vw; background:#fff; z-index:100; box-shadow:-24px 0 60px -20px rgba(17,24,39,0.3); transform:translateX(100%); transition:transform .28s ease; display:flex; flex-direction:column; }
+  .drawer.open{ transform:translateX(0); }
+  .drawer-head{ padding:22px 26px; border-bottom:1px solid var(--border); display:flex; align-items:center; justify-content:space-between; }
+  .drawer-head h3{ font-size:1.12rem; font-weight:800; }
+  .drawer-head p{ font-size:0.82rem; color:var(--ink-soft); margin-top:2px; }
+  .drawer-close{ width:36px; height:36px; border-radius:9px; border:1px solid var(--border); background:#fff; display:flex; align-items:center; justify-content:center; color:var(--ink-soft); flex-shrink:0; cursor:pointer; }
+  .drawer-close:hover{ background:var(--surface); }
+  .drawer-body{ flex:1; overflow-y:auto; padding:24px 26px; }
+  .drawer-foot{ padding:18px 26px; border-top:1px solid var(--border); display:flex; gap:10px; }
+  .drawer-foot .btn{ flex:1; }
+  .field{ margin-bottom:18px; }
+  .field label{ display:block; font-size:0.83rem; font-weight:700; margin-bottom:8px; }
+  .field input[type=text], .field input[type=number], .field input[type=date], .field select, .field textarea{
+    width:100%; padding:11px 13px; border:1.5px solid var(--border); border-radius:10px; font-size:0.89rem; color:var(--ink); background:#fff; outline:none; transition:border-color .15s ease, box-shadow .15s ease;
+  }
+  .field textarea{ resize:vertical; min-height:80px; font-family:inherit; }
+  .field input:focus, .field select:focus, .field textarea:focus{ border-color:var(--orange); box-shadow:0 0 0 4px rgba(249,115,22,0.12); }
+  .field-row-2{ display:grid; grid-template-columns:1fr 1fr; gap:14px; }
+  .toggle-row{ display:flex; align-items:center; justify-content:space-between; padding:14px 0; }
+  .toggle-row .t{ font-size:0.88rem; font-weight:700; }
+  .toggle-row .s{ font-size:0.78rem; color:var(--ink-soft); margin-top:2px; }
+  .switch{ position:relative; width:42px; height:24px; flex-shrink:0; }
+  .switch input{ opacity:0; width:0; height:0; }
+  .switch .slider{ position:absolute; inset:0; background:var(--border); border-radius:999px; cursor:pointer; transition:background .2s; }
+  .switch .slider::before{ content:''; position:absolute; width:18px; height:18px; left:3px; top:3px; background:#fff; border-radius:50%; transition:transform .2s; }
+  .switch input:checked + .slider{ background:var(--orange); }
+  .switch input:checked + .slider::before{ transform:translateX(18px); }
+  .drawer-section-title{ font-size:0.76rem; font-weight:700; letter-spacing:0.05em; color:var(--ink-soft); margin:26px 0 14px; text-transform:uppercase; }
+  .drawer-section-title:first-child{ margin-top:0; }
+
+  .upload-preview{
+    border:2px dashed var(--border); border-radius:12px; padding:20px; text-align:center;
+    transition:all .25s ease; cursor:pointer; min-height:120px;
+    display:flex; flex-direction:column; align-items:center; justify-content:center;
+  }
+  .upload-preview:hover{ border-color:var(--orange); background:#fff7ed; }
+  .upload-preview.has-image{ border-color:#16A34A; background:#f0fdf4; border-style:solid; }
+  .upload-preview img{ max-height:150px; max-width:100%; border-radius:8px; object-fit:contain; }
+  .upload-status{ font-size:0.82rem; margin-top:6px; font-weight:600; }
+  .upload-status.success{ color:#16A34A; }
+  .upload-status.error{ color:var(--danger); }
+  .progress-track{ width:100%; height:6px; background:var(--surface); border-radius:999px; margin-top:8px; overflow:hidden; }
+  .progress-fill{ height:100%; background:var(--orange); width:0%; transition:width .2s ease; }
+
+  /* Inline confirm bar */
+  .confirm-bar{
+    display:none; position:absolute; inset:0;
+    background:rgba(255,255,255,0.97);
+    align-items:center; justify-content:center; gap:10px;
+    padding:12px; z-index:5;
+  }
+  .confirm-bar.open{ display:flex; }
+  .confirm-bar .msg{ font-size:0.82rem; font-weight:700; color:#991B1B; }
+  .confirm-bar .btns{ display:flex; gap:8px; }
+  .confirm-btn{
+    padding:7px 14px; border-radius:8px; font-size:0.8rem; font-weight:700;
+    border:1px solid var(--border); cursor:pointer; background:#fff;
+  }
+  .confirm-btn.yes{ background:#DC2626; color:#fff; border-color:#DC2626; }
+  .confirm-btn.yes:hover{ background:#b91c1c; }
+  .confirm-btn.no:hover{ background:var(--surface); }
+  tr{ position:relative; }
+
+  @media (max-width: 980px){ .kpi-strip{ grid-template-columns:repeat(2,1fr); } }
+  @media (max-width: 780px){
+    .filter-bar{ flex-direction:column; align-items:stretch; }
+    .filter-spacer{ margin-left:0; }
+    .kpi-strip{ grid-template-columns:1fr; }
+  }
+</style>
+{% endblock %}
+
+{% block content %}
+
+  {% if messages %}
+    <div style="margin-bottom:20px;">
+      {% for m in messages %}
+        <div style="padding:12px 16px;border-radius:10px;margin-bottom:8px;font-size:0.88rem;font-weight:600;
+          {% if m.tags == 'error' %}background:#FEF2F2;color:#991B1B;border:1px solid #FCA5A5;{% else %}background:#F0FDF4;color:#15803D;border:1px solid #86EFAC;{% endif %}">
+          {{ m }}
+        </div>
+      {% endfor %}
+    </div>
+  {% endif %}
+
+  <!-- KPI STRIP -->
+  <div class="kpi-strip">
+    <div class="kpi-card">
+      <div class="kpi-lbl">Total received</div>
+      <div class="kpi-val">{{ total_amount|floatformat:0 }} <span class="unit">MRU</span></div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-lbl">Completed</div>
+      <div class="kpi-val">{{ completed_count }} <span class="unit">orders</span></div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-lbl">Pending</div>
+      <div class="kpi-val">{{ pending_count }} <span class="unit">orders</span></div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-lbl">Not yet delivered</div>
+      <div class="kpi-val">{{ not_delivered_count }} <span class="unit">orders</span></div>
+    </div>
+  </div>
+
+  <!-- FILTER BAR -->
+  <form method="GET" action="{% url 'core:admin_payments' %}" class="filter-bar">
+    <div class="search-box">
+      <svg class="icon" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>
+      <input type="text" name="q" value="{{ search }}" placeholder="Search by customer, WhatsApp, product…">
+    </div>
+    <select class="filter-select" name="status">
+      <option value="">All statuses</option>
+      <option value="completed" {% if status_filter == 'completed' %}selected{% endif %}>Completed</option>
+      <option value="confirmed" {% if status_filter == 'confirmed' %}selected{% endif %}>Confirmed</option>
+      <option value="pending" {% if status_filter == 'pending' %}selected{% endif %}>Pending</option>
+      <option value="failed" {% if status_filter == 'failed' %}selected{% endif %}>Failed</option>
+      <option value="refunded" {% if status_filter == 'refunded' %}selected{% endif %}>Refunded</option>
+    </select>
+    <select class="filter-select" name="method_type">
+      <option value="">All methods</option>
+      <option value="mauritania" {% if method_filter == 'mauritania' %}selected{% endif %}>Mauritania</option>
+      <option value="international" {% if method_filter == 'international' %}selected{% endif %}>International</option>
+    </select>
+    <button type="submit" class="btn btn-outline btn-sm">Apply</button>
+    <div class="filter-spacer">
+      <a href="{% url 'core:admin_payments' %}" class="btn btn-outline btn-sm">Reset</a>
+    </div>
+  </form>
+
+  <!-- TABLE -->
+  <div class="panel">
+    <div class="table-wrap">
+      {% if payments %}
+        <table>
+          <thead>
+            <tr>
+              <th>Customer</th><th>Product</th><th>Amount</th><th>Method</th>
+              <th>Screenshot</th><th>Date</th><th>Status</th><th>Delivered</th><th style="text-align:right;">Actions</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for p in payments %}
+              <tr id="row-{{ p.id }}">
+                <td>
+                  <div class="cell-user">
+                    <div class="row-avatar" style="background:linear-gradient(135deg,#F97316,#FB923C)">
+                      {{ p.customer_name|slice:":2"|upper }}
+                    </div>
+                    <div>
+                      <div class="u-name">{{ p.customer_name }}</div>
+                      <div class="u-sub">
+                        {% if p.customer_country %}{{ p.customer_country }} · {% endif %}{{ p.customer_phone }}
+                      </div>
+                    </div>
+                  </div>
+                </td>
+                <td>{{ p.product.name|truncatechars:28 }}</td>
+                <td><b>{{ p.amount|floatformat:0 }} MRU</b></td>
+                <td>
+                  <span class="method-pill">
+                    <span class="sw" style="background:{% if p.method_type == 'mauritania' %}var(--orange){% else %}var(--blue){% endif %}"></span>
+                    {{ p.get_method_type_display }}
+                  </span>
+                </td>
+                <td>
+                  {% if p.screenshot_url %}
+                    <a href="{{ p.screenshot_url }}" target="_blank" rel="noopener" class="shot-thumb" title="Open screenshot">
+                      <svg class="icon" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>
+                    </a>
+                  {% else %}
+                    <div class="shot-thumb" title="No screenshot">
+                      <svg class="icon" viewBox="0 0 24 24"><path d="M4 21c0-4.4 3.6-8 8-8"/><circle cx="12" cy="8" r="4"/></svg>
+                    </div>
+                  {% endif %}
+                </td>
+                <td>{{ p.order_date|date:"M j, Y" }}</td>
+                <td>
+                  {% if p.status == 'completed' %}
+                    <span class="badge success"><span class="dot"></span>Completed</span>
+                  {% elif p.status == 'confirmed' %}
+                    <span class="badge success"><span class="dot"></span>Confirmed</span>
+                  {% elif p.status == 'pending' %}
+                    <span class="badge pending"><span class="dot"></span>Pending</span>
+                  {% elif p.status == 'failed' %}
+                    <span class="badge failed"><span class="dot"></span>Failed</span>
+                  {% else %}
+                    <span class="badge">{{ p.status|title }}</span>
+                  {% endif %}
+                </td>
+                <td>
+                  {% if '[DELIVERED]' in p.admin_notes %}
+                    <span class="delivered-check yes"><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg></span>
+                  {% else %}
+                    <span class="delivered-check no"><svg viewBox="0 0 24 24"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></span>
+                  {% endif %}
+                </td>
+                <td style="text-align:right;">
+                  <div class="row-actions">
+                    <button type="button" class="row-btn edit" title="Edit"
+                            onclick="openEdit({{ p.id }})">
+                      <svg viewBox="0 0 24 24"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>
+                    </button>
+                    <button type="button" class="row-btn delete" title="Delete"
+                            onclick="confirmDelete({{ p.id }})">
+                      <svg viewBox="0 0 24 24"><path d="M3 6h18"/><path d="M8 6V4a1 1 0 0 1 1-1h6a1 1 0 0 1 1 1v2"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6"/><path d="M10 11v6"/><path d="M14 11v6"/></svg>
+                    </button>
+                  </div>
+
+                  <!-- Inline confirm bar -->
+                  <div class="confirm-bar" id="confirm-{{ p.id }}">
+                    <span class="msg">Delete this payment?</span>
+                    <div class="btns">
+                      <button type="button" class="confirm-btn no" onclick="cancelDelete({{ p.id }})">Cancel</button>
+                      <form method="POST" action="{% url 'core:admin_payments' %}" style="display:inline;margin:0;">
+                        {% csrf_token %}
+                        <input type="hidden" name="action" value="delete">
+                        <input type="hidden" name="payment_id" value="{{ p.id }}">
+                        <button type="submit" class="confirm-btn yes">Delete</button>
+                      </form>
+                    </div>
+                  </div>
+                </td>
+              </tr>
+
+              <!-- Hidden data block per row, for the edit drawer -->
+              <script type="application/json" id="data-{{ p.id }}">
+                {
+                  "id": {{ p.id }},
+                  "customer_name": "{{ p.customer_name|escapejs }}",
+                  "customer_phone": "{{ p.customer_phone|escapejs }}",
+                  "customer_country": "{{ p.customer_country|escapejs }}",
+                  "product_id": {{ p.product.id }},
+                  "amount": "{{ p.amount|floatformat:0 }}",
+                  "method_type": "{{ p.method_type|escapejs }}",
+                  "status": "{{ p.status|escapejs }}",
+                  "payment_reference": "{{ p.payment_reference|escapejs }}",
+                  "admin_notes": "{{ p.admin_notes|escapejs }}",
+                  "screenshot_url": "{{ p.screenshot_url|escapejs }}",
+                  "is_delivered": {% if '[DELIVERED]' in p.admin_notes %}true{% else %}false{% endif %}
+                }
+              </script>
+            {% endfor %}
+          </tbody>
+        </table>
+      {% else %}
+        <div class="empty-state" style="padding:60px 20px;">
+          <div style="font-size:1rem;font-weight:700;color:var(--ink);margin-bottom:6px;">No payments yet</div>
+          <div style="font-size:0.88rem;">Once customers place orders, they'll appear here.</div>
+        </div>
+      {% endif %}
+    </div>
+    <div class="pagination">
+      <span class="info">Showing {{ payments|length }} of {{ total_count }} payment{{ total_count|pluralize }}</span>
+    </div>
+  </div>
+
+  <!-- OVERLAY + DRAWER -->
+  <div class="overlay" id="overlay"></div>
+  <div class="drawer" id="drawer">
+    <form method="POST" action="{% url 'core:admin_payments' %}" enctype="multipart/form-data" id="paymentForm" style="display:flex;flex-direction:column;height:100%;">
+      {% csrf_token %}
+      <input type="hidden" name="action" id="formAction" value="create">
+      <input type="hidden" name="payment_id" id="formPaymentId" value="">
+      <input type="hidden" name="screenshot_url" id="screenshotUrl" value="">
+
+      <div class="drawer-head">
+        <div>
+          <h3 id="drawerTitle">Add payment record</h3>
+          <p id="drawerSub">All amounts in MRU — Mauritanian Ouguiya.</p>
+        </div>
+        <button type="button" class="drawer-close" id="closeDrawer" aria-label="Close">
+          <svg class="icon" viewBox="0 0 24 24"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+        </button>
+      </div>
+
+      <div class="drawer-body">
+        <div class="drawer-section-title">Customer</div>
+        <div class="field-row-2">
+          <div class="field">
+            <label>Customer name</label>
+            <input type="text" name="customer_name" id="inpCustomerName" placeholder="e.g. Amina H." required>
+          </div>
+          <div class="field">
+            <label>Country</label>
+            <input type="text" name="customer_country" id="inpCustomerCountry" placeholder="e.g. Mauritania">
+          </div>
+        </div>
+        <div class="field">
+          <label>WhatsApp number</label>
+          <input type="text" name="customer_phone" id="inpCustomerPhone" placeholder="+222 46 12 09 88" required>
+        </div>
+
+        <div class="drawer-section-title">Order</div>
+        <div class="field">
+          <label>Product</label>
+          <select name="product_id" id="inpProductId" required>
+            {% for p in products %}
+              <option value="{{ p.id }}">{{ p.name }} — {{ p.price|floatformat:0 }} MRU</option>
+            {% endfor %}
+          </select>
+        </div>
+        <div class="field-row-2">
+          <div class="field">
+            <label>Amount (MRU)</label>
+            <input type="number" name="amount" id="inpAmount" step="1" min="0" placeholder="5000" required>
+          </div>
+          <div class="field">
+            <label>Payment method type</label>
+            <select name="method_type" id="inpMethodType">
+              <option value="mauritania">Mauritania</option>
+              <option value="international">International</option>
+            </select>
+          </div>
+        </div>
+        <div class="field">
+          <label>Reference (from screenshot)</label>
+          <input type="text" name="payment_reference" id="inpReference" placeholder="e.g. Bankily TX #123456">
+        </div>
+
+        <div class="drawer-section-title">Payment screenshot</div>
+        <div class="upload-preview" id="uploadPreview" role="button" tabindex="0">
+          <div id="uploadPlaceholder">
+            <svg class="icon" style="width:32px;height:32px;color:var(--ink-soft)" viewBox="0 0 24 24"><path d="M12 16V4"/><path d="m7 9 5-5 5 5"/><path d="M3 16v3a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-3"/></svg>
+            <div style="font-size:0.9rem;font-weight:600;margin-top:6px;">Click or drop a screenshot here</div>
+            <div style="font-size:0.76rem;color:var(--ink-soft);margin-top:4px;">JPG · PNG · GIF · WEBP — max 10MB</div>
+          </div>
+          <div id="uploadImageContainer" style="display:none;">
+            <img id="uploadPreviewImage" src="" alt="screenshot">
+          </div>
+          <div id="uploadProgress" style="display:none;width:100%;">
+            <div class="progress-track"><div class="progress-fill" id="uploadProgressFill"></div></div>
+            <div class="upload-status" id="uploadStatus">Uploading…</div>
+          </div>
+        </div>
+        <input type="file" id="screenshotInput" accept="image/*" style="display:none;">
+
+        <div class="drawer-section-title">Status</div>
+        <div class="field">
+          <label>Payment status</label>
+          <select name="status" id="inpStatus">
+            <option value="pending">Pending</option>
+            <option value="confirmed">Confirmed</option>
+            <option value="completed">Completed</option>
+            <option value="failed">Failed</option>
+            <option value="refunded">Refunded</option>
+          </select>
+        </div>
+        <div class="toggle-row" style="border-top:1px solid var(--border);border-bottom:1px solid var(--border);margin-bottom:18px;">
+          <div>
+            <div class="t">Files delivered</div>
+            <div class="s">Mark once the PDF has been sent to the customer</div>
+          </div>
+          <label class="switch"><input type="checkbox" name="is_delivered" id="inpIsDelivered"><span class="slider"></span></label>
+        </div>
+        <div class="field">
+          <label>Notes</label>
+          <textarea name="admin_notes" id="inpAdminNotes" placeholder="Anything worth remembering about this order…"></textarea>
+        </div>
+      </div>
+
+      <div class="drawer-foot">
+        <button type="button" class="btn btn-outline" id="cancelDrawer">Cancel</button>
+        <button type="submit" class="btn btn-primary" id="submitBtn">Save payment</button>
+      </div>
+    </form>
+  </div>
+
+{% endblock %}
+
+{% block extra_scripts %}
+<script>
+/* ============================================================
+   CLOUDINARY — PLAIN VANILLA JS (NO SDK, NO SIGNING)
+   The upload preset MUST be "Unsigned" in Cloudinary settings.
+============================================================ */
+var CLOUDINARY_CLOUD_NAME    = 'dx9l4j9s3';
+var CLOUDINARY_UPLOAD_PRESET = 'almarbat_payments';
+var CLOUDINARY_UPLOAD_URL    = 'https://api.cloudinary.com/v1_1/' + CLOUDINARY_CLOUD_NAME + '/image/upload';
+
+/* ---------- DOM refs ---------- */
+var drawer         = document.getElementById('drawer');
+var overlay        = document.getElementById('overlay');
+var drawerTitle    = document.getElementById('drawerTitle');
+var drawerSub      = document.getElementById('drawerSub');
+var formAction     = document.getElementById('formAction');
+var formPaymentId  = document.getElementById('formPaymentId');
+var submitBtn      = document.getElementById('submitBtn');
+
+/* Inputs */
+var inpCustomerName    = document.getElementById('inpCustomerName');
+var inpCustomerCountry = document.getElementById('inpCustomerCountry');
+var inpCustomerPhone   = document.getElementById('inpCustomerPhone');
+var inpProductId       = document.getElementById('inpProductId');
+var inpAmount          = document.getElementById('inpAmount');
+var inpMethodType      = document.getElementById('inpMethodType');
+var inpReference       = document.getElementById('inpReference');
+var inpStatus          = document.getElementById('inpStatus');
+var inpIsDelivered     = document.getElementById('inpIsDelivered');
+var inpAdminNotes      = document.getElementById('inpAdminNotes');
+
+/* Upload widgets */
+var fileInput      = document.getElementById('screenshotInput');
+var uploadPreview  = document.getElementById('uploadPreview');
+var placeholder    = document.getElementById('uploadPlaceholder');
+var imageWrap      = document.getElementById('uploadImageContainer');
+var previewImage   = document.getElementById('uploadPreviewImage');
+var screenshotUrl  = document.getElementById('screenshotUrl');
+var progressWrap   = document.getElementById('uploadProgress');
+var progressFill   = document.getElementById('uploadProgressFill');
+var uploadStatus   = document.getElementById('uploadStatus');
+
+/* ============================================================
+   Drawer open/close
+============================================================ */
+function openDrawer(){
+  drawer.classList.add('open');
+  overlay.classList.add('open');
+}
+function closeDrawer(){
+  drawer.classList.remove('open');
+  overlay.classList.remove('open');
+}
+
+/* Reset the form back to fresh "create" state */
+function resetDrawer(){
+  formAction.value    = 'create';
+  formPaymentId.value = '';
+  drawerTitle.textContent = 'Add payment record';
+  drawerSub.textContent   = 'All amounts in MRU — Mauritanian Ouguiya.';
+  submitBtn.textContent   = 'Save payment';
+
+  document.getElementById('paymentForm').reset();
+  screenshotUrl.value = '';
+  inpIsDelivered.checked = false;
+
+  /* Reset upload UI */
+  imageWrap.style.display   = 'none';
+  placeholder.style.display = 'block';
+  progressWrap.style.display= 'none';
+  uploadPreview.classList.remove('has-image');
+  previewImage.src = '';
+}
+
+/* Add button */
+var addBtn = document.getElementById('openAddDrawer');
+if (addBtn) addBtn.addEventListener('click', function(){
+  resetDrawer();
+  openDrawer();
+});
+
+document.getElementById('closeDrawer').addEventListener('click', closeDrawer);
+document.getElementById('cancelDrawer').addEventListener('click', function(){
+  resetDrawer();
+  closeDrawer();
+});
+overlay.addEventListener('click', closeDrawer);
+
+document.addEventListener('keydown', function(e){
+  if (e.key === 'Escape' && drawer.classList.contains('open')) {
+    resetDrawer();
+    closeDrawer();
+  }
+});
+
+/* ============================================================
+   Edit — open drawer with existing payment data
+============================================================ */
+function openEdit(paymentId) {
+  var raw = document.getElementById('data-' + paymentId);
+  if (!raw) return;
+
+  var d;
+  try { d = JSON.parse(raw.textContent); }
+  catch (e) { console.error('Bad JSON for payment', paymentId, e); return; }
+
+  formAction.value    = 'update';
+  formPaymentId.value = d.id;
+  drawerTitle.textContent = 'Edit payment #' + d.id;
+  drawerSub.textContent   = 'Editing existing record — update any field you need.';
+  submitBtn.textContent   = 'Update payment';
+
+  inpCustomerName.value    = d.customer_name || '';
+  inpCustomerCountry.value = d.customer_country || '';
+  inpCustomerPhone.value   = d.customer_phone || '';
+  inpAmount.value          = d.amount || '';
+  inpReference.value       = d.payment_reference || '';
+  inpAdminNotes.value      = (d.admin_notes || '').replace(/\[DELIVERED\]/g, '').trim();
+  inpIsDelivered.checked   = !!d.is_delivered;
+
+  /* Set product / method / status selects */
+  if (d.product_id) inpProductId.value = d.product_id;
+  if (d.method_type) inpMethodType.value = d.method_type;
+  if (d.status) inpStatus.value = d.status;
+
+  /* Screenshot preview */
+  screenshotUrl.value = d.screenshot_url || '';
+  if (d.screenshot_url) {
+    previewImage.src = d.screenshot_url;
+    imageWrap.style.display    = 'block';
+    placeholder.style.display  = 'none';
+    uploadPreview.classList.add('has-image');
+  } else {
+    previewImage.src = '';
+    imageWrap.style.display    = 'none';
+    placeholder.style.display  = 'block';
+    uploadPreview.classList.remove('has-image');
+  }
+  progressWrap.style.display = 'none';
+  progressFill.style.width = '0%';
+
+  openDrawer();
+}
+
+/* ============================================================
+   Delete — inline confirm bar
+============================================================ */
+function confirmDelete(paymentId) {
+  /* Close any other open confirm bars first */
+  document.querySelectorAll('.confirm-bar.open').forEach(function(el){
+    el.classList.remove('open');
+  });
+  var bar = document.getElementById('confirm-' + paymentId);
+  if (bar) bar.classList.add('open');
+}
+function cancelDelete(paymentId) {
+  var bar = document.getElementById('confirm-' + paymentId);
+  if (bar) bar.classList.remove('open');
+}
+
+/* ============================================================
+   Cloudinary upload
+============================================================ */
+uploadPreview.addEventListener('click', function(){
+  fileInput.click();
+});
+
+fileInput.addEventListener('change', function(e){
+  var f = e.target.files[0];
+  if (f) uploadToCloudinary(f);
+});
+
+uploadPreview.addEventListener('dragover', function(e){
+  e.preventDefault();
+  uploadPreview.style.borderColor = 'var(--orange)';
+});
+uploadPreview.addEventListener('dragleave', function(){
+  uploadPreview.style.borderColor = '';
+});
+uploadPreview.addEventListener('drop', function(e){
+  e.preventDefault();
+  uploadPreview.style.borderColor = '';
+  if (e.dataTransfer.files.length > 0) {
+    uploadToCloudinary(e.dataTransfer.files[0]);
+  }
+});
+
+function uploadToCloudinary(file) {
+  var validTypes = ['image/jpeg', 'image/png', 'image/gif', 'image/webp'];
+  if (validTypes.indexOf(file.type) === -1) {
+    alert('نوع الملف غير مسموح. استخدم JPG أو PNG أو GIF أو WEBP');
+    return;
+  }
+  if (file.size > 10 * 1024 * 1024) {
+    alert('حجم الملف كبير جداً — الحد 10MB');
+    return;
+  }
+
+  progressWrap.style.display = 'block';
+  uploadStatus.textContent = 'جاري الرفع...';
+  uploadStatus.className   = 'upload-status';
+  progressFill.style.width = '0%';
+
+  var formData = new FormData();
+  formData.append('file', file);
+  formData.append('upload_preset', CLOUDINARY_UPLOAD_PRESET);
+  formData.append('folder', 'mourischolar/payments');
+
+  var xhr = new XMLHttpRequest();
+  xhr.open('POST', CLOUDINARY_UPLOAD_URL, true);
+
+  xhr.upload.onprogress = function(e){
+    if (e.lengthComputable) {
+      var pct = Math.round((e.loaded / e.total) * 100);
+      progressFill.style.width = pct + '%';
+    }
+  };
+
+  xhr.onload = function(){
+    if (xhr.status >= 200 && xhr.status < 300) {
+      var data;
+      try { data = JSON.parse(xhr.responseText); }
+      catch (err) {
+        uploadStatus.textContent = '❌ رد غير صالح من Cloudinary';
+        uploadStatus.className   = 'upload-status error';
+        return;
+      }
+
+      if (data.secure_url) {
+        screenshotUrl.value          = data.secure_url;
+        previewImage.src             = data.secure_url;
+        imageWrap.style.display      = 'block';
+        placeholder.style.display    = 'none';
+        uploadPreview.classList.add('has-image');
+        progressFill.style.width     = '100%';
+        uploadStatus.textContent     = '✅ تم الرفع بنجاح';
+        uploadStatus.className       = 'upload-status success';
+      } else {
+        uploadStatus.textContent = '❌ لم يتم استلام رابط الصورة';
+        uploadStatus.className   = 'upload-status error';
+      }
+    } else {
+      uploadStatus.textContent = '❌ فشل الرفع (HTTP ' + xhr.status + ')';
+      uploadStatus.className   = 'upload-status error';
+      console.error('Cloudinary error:', xhr.responseText);
+      alert('فشل رفع الصورة. تأكد أن الـ preset من نوع UNSIGNED ومن نفس الـ cloud name.');
+    }
+  };
+
+  xhr.onerror = function(){
+    uploadStatus.textContent = '❌ خطأ في الشبكة';
+    uploadStatus.className   = 'upload-status error';
+  };
+
+  xhr.send(formData);
+}
+
+/* ============================================================
+   Validate before submit
+============================================================ */
+document.getElementById('paymentForm').addEventListener('submit', function(e){
+  var name  = inpCustomerName.value.trim();
+  var phone = inpCustomerPhone.value.trim();
+  var prod  = inpProductId.value;
+  var amt   = inpAmount.value;
+  var shot  = screenshotUrl.value;
+  var isEdit = (formAction.value === 'update');
+
+  if (!name || !phone) {
+    e.preventDefault(); alert('أدخل اسم ورقم هاتف العميل'); return;
+  }
+  if (!prod) {
+    e.preventDefault(); alert('اختر منتجاً'); return;
+  }
+  if (!amt || parseInt(amt, 10) <= 0) {
+    e.preventDefault(); alert('أدخل مبلغاً صحيحاً بالـ MRU'); return;
+  }
+  /* Screenshot required on CREATE only (edit keeps the existing one) */
+  if (!isEdit && !shot) {
+    e.preventDefault(); alert('ارفع لقطة شاشة الدفع'); return;
+  }
+});
+</script>
+{% endblock %}

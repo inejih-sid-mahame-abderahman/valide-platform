@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html dir="rtl" lang="ar"><head><meta charset="utf-8"/><meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>مواردي التعليمية | MouriScholar</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/>
+<style>html,body{margin:0}body{font-family:'Cairo','Plus Jakarta Sans',sans-serif}.material-symbols-outlined{font-variation-settings:'FILL' 0,'wght' 400}[hidden]{display:none!important}:focus-visible{outline:2px solid #F97316;outline-offset:2px}</style>
+<script src="https://cdn.tailwindcss.com"></script>
+<script src="shell.js"></script>
+</head>
+<body class="bg-surface font-body-md text-body-md text-on-surface antialiased">
+<div id="shell" data-active="resources">
+<main class="pt-16 min-h-screen px-4 sm:px-8 pb-16">
+<div class="max-w-5xl mx-auto flex flex-col gap-6 pt-8">
+
+  <section class="flex flex-col gap-1.5">
+    <h1 class="font-headline-lg text-headline-lg font-bold tracking-tight">مواردي التعليمية</h1>
+    <p class="font-body-md text-body-md text-on-surface-variant">الوصول إلى الموارد والمواد المرتبطة بالدورات التي تملكها.</p>
+  </section>
+
+  <!-- Search + filters -->
+  <section id="tools" class="flex flex-col md:flex-row md:items-center gap-3">
+    <label class="relative md:w-72 shrink-0">
+      <span class="sr-only">بحث</span>
+      <span class="material-symbols-outlined absolute right-3 top-1/2 -translate-y-1/2 text-[20px] text-outline pointer-events-none">search</span>
+      <input id="q" type="search" placeholder="ابحث في مواردك..." class="w-full pr-10 pl-3 py-2.5 rounded-xl bg-surface-container-lowest border border-outline-variant/60 font-body-sm text-body-sm placeholder:text-outline focus:border-secondary-container focus:outline-none"/>
+    </label>
+    <div id="filters" class="flex gap-2 overflow-x-auto -mx-4 px-4 md:mx-0 md:px-0" role="group" aria-label="تصفية الموارد"></div>
+  </section>
+
+  <section id="list" class="flex flex-col gap-5" aria-live="polite"></section>
+
+  <section id="empty" hidden class="bg-surface-container-lowest border border-outline-variant/50 rounded-2xl px-6 py-16 flex flex-col items-center text-center gap-3">
+    <div class="w-14 h-14 rounded-2xl bg-secondary-container/10 text-secondary flex items-center justify-center mb-1"><span id="emptyIcon" class="material-symbols-outlined text-[28px]">folder_open</span></div>
+    <h2 id="emptyTitle" class="font-headline-sm text-headline-sm font-bold"></h2>
+    <p id="emptyText" class="text-on-surface-variant max-w-sm"></p>
+    <a id="emptyCta" hidden href="#" class="mt-3 inline-flex px-6 py-3 rounded-xl bg-secondary-container text-on-secondary font-label-md text-label-md font-semibold hover:bg-secondary transition-colors">استكشف الدورات</a>
+  </section>
+</div>
+</main>
+</div>
+
+<script>
+/* Preview states: resources.html?state=nocourses  |  ?state=noresources */
+const STATE = new URLSearchParams(location.search).get('state');
+const TYPES = {pdf:['PDF','picture_as_pdf'], template:['نموذج','description'], link:['رابط','link'], file:['ملف الدورة','folder_zip']};
+/* resource = [type, title, lockedUntil|null]. null = student can open it now. */
+let courses = [
+  {id:'c1', icon:'public', cat:'المنح والقبول', pct:68, title:'دورة إتقان التقديم للمنح الدولية وكتابة الخطابات الأكاديمية', res:[
+    ['pdf','قائمة المنح الدولية الممولة بالكامل 2026',null],
+    ['template','نموذج خطاب الدافع (SOP)',null],
+    ['link','بوابة التقديم على المنح الحكومية',null],
+    ['file','شرائح الوحدة الثالثة: الأهداف المهنية','الوحدة 03 · الدرس 02'],
+    ['pdf','قائمة مراجعة الطلب النهائي','الوحدة 04 · الدرس 01']]},
+  {id:'c2', icon:'badge', cat:'السير الذاتية', pct:100, title:'دليل صياغة السيرة الذاتية الأكاديمية بنظام ATS للجامعات العالمية', res:[
+    ['pdf','دليل كلمات ATS المفتاحية',null],
+    ['template','قالب السيرة الذاتية الأكاديمية',null],
+    ['link','أداة فحص توافق السيرة مع ATS',null]]},
+  {id:'c3', icon:'record_voice_over', cat:'المقابلات والتأشيرات', pct:35, title:'التحضير لمقابلات القبول وتأشيرة الدراسة في الخارج', res:[
+    ['pdf','دليل أسئلة المقابلة الشائعة',null],
+    ['template','نموذج إعداد الإجابات','الوحدة 02 · الدرس 04'],
+    ['link','متطلبات التأشيرة حسب الدولة','الوحدة 03 · الدرس 01']]},
+  {id:'c4', icon:'mail', cat:'التواصل الأكاديمي', pct:0, title:'استراتيجية مراسلة المشرفين والأساتذة للقبول والتمويل', res:[
+    ['pdf','دليل مراسلة المشرفين','الوحدة 01 · الدرس 02'],
+    ['template','نموذج رسالة التعريف الأولى','الوحدة 01 · الدرس 03'],
+    ['file','ملف أمثلة الرسائل الناجحة','الوحدة 02 · الدرس 01']]}
+];
+if (STATE === 'nocourses') courses = [];
+if (STATE === 'noresources') courses.forEach(c => c.res = []);
+
+let filter = 'all', query = '';
+const FILTERS = [['all','الكل'],['pdf','ملفات PDF'],['template','نماذج'],['link','روابط'],['file','موارد الدورة']];
+const collapsed = new Set();
+const open = c => c.res.filter(r => !r[2]).length;
+const statusOf = c => !c.res.length ? 'none' : open(c) === 0 ? 'locked' : open(c) === c.res.length ? 'complete' : 'available';
+
+function filtersUI() {
+  document.getElementById('filters').innerHTML = FILTERS.map(f => `<button type="button" data-f="${f[0]}" aria-pressed="${filter===f[0]}" class="shrink-0 px-4 py-2 rounded-full font-label-md text-label-md transition-colors ${filter===f[0] ? 'bg-primary-container text-white' : 'bg-surface-container-lowest border border-outline-variant/60 text-on-surface-variant hover:bg-surface-container-low'}">${f[1]}</button>`).join('');
+}
+
+function resCard(r) {
+  const t = TYPES[r[0]];
+  if (r[2]) return `
+    <div aria-disabled="true" class="rounded-xl border border-dashed border-outline-variant bg-surface-container-low/60 p-4 flex gap-3 cursor-not-allowed select-none">
+      <div class="w-10 h-10 rounded-lg bg-surface-container-high text-outline flex items-center justify-center shrink-0"><span class="material-symbols-outlined text-[20px]">lock</span></div>
+      <div class="min-w-0 flex flex-col gap-1">
+        <span class="font-label-md text-label-md text-outline leading-snug">${r[1]}</span>
+        <span class="font-label-sm text-label-sm text-outline">${t[0]}</span>
+        <span class="font-label-sm text-label-sm text-on-surface-variant font-normal">يُفتح بعد إكمال: ${r[2]}</span>
+      </div>
+    </div>`;
+  return `
+    <div class="rounded-xl border border-outline-variant/50 bg-surface-container-lowest p-4 flex flex-col gap-3">
+      <div class="flex gap-3">
+        <div class="w-10 h-10 rounded-lg bg-secondary-container/10 text-secondary flex items-center justify-center shrink-0"><span class="material-symbols-outlined text-[20px]">${t[1]}</span></div>
+        <div class="min-w-0 flex flex-col gap-0.5"><span class="font-label-md text-label-md leading-snug">${r[1]}</span><span class="font-label-sm text-label-sm text-on-surface-variant">${t[0]}</span></div>
+      </div>
+      <a href="#" class="inline-flex items-center justify-center gap-1.5 py-2 rounded-lg bg-surface-container-high hover:bg-secondary-container hover:text-on-secondary font-label-md text-label-md font-semibold transition-colors">فتح المورد<span class="material-symbols-outlined text-[16px]">open_in_new</span></a>
+    </div>`;
+}
+
+function cta(c, st) {
+  if (st === 'locked') return `<div class="flex items-start gap-2 text-outline max-w-[15rem]"><span class="material-symbols-outlined text-[20px] shrink-0">lock</span><span class="font-label-sm text-label-sm leading-snug">أكمل الدرس المطلوب لفتح هذه الموارد</span></div>`;
+  if (st === 'complete') return `<div class="flex items-center gap-2 text-[#16A34A]"><span class="material-symbols-outlined text-[20px]" style="font-variation-settings:'FILL' 1">check_circle</span><span class="font-label-sm text-label-sm">الموارد متاحة بالكامل</span></div>`;
+  if (st === 'available') return `<button type="button" data-go="${c.id}" class="px-5 py-2.5 rounded-xl bg-secondary-container text-on-secondary font-label-md text-label-md font-semibold hover:bg-secondary transition-colors">فتح الموارد</button>`;
+  return '';
+}
+
+const BADGE = {
+  available:['متاح','bg-secondary-container/10 text-secondary'],
+  complete:['مكتمل','bg-[#16A34A]/10 text-[#15803D]'],
+  locked:['مقفل','bg-surface-container-high text-on-surface-variant'],
+  none:['لا موارد','bg-surface-container-high text-on-surface-variant']
+};
+
+function render() {
+  filtersUI();
+  const list = document.getElementById('list'), empty = document.getElementById('empty');
+  const show = (title, text, icon, withCta) => {
+    document.getElementById('emptyTitle').textContent = title; document.getElementById('emptyText').textContent = text;
+    document.getElementById('emptyIcon').textContent = icon; document.getElementById('emptyCta').hidden = !withCta;
+    empty.hidden = false; list.innerHTML = '';
+  };
+  document.getElementById('tools').hidden = !courses.length;
+  empty.hidden = true;
+  if (!courses.length) return show('لا توجد دورات متاحة لك بعد', '', 'menu_book', true);
+
+  const filtering = filter !== 'all' || query;
+  const html = courses.map(c => {
+    const st = statusOf(c), b = BADGE[st];
+    const rs = c.res.filter(r => (filter === 'all' || r[0] === filter) && (!query || (r[1] + ' ' + c.title).includes(query)));
+    if (filtering && !rs.length) return '';
+    const isOpen = !collapsed.has(c.id);
+    return `
+    <article id="${c.id}" class="scroll-mt-20 bg-surface-container-lowest border border-outline-variant/50 rounded-2xl overflow-hidden">
+      <div class="p-4 sm:p-5 flex flex-col md:flex-row md:items-center gap-4">
+        <div class="flex items-center gap-4 flex-1 min-w-0">
+          <div class="w-14 h-14 sm:w-20 sm:h-16 rounded-lg bg-surface-container-low flex items-center justify-center shrink-0"><span class="material-symbols-outlined text-outline-variant text-[30px]">${c.icon}</span></div>
+          <div class="min-w-0 flex flex-col gap-1.5">
+            <div class="flex flex-wrap items-center gap-x-2.5 gap-y-1">
+              <span class="font-label-sm text-label-sm text-on-surface-variant">${c.cat}</span>
+              <span class="px-2 py-0.5 rounded-md font-label-sm text-label-sm ${b[1]}">${b[0]}</span>
+              <span class="inline-flex items-center gap-1 font-label-sm text-label-sm text-on-surface-variant font-normal"><span class="material-symbols-outlined text-[14px]">check</span>الدورة ضمن مكتبتك</span>
+            </div>
+            <h2 class="font-title-md text-title-md font-bold leading-snug line-clamp-2">${c.title}</h2>
+            <div class="flex items-center gap-3 font-label-sm text-label-sm text-on-surface-variant">
+              <div class="flex items-center gap-2"><div class="w-24 h-1.5 rounded-full bg-surface-container-high overflow-hidden"><div class="h-full rounded-full ${c.pct === 100 ? 'bg-[#16A34A]' : 'bg-secondary-container'}" style="width:${c.pct}%"></div></div><span class="tabular-nums">إنجاز الدروس ${c.pct}%</span></div>
+              <span class="tabular-nums">${c.res.length ? open(c) + ' من ' + c.res.length + ' موارد متاحة' : '0 موارد'}</span>
+            </div>
+          </div>
+        </div>
+        <div class="flex items-center gap-2 md:shrink-0">
+          ${cta(c, st)}
+          ${c.res.length ? `<button type="button" data-toggle="${c.id}" aria-expanded="${isOpen}" aria-label="إظهار أو إخفاء الموارد" class="w-9 h-9 rounded-full flex items-center justify-center text-on-surface-variant hover:bg-surface-container-high transition-colors"><span class="material-symbols-outlined text-[22px] transition-transform ${isOpen ? 'rotate-180' : ''}">expand_more</span></button>` : ''}
+        </div>
+      </div>
+      ${c.res.length && isOpen ? `<div class="border-t border-outline-variant/40 bg-surface/60 p-4 sm:p-5 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">${rs.map(resCard).join('')}</div>` : ''}
+      ${!c.res.length ? `<div class="border-t border-outline-variant/40 px-5 py-6 text-center"><div class="font-title-md text-title-md font-bold">لا توجد موارد متاحة حالياً</div><p class="text-on-surface-variant font-body-sm text-body-sm mt-1">ستظهر الموارد هنا عندما تصبح متاحة ضمن دوراتك.</p></div>` : ''}
+    </article>`;
+  }).join('');
+  if (!html) return show('لا توجد نتائج مطابقة', 'جرّب كلمة بحث أخرى أو غيّر التصفية.', 'search_off', false);
+  list.innerHTML = html;
+}
+
+document.addEventListener('click', e => {
+  const f = e.target.closest('[data-f]'), t = e.target.closest('[data-toggle]'), g = e.target.closest('[data-go]');
+  if (f) { filter = f.dataset.f; render(); }
+  if (t) { collapsed.has(t.dataset.toggle) ? collapsed.delete(t.dataset.toggle) : collapsed.add(t.dataset.toggle); render(); }
+  if (g) { collapsed.delete(g.dataset.go); render(); document.getElementById(g.dataset.go).scrollIntoView({behavior:'smooth', block:'start'}); }
+});
+document.getElementById('q').addEventListener('input', e => { query = e.target.value.trim(); render(); });
+render();
+</script>
+</body></html>

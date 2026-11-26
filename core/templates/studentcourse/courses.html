@@ -1,0 +1,258 @@
+{% extends "studentcourse/student_base.html" %}
+{% load static %}
+
+{% block title %}الدورات — MouriScholer{% endblock %}
+
+{% block dashboard_content %}
+<div class="flex flex-col w-full gap-8">
+
+  <!-- ============================================================ -->
+  <!-- Page Header -->
+  <!-- ============================================================ -->
+  <section class="flex flex-col gap-3 max-w-3xl">
+    <div class="inline-flex items-center gap-2 self-start px-3.5 py-1.5 rounded-full bg-secondary-fixed text-on-secondary-fixed text-[12px] font-semibold">
+      <span class="material-symbols-outlined text-[16px]">school</span>
+      <span>أكاديمية MouriScholer الأكاديمية</span>
+    </div>
+    <h1 class="text-[36px] font-bold text-on-surface tracking-tight leading-tight">
+      الدورات التدريبية
+    </h1>
+    <p class="text-[16px] text-on-surface-variant leading-relaxed">
+      برامج تدريبية وتطبيقية مكثفة يقدمها خبراء ومتخصصون لاكتساب مهارات عملية تؤهلك للمنح العالمية، والتفوق الأكاديمي، وبناء مسارك المهني باقتدار.
+    </p>
+  </section>
+
+  <!-- ============================================================ -->
+  <!-- Stats Bar -->
+  <!-- ============================================================ -->
+  <section class="grid grid-cols-2 md:grid-cols-4 gap-4">
+    <div class="bg-surface-container-lowest rounded-xl p-4 shadow-sm flex items-center gap-3.5">
+      <div class="w-11 h-11 rounded-lg bg-surface-container-low flex items-center justify-center shrink-0">
+        <span class="material-symbols-outlined text-[22px]">menu_book</span>
+      </div>
+      <div class="flex flex-col min-w-0">
+        <span class="text-[12px] text-on-surface-variant truncate">إجمالي الدورات</span>
+        <span class="text-[18px] font-bold text-on-surface">{{ total_courses }}</span>
+      </div>
+    </div>
+    <div class="bg-surface-container-lowest rounded-xl p-4 shadow-sm flex items-center gap-3.5">
+      <div class="w-11 h-11 rounded-lg bg-secondary/10 text-secondary flex items-center justify-center shrink-0">
+        <span class="material-symbols-outlined text-[22px]">verified_user</span>
+      </div>
+      <div class="flex flex-col min-w-0">
+        <span class="text-[12px] text-on-surface-variant truncate">مشترك فيها</span>
+        <span class="text-[18px] font-bold text-secondary">{{ owned_count }}</span>
+      </div>
+    </div>
+    <div class="bg-surface-container-lowest rounded-xl p-4 shadow-sm flex items-center gap-3.5">
+      <div class="w-11 h-11 rounded-lg bg-tertiary-fixed/30 text-tertiary flex items-center justify-center shrink-0">
+        <span class="material-symbols-outlined text-[22px]">workspace_premium</span>
+      </div>
+      <div class="flex flex-col min-w-0">
+        <span class="text-[12px] text-on-surface-variant truncate">شهادات معتمدة</span>
+        <span class="text-[18px] font-bold text-tertiary">100%</span>
+      </div>
+    </div>
+    <div class="bg-surface-container-lowest rounded-xl p-4 shadow-sm flex items-center gap-3.5">
+      <div class="w-11 h-11 rounded-lg bg-surface-container-low flex items-center justify-center shrink-0">
+        <span class="material-symbols-outlined text-[22px]">support_agent</span>
+      </div>
+      <div class="flex flex-col min-w-0">
+        <span class="text-[12px] text-on-surface-variant truncate">دعم مباشر</span>
+        <span class="text-[18px] font-bold text-on-surface">24/7</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================ -->
+  <!-- Course Grid -->
+  <!-- ============================================================ -->
+  {% if courses_data %}
+    <section class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-6">
+
+      {% for item in courses_data %}
+        {% with c=item.course %}
+          <article class="bg-surface-container-lowest rounded-2xl flex flex-col justify-between overflow-hidden transition-all duration-300 hover:-translate-y-1.5 shadow-sm hover:shadow-xl group">
+
+            <div>
+              <!-- Cover -->
+              <div class="relative h-48 w-full overflow-hidden flex flex-col justify-between p-5
+                          bg-gradient-to-br from-primary-container via-surface-tint to-primary">
+
+                {% if c.thumbnail_url %}
+                  <img src="{{ c.thumbnail_url }}" alt="{{ c.title }}"
+                       class="absolute inset-0 w-full h-full object-cover opacity-70">
+                {% else %}
+                  <div class="absolute -left-6 -bottom-6 opacity-10 text-on-primary">
+                    <span class="material-symbols-outlined text-[140px]">assignment</span>
+                  </div>
+                {% endif %}
+
+                <!-- Top badges -->
+                <div class="relative z-10 flex items-center justify-between">
+                  <span class="px-3 py-1 rounded-full text-[12px] font-semibold bg-white/90 text-primary backdrop-blur-sm shadow-sm">
+                    {% if c.is_open %}متاح للتسجيل{% else %}مسجّل مغلق{% endif %}
+                  </span>
+
+                  {% if item.has_access %}
+                    <span class="px-3 py-1 rounded-full text-[12px] font-bold flex items-center gap-1 shadow-sm bg-tertiary-fixed text-on-tertiary-fixed">
+                      <span class="material-symbols-outlined text-[14px]">check_circle</span>
+                      مشترك
+                    </span>
+                  {% elif c.is_open %}
+                    <span class="px-3 py-1 rounded-full text-[12px] font-bold flex items-center gap-1 shadow-sm bg-secondary-fixed text-on-secondary-fixed">
+                      <span class="material-symbols-outlined text-[14px]">local_fire_department</span>
+                      متاح
+                    </span>
+                  {% endif %}
+                </div>
+
+                <!-- Bottom brand line -->
+                <div class="relative z-10 flex items-center gap-2 text-white/80 text-[12px]">
+                  <span class="material-symbols-outlined text-[18px]">verified</span>
+                  <span>برنامج تدريبي معتمد</span>
+                </div>
+              </div>
+
+              <!-- Body -->
+              <div class="p-6">
+                <h3 class="text-[18px] font-bold text-primary line-clamp-2 mb-2 group-hover:text-secondary-container transition-colors">
+                  {{ c.title }}
+                </h3>
+                <p class="text-[14px] text-on-surface-variant line-clamp-2 leading-relaxed mb-4">
+                  {{ c.short_description|default:c.full_description|truncatewords:20 }}
+                </p>
+
+                <!-- Instructor -->
+                <div class="flex items-center gap-3 mb-4 p-2.5 rounded-xl bg-surface-container-low">
+                  <div class="w-8 h-8 rounded-full bg-primary text-on-primary flex items-center justify-center font-bold text-xs">
+                    MS
+                  </div>
+                  <div class="flex flex-col min-w-0">
+                    <span class="text-[13px] text-primary font-semibold truncate">MouriScholer Academy</span>
+                    <span class="text-[11px] text-on-surface-variant truncate">فريق تعليمي معتمد</span>
+                  </div>
+                </div>
+
+                <!-- Meta -->
+                <div class="flex flex-wrap items-center justify-between gap-y-2 py-3 bg-surface-container-low/50 px-3 rounded-xl mb-4 text-on-surface-variant text-[12px]">
+                  <div class="flex items-center gap-1">
+                    <span class="material-symbols-outlined text-[16px]">menu_book</span>
+                    <span>{{ item.total_lessons }} درس</span>
+                  </div>
+                  <div class="flex items-center gap-1">
+                    <span class="material-symbols-outlined text-[16px]">view_module</span>
+                    <span>{{ item.total_modules }} وحدات</span>
+                  </div>
+                  <div class="flex items-center gap-1 text-secondary">
+                    <span class="material-symbols-outlined text-[16px]">school</span>
+                    <span>جميع المستويات</span>
+                  </div>
+                </div>
+
+                {% if item.has_access %}
+                  <!-- Progress -->
+                  <div class="flex flex-col gap-2 mb-4">
+                    <div class="flex items-center justify-between text-[12px]">
+                      <span class="text-on-surface-variant">تقدمك</span>
+                      <span class="font-bold text-on-surface">{{ item.percentage }}%</span>
+                    </div>
+                    <div class="w-full h-1.5 rounded-full bg-surface-container-high overflow-hidden">
+                      <div class="h-full rounded-full bg-secondary-container"
+                           style="width: {{ item.percentage }}%;"></div>
+                    </div>
+                  </div>
+                {% endif %}
+              </div>
+            </div>
+
+            <!-- Footer / Action -->
+            <div class="px-6 pb-6 pt-2 flex items-center justify-between bg-surface-container-lowest">
+
+              {% if item.has_access %}
+                <div class="flex flex-col">
+                  <span class="text-[12px] text-outline line-through">
+                    {% if c.old_price %}{{ c.old_price|floatformat:0 }} أوقية{% endif %}
+                  </span>
+                  <div class="flex items-baseline gap-1">
+                    <span class="text-[18px] font-bold text-primary">مفعّل</span>
+                    <span class="text-[12px] text-on-surface-variant">لديك وصول</span>
+                  </div>
+                </div>
+                <a href="{% url 'core:student_dashboard' %}"
+                   class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-secondary-container text-on-secondary font-semibold hover:bg-secondary transition-all shadow-sm group-hover:scale-105">
+                  <span>ابدأ التعلم</span>
+                  <span class="material-symbols-outlined text-[18px]">arrow_back</span>
+                </a>
+              {% elif c.is_open %}
+                <div class="flex flex-col">
+                  {% if c.old_price %}
+                    <span class="text-[12px] text-outline line-through">{{ c.old_price|floatformat:0 }} أوقية</span>
+                  {% endif %}
+                  <div class="flex items-baseline gap-1">
+                    <span class="text-[18px] font-bold text-primary">{{ c.price|floatformat:0 }}</span>
+                    <span class="text-[12px] text-on-surface-variant">أوقية</span>
+                  </div>
+                </div>
+                <button type="button"
+                        class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-secondary-container text-on-secondary font-semibold hover:bg-secondary transition-all shadow-sm group-hover:scale-105">
+                  <span>اشترك الآن</span>
+                  <span class="material-symbols-outlined text-[18px]">arrow_back</span>
+                </button>
+              {% else %}
+                <div class="flex flex-col">
+                  <span class="text-[12px] text-on-surface-variant">التسجيل مغلق حاليًا</span>
+                  <span class="text-[14px] font-bold text-on-surface-variant">قريبًا</span>
+                </div>
+                <span class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-surface-container-high text-on-surface-variant font-semibold cursor-not-allowed">
+                  <span class="material-symbols-outlined text-[18px]">lock</span>
+                  <span>مغلق</span>
+                </span>
+              {% endif %}
+
+            </div>
+
+          </article>
+        {% endwith %}
+      {% endfor %}
+
+    </section>
+  {% else %}
+    <!-- Empty State -->
+    <section class="bg-surface-container-lowest rounded-2xl p-12 text-center shadow-sm">
+      <div class="w-20 h-20 rounded-full bg-surface-container-low mx-auto flex items-center justify-center mb-4">
+        <span class="material-symbols-outlined text-[40px] text-secondary">school</span>
+      </div>
+      <h2 class="text-[24px] font-bold text-on-surface mb-2">لا توجد دورات متاحة حاليًا</h2>
+      <p class="text-on-surface-variant">
+        يرجى العودة قريبًا — نعمل على إعداد دورات جديدة.
+      </p>
+    </section>
+  {% endif %}
+
+  <!-- ============================================================ -->
+  <!-- Support Banner -->
+  <!-- ============================================================ -->
+  <section class="bg-surface-container-lowest rounded-3xl p-8 lg:p-12 overflow-hidden shadow-sm flex flex-col md:flex-row items-center justify-between gap-8">
+    <div class="flex items-center gap-5 z-10">
+      <div class="w-16 h-16 rounded-2xl bg-secondary-fixed flex items-center justify-center text-on-secondary-fixed shrink-0 shadow-sm">
+        <span class="material-symbols-outlined text-[32px]">support_agent</span>
+      </div>
+      <div class="flex flex-col gap-1.5">
+        <h2 class="text-[22px] font-bold text-primary">
+          هل تحتاج استشارة لاختيار الدورة الأنسب؟
+        </h2>
+        <p class="text-[16px] text-on-surface-variant max-w-xl">
+          فريق MouriScholer على استعداد لمراجعة ملفك واقتراح الخطة التدريبية المخصصة لتحقيق هدفك.
+        </p>
+      </div>
+    </div>
+    <a href="https://wa.me/22231708835" target="_blank" rel="noopener"
+       class="w-full md:w-auto inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl bg-primary text-on-primary hover:bg-inverse-surface font-semibold transition-all shadow-md hover:scale-[1.02]">
+      <span class="material-symbols-outlined text-[20px] text-tertiary-fixed">chat</span>
+      <span>تواصل عبر واتساب</span>
+    </a>
+  </section>
+
+</div>
+{% endblock %}
