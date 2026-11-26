@@ -23,7 +23,7 @@
     <div class="flex items-center gap-5">
       <!-- Cover -->
       <div class="w-20 h-20 rounded-2xl overflow-hidden shrink-0 relative
-                  bg-gradient-to-br from-primary-container via-surface-tint to-primary
+                  bg-gradient-to-br from-[#0f172a] via-[#16A34A] to-[#0f172a]
                   flex items-center justify-center">
         {% if course.thumbnail_url %}
           <img src="{{ course.thumbnail_url }}" alt="{{ course.title }}" class="absolute inset-0 w-full h-full object-cover">
@@ -44,7 +44,7 @@
 
       <!-- Progress Big -->
       <div class="text-left shrink-0 hidden sm:block">
-        <div class="text-[32px] font-bold text-secondary-container leading-none" dir="ltr">
+        <div class="text-[32px] font-bold text-[#16A34A] leading-none" dir="ltr">
           {{ overall_pct }}%
         </div>
         <div class="text-[11px] text-on-surface-variant font-semibold mt-1">مكتمل</div>
@@ -54,7 +54,7 @@
     <!-- Progress Bar -->
     <div class="mt-5">
       <div class="w-full h-2 rounded-full bg-surface-container-high overflow-hidden">
-        <div class="h-full rounded-full bg-gradient-to-l from-secondary-container via-tertiary to-tertiary-fixed transition-all"
+        <div class="h-full rounded-full bg-gradient-to-l from-[#0f172a] via-[#16A34A] to-[#86efac] transition-all"
              style="width: {{ overall_pct }}%;"></div>
       </div>
       <p class="text-[12px] text-on-surface-variant mt-2">
@@ -67,14 +67,14 @@
     {% if current_lesson %}
       <div class="mt-5 pt-5 border-t border-surface-container-high flex items-center justify-between gap-4 flex-wrap">
         <div class="flex items-center gap-3 min-w-0">
-          <span class="material-symbols-outlined text-secondary-container text-[22px] shrink-0">play_circle</span>
+          <span class="material-symbols-outlined text-[#16A34A] text-[22px] shrink-0">play_circle</span>
           <div class="min-w-0">
             <p class="text-[11px] text-on-surface-variant font-semibold">الدرس الحالي</p>
             <p class="text-[14px] font-bold text-on-surface truncate">{{ current_lesson.title }}</p>
           </div>
         </div>
         <a href="{% url 'core:student_lesson_detail' course.slug current_lesson.id %}"
-           class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-secondary-container text-on-secondary font-semibold hover:bg-secondary transition-all shadow-sm shrink-0">
+           class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[#16A34A] text-white font-semibold hover:bg-[#15803d] transition-all shadow-sm shrink-0">
           <span>تابع الدرس</span>
           <span class="material-symbols-outlined text-[18px]">arrow_back</span>
         </a>
@@ -92,7 +92,7 @@
     <a href="{% url 'core:student_course_learn' course.slug %}"
        class="relative px-4 py-3 text-[14px] font-bold text-on-surface whitespace-nowrap">
       الدروس
-      <span class="absolute bottom-0 left-3 right-3 h-[3px] rounded-t bg-secondary-container"></span>
+      <span class="absolute bottom-0 left-3 right-3 h-[3px] rounded-t bg-[#16A34A]"></span>
     </a>
     <a href="#" class="px-4 py-3 text-[14px] font-semibold text-on-surface-variant hover:text-on-surface whitespace-nowrap transition-colors">
       التقدم
@@ -107,7 +107,7 @@
 
     {% for item in curriculum %}
       <article class="module-card bg-surface-container-lowest border border-surface-container-high rounded-2xl overflow-hidden transition-all
-                      {% if item.is_current_module %}border-secondary-container/40 shadow-md{% endif %}"
+                      {% if item.is_current_module %}border-[#16A34A]/40 shadow-md{% endif %}"
                data-module-id="{{ item.module.id }}">
 
         <!-- Module Header -->
@@ -115,7 +115,7 @@
                 class="module-header w-full flex items-center gap-4 px-5 py-4 text-right hover:bg-surface-container-low transition-colors">
           <!-- Module Number / Status Icon -->
           <span class="w-10 h-10 rounded-xl flex items-center justify-center font-bold text-[14px] shrink-0
-                       {% if item.is_completed %}bg-emerald-50 text-emerald-600{% elif item.is_current_module %}bg-primary text-tertiary-fixed{% else %}bg-surface-container-low text-on-surface{% endif %}">
+                       {% if item.is_completed %}bg-emerald-50 text-emerald-600{% elif item.is_current_module %}bg-[#0f172a] text-white{% else %}bg-surface-container-low text-on-surface{% endif %}">
             {% if item.is_completed %}
               <span class="material-symbols-outlined text-[20px]">check</span>
             {% else %}
@@ -134,7 +134,7 @@
           <!-- Progress Bar Mini -->
           <div class="hidden sm:flex items-center gap-2.5 shrink-0">
             <div class="w-14 h-1.5 rounded-full bg-surface-container-high overflow-hidden">
-              <div class="h-full rounded-full {% if item.is_completed %}bg-emerald-500{% else %}bg-secondary-container{% endif %}"
+              <div class="h-full rounded-full {% if item.is_completed %}bg-emerald-500{% else %}bg-[#16A34A]{% endif %}"
                    style="width: {{ item.percentage }}%;"></div>
             </div>
             <span class="text-[12px] font-bold {% if item.is_completed %}text-emerald-600{% else %}text-on-surface-variant{% endif %}"
@@ -155,16 +155,16 @@
                 {% if entry.is_allowed %}
                   <a href="{% url 'core:student_lesson_detail' course.slug entry.lesson.id %}"
                      class="lesson-row flex items-center gap-4 px-5 py-3.5 transition-colors relative
-                            {% if entry.is_current %}bg-secondary/5{% else %}hover:bg-surface-container-low{% endif %}">
+                            {% if entry.is_current %}bg-[#16A34A]/5{% else %}hover:bg-surface-container-low{% endif %}">
 
                     <!-- Side accent for current -->
                     {% if entry.is_current %}
-                      <span class="absolute right-0 top-2.5 bottom-2.5 w-[3px] rounded-l bg-secondary-container"></span>
+                      <span class="absolute right-0 top-2.5 bottom-2.5 w-[3px] rounded-l bg-[#16A34A]"></span>
                     {% endif %}
 
                     <!-- Number -->
                     <span class="w-6 text-center text-[13px] font-bold shrink-0
-                                 {% if entry.is_current %}text-secondary-container{% else %}text-on-surface-variant{% endif %}">
+                                 {% if entry.is_current %}text-[#16A34A]{% else %}text-on-surface-variant{% endif %}">
                       {{ forloop.counter }}
                     </span>
 
@@ -186,7 +186,7 @@
                     <!-- Status Icon -->
                     <span class="w-7 h-7 rounded-full flex items-center justify-center shrink-0
                                  {% if entry.is_completed %}bg-emerald-50 text-emerald-600
-                                 {% elif entry.is_current %}bg-secondary-container text-on-secondary
+                                 {% elif entry.is_current %}bg-[#16A34A] text-white
                                  {% else %}bg-surface-container-high text-on-surface-variant{% endif %}">
                       {% if entry.is_completed %}
                         <span class="material-symbols-outlined text-[16px]">check</span>
@@ -237,19 +237,19 @@
   <!-- Support Banner -->
   <section class="bg-surface-container-lowest rounded-3xl p-6 lg:p-8 shadow-sm flex flex-col md:flex-row items-center justify-between gap-6">
     <div class="flex items-center gap-5">
-      <div class="w-14 h-14 rounded-2xl bg-secondary-fixed flex items-center justify-center text-on-secondary-fixed shrink-0">
+      <div class="w-14 h-14 rounded-2xl bg-[#16A34A]/10 flex items-center justify-center text-[#16A34A] shrink-0">
         <span class="material-symbols-outlined text-[28px]">support_agent</span>
       </div>
       <div class="flex flex-col gap-1">
-        <h3 class="text-[18px] font-bold text-primary">تحتاج مساعدة في الدروس؟</h3>
+        <h3 class="text-[18px] font-bold text-[#0f172a]">تحتاج مساعدة في الدروس؟</h3>
         <p class="text-[14px] text-on-surface-variant">
-          فريق MouriScholer جاهز لمساعدتك في أي استفسار.
+          فريق Valide جاهز لمساعدتك في أي استفسار.
         </p>
       </div>
     </div>
     <a href="https://wa.me/22231708835" target="_blank" rel="noopener"
-       class="w-full md:w-auto inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl bg-primary text-on-primary font-semibold hover:bg-inverse-surface transition-all shadow-md">
-      <span class="material-symbols-outlined text-[18px] text-tertiary-fixed">chat</span>
+       class="w-full md:w-auto inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl bg-[#0f172a] text-white font-semibold hover:bg-[#1e293b] transition-all shadow-md">
+      <span class="material-symbols-outlined text-[18px] text-[#16A34A]">chat</span>
       <span>تواصل عبر واتساب</span>
     </a>
   </section>
@@ -262,7 +262,7 @@
 (function() {
   'use strict';
 
-  const STORAGE_KEY = 'ms_open_modules_{{ course.slug }}';
+  const STORAGE_KEY = 'valide_open_modules_{{ course.slug }}';
 
   // Restore open/closed state
   let openModules;
@@ -274,7 +274,7 @@
   if (!Array.isArray(openModules) || openModules.length === 0) {
     openModules = [];
     document.querySelectorAll('.module-card').forEach(function(card) {
-      if (card.classList.contains('border-secondary-container/40') || card.querySelector('.lesson-row.bg-secondary\\/5')) {
+      if (card.classList.contains('border-[#16A34A]/40') || card.querySelector('.lesson-row.bg-\\[\\#16A34A\\]\\/5')) {
         openModules.push(card.dataset.moduleId);
       }
     });
