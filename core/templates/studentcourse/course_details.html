@@ -1,7 +1,7 @@
 {% extends "studentcourse/student_base.html" %}
 {% load static %}
 
-{% block title %}{{ course.title }} — MouriScholer{% endblock %}
+{% block title %}{{ course.title }} — Valide{% endblock %}
 
 {% block extra_head %}
 <style>
@@ -15,6 +15,12 @@
     transform: rotate(180deg);
   }
   .chevron-icon { transition: transform .2s ease; }
+
+  /* Valide Brand Overrides */
+  .valide-accent { color: #16A34A; }
+  .valide-bg { background-color: #16A34A; }
+  .valide-dark { color: #0f172a; }
+  .valide-border { border-color: #16A34A; }
 </style>
 {% endblock %}
 
@@ -41,12 +47,12 @@
       <!-- Badges -->
       <div class="flex flex-wrap items-center gap-2">
         {% if has_access %}
-          <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-tertiary-fixed text-on-tertiary-fixed text-[12px] font-bold">
+          <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#16A34A]/10 text-[#16A34A] text-[12px] font-bold">
             <span class="material-symbols-outlined text-[14px]">check_circle</span>
             مشترك
           </span>
         {% elif course.is_open %}
-          <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-secondary-fixed text-on-secondary-fixed text-[12px] font-bold">
+          <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#16A34A]/10 text-[#16A34A] text-[12px] font-bold">
             <span class="material-symbols-outlined text-[14px]">local_fire_department</span>
             التسجيل مفتوح
           </span>
@@ -56,8 +62,8 @@
             التسجيل مغلق
           </span>
         {% endif %}
-        <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-secondary/10 text-secondary text-[12px] font-semibold">
-          MouriScholer Academy
+        <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#0f172a]/5 text-[#0f172a] text-[12px] font-semibold">
+          Valide Academy
         </span>
       </div>
 
@@ -101,12 +107,12 @@
           </div>
         </div>
         <div class="flex items-center gap-3">
-          <div class="w-10 h-10 rounded-lg bg-tertiary-fixed/30 text-tertiary flex items-center justify-center shrink-0">
-            <span class="material-symbols-outlined text-[20px]">workspace_premium</span>
+          <div class="w-10 h-10 rounded-lg bg-[#16A34A]/10 flex items-center justify-center shrink-0">
+            <span class="material-symbols-outlined text-[20px] text-[#16A34A]">workspace_premium</span>
           </div>
           <div class="flex flex-col">
             <span class="text-[11px] text-on-surface-variant">شهادة</span>
-            <span class="text-[15px] font-bold text-tertiary">معتمدة</span>
+            <span class="text-[15px] font-bold text-[#16A34A]">معتمدة</span>
           </div>
         </div>
       </div>
@@ -116,11 +122,11 @@
     <!-- RIGHT: Action Card (2 States) -->
     <div class="lg:col-span-1">
       <div class="sticky top-20 bg-surface-container-lowest rounded-2xl border-2
-                  {% if has_access %}border-secondary-container{% else %}border-surface-container-high{% endif %}
+                  {% if has_access %}border-[#16A34A]/30{% else %}border-surface-container-high{% endif %}
                   overflow-hidden shadow-sm">
 
         <!-- Cover -->
-        <div class="relative h-48 bg-gradient-to-br from-primary-container via-surface-tint to-primary flex items-center justify-center overflow-hidden">
+        <div class="relative h-48 bg-gradient-to-br from-[#0f172a] via-[#16A34A] to-[#0f172a] flex items-center justify-center overflow-hidden">
           {% if course.thumbnail_url %}
             <img src="{{ course.thumbnail_url }}" alt="{{ course.title }}" class="w-full h-full object-cover">
           {% else %}
@@ -141,7 +147,7 @@
           {% if has_access %}
             <!-- ✅ STATE 1: عنده وصول -->
             <div class="text-center mb-5">
-              <div class="inline-flex items-center gap-2 text-secondary-container mb-1">
+              <div class="inline-flex items-center gap-2 text-[#16A34A] mb-1">
                 <span class="material-symbols-outlined text-[28px]">check_circle</span>
                 <h3 class="text-[20px] font-bold text-on-surface">لديك وصول كامل</h3>
               </div>
@@ -156,7 +162,7 @@
                   <span class="font-bold text-on-surface">{{ percentage }}%</span>
                 </div>
                 <div class="w-full h-2 rounded-full bg-surface-container-high overflow-hidden">
-                  <div class="h-full rounded-full bg-secondary-container transition-all"
+                  <div class="h-full rounded-full bg-[#16A34A] transition-all"
                        style="width: {{ percentage }}%;"></div>
                 </div>
                 <p class="text-[11px] text-on-surface-variant mt-2 text-center">
@@ -168,13 +174,13 @@
             <!-- CTA -->
             {% if next_lesson %}
               <a href="#"
-                 class="w-full py-3.5 rounded-xl bg-secondary-container text-on-secondary font-bold flex items-center justify-center gap-2 hover:bg-secondary transition-all shadow-sm mb-3">
+                 class="w-full py-3.5 rounded-xl bg-[#16A34A] text-white font-bold flex items-center justify-center gap-2 hover:bg-[#15803d] transition-all shadow-sm mb-3">
                 <span>متابعة التعلم</span>
                 <span class="material-symbols-outlined text-[18px]">arrow_back</span>
               </a>
             {% else %}
               <a href="#"
-                 class="w-full py-3.5 rounded-xl bg-tertiary text-on-tertiary font-bold flex items-center justify-center gap-2 hover:opacity-90 transition-all shadow-sm mb-3">
+                 class="w-full py-3.5 rounded-xl bg-[#0f172a] text-white font-bold flex items-center justify-center gap-2 hover:opacity-90 transition-all shadow-sm mb-3">
                 <span class="material-symbols-outlined text-[18px]">workspace_premium</span>
                 <span>عرض الشهادة</span>
               </a>
@@ -183,11 +189,11 @@
             <!-- Quick Links -->
             <div class="flex flex-col gap-1 pt-3 border-t border-surface-container-high">
               <a href="#curriculum" class="flex items-center gap-2.5 px-3 py-2 rounded-lg text-on-surface hover:bg-surface-container-low transition-colors">
-                <span class="material-symbols-outlined text-[18px] text-secondary-container">format_list_bulleted</span>
+                <span class="material-symbols-outlined text-[18px] text-[#16A34A]">format_list_bulleted</span>
                 <span class="text-[13px] font-semibold">عرض المنهاج الكامل</span>
               </a>
               <a href="#resources" class="flex items-center gap-2.5 px-3 py-2 rounded-lg text-on-surface hover:bg-surface-container-low transition-colors">
-                <span class="material-symbols-outlined text-[18px] text-secondary-container">folder_open</span>
+                <span class="material-symbols-outlined text-[18px] text-[#16A34A]">folder_open</span>
                 <span class="text-[13px] font-semibold">الموارد والمرفقات</span>
               </a>
             </div>
@@ -207,11 +213,11 @@
                 </div>
               {% endif %}
               <div class="flex items-baseline justify-center gap-1.5">
-                <span class="text-[32px] font-bold text-primary">{{ course.price|floatformat:0 }}</span>
+                <span class="text-[32px] font-bold text-[#0f172a]">{{ course.price|floatformat:0 }}</span>
                 <span class="text-[14px] text-on-surface-variant">أوقية جديدة</span>
               </div>
               {% if course.old_price %}
-                <div class="inline-flex items-center gap-1 mt-2 px-2.5 py-1 rounded-full bg-secondary/10 text-secondary text-[11px] font-bold">
+                <div class="inline-flex items-center gap-1 mt-2 px-2.5 py-1 rounded-full bg-[#16A34A]/10 text-[#16A34A] text-[11px] font-bold">
                   <span class="material-symbols-outlined text-[12px]">savings</span>
                   وفّر {{ course.old_price|floatformat:0 }} أوقية
                 </div>
@@ -220,8 +226,8 @@
 
             <!-- Purchase CTA -->
             {% if course.is_open %}
-                           <a href="{% url 'core:student_course_payment' course.slug %}"
-                 class="w-full py-3.5 rounded-xl bg-secondary-container text-on-secondary font-bold flex items-center justify-center gap-2 hover:bg-secondary transition-all shadow-sm mb-3">
+              <a href="{% url 'core:student_course_payment' course.slug %}"
+                 class="w-full py-3.5 rounded-xl bg-[#16A34A] text-white font-bold flex items-center justify-center gap-2 hover:bg-[#15803d] transition-all shadow-sm mb-3">
                 <span class="material-symbols-outlined text-[18px]">shopping_cart</span>
                 <span>اشترك الآن</span>
               </a>
@@ -234,26 +240,26 @@
 
             <!-- Trust -->
             <div class="flex items-center justify-center gap-2 text-[11px] text-on-surface-variant mb-4">
-              <span class="material-symbols-outlined text-[14px] text-tertiary">verified_user</span>
+              <span class="material-symbols-outlined text-[14px] text-[#16A34A]">verified_user</span>
               <span>دفع آمن · وصول فوري · شهادة معتمدة</span>
             </div>
 
             <!-- Perks -->
             <div class="flex flex-col gap-2 pt-4 border-t border-surface-container-high">
               <div class="flex items-center gap-2 text-[13px] text-on-surface-variant">
-                <span class="material-symbols-outlined text-[16px] text-secondary-container">check_circle</span>
+                <span class="material-symbols-outlined text-[16px] text-[#16A34A]">check_circle</span>
                 <span>وصول كامل لجميع الدروس</span>
               </div>
               <div class="flex items-center gap-2 text-[13px] text-on-surface-variant">
-                <span class="material-symbols-outlined text-[16px] text-secondary-container">check_circle</span>
+                <span class="material-symbols-outlined text-[16px] text-[#16A34A]">check_circle</span>
                 <span>ملفات PDF ونماذج قابلة للتعديل</span>
               </div>
               <div class="flex items-center gap-2 text-[13px] text-on-surface-variant">
-                <span class="material-symbols-outlined text-[16px] text-secondary-container">check_circle</span>
+                <span class="material-symbols-outlined text-[16px] text-[#16A34A]">check_circle</span>
                 <span>اختبارات تفاعلية بعد كل درس</span>
               </div>
               <div class="flex items-center gap-2 text-[13px] text-on-surface-variant">
-                <span class="material-symbols-outlined text-[16px] text-secondary-container">check_circle</span>
+                <span class="material-symbols-outlined text-[16px] text-[#16A34A]">check_circle</span>
                 <span>شهادة إتمام معتمدة</span>
               </div>
             </div>
@@ -271,7 +277,7 @@
   {% if course.full_description %}
     <section class="bg-surface-container-lowest rounded-2xl p-6 lg:p-8 shadow-sm">
       <h2 class="text-[22px] font-bold text-on-surface mb-4 flex items-center gap-2">
-        <span class="material-symbols-outlined text-secondary-container">info</span>
+        <span class="material-symbols-outlined text-[#16A34A]">info</span>
         عن الدورة
       </h2>
       <div class="text-[15px] text-on-surface-variant leading-loose whitespace-pre-line">
@@ -286,7 +292,7 @@
   <section class="bg-surface-container-lowest rounded-2xl p-6 lg:p-8 shadow-sm curriculum-accordion" id="curriculum">
     <div class="flex flex-wrap items-center justify-between gap-3 mb-6">
       <h2 class="text-[22px] font-bold text-on-surface flex items-center gap-2">
-        <span class="material-symbols-outlined text-secondary-container">format_list_bulleted</span>
+        <span class="material-symbols-outlined text-[#16A34A]">format_list_bulleted</span>
         المنهاج الكامل
       </h2>
       <div class="flex items-center gap-3 text-[13px] text-on-surface-variant">
@@ -309,7 +315,7 @@
                     onclick="this.closest('.module-card').classList.toggle('open')"
                     class="w-full px-5 py-4 flex items-center justify-between gap-4 text-right hover:bg-surface-container-low transition-colors">
               <div class="flex items-center gap-3 min-w-0">
-                <span class="px-2.5 py-1 rounded-md bg-secondary/10 text-secondary text-[12px] font-bold shrink-0">
+                <span class="px-2.5 py-1 rounded-md bg-[#16A34A]/10 text-[#16A34A] text-[12px] font-bold shrink-0">
                   وحدة {{ forloop.counter|stringformat:"02d" }}
                 </span>
                 <span class="text-[15px] font-bold text-on-surface truncate">{{ item.module.title }}</span>
@@ -335,7 +341,7 @@
 
                   <div class="flex items-center gap-3 min-w-0 flex-1">
                     {% if entry.is_accessible %}
-                      <span class="material-symbols-outlined text-[20px] text-secondary-container shrink-0">play_circle</span>
+                      <span class="material-symbols-outlined text-[20px] text-[#16A34A] shrink-0">play_circle</span>
                     {% else %}
                       <span class="material-symbols-outlined text-[20px] text-on-surface-variant shrink-0">lock</span>
                     {% endif %}
@@ -348,7 +354,7 @@
 
                   <div class="flex items-center gap-2 shrink-0">
                     {% if entry.is_preview and not has_access %}
-                      <span class="px-2 py-0.5 rounded-full bg-tertiary-fixed text-on-tertiary-fixed text-[11px] font-bold">
+                      <span class="px-2 py-0.5 rounded-full bg-[#16A34A]/15 text-[#16A34A] text-[11px] font-bold">
                         معاينة مجانية
                       </span>
                     {% endif %}
@@ -377,19 +383,19 @@
   <!-- ============================================================ -->
   <section class="bg-surface-container-lowest rounded-3xl p-6 lg:p-8 shadow-sm flex flex-col md:flex-row items-center justify-between gap-6">
     <div class="flex items-center gap-5">
-      <div class="w-14 h-14 rounded-2xl bg-secondary-fixed flex items-center justify-center text-on-secondary-fixed shrink-0">
+      <div class="w-14 h-14 rounded-2xl bg-[#16A34A]/10 flex items-center justify-center text-[#16A34A] shrink-0">
         <span class="material-symbols-outlined text-[28px]">support_agent</span>
       </div>
       <div class="flex flex-col gap-1">
-        <h3 class="text-[18px] font-bold text-primary">هل لديك سؤال حول الدورة؟</h3>
+        <h3 class="text-[18px] font-bold text-[#0f172a]">هل لديك سؤال حول الدورة؟</h3>
         <p class="text-[14px] text-on-surface-variant">
-          فريق MouriScholer على استعداد لمساعدتك في اختيار الدورة الأنسب لك.
+          فريق Valide على استعداد لمساعدتك في اختيار الدورة الأنسب لك.
         </p>
       </div>
     </div>
     <a href="https://wa.me/{{ whatsapp_number }}" target="_blank" rel="noopener"
-       class="w-full md:w-auto inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl bg-primary text-on-primary font-semibold hover:bg-inverse-surface transition-all shadow-md">
-      <span class="material-symbols-outlined text-[18px] text-tertiary-fixed">chat</span>
+       class="w-full md:w-auto inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl bg-[#0f172a] text-white font-semibold hover:bg-[#1e293b] transition-all shadow-md">
+      <span class="material-symbols-outlined text-[18px] text-[#16A34A]">chat</span>
       <span>تواصل عبر واتساب</span>
     </a>
   </section>
