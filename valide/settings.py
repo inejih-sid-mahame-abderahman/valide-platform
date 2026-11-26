@@ -2,6 +2,7 @@ import os
 from pathlib import Path
 from decouple import config
 import dj_database_url
+
 # =========================================================
 # CLOUDINARY
 # =========================================================
@@ -20,6 +21,7 @@ cloudinary.config(
     api_secret = CLOUDINARY_STORAGE['API_SECRET'],
     secure     = True,
 )
+
 BASE_DIR = Path(__file__).resolve().parent.parent
 
 
@@ -69,7 +71,8 @@ MIDDLEWARE = [
     "django.middleware.clickjacking.XFrameOptionsMiddleware",
 ]
 
-ROOT_URLCONF = "mourischolar.urls"
+# CHANGED: from "mourischolar.urls" to "valide.urls"
+ROOT_URLCONF = "valide.urls"
 
 TEMPLATES = [
     {
@@ -87,7 +90,8 @@ TEMPLATES = [
     },
 ]
 
-WSGI_APPLICATION = "mourischolar.wsgi.application"
+# CHANGED: from "mourischolar.wsgi.application" to "valide.wsgi.application"
+WSGI_APPLICATION = "valide.wsgi.application"
 
 
 # =========================================================
