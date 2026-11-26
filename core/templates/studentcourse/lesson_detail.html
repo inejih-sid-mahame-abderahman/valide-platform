@@ -18,26 +18,27 @@ tailwind.config = {
   theme: {
     extend: {
       colors: {
-        'primary': '#000000',
-        'primary-container': '#141b2b',
+        // ✅ Valide Brand Colors
+        'primary': '#0f172a',
+        'primary-container': '#1e293b',
         'on-primary': '#ffffff',
-        'secondary': '#9d4300',
-        'secondary-container': '#fd761a',
+        'secondary': '#15803d',
+        'secondary-container': '#16A34A',
         'on-secondary': '#ffffff',
-        'secondary-fixed': '#ffdbca',
-        'on-secondary-fixed': '#341100',
-        'tertiary': '#735c00',
-        'tertiary-fixed': '#ffe088',
-        'on-tertiary-fixed': '#241a00',
-        'surface': '#fbf9f5',
+        'secondary-fixed': '#dcfce7',
+        'on-secondary-fixed': '#14532d',
+        'tertiary': '#0f172a',
+        'tertiary-fixed': '#86efac',
+        'on-tertiary-fixed': '#052e16',
+        'surface': '#f8fafc',
         'surface-container-lowest': '#ffffff',
-        'surface-container-low': '#f5f3ef',
-        'surface-container': '#efeeea',
-        'surface-container-high': '#eae8e4',
-        'on-surface': '#1b1c1a',
-        'on-surface-variant': '#45464c',
-        'outline': '#76777d',
-        'outline-variant': '#c6c6cd',
+        'surface-container-low': '#f1f5f9',
+        'surface-container': '#e2e8f0',
+        'surface-container-high': '#cbd5e1',
+        'on-surface': '#0f172a',
+        'on-surface-variant': '#475569',
+        'outline': '#94a3b8',
+        'outline-variant': '#cbd5e1',
         'error': '#ba1a1a',
         'error-container': '#ffdad6',
       },
@@ -53,11 +54,11 @@ tailwind.config = {
   html, body { margin: 0; padding: 0; }
   body {
     font-family: 'Cairo', 'Plus Jakarta Sans', sans-serif;
-    background: #fbf9f5;
-    color: #1b1c1a;
+    background: #f8fafc;
+    color: #0f172a;
   }
   ::-webkit-scrollbar { width: 6px; height: 6px; }
-  ::-webkit-scrollbar-thumb { background: #c6c6cd; border-radius: 3px; }
+  ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 3px; }
   .material-symbols-outlined { font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24; }
 
   /* Sidebar accordion animation */
@@ -67,24 +68,24 @@ tailwind.config = {
   .chev-icon { transition: transform .25s ease; }
 
   /* Prose (content) */
-  .prose { line-height: 2; font-size: 1.05rem; color: #1F2937; }
+  .prose { line-height: 2; font-size: 1.05rem; color: #1e293b; }
   .prose p { margin: 0 0 18px; }
-  .prose h2 { font-size: 1.4rem; font-weight: 800; margin: 32px 0 12px; color: #111827; }
-  .prose h3 { font-size: 1.15rem; font-weight: 700; margin: 24px 0 10px; color: #111827; }
+  .prose h2 { font-size: 1.4rem; font-weight: 800; margin: 32px 0 12px; color: #0f172a; }
+  .prose h3 { font-size: 1.15rem; font-weight: 700; margin: 24px 0 10px; color: #0f172a; }
   .prose ul, .prose ol { margin: 0 0 18px; padding-inline-start: 24px; }
   .prose li { margin-bottom: 8px; }
-  .prose strong { color: #111827; font-weight: 700; }
+  .prose strong { color: #0f172a; font-weight: 700; }
   .prose blockquote {
     margin: 20px 0;
     padding: 14px 20px;
-    border-inline-start: 4px solid #D4AF37;
-    background: rgba(212,175,55,.08);
+    border-inline-start: 4px solid #16A34A; /* Valide Green */
+    background: rgba(22, 163, 74, 0.08);
     border-radius: 0 12px 12px 0;
-    color: #4B5563;
+    color: #475569;
     font-style: normal;
   }
   .prose code {
-    background: #f3f4f6;
+    background: #f1f5f9;
     padding: 2px 8px;
     border-radius: 6px;
     font-family: ui-monospace, monospace;
@@ -93,7 +94,7 @@ tailwind.config = {
     unicode-bidi: isolate;
   }
   .prose pre {
-    background: #111827;
+    background: #0f172a;
     color: #E5E7EB;
     padding: 16px 20px;
     border-radius: 14px;
@@ -123,13 +124,13 @@ tailwind.config = {
     <a href="{% url 'core:student_dashboard' %}" class="flex items-center gap-2 shrink-0">
       <div class="w-9 h-9 rounded-lg overflow-hidden bg-white border border-surface-container-high flex items-center justify-center shrink-0">
         <img
-          src="https://res.cloudinary.com/dobbzalqp/image/upload/v1788107004/pyylp772kgxzvyzq28vz.jpg"
-          alt="MouriScholer"
+          src="https://res.cloudinary.com/dobbzalqp/image/upload/v1795732244/jagdtxby5mg2wwhrmikz.jpg"
+          alt="Valide"
           class="w-full h-full object-cover"
-          onerror="this.style.display='none'; this.parentElement.innerHTML='<span class=&quot;material-symbols-outlined text-tertiary-fixed text-[20px]&quot;>school</span>'; this.parentElement.classList.add('bg-primary');"
+          onerror="this.style.display='none'; this.parentElement.innerHTML='<span class=&quot;material-symbols-outlined text-white text-[20px]&quot;>school</span>'; this.parentElement.classList.add('bg-primary');"
         >
       </div>
-      <span class="hidden md:block text-[16px] font-bold text-on-surface">MouriScholer</span>
+      <span class="hidden md:block text-[16px] font-bold text-on-surface">Valide</span>
     </a>
 
     <span class="w-px h-6 bg-surface-container-high hidden md:block"></span>
@@ -162,7 +163,7 @@ tailwind.config = {
 
     <!-- User -->
     <div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center shrink-0">
-      <span class="material-symbols-outlined text-on-primary text-[16px]">person</span>
+      <span class="material-symbols-outlined text-white text-[16px]">person</span>
     </div>
 
   </div>
@@ -210,7 +211,7 @@ tailwind.config = {
                   onclick="this.closest('.curriculum-module').classList.toggle('open')"
                   class="w-full flex items-center gap-3 px-4 py-3 text-right hover:bg-surface-container-low transition-colors">
             <span class="w-7 h-7 rounded-lg flex items-center justify-center font-bold text-[12px] shrink-0
-                         {% if item.is_completed %}bg-emerald-50 text-emerald-600{% elif item.is_current_module %}bg-primary text-tertiary-fixed{% else %}bg-surface-container-low text-on-surface-variant{% endif %}">
+                         {% if item.is_completed %}bg-emerald-50 text-emerald-600{% elif item.is_current_module %}bg-primary text-white{% else %}bg-surface-container-low text-on-surface-variant{% endif %}">
               {% if item.is_completed %}
                 <span class="material-symbols-outlined text-[14px]">check</span>
               {% else %}
@@ -253,7 +254,7 @@ tailwind.config = {
 
                     <span class="w-5 h-5 rounded-full flex items-center justify-center shrink-0
                                  {% if entry.is_completed %}bg-emerald-50 text-emerald-600
-                                 {% elif entry.is_current %}bg-secondary-container text-on-secondary
+                                 {% elif entry.is_current %}bg-secondary-container text-white
                                  {% else %}bg-surface-container-low text-on-surface-variant{% endif %}">
                       {% if entry.is_completed %}
                         <span class="material-symbols-outlined text-[12px]">check</span>
@@ -433,7 +434,7 @@ tailwind.config = {
 
         {% if has_quiz and not is_current_completed %}
           <a href="{% url 'core:student_quiz_take' course.slug lesson.id %}"
-             class="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-primary text-on-primary font-bold hover:bg-primary-container transition-all shrink-0">
+             class="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-primary text-white font-bold hover:bg-primary-container transition-all shrink-0">
             <span class="material-symbols-outlined text-[18px]">quiz</span>
             <span>ابدأ الاختبار</span>
           </a>
@@ -445,7 +446,7 @@ tailwind.config = {
                   data-complete-url="{% url 'core:student_mark_lesson_complete' course.slug lesson.id %}"
                   aria-pressed="{% if is_current_completed %}true{% else %}false{% endif %}"
                   class="inline-flex items-center gap-2 px-5 py-3 rounded-xl font-bold transition-all shrink-0
-                         {% if is_current_completed %}bg-emerald-50 text-emerald-700 border border-emerald-200 hover:bg-emerald-100{% else %}bg-secondary-container text-on-secondary hover:bg-secondary{% endif %}">
+                         {% if is_current_completed %}bg-emerald-50 text-emerald-700 border border-emerald-200 hover:bg-emerald-100{% else %}bg-secondary-container text-white hover:bg-secondary{% endif %}">
             <span class="material-symbols-outlined text-[18px] check-icon"
                   style="display: {% if is_current_completed %}inline{% else %}none{% endif %};">check</span>
             <span id="btnLabel">
@@ -473,9 +474,9 @@ tailwind.config = {
         {% if next_lesson %}
           {% if next_is_allowed %}
             <a href="{% url 'core:student_lesson_detail' course.slug next_lesson.id %}"
-               class="flex items-center gap-3 px-5 py-4 rounded-2xl bg-primary text-on-primary hover:bg-primary-container transition-all justify-between">
+               class="flex items-center gap-3 px-5 py-4 rounded-2xl bg-primary text-white hover:bg-primary-container transition-all justify-between">
               <div class="min-w-0 flex-1 text-left">
-                <p class="text-[11px] text-tertiary-fixed">الدرس التالي</p>
+                <p class="text-[11px] text-secondary-fixed">الدرس التالي</p>
                 <p class="text-[13px] font-bold truncate">{{ next_lesson.title }}</p>
               </div>
               <span class="material-symbols-outlined text-white">arrow_back</span>
@@ -549,7 +550,7 @@ tailwind.config = {
           btn.setAttribute('aria-pressed', 'true');
           btn.className = btn.className
             .replace('bg-secondary-container', 'bg-emerald-50')
-            .replace('text-on-secondary', 'text-emerald-700')
+            .replace('text-white', 'text-emerald-700')
             .replace('hover:bg-secondary', 'hover:bg-emerald-100');
           btn.classList.add('border', 'border-emerald-200');
           document.querySelector('.check-icon').style.display = 'inline';
@@ -567,7 +568,7 @@ tailwind.config = {
           btn.setAttribute('aria-pressed', 'false');
           btn.className = btn.className
             .replace('bg-emerald-50', 'bg-secondary-container')
-            .replace('text-emerald-700', 'text-on-secondary')
+            .replace('text-emerald-700', 'text-white')
             .replace('hover:bg-emerald-100', 'hover:bg-secondary');
           btn.classList.remove('border', 'border-emerald-200');
           document.querySelector('.check-icon').style.display = 'none';
