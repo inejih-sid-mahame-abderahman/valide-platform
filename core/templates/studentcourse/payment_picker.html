@@ -1,7 +1,7 @@
 {% extends "studentcourse/student_base.html" %}
 {% load static %}
 
-{% block title %}الدفع — MouriScholar{% endblock %}
+{% block title %}الدفع — Valide{% endblock %}
 
 {% block extra_head %}
 <style>
@@ -38,7 +38,7 @@
     transition:background .2s, color .2s;
   }
   .step.active .step-num{
-    background:linear-gradient(135deg,#fd761a,#FB923C);
+    background:linear-gradient(135deg,#16A34A,#15803d);
     color:#fff;
   }
   .step.done .step-num{
@@ -66,7 +66,7 @@
   .panel-ic{
     width:42px; height:42px; border-radius:12px; flex-shrink:0;
     display:flex; align-items:center; justify-content:center;
-    background:rgba(253,118,26,0.12); color:#C2410C;
+    background:rgba(22,163,74,0.12); color:#16A34A;
   }
   .panel-ic svg{ width:20px; height:20px; }
   .panel-title{
@@ -91,8 +91,8 @@
     padding-left:48px;
   }
   .course-select:focus{
-    border-color:#fd761a;
-    box-shadow:0 0 0 3px rgba(253,118,26,0.1);
+    border-color:#16A34A;
+    box-shadow:0 0 0 3px rgba(22,163,74,0.12);
   }
   .course-select:disabled{
     background-color:#f5f3ef; cursor:not-allowed;
@@ -101,8 +101,8 @@
   /* Course info card */
   .course-info{
     display:none; margin-top:14px;
-    background:linear-gradient(135deg,#fff8f0,#fffaf6);
-    border:1px solid rgba(253,118,26,0.2);
+    background:linear-gradient(135deg,#f0fdf4,#ffffff);
+    border:1px solid rgba(22,163,74,0.2);
     border-radius:14px; padding:16px 18px;
   }
   .course-info.show{ display:block; }
@@ -116,7 +116,7 @@
   }
   .course-info-price{
     font-family:'Cairo',sans-serif; font-weight:800;
-    font-size:1.15rem; color:#C2410C;
+    font-size:1.15rem; color:#0f172a;
     white-space:nowrap;
     font-variant-numeric:tabular-nums;
   }
@@ -125,13 +125,13 @@
   }
   .course-info-meta{
     display:flex; gap:14px; flex-wrap:wrap;
-    padding-top:10px; border-top:1px dashed rgba(253,118,26,0.2);
+    padding-top:10px; border-top:1px dashed rgba(22,163,74,0.25);
   }
   .course-info-meta .m{
     display:flex; align-items:center; gap:6px;
     font-size:0.78rem; font-weight:700; color:#45464c;
   }
-  .course-info-meta .m svg{ width:14px; height:14px; color:#fd761a; }
+  .course-info-meta .m svg{ width:14px; height:14px; color:#16A34A; }
 
   /* Owned badge */
   .owned-notice{
@@ -160,13 +160,13 @@
     display:flex; align-items:center; gap:12px;
   }
   .method-card:hover{
-    border-color:rgba(253,118,26,0.5);
-    background:#fffaf6;
+    border-color:rgba(22,163,74,0.5);
+    background:#f0fdf4;
   }
   .method-card.selected{
-    border-color:#fd761a;
-    background:rgba(253,118,26,0.06);
-    box-shadow:0 0 0 3px rgba(253,118,26,0.08);
+    border-color:#16A34A;
+    background:rgba(22,163,74,0.06);
+    box-shadow:0 0 0 3px rgba(22,163,74,0.08);
   }
   .method-card .logo{
     width:44px; height:44px; border-radius:10px; flex-shrink:0;
@@ -194,7 +194,7 @@
     transition:background .15s, color .15s;
   }
   .method-card.selected .check{
-    background:#fd761a; color:#fff;
+    background:#16A34A; color:#fff;
   }
   .method-card .check svg{ width:13px; height:13px; }
 
@@ -238,7 +238,7 @@
   .instructions{
     margin-top:14px; padding:12px 14px;
     background:rgba(37,99,235,0.06);
-    border-inline-start:3px solid #2563EB;
+    border-inline-start:3px solid #16A34A;
     border-radius:8px;
     font-size:0.82rem; line-height:1.7; color:#45464c;
   }
