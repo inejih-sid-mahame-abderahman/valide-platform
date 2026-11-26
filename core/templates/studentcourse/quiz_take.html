@@ -1,19 +1,19 @@
 {% extends "studentcourse/student_base.html" %}
 {% load static %}
 
-{% block title %}اختبار: {{ lesson.title }} — Mouriligo Academy{% endblock %}
+{% block title %}اختبار: {{ lesson.title }} — Valide{% endblock %}
 
 {% block extra_head %}
 <style>
   /* Scoped to .qz — Quiz Take page */
   .qz{
-    --qz-ink:#111827;
-    --qz-soft:#4B5563;
-    --qz-orange:#F97316;
-    --qz-gold:#D4AF37;
-    --qz-border:#E7E2D9;
-    --qz-surface:#F6F3EC;
-    --qz-muted:#9CA3AF;
+    --qz-ink:#0f172a;
+    --qz-soft:#475569;
+    --qz-green:#16A34A;
+    --qz-green-dark:#15803d;
+    --qz-border:#E2E8F0;
+    --qz-surface:#F8FAFC;
+    --qz-muted:#94A3B8;
     max-width:820px; margin:0 auto;
   }
   .qz a{ color:inherit; text-decoration:none; }
@@ -42,12 +42,12 @@
   .qz-head{
     background:#fff; border:1px solid var(--qz-border);
     border-radius:20px; padding:22px 24px; margin-bottom:20px;
-    box-shadow:0 1px 2px rgba(17,24,39,.04);
+    box-shadow:0 1px 2px rgba(15,23,42,.04);
   }
   .qz-chip{
     display:inline-flex; align-items:center; gap:6px;
     padding:5px 12px; border-radius:999px;
-    background:rgba(249,115,22,.08); color:var(--qz-orange);
+    background:rgba(22,163,74,.08); color:var(--qz-green);
     font-size:.74rem; font-weight:800;
     letter-spacing:.3px; text-transform:uppercase;
     margin-bottom:12px;
@@ -71,7 +71,7 @@
     background:var(--qz-surface); padding:6px 12px;
     border-radius:10px;
   }
-  .qz-meta-item svg{ width:14px; height:14px; color:var(--qz-orange); }
+  .qz-meta-item svg{ width:14px; height:14px; color:var(--qz-green); }
   .qz-meta-item b{ color:var(--qz-ink); }
 
   /* Questions */
@@ -81,7 +81,7 @@
     border-radius:18px; padding:20px 22px;
     transition:border-color .15s;
   }
-  .qz-q:focus-within{ border-color:rgba(249,115,22,.4); }
+  .qz-q:focus-within{ border-color:rgba(22,163,74,.4); }
   .qz-q-head{
     display:flex; align-items:flex-start; gap:12px;
     margin-bottom:16px;
@@ -108,8 +108,8 @@
     font-size:.94rem; font-weight:600; line-height:1.5;
   }
   .qz-opt:hover{
-    border-color:rgba(249,115,22,.4);
-    background:rgba(249,115,22,.03);
+    border-color:rgba(22,163,74,.4);
+    background:rgba(22,163,74,.03);
   }
   .qz-opt input{
     position:absolute; opacity:0; pointer-events:none;
@@ -124,12 +124,12 @@
   .qz-opt-txt{ flex:1; }
 
   .qz-opt input:checked ~ .qz-opt-key{
-    background:var(--qz-orange); color:#fff;
+    background:var(--qz-green); color:#fff;
   }
   .qz-opt:has(input:checked){
-    border-color:var(--qz-orange);
-    background:rgba(249,115,22,.06);
-    box-shadow:0 0 0 3px rgba(249,115,22,.08);
+    border-color:var(--qz-green);
+    background:rgba(22,163,74,.06);
+    box-shadow:0 0 0 3px rgba(22,163,74,.08);
   }
 
   /* Submit */
@@ -138,13 +138,13 @@
   }
   .qz-btn{
     width:100%; padding:16px 20px; border:0; border-radius:14px;
-    background:linear-gradient(135deg, var(--qz-orange), #FB923C);
+    background:linear-gradient(135deg, var(--qz-green), var(--qz-green-dark));
     color:#fff; font-family:inherit; font-size:1rem; font-weight:800;
     cursor:pointer; transition:transform .12s, box-shadow .15s;
-    box-shadow:0 8px 20px -10px rgba(249,115,22,.6);
+    box-shadow:0 8px 20px -10px rgba(22,163,74,.6);
     display:flex; align-items:center; justify-content:center; gap:8px;
   }
-  .qz-btn:hover{ transform:translateY(-1px); box-shadow:0 12px 24px -10px rgba(249,115,22,.7); }
+  .qz-btn:hover{ transform:translateY(-1px); box-shadow:0 12px 24px -10px rgba(22,163,74,.7); }
   .qz-btn:active{ transform:translateY(0); }
   .qz-btn svg{ width:18px; height:18px; }
   .qz-note{
