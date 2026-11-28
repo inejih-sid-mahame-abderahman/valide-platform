@@ -1,834 +1,369 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Mourilingo Academy | ماستركلاس الإنجليزية للطلبة الجامعيين الموريتانيين</title>
-<meta name="description" content="ماستركلاس Mourilingo Academy: تعلّم الإنجليزية واستخدمها بثقة في دراستك الجامعية — 32 درسًا بسعر خاص 600 أوقية جديدة.">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Valide — دورة إتقان الخوارزميات | Algorithms Masterclass</title>
 <link rel="icon" href="https://res.cloudinary.com/dobbzalqp/image/upload/v1788201363/hjhnk1iaf0ostfhqhc4k.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
 <style>
-:root{
-  --red:#f02420; --red-d:#d81a17; --dark:#1f2328; --dark-2:#2a2f36;
-  --bg:#ffffff; --beige:#f6f5f2; --pink:#fde7e8; --pink-b:#fbc9cd;
-  --text:#22262b; --muted:#6a7078; --line:#e8e8ec;
-}
-*{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth;scroll-padding-top:90px}
-body{font-family:"IBM Plex Sans Arabic",Tahoma,Arial,sans-serif;color:var(--text);background:#fff;line-height:1.8;overflow-x:hidden;padding-top:70px}
-img{max-width:100%;display:block}
-a{text-decoration:none;color:inherit}
-.container{width:100%;max-width:1100px;margin:0 auto;padding:0 20px}
-.narrow{max-width:900px}
-section{padding:70px 0;position:relative}
-.alt{background:var(--beige)}
-.eyebrow{display:flex;align-items:center;justify-content:center;gap:8px;color:var(--red);font-size:13px;font-weight:600;margin-bottom:10px}
-.eyebrow::before,.eyebrow::after{content:"";width:5px;height:5px;border-radius:50%;background:var(--red)}
-h2.title{font-size:clamp(24px,3.2vw,36px);font-weight:700;text-align:center;line-height:1.5;margin-bottom:14px}
-p.sub{text-align:center;color:var(--muted);font-size:15px;max-width:760px;margin:0 auto 34px}
-.red{color:var(--red)}
-.wm{background-color:#fcfafa;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='440' height='260'%3E%3Ctext x='30' y='130' font-family='Arial Black,Arial' font-weight='900' font-size='48' fill='%23f1e7e8' transform='rotate(-14 30 130)'%3EWHITE%3C/text%3E%3Ctext x='60' y='185' font-family='Arial Black,Arial' font-weight='900' font-size='48' fill='%23f1e7e8' transform='rotate(-14 60 185)'%3EFRIDAY%3C/text%3E%3C/svg%3E")}
-
-/* buttons */
-.btn{display:inline-block;background:var(--red);color:#fff;font-weight:700;font-size:15px;padding:13px 34px;border-radius:10px;border:0;cursor:pointer;box-shadow:0 8px 20px rgba(240,36,32,.28);transition:.2s;font-family:inherit;text-align:center}
-.btn:hover{background:var(--red-d);transform:translateY(-2px)}
-.btn.block{display:block;width:100%}
-.cta-wrap{text-align:center;margin-top:34px}
-.cta-note{font-size:12.5px;color:var(--muted);margin-top:10px}
-
-/* NAV */
-.nav{position:fixed;top:0;right:0;left:0;height:70px;background:var(--dark);z-index:100;box-shadow:0 2px 10px rgba(0,0,0,.18)}
-.nav .inner{height:100%;max-width:1300px;margin:0 auto;padding:0 28px;display:flex;align-items:center;justify-content:space-between;gap:14px}
-.brand{display:flex;align-items:center;gap:10px;color:#fff;font-weight:700;font-size:16px;flex-shrink:0}
-.brand img{width:42px;height:42px;border-radius:10px;object-fit:cover}
-.offer-mid{display:flex;align-items:center;gap:18px;color:#fff;font-size:14px;flex-wrap:nowrap}
-.offer-mid .price{display:flex;align-items:center;gap:8px;white-space:nowrap}
-.offer-mid .old{color:#9aa0a8;text-decoration:line-through;font-size:12px}
-.offer-mid .new{color:var(--red);font-weight:700;font-size:20px}
-.offer-mid .sep{width:1px;height:26px;background:#4a4f57}
-.timer{display:flex;align-items:center;gap:8px;white-space:nowrap}
-.timer b{direction:ltr;unicode-bidi:isolate;font-size:15px;letter-spacing:.5px;display:inline-block}
-.ribbon{position:fixed;top:0;left:0;width:150px;height:150px;overflow:hidden;z-index:101;pointer-events:none}
-.ribbon span{position:absolute;top:26px;left:-42px;width:180px;background:var(--red);color:#fff;font-size:11px;font-weight:700;text-align:center;padding:3px 0;transform:rotate(-45deg);box-shadow:0 2px 6px rgba(0,0,0,.3)}
-
-/* HERO */
-.hero{padding:44px 0 50px;text-align:center}
-.hero .kicker{color:var(--red);font-size:17px;font-weight:500;margin-bottom:14px}
-.hero h1{font-size:clamp(26px,4.2vw,50px);font-weight:700;line-height:1.55;margin-bottom:24px}
-.hero p.lead{color:#4a5058;font-size:clamp(15px,1.6vw,18px);max-width:900px;margin:0 auto 34px;line-height:1.9}
-.video-box{position:relative;max-width:1000px;margin:0 auto;aspect-ratio:16/9;background:#000;border-radius:6px;overflow:hidden;box-shadow:0 20px 50px rgba(0,0,0,.18)}
-.video-box img.poster,.video-box iframe{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border:0}
-.video-box .play{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:rgba(0,0,0,.28);cursor:pointer;border:0;width:100%}
-.video-box .play i{width:84px;height:84px;border-radius:50%;background:var(--red);display:flex;align-items:center;justify-content:center;box-shadow:0 10px 30px rgba(240,36,32,.5);transition:.2s}
-.video-box .play:hover i{transform:scale(1.08)}
-.video-box .play i::after{content:"";border-style:solid;border-width:14px 0 14px 24px;border-color:transparent transparent transparent #fff;margin-left:5px}
-.offer-card{max-width:760px;margin:34px auto 0;background:#fff;border:1px solid var(--line);border-radius:16px;padding:24px;display:flex;align-items:stretch;gap:24px;box-shadow:0 10px 30px rgba(0,0,0,.05);text-align:right}
-.offer-card .txt{flex:1}
-.offer-card .btn-col{width:200px;display:flex;flex-direction:column;justify-content:center;gap:10px;text-align:center;flex-shrink:0}
-.offer-card .btn-col .btn{padding:20px 10px;font-size:16px;border-radius:12px}
-.offer-card .btn-col small{font-size:11px;color:var(--muted)}
-.tag{display:inline-block;background:var(--pink);color:var(--red);font-size:12px;font-weight:600;padding:3px 12px;border-radius:20px;margin-bottom:10px}
-.pricerow{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:8px}
-.pricerow .now{font-size:34px;font-weight:700}
-.pricerow .was{color:#a3a8af;text-decoration:line-through;font-size:15px}
-.pricerow .off{background:var(--dark);color:#fff;font-size:11px;padding:2px 10px;border-radius:6px}
-.offer-card p{font-size:13.5px;color:#4a5058;line-height:1.8;margin-bottom:6px}
-.pill{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--pink-b);background:#fff;color:var(--red);font-size:13px;padding:8px 20px;border-radius:30px;margin-top:22px}
-.hero .note{font-size:13px;color:#444;margin-top:12px;font-weight:500}
-
-/* TESTIMONIALS */
-.t-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
-.t-card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:20px;box-shadow:0 6px 20px rgba(0,0,0,.05);display:flex;flex-direction:column;gap:14px}
-.t-card .q{font-size:13.5px;color:#444;line-height:1.9;flex:1}
-.t-card .who{display:flex;align-items:center;gap:12px;border-top:1px solid var(--line);padding-top:14px}
-.t-card .who img{width:48px;height:48px;border-radius:50%;object-fit:cover;border:2px solid var(--pink)}
-.t-card .who b{display:block;font-size:15px}
-.t-card .who span{display:block;font-size:12px;color:var(--muted);line-height:1.5}
-.t-card .who .lvl{color:var(--red);font-weight:600}
-
-/* split sections (problem / solution) */
-.split{display:grid;grid-template-columns:1fr 1fr;gap:50px;align-items:center}
-.split h2{font-size:clamp(22px,2.8vw,32px);font-weight:700;line-height:1.55;margin-bottom:12px}
-.split p.d{color:var(--muted);font-size:14.5px;margin-bottom:20px}
-.items{display:flex;flex-direction:column;gap:14px}
-.item{display:flex;gap:14px;align-items:flex-start}
-.item .ic{width:34px;height:34px;border-radius:9px;background:var(--pink);color:var(--red);display:flex;align-items:center;justify-content:center;font-weight:700;flex-shrink:0;font-size:15px}
-.item b{display:block;font-size:15px;margin-bottom:2px}
-.item span{display:block;font-size:13px;color:var(--muted);line-height:1.8}
-.split .pic img{width:100%;border-radius:20px;box-shadow:0 18px 40px rgba(0,0,0,.18)}
-.split .tx .eyebrow{justify-content:flex-start}
-
-/* timeline */
-.timeline{position:relative;max-width:1000px;margin:40px auto 0}
-.timeline::before{content:"";position:absolute;top:0;bottom:0;right:50%;width:1.5px;background:var(--red);opacity:.5}
-.tl{display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:center;margin-bottom:70px;position:relative}
-.tl::before{content:"";position:absolute;right:50%;top:50%;width:11px;height:11px;margin-right:-5px;background:var(--red);border-radius:50%;box-shadow:0 0 0 5px rgba(240,36,32,.15);z-index:2}
-.tl .img img{width:100%;border-radius:18px;box-shadow:0 14px 34px rgba(0,0,0,.16);border:5px solid #fff}
-.tl .chip{display:inline-block;background:var(--pink);color:var(--red);font-size:11.5px;font-weight:600;padding:2px 12px;border-radius:20px;margin-bottom:8px}
-.tl h3{font-size:21px;font-weight:700;line-height:1.55;margin-bottom:10px}
-.tl p{font-size:13.5px;color:#555;line-height:1.95;margin-bottom:8px}
-.tl p strong{color:#111}
-.tl.rev .img{order:2}
-
-/* for whom */
-.who-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
-.who-card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:22px;box-shadow:0 6px 18px rgba(0,0,0,.05);transition:.2s}
-.who-card:hover,.who-card.hl{border-color:var(--pink-b);box-shadow:0 10px 26px rgba(240,36,32,.1)}
-.who-card .ic{width:38px;height:38px;border-radius:10px;background:var(--pink);color:var(--red);display:flex;align-items:center;justify-content:center;margin-bottom:12px;font-size:18px;font-weight:700}
-.who-card h4{font-size:15.5px;font-weight:700;margin-bottom:6px}
-.who-card p{font-size:13px;color:var(--muted);line-height:1.85}
-.special{text-align:center;margin-top:26px;font-size:13.5px;color:#444}
-.special b{display:block;font-size:17px;color:var(--text);margin-bottom:4px}
-
+:root{--navy:#1b2f7a;--ink:#0f1747;--blue:#3454b4;--bg:#f0f6ff;--green:#1abf80;--yel:#f7c948;--mut:#5b6486;--line:#e3e9f6}
+*{box-sizing:border-box;margin:0}
+body{font-family:Cairo,Tahoma,sans-serif;color:#1a1a2e;background:#fff;line-height:1.8}
+a{color:inherit}
+.w{max-width:1000px;margin:auto;padding:0 18px}
+.sec{padding:56px 0}.alt{background:var(--bg)}
+h1,h2{color:var(--ink);font-weight:800;line-height:1.5}
+h2{font-size:clamp(24px,4vw,36px);text-align:center;margin-bottom:12px}
+.sub{text-align:center;color:var(--mut);max-width:720px;margin:0 auto 28px}
+.hl{color:var(--blue)}
+/* nav */
+#nav{position:sticky;top:0;z-index:50;background:linear-gradient(90deg,#172a6e,#24408f);color:#fff;display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;padding:10px 18px}
+#nav img{height:40px;border-radius:8px;background:#fff}
+.pill{border:1px solid #ffffff55;border-radius:30px;padding:5px 14px;font-size:14px}
+.off{background:var(--yel);color:var(--ink);border-radius:12px;padding:2px 14px;font-weight:800;font-size:22px}
+.off s{font-size:13px;font-weight:600;opacity:.7}
+.cd{display:flex;gap:6px;align-items:center;font-size:13px}
+.cd b{display:block;background:#ffffff1f;border:1px solid #ffffff33;border-radius:10px;min-width:46px;text-align:center;font-size:18px;line-height:1.3;padding:3px 6px}
+.cd small{display:block;font-size:10px;font-weight:400}
+.cd.l b{background:#fff;color:var(--ink);border-color:var(--line)}
+.btn{display:inline-block;background:var(--green);color:#fff;font:700 18px Cairo;border:0;border-radius:12px;padding:12px 44px;cursor:pointer;box-shadow:0 8px 20px #1abf8040;transition:.2s}
+.btn:hover{transform:translateY(-2px);filter:brightness(1.05)}
+.cta{text-align:center;margin-top:30px}
+.cta p{font-size:13px;color:var(--mut);margin-top:8px}
+/* hero */
+.badge{background:#eaf2ff;border:1px solid #cfe0fb;color:var(--navy);border-radius:30px;padding:8px 20px;text-align:center;font-size:15px;max-width:900px;margin:30px auto 20px}
+.hero h1{font-size:clamp(26px,5vw,48px);text-align:center}
+.hero p.sub{margin-top:14px}
+.vid{position:relative;max-width:860px;margin:0 auto;aspect-ratio:16/9;border-radius:14px;overflow:hidden;background:#000 center/cover;box-shadow:0 14px 40px #1b2f7a30;cursor:pointer}
+.vid iframe{width:100%;height:100%;border:0}
+.play{position:absolute;inset:0;margin:auto;width:78px;height:78px;border-radius:50%;background:#fffffff0;display:grid;place-items:center;font-size:30px;color:var(--navy)}
+/* offer */
+.offer{max-width:900px;margin:auto;background:#fff;border:1px solid var(--line);border-radius:18px;box-shadow:0 8px 30px #1b2f7a14;overflow:hidden}
+.offer>header{background:linear-gradient(90deg,#172a6e,#24408f);color:#fff;padding:12px 22px;font-weight:700;display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
+.offer .in{display:flex;flex-wrap:wrap;gap:24px;padding:26px;align-items:center}
+.offer .in>div{flex:1 1 280px}
+.tbox{background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:18px;text-align:center}
+.tbox .cd{justify-content:center;margin-top:10px}
+.tag{display:inline-block;background:#e8f0ff;color:var(--navy);font-size:13px;border-radius:20px;padding:2px 14px}
+.price{font-size:42px;font-weight:800;color:var(--navy)}.price s{font-size:20px;color:#888;margin:0 8px}
+/* cards */
+.g{display:grid;gap:18px;grid-template-columns:repeat(auto-fit,minmax(280px,1fr))}
+.c{background:#fff;border:1px solid var(--line);border-radius:16px;padding:22px;box-shadow:0 4px 16px #1b2f7a0d}
+.c h3{color:var(--ink);font-size:19px;margin:6px 0}.c p{color:var(--mut);font-size:15px}
+.ic{width:44px;height:44px;border-radius:12px;background:#e8f0ff;display:grid;place-items:center;font-size:22px}
+.yl .ic{background:#fdf1cf}.yl{border-top:3px solid var(--yel)}
+.tm img{width:60px;height:60px;border-radius:50%;object-fit:cover}
+.tm{display:flex;flex-direction:column;gap:12px}.tm .who{display:flex;gap:12px;align-items:center}
+.tm .who b{display:block;color:var(--ink)}.tm .who span{font-size:13px;color:var(--mut)}
+.st{color:#f5b301;letter-spacing:2px}
 /* modules */
-.stats-pills{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin-bottom:34px}
-.stats-pills span{background:var(--pink);color:var(--red);font-size:12.5px;font-weight:600;padding:5px 16px;border-radius:20px}
-.mod-grid{display:grid;grid-template-columns:repeat(6,1fr);gap:20px}
-.mod{grid-column:span 2;background:#fff;border:1px solid var(--line);border-radius:14px;overflow:hidden;box-shadow:0 6px 20px rgba(0,0,0,.06);display:flex;flex-direction:column}
-.mod.w3{grid-column:span 3}
-.mod.full{grid-column:span 6;flex-direction:row}
-.mod .pic{position:relative}
-.mod .pic img{width:100%;aspect-ratio:16/9;object-fit:cover}
-.mod .pic .ch{position:absolute;top:10px;right:10px;background:#fff;color:var(--red);font-size:11px;font-weight:700;padding:2px 12px;border-radius:20px;box-shadow:0 2px 8px rgba(0,0,0,.15)}
-.mod .body{padding:18px 20px 22px;flex:1}
-.mod h3{font-size:17px;font-weight:700;line-height:1.55;margin-bottom:8px}
-.mod p{font-size:12.5px;color:var(--muted);line-height:1.85;margin-bottom:10px}
-.mod h5{font-size:13px;color:var(--text);margin:12px 0 4px}
-.mod ul{list-style:none;border-top:1px solid var(--line);padding-top:10px}
-.mod li{font-size:12.5px;color:#444;line-height:1.85;padding-right:14px;position:relative;margin-bottom:3px}
-.mod li::before{content:"";position:absolute;right:0;top:11px;width:5px;height:5px;border-radius:50%;background:var(--red)}
-.mod.full .pic{width:42%;flex-shrink:0}
-.mod.full .pic img{height:100%;aspect-ratio:auto}
-
-/* impact 500 */
-.impact{text-align:center}
-.impact .big{max-width:900px;margin:0 auto;border-radius:18px;overflow:hidden;box-shadow:0 14px 34px rgba(0,0,0,.14)}
-.impact .big img{width:100%}
-.impact .cap{max-width:800px;margin:26px auto 0;color:#4a5058;font-size:15px;line-height:2}
-
+.mods{position:relative;max-width:940px;margin:auto}
+.mods:before{content:"";position:absolute;top:0;bottom:0;right:50%;width:1px;background:var(--line)}
+.mod{display:flex;gap:56px;align-items:center;margin:34px 0;position:relative}
+.mod:nth-child(even){flex-direction:row-reverse}
+.mod>*{flex:1}
+.mod img{width:100%;border-radius:14px;box-shadow:0 8px 24px #0002}
+.num{position:absolute;right:50%;transform:translateX(50%);flex:none!important;width:46px;height:46px;border-radius:50%;background:#fff;border:2px solid var(--blue);display:grid;place-items:center;color:var(--blue);font-weight:800}
+.mod small{color:var(--blue);font-weight:700}.mod h3{color:var(--ink);font-size:22px}
+.mod p,.mod li{color:var(--mut);font-size:15px}.mod ul{margin:10px 18px 10px 0;list-style:"◆ "}.mod ul li::marker{color:var(--blue)}
+.mod em{display:block;font-style:normal;font-size:14px;color:var(--navy);background:#eef4ff;border-radius:10px;padding:8px 12px;margin-top:8px}
+/* quiz */
+.qz{max-width:620px;margin:auto;background:#fff;border:1px solid var(--line);border-radius:18px;padding:26px;box-shadow:0 8px 30px #1b2f7a14}
+.bar{height:8px;background:#eceff7;border-radius:8px;overflow:hidden;margin:6px 0 20px}.bar i{display:block;height:100%;background:var(--blue);width:0;transition:.4s}
+.qz h3{color:var(--ink);margin-bottom:14px}
+.op{display:block;width:100%;text-align:right;font:600 15px Cairo;background:#fff;border:1.5px solid var(--line);border-radius:12px;padding:12px 16px;margin-bottom:10px;cursor:pointer}
+.op:hover,.op.on{border-color:var(--blue);background:#eef4ff}
+.nx{display:flex;justify-content:space-between;margin-top:10px}
+.nx button{font:700 15px Cairo;border:0;border-radius:10px;padding:9px 26px;cursor:pointer;background:var(--blue);color:#fff}.nx button:disabled{background:#eceff7;color:#999;cursor:default}
+.score{font-size:52px;font-weight:800;color:var(--blue);text-align:center}
+.qz ul{margin:8px 20px 8px 0;list-style:none}.qz li{color:var(--mut)}
+.qz h4{color:var(--ink);margin-top:14px}
 /* founder */
-.founder{background:var(--dark);color:#fff}
-.founder .grid{display:grid;grid-template-columns:1.4fr 1fr;gap:50px;align-items:center}
-.founder .kick{color:var(--red);font-size:13px;display:flex;align-items:center;gap:8px;margin-bottom:8px}
-.founder .kick::before{content:"•••";letter-spacing:2px;font-size:10px}
-.founder h2{font-size:clamp(22px,2.8vw,32px);line-height:1.55;margin-bottom:16px;font-weight:700}
-.founder p{color:#c9cdd3;font-size:14px;line-height:2;margin-bottom:12px}
-.stat-row{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:24px}
-.stat{background:#262b32;border:1px solid #3a3f47;border-radius:12px;padding:16px;text-align:center}
-.stat b{display:block;font-size:26px;color:#fff;line-height:1.3}
-.stat span{font-size:12px;color:#aeb3ba}
-.stat.r{border-color:#7a2220;background:#2d2224}
-.founder .photo img{width:100%;border-radius:16px;border:3px solid #fff;box-shadow:0 18px 40px rgba(0,0,0,.4)}
-
+.fd{display:flex;flex-wrap:wrap;gap:34px;align-items:center}
+.fd>div{flex:1 1 320px}.fd img{width:100%;max-width:380px;border-radius:18px;display:block;margin:auto;box-shadow:0 10px 30px #0003}
+.fd p{margin:10px 0;color:#38405f}
+/* steps */
+.stp{display:grid;gap:22px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));text-align:center}
+.stp small{color:#b58a0d;font-weight:700}.stp h3{color:var(--ink);font-size:24px}.stp p{color:var(--mut);font-size:15px}
+.stp .ic{margin:0 auto 6px;width:58px;height:58px;background:#fdf1cf;border-radius:50%}
+.note{max-width:760px;margin:26px auto 0;background:#eaf2ff;border-radius:12px;padding:12px 18px;text-align:center;color:var(--navy);font-size:15px}
+/* reviews */
+.rv{columns:3 220px;column-gap:14px}.rv img{width:100%;border-radius:12px;margin-bottom:14px;border:1px solid var(--line);display:block}
+/* compare */
+.cmp{display:grid;gap:20px;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));max-width:900px;margin:auto}
+.cmp .c.a{border:2px solid #b9cdf5;background:#f5f8ff}
+.cmp h3{font-size:20px;margin-bottom:10px}
+.cmp li{list-style:none;margin:12px 0;padding-right:28px;position:relative}
+.cmp li b{display:block;color:var(--ink);font-size:15px}.cmp li span{font-size:13px;color:var(--mut)}
+.cmp li:before{content:"✕";position:absolute;right:0;color:#888}.cmp .a li:before{content:"✓";color:var(--blue)}
 /* gifts */
-.gifts{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
-.gift{background:#fff1f2;border:1px solid var(--pink-b);border-radius:14px;padding:22px;position:relative}
-.gift .badge{position:absolute;top:14px;left:14px;background:var(--red);color:#fff;font-size:10.5px;font-weight:700;padding:1px 10px;border-radius:12px}
-.gift .ic{width:34px;height:34px;border-radius:9px;background:#fff;color:var(--red);display:flex;align-items:center;justify-content:center;margin-bottom:12px;font-weight:700}
-.gift h4{font-size:15.5px;margin-bottom:6px;font-weight:700}
-.gift p{font-size:12.5px;color:#555;line-height:1.85}
-
-/* real impact screenshots */
-.shots{display:grid;grid-template-columns:repeat(2,1fr);gap:18px;max-width:860px;margin:0 auto}
-.shot{background:#fff;border:1px solid var(--pink-b);border-radius:14px;padding:10px;box-shadow:0 4px 16px rgba(0,0,0,.04)}
-.shot img{width:100%;border-radius:8px}
-
-/* end */
-.ends{background:var(--dark);color:#fff;padding:60px 0}
-.ends h2{text-align:center;font-size:clamp(24px,3vw,34px);margin-bottom:34px;font-weight:700}
-.ends .grid{display:grid;grid-template-columns:repeat(2,1fr);gap:16px;max-width:1000px;margin:0 auto}
-.ends .e{display:flex;align-items:center;gap:14px;background:#2a2f36;border:1px solid #3a3f47;border-radius:12px;padding:16px 18px;font-size:13.5px;color:#d5d8dd;line-height:1.8}
-.ck{width:24px;height:24px;border-radius:50%;background:var(--red);color:#fff;display:inline-flex;align-items:center;justify-content:center;font-size:13px;flex-shrink:0;font-weight:700}
-
-/* table */
-.tbl{max-width:760px;margin:0 auto;background:#fff;border:1px solid var(--line);border-radius:12px;overflow:hidden;box-shadow:0 8px 24px rgba(0,0,0,.06)}
-.tbl table{width:100%;border-collapse:collapse;font-size:13px}
-.tbl th{background:#fafafa;font-weight:600;padding:12px 16px;text-align:right;color:#444;border-bottom:1px solid var(--line)}
-.tbl th.h{color:var(--red)}
-.tbl td{padding:12px 16px;border-bottom:1px solid #f0f0f2;color:#555}
-.tbl tr:last-child td{border-bottom:0}
-.tbl td:first-child{font-weight:600;color:#333;white-space:nowrap}
-.tbl td.us{color:var(--red);font-weight:500}
-.tbl td.us::before{content:"✓ ";font-weight:700}
-
-/* get */
-.get{max-width:620px;margin:0 auto;background:#fff;border-radius:18px;box-shadow:0 20px 50px rgba(0,0,0,.12);padding:0 28px 30px;position:relative;margin-top:60px}
-.get .top{margin:-110px auto 10px;max-width:420px}
-.get .top img{width:100%;filter:drop-shadow(0 12px 24px rgba(0,0,0,.2))}
-.get h2{text-align:center;font-size:28px;font-weight:700;margin-bottom:6px}
-.get .s{text-align:center;color:var(--muted);font-size:13px;margin-bottom:20px}
-.get .row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 0;border-bottom:1px solid var(--line);font-size:13.5px}
-.get .row .l{display:flex;align-items:center;gap:10px;font-weight:600}
-.get .row .l .ck{width:20px;height:20px;font-size:11px;background:#fff;border:1.5px solid var(--red);color:var(--red)}
-.get .row .p{color:#8b9098;text-decoration:line-through;font-size:12.5px}
-.get .row .p.free{text-decoration:none;color:var(--red);font-weight:600}
-.total{background:var(--beige);border-radius:12px;padding:18px;text-align:center;margin:20px 0}
-.total div{font-size:13.5px;color:#333;margin-bottom:2px}
-.total s{color:#888}
-.total .big{font-size:42px;font-weight:700;color:var(--red);margin:6px 0;line-height:1.3}
-.total small{font-size:12px;color:var(--muted);display:block}
-
-/* faq */
-.faq{max-width:760px;margin:0 auto;display:flex;flex-direction:column;gap:10px}
-.faq-i{background:#fff;border:1px solid var(--line);border-radius:10px;box-shadow:0 2px 8px rgba(0,0,0,.04);overflow:hidden}
-.faq-q{width:100%;display:flex;align-items:center;justify-content:space-between;gap:12px;background:none;border:0;padding:15px 18px;font-family:inherit;font-size:14px;font-weight:600;color:var(--text);cursor:pointer;text-align:right}
-.faq-q::after{content:"+";font-size:20px;color:#444;line-height:1;order:2}
-.faq-i.open .faq-q::after{content:"−"}
-.faq-a{max-height:0;overflow:hidden;transition:max-height .3s ease;font-size:13.5px;color:#555;line-height:1.95;padding:0 18px}
-.faq-i.open .faq-a{padding-bottom:16px}
-
-footer{background:var(--dark);color:#aab0b8;text-align:center;padding:26px 20px;font-size:13px}
-footer b{color:#fff}
-
-/* responsive */
-@media(max-width:980px){
-  .t-grid{grid-template-columns:repeat(2,1fr)}
-  .who-grid,.gifts{grid-template-columns:repeat(2,1fr)}
-  .mod,.mod.w3{grid-column:span 6}
-  .mod.full{flex-direction:column}.mod.full .pic{width:100%}
-  .founder .grid,.split{grid-template-columns:1fr;gap:30px}
-  .split .pic{order:-1}
-  .nav .inner{padding:0 14px}
-}
-@media(max-width:700px){
-  body{padding-top:62px}
-  .nav{height:62px}
-  .brand span{display:none}
-  .offer-mid{gap:10px;font-size:11px}.offer-mid .sep{display:none}
-  .offer-mid .new{font-size:15px}.timer b{font-size:12px}.timer .lbl{display:none}
-  .ribbon{display:none}
-  section{padding:48px 0}
-  .offer-card{flex-direction:column-reverse}.offer-card .btn-col{width:100%}
-  .t-grid,.who-grid,.gifts,.shots,.ends .grid{grid-template-columns:1fr}
-  .timeline::before{right:14px}
-  .tl{grid-template-columns:1fr;gap:16px;padding-right:38px;margin-bottom:46px}
-  .tl::before{right:14px;top:6px}
-  .tl.rev .img{order:0}
-  .stat-row{grid-template-columns:1fr}
-  .tbl{overflow-x:auto}.tbl table{min-width:560px}
-  .get{padding:0 16px 24px}
-}
+.gf{position:relative}.gf .t{position:absolute;top:14px;left:14px;background:#e8f0ff;color:var(--blue);font-size:12px;border-radius:20px;padding:0 12px}
+.gf .pr{border-top:1px solid var(--line);margin-top:14px;padding-top:10px;color:var(--blue);font-weight:700}.gf s{color:#888;font-weight:400;margin-left:6px}
+.all{max-width:640px;margin:auto;background:#fff;border:1px solid var(--line);border-radius:18px;padding:26px;text-align:center;box-shadow:0 8px 30px #1b2f7a14}
+.all img{max-width:100%;margin-top:-70px}
+.all .it{text-align:right;border-bottom:1px solid var(--line);padding:12px 0}.all .it b{color:var(--ink)}.all .it p{color:var(--mut);font-size:14px}.all s{color:#e03131;font-weight:700}
+.big{font-size:34px;font-weight:800}.big span{color:var(--green)}
+details{background:#fff;border:1px solid var(--line);border-radius:12px;margin:10px auto;max-width:800px;padding:14px 18px}
+summary{cursor:pointer;font-weight:700;color:var(--ink)}details p{color:var(--mut);margin-top:8px}
+footer{background:#24408f;color:#fff;text-align:center;padding:18px;font-size:14px}
+/* toast */
+#toast{position:fixed;left:16px;bottom:84px;z-index:60;background:#fff;border:1px solid var(--line);border-radius:14px;box-shadow:0 8px 26px #0002;padding:10px 16px;font-size:14px;max-width:290px;opacity:0;transform:translateY(12px);transition:.35s;pointer-events:none}
+#toast.s{opacity:1;transform:none}#toast b{color:var(--navy)}#toast small{display:block;color:var(--mut)}
+#wa{position:fixed;left:16px;bottom:18px;z-index:60;background:var(--green);color:#fff;text-decoration:none;font-weight:700;border-radius:30px;padding:10px 20px;box-shadow:0 6px 18px #0003}
+/* checkout */
+#co{display:none;background:var(--bg);min-height:100vh;padding:30px 0 60px}
+.ck{display:grid;gap:22px;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));align-items:start}
+.ck h1{font-size:28px;text-align:center;margin-bottom:6px}
+.fm label{display:block;font-weight:700;color:var(--ink);margin:12px 0 4px;font-size:14px}
+.fm input[type=text],.fm input[type=tel]{width:100%;font:16px Cairo;border:1.5px solid var(--line);border-radius:10px;padding:11px 14px}
+.pm{display:flex;gap:12px;align-items:center;border:1.5px solid var(--line);border-radius:12px;padding:10px 14px;margin-top:10px;cursor:pointer;background:#fff}
+.pm.on{border-color:var(--green);background:#effcf6}.pm img{width:46px;height:46px;object-fit:contain;border-radius:8px}
+.pm div{flex:1}.pm small{color:var(--mut)}.pm code{font-weight:800;color:var(--ink);letter-spacing:1px}
+.pm button{border:1px solid var(--line);background:#fff;border-radius:8px;font:13px Cairo;padding:3px 10px;cursor:pointer}
+.up{background:#fff9d6;border:2px dashed #e0b400;border-radius:12px;padding:12px;margin-top:16px;display:flex;gap:10px;font-size:14px}
+.up input{width:20px;height:20px;margin-top:6px}
+.tot{display:flex;justify-content:space-between;font-weight:800;font-size:20px;border-top:1px solid var(--line);margin-top:16px;padding-top:12px}
+#err{color:#d6336c;font-size:14px;min-height:22px;margin-top:8px}
+.back{background:none;border:0;color:var(--blue);font:700 15px Cairo;cursor:pointer;margin-bottom:10px}
+@media(max-width:760px){.mods:before,.num{display:none}.mod,.mod:nth-child(even){flex-direction:column;gap:14px}#nav{justify-content:center}}
 </style>
 </head>
 <body>
+<div id="lp">
+<div id="nav">
+ <img src="https://res.cloudinary.com/dobbzalqp/image/upload/v1795866215/y5b17ct10gwge8vavgup.jpg" alt="Valide">
+ <span class="pill">👥 انضم إلى +500 طالب من FST وSUPNUM وLISCAE</span>
+ <span class="off">70% خصم <s>1,500</s> 500 أوقية جديدة</span>
+ <span class="cd">ينتهي الخصم خلال: <span class="tm3"></span></span>
+</div>
 
-<!-- 1 NAVBAR -->
-<div class="ribbon"><span>عرض الجمعة البيضاء</span></div>
-<header class="nav">
-  <div class="inner">
-    <a class="brand" href="#top"><img src="https://res.cloudinary.com/dobbzalqp/image/upload/v1788201363/hjhnk1iaf0ostfhqhc4k.jpg" alt="Mourilingo Academy"><span>Mourilingo Academy</span></a>
-    <div class="offer-mid">
-      <div class="price">عرض الجمعة البيضاء: <span class="old">15,000 MRU</span> <span class="new">600 MRU</span></div>
-      <i class="sep"></i>
-      <div class="timer"><span class="lbl">ينتهي خلال:</span> <b id="cd">00d : 08h : 13m : 10s</b></div>
-    </div>
-  </div>
-</header>
-
-<main id="top">
-
-<!-- 2-3 HERO -->
-<section class="hero wm">
-  <div class="container">
-    <div class="kicker">لكل طالب جامعي موريتاني يريد تعلّم الإنجليزية واستخدامها بثقة في دراسته</div>
-    <h1>تعلّم كيف تفهم دروسك الجامعية بالإنجليزية، وتشارك في المحاضرات، وتكتب إجاباتك الأكاديمية، وتعبّر عن أفكارك بثقة — <span class="red">خطوة بخطوة</span>، مع <span class="red">Mourilingo Academy</span>.</h1>
-    <p class="lead">مسار تدريبي عملي متكامل يرافقك من أساسيات الإنجليزية الجامعية إلى فهم المحاضرات، والمشاركة في النقاشات، وكتابة الإجابات الأكاديمية، وتقديم العروض بثقة، مع تطبيقات وتمارين تساعدك على استخدام الإنجليزية في حياتك الجامعية اليومية مع Mourilingo Academy.</p>
-
-    <div class="video-box" id="vbox">
-      <img class="poster" src="https://res.cloudinary.com/dobbzalqp/image/upload/v1794320209/qr0r9njwakno3orwo4zc.png" alt="فيديو تعريفي">
-      <button class="play" id="vplay" aria-label="تشغيل الفيديو"><i></i></button>
-    </div>
-
-    <div class="offer-card">
-      <div class="btn-col">
-        <a class="btn" href="https://mourilingoacademy.vercel.app">احجز مكانك الآن واستفد من العرض</a>
-        <small>وصول إلى المحتوى التدريبي بعد الاشتراك.</small>
-      </div>
-      <div class="txt">
-        <span class="tag">اشترك الآن في عرض Mourilingo Academy بسعر خاص لفترة محدودة!</span>
-        <div class="pricerow"><span class="now">600 MRU</span><span class="was">15,000 MRU</span><span class="off">خصم 96%</span></div>
-        <p><b>600 أوقية جديدة بدلًا من 15,000 أوقية جديدة — خصم 96%</b></p>
-        <p>هذا العرض مصمم لمساعدة أكبر عدد من الطلبة الجامعيين الموريتانيين على تعلّم الإنجليزية واكتساب المهارات التي يحتاجونها لفهم المحاضرات، والمشاركة في النقاشات، وكتابة الإجابات الأكاديمية بثقة.</p>
-        <p><b>ابدأ رحلتك نحو إتقان الإنجليزية الجامعية مع Mourilingo Academy.</b></p>
-      </div>
-    </div>
-    <div class="pill">👥 انضم إلى أكثر من 2,000 طالب ومهتم بتعلّم الإنجليزية مع Mourilingo Academy</div>
-    <div class="note">اغتنم فرصة الاشتراك الآن بسعر 600 أوقية جديدة بدلًا من 15,000 أوقية جديدة! استفد من هذا العرض الخاص وابدأ رحلتك نحو استخدام الإنجليزية بثقة في محاضراتك الجامعية، وامتحاناتك، وعروضك الأكاديمية.</div>
-  </div>
+<section class="hero w">
+ <div class="badge">للطلاب الذين يريدون فهم الخوارزميات بعمق، وتحسين مستواهم في الدراسة، والاستعداد للامتحانات بثقة أكبر،</div>
+ <h1>تعلّم <span class="hl">الخوارزميات</span> من الصفر، وافهمها كما ينبغي<br>من أول تعليمة إلى حلّ التمارين <span class="hl">والمشاريع بنفسك</span></h1>
+ <p class="sub"><b>دورة عملية في الخوارزميات، صُمّمت خصيصًا لطلاب التخصصات التقنية في موريتانيا، تجمع بين الشرح بالحسانية والمصطلحات الفرنسية المستخدمة في الجامعة، والتطبيق خطوة بخطوة، حتى لا تبقى الخوارزميات مجرد دروس تحفظها، بل تصبح مهارة تفهمها وتستخدمها بنفسك.</b></p>
+ <div class="vid" id="vid" style="background-image:url(https://res.cloudinary.com/dobbzalqp/image/upload/v1794320209/qr0r9njwakno3orwo4zc.png)"><div class="play">▶</div></div>
 </section>
 
-<!-- 4 TESTIMONIALS -->
-<section>
-  <div class="container">
-    <h2 class="title">آراء المشتركين في Mourilingo Academy</h2>
-    <p class="sub">تجارب حقيقية من طلبة يعملون على تطوير مستواهم في الإنجليزية، كلٌّ حسب مستواه واحتياجاته.</p>
-    <div class="t-grid">
-      <div class="t-card">
-        <div class="q">«صراحة، الكورس ساوى أكثر من سعره ويستحق ياسر. أنا بديت نتعلم الإنجليزية من مستوى A1، واليوم الحمد لله وصلت لمستوى B2.»</div>
-        <div class="who"><img src="https://res.cloudinary.com/dobbzalqp/image/upload/v1794319948/ludbjvzpv5put962md49.jpg" alt="محمد الشيخ"><div><b>محمد الشيخ</b><span>طالب برمجة (Programmation)</span><span class="lvl">B1 · المستوى الحالي</span></div></div>
-      </div>
-      <div class="t-card">
-        <div class="q">«يستحق سعره.»</div>
-        <div class="who"><img src="https://res.cloudinary.com/dobbzalqp/image/upload/v1794320838/dwampd7frszbf8suinkk.jpg" alt="فاطمة عبدالله"><div><b>فاطمة عبدالله</b><span>طالبة فنون (Art)</span><span class="lvl">B1 · المستوى الحالي</span></div></div>
-      </div>
-      <div class="t-card">
-        <div class="q">تعلّم الإنجليزية خطوة بخطوة، وركّز على تطوير المهارات التي يحتاجها في دراسته الجامعية.</div>
-        <div class="who"><img src="https://res.cloudinary.com/dobbzalqp/image/upload/v1794320829/kpdrwjnkzcazsm5jxbdr.jpg" alt="تجربة طالب جامعي"><div><b>تجربة طالب جامعي</b><span>طالب بيولوجيا (Biology)</span><span class="lvl">Mourilingo Academy</span></div></div>
-      </div>
-      <div class="t-card">
-        <div class="q">طوّري مستواك في الإنجليزية لتصبحي أكثر استعدادًا لفهم الدروس والمراجع الجامعية باللغة الإنجليزية.</div>
-        <div class="who"><img src="https://res.cloudinary.com/dobbzalqp/image/upload/v1794320822/lgxgbuwctkuhaxgdssbv.png" alt="تجربة طالبة جامعية"><div><b>تجربة طالبة جامعية</b><span>الإجازة في تسيير المعلوماتية (Licence IG – Gestion informatique)</span><span class="lvl">Mourilingo Academy</span></div></div>
-      </div>
-    </div>
-    <div class="cta-wrap" style="margin-top:30px"><p style="font-weight:600;margin-bottom:4px">ابدأ رحلتك مع Mourilingo Academy اليوم.</p><p class="cta-note" style="margin:0">كل خطوة في تعلّم الإنجليزية تقرّبك من استخدامها بثقة أكبر في دراستك الجامعية.</p></div>
+<section class="sec alt"><div class="offer">
+ <header><span>● عرض الإطلاق — بسعر خاص</span><span class="pill">👥 انضم إلى +500 طالب</span></header>
+ <div class="in">
+  <div class="tbox"><b>ينتهي الخصم خلال</b><br><small style="color:var(--mut)">استفد من السعر الخاص قبل انتهاء العرض</small><div class="cd l"><span class="tm3"></span></div></div>
+  <div>
+   <span class="tag">دورة عملية صُمّمت لطلاب التخصصات التقنية في موريتانيا</span>
+   <h2 style="text-align:right;font-size:26px;margin:8px 0">Algorithms Masterclass — دورة إتقان الخوارزميات</h2>
+   <p style="color:var(--mut)">ابدأ من الصفر، وافهم أساسيات الخوارزميات، وتدرّب على حل التمارين خطوة بخطوة، مع تطبيقات عملية ومشروع تطبيقي يساعدك على تحويل ما تتعلّمه إلى مهارة حقيقية.</p>
+   <div class="price"><span class="off" style="font-size:14px">70% خصم</span><s>1,500 أوقية جديدة</s>500 أوقية جديدة</div>
+   <small style="color:var(--mut)">مناسبة للمبتدئين — لا تحتاج إلى خبرة مسبقة · دفعة واحدة · أربع هدايا مجانية مع الدورة · دون اشتراك شهري</small>
   </div>
+ </div></div>
+ <div class="cta"><button class="btn go">اشترك الآن</button></div>
 </section>
 
-<!-- 5 PROBLEM -->
-<section class="alt">
-  <div class="container">
-    <div class="split">
-      <div class="tx">
-        <h2>كثير من الطلبة يبدأون تعلّم الإنجليزية الجامعية، لكنهم يتوقفون قبل أن يحققوا التقدّم الذي يريدونه</h2>
-        <p class="d">المشكلة ليست دائمًا في قدراتك أو مستواك الحالي، بل في محاولة تعلّم الإنجليزية دون خطة واضحة أو ممارسة منتظمة تساعدك على استخدامها في الجامعة.</p>
-        <div class="items">
-          <div class="item"><div class="ic">!</div><div><b>التعلّم دون خطة واضحة</b><span>حفظ كلمات وقواعد متفرقة دون معرفة كيف تستخدمها في المحاضرات أو الامتحانات.</span></div></div>
-          <div class="item"><div class="ic">◎</div><div><b>الخوف من ارتكاب الأخطاء</b><span>التردد في التحدث بالإنجليزية أو المشاركة في المحاضرات خوفًا من النطق غير الصحيح أو عدم التعبير عن الفكرة كما تريد.</span></div></div>
-          <div class="item"><div class="ic">≋</div><div><b>فهم الكلمات دون فهم المعنى</b><span>قد تعرف معاني كلمات كثيرة، لكنك تجد صعوبة في متابعة شرح الأستاذ أو قراءة مرجع أكاديمي باللغة الإنجليزية.</span></div></div>
-          <div class="item"><div class="ic">↻</div><div><b>الاعتماد على الحفظ بدلًا من الممارسة</b><span>دراسة القواعد وحدها لا تكفي؛ تحتاج إلى التدريب على الاستماع والقراءة والكتابة والتحدث لتستخدم الإنجليزية في حياتك الجامعية بثقة أكبر.</span></div></div>
-        </div>
-      </div>
-      <div class="pic"><img src="https://res.cloudinary.com/dobbzalqp/image/upload/v1794321541/ldidunw24cltsjd1odks.png" alt="المشكلة" loading="lazy"></div>
-    </div>
-  </div>
+<section class="sec w"><h2>آراء المشتركين في Valide</h2>
+ <p class="sub">تجارب طلاب يطمحون إلى فهم الخوارزميات بشكل أفضل، وتطوير مهاراتهم في البرمجة، وتحقيق نتائج أفضل في دراستهم الجامعية.</p>
+ <div class="g" id="t1"></div>
+ <p class="note" style="font-size:13px"><b>ملاحظة:</b> الشهادات الثلاث الأخيرة أمثلة توضيحية لصياغة قسم آراء المشتركين، وليست شهادات حقيقية من طلاب. تُستبدل بها شهادات فعلية بعد الحصول على موافقة أصحابها.</p>
 </section>
 
-<!-- 6 SOLUTION -->
-<section>
-  <div class="container">
-    <div class="split">
-      <div class="pic"><img src="https://res.cloudinary.com/dobbzalqp/image/upload/v1794321944/bhcawqbfvzejsxv5algf.png" alt="الحل" loading="lazy"></div>
-      <div class="tx">
-        <div class="eyebrow">الحل</div>
-        <h2>منهج متكامل لتعلّم الإنجليزية واستخدامها في الجامعة</h2>
-        <p class="d">بدلًا من حفظ كلمات وقواعد متفرقة، تمنحك Mourilingo Academy مسارًا تعليميًا يجمع بين الفهم والممارسة، لتعرف كيف تطوّر إنجليزيتك وتستخدمها في محاضراتك وامتحاناتك وحياتك الجامعية.</p>
-        <div class="items">
-          <div class="item"><div class="ic">✓</div><div><b>تعلّم الإنجليزية خطوة بخطوة</b><span>مسار واضح يساعدك على تطوير مهاراتك انطلاقًا من مستواك الحالي واحتياجاتك الجامعية.</span></div></div>
-          <div class="item"><div class="ic">✓</div><div><b>مهارات جامعية عملية</b><span>تدرّب على فهم المحاضرات، وقراءة المراجع، وكتابة الإجابات الأكاديمية، وتقديم العروض باللغة الإنجليزية.</span></div></div>
-          <div class="item"><div class="ic">✓</div><div><b>الثقة والاستمرارية</b><span>تعلّم بالممارسة المنتظمة، واستفد من أخطائك، وطوّر قدرتك على التعبير عن أفكارك بوضوح في المواقف الجامعية.</span></div></div>
-        </div>
-      </div>
-    </div>
-  </div>
+<section class="sec alt"><div class="w"><h2>لماذا لا تحصل على العلامات التي تطمح إليها في الخوارزميات؟</h2><br>
+ <div class="g" id="pb"></div>
+ <div class="cta"><button class="btn go">اشترك الآن</button><p><b>ابدأ تعلّم الخوارزميات بطريقة مختلفة مع Valide.</b></p></div></div>
 </section>
 
-<!-- 7 TIMELINE -->
-<section class="alt">
-  <div class="container">
-    <div class="eyebrow">أبرز محطات التعلّم</div>
-    <h2 class="title">كل رحلة في تعلّم الإنجليزية تبدأ بخطوة، مهما كان مستواك</h2>
-    <div class="timeline">
-
-      <div class="tl">
-        <div class="img"><img src="https://res.cloudinary.com/dobbzalqp/image/upload/v1794320209/qr0r9njwakno3orwo4zc.png" alt="" loading="lazy"></div>
-        <div>
-          <span class="chip">من مستوى A0 إلى فهم الإنجليزية واستخدامها في الجامعة</span>
-          <h3>لا يشترط أن تعرف الإنجليزية لتبدأ تعلّمها</h3>
-          <p>بدأ بعض الطلبة رحلتهم وهم لا يستطيعون نطق كلمة إنجليزية بشكل صحيح، ولا فهم جملة بسيطة. وهذا لا يعني أنهم غير قادرين على التعلّم، بل يعني أنهم يحتاجون إلى بداية مناسبة لمستواهم.</p>
-          <p>في Mourilingo Academy، لا تحتاج إلى إتقان الإنجليزية قبل أن تبدأ. المهم أن تبدأ من مستواك الحقيقي، وتتعلّم تدريجيًا، وتمنح نفسك فرصة للممارسة والتطوّر.</p>
-        </div>
-      </div>
-
-      <div class="tl rev">
-        <div class="img"><img src="https://res.cloudinary.com/dobbzalqp/image/upload/v1794319948/ludbjvzpv5put962md49.jpg" alt="" loading="lazy"></div>
-        <div>
-          <span class="chip">من الصفر إلى استخدام الإنجليزية في الجامعة</span>
-          <h3>لا تحتاج إلى إتقان الإنجليزية حتى تبدأ رحلتك</h3>
-          <p>إذا كنت طالبًا جامعيًا وتجد صعوبة في فهم الإنجليزية أو نطق كلماتها، فلا تجعل مستواك الحالي يمنعك من البدء. كل من يتحدث الإنجليزية اليوم كان يومًا ما في بداية طريق التعلّم.</p>
-          <p>مع Mourilingo Academy، تبدأ من مستواك الحقيقي، وتبني مهاراتك تدريجيًا، لتنتقل من صعوبة فهم الكلمات والجمل إلى استخدام الإنجليزية في دراستك الجامعية بثقة أكبر.</p>
-          <p><strong>رحلتك لا تبدأ عندما تصبح جيدًا في الإنجليزية، بل عندما تقرر أن تتعلّمها.</strong></p>
-        </div>
-      </div>
-
-      <div class="tl">
-        <div class="img"><img src="https://res.cloudinary.com/dobbzalqp/image/upload/v1794320061/xqv9jsj0jqkyhtncydrp.png" alt="" loading="lazy"></div>
-        <div>
-          <span class="chip">من أول كلمة إلى أول محادثة</span>
-          <h3>كل يوم تتعلّم فيه، تقترب من هدفك</h3>
-          <p>في البداية، قد تجد صعوبة في فهم جملة إنجليزية بسيطة أو تكوين إجابة كاملة. لكن مع التعلّم والممارسة، تبدأ بملاحظة الفرق: تفهم كلمات أكثر، وتقرأ جملًا بسهولة أكبر، وتصبح قادرًا على التعبير عن أفكارك تدريجيًا.</p>
-          <p>ومع Mourilingo Academy، هدفنا أن تساعدك كل خطوة على بناء أساس قوي في الإنجليزية، حتى تتمكن من استخدامها في محاضراتك الجامعية، وقراءة مراجعك، والاستعداد لامتحاناتك.</p>
-          <p><strong>لا تنتظر حتى تتقن الإنجليزية لتبدأ باستخدامها. ابدأ اليوم، وتعلّم في كل خطوة.</strong></p>
-        </div>
-      </div>
-
-      <div class="tl rev">
-        <div class="img"><img src="https://res.cloudinary.com/dobbzalqp/image/upload/v1794322395/p9i1o1qxxdx2zsc2vjfg.jpg" alt="" loading="lazy"></div>
-        <div>
-          <span class="chip">من التعلّم إلى التحدث بالإنجليزية</span>
-          <h3>بدأت أفهم أكثر، وأقدر أعبّر عن نفسي بالإنجليزية</h3>
-          <p>في البداية، كنت أواجه صعوبة في نطق الكلمات الإنجليزية وفهمها، لكن مع التعلّم والممارسة بدأت ألاحظ تقدّمي. أصبحت أتعرف على كلمات أكثر، وأفهم جملًا لم أكن أفهمها من قبل، وأحاول التعبير عن أفكاري باللغة الإنجليزية.</p>
-          <p>والآن، بدأت أيضًا رحلتي في إنشاء قناتي الخاصة لتعلّم الإنجليزية، لأوثّق تقدّمي وأشارك تجربتي مع كل شخص يبدأ من الصفر مثلي.</p>
-          <p><strong>من أول كلمة تتعلّمها إلى أول فيديو تنشره بالإنجليزية، كل خطوة هي تقدّم يستحق أن تفتخر به.</strong></p>
-        </div>
-      </div>
-
-      <div class="tl">
-        <div class="img"><img src="https://res.cloudinary.com/dobbzalqp/image/upload/v1794320838/dwampd7frszbf8suinkk.jpg" alt="" loading="lazy"></div>
-        <div>
-          <span class="chip">من التعلّم إلى التأثير</span>
-          <h3>من أول كلمة إنجليزية إلى مشاركة تجربتي أمام الجمهور</h3>
-          <p>الحمد لله، لم تعد رحلتي في تعلّم الإنجليزية تقتصر على الدراسة فقط. بدأت أشارك تجاربي وأفكاري أمام الجمهور، وأخوض تجارب جديدة في الإلقاء والتواصل، وأستعد لخوض تجربة جديدة في نواكشوط قريبًا.</p>
-          <p>وبالتوازي مع ذلك، بدأت العمل على قناتي الخاصة لتعلّم الإنجليزية، بهدف توثيق تطوّري، ومشاركة ما أتعلمه، وتشجيع الآخرين على بدء رحلتهم مهما كان مستواهم.</p>
-          <p><strong>خطوة صغيرة في تعلّم الإنجليزية اليوم، قد تفتح لك أبوابًا لم تكن تتخيلها غدًا.</strong></p>
-        </div>
-      </div>
-
-      <div class="tl rev">
-        <div class="img"><img src="https://res.cloudinary.com/dobbzalqp/image/upload/v1794320829/kpdrwjnkzcazsm5jxbdr.jpg" alt="" loading="lazy"></div>
-        <div>
-          <span class="chip">رحلة أكبر من مجرد تعلّم الإنجليزية</span>
-          <h3>لأنني أريد أن أساهم في تطوير مجتمعي، وأساعد الطلبة الجامعيين على تعلّم الإنجليزية</h3>
-          <p>بالنسبة لي، تعلّم الإنجليزية ليس مجرد اكتساب لغة جديدة، بل فرصة لفتح أبواب المعرفة أمام الطلبة الموريتانيين، وتمكينهم من الوصول إلى مصادر تعليمية أوسع، وفهم المراجع الجامعية، والاستفادة من فرص الدراسة والتكوين باللغة الإنجليزية.</p>
-          <p>ومن هنا جاءت فكرة Mourilingo Academy: تحويل رحلتي في تعلّم الإنجليزية إلى تجربة تعليمية تساعد الطلبة الجامعيين الموريتانيين على تطوير مهاراتهم، بدءًا من الأساسيات، وصولًا إلى استخدام اللغة في حياتهم الجامعية.</p>
-          <p><strong>طموحي ليس أن تتعلّم الإنجليزية فحسب، بل أن تصبح قادرًا على استخدامها لبناء مستقبلك والمساهمة في تطوير مجتمعك.</strong></p>
-        </div>
-      </div>
-
-      <div class="tl">
-        <div class="img"><img src="https://res.cloudinary.com/dobbzalqp/image/upload/v1794321528/rxaz7tsplywdiuzgzuh6.png" alt="" loading="lazy"></div>
-        <div>
-          <span class="chip">2025 · بداية مشروع تعليمي</span>
-          <h3>أول دورة أقدّمها لمساعدة الطلبة الجامعيين الموريتانيين على تعلّم الإنجليزية</h3>
-          <p>هذه الدورة ليست مجرد محتوى تعليمي بالنسبة لي، بل خطوة أولى نحو تحقيق هدف أكبر: جعل تعلّم الإنجليزية أكثر سهولة وارتباطًا بواقع الطالب الجامعي الموريتاني.</p>
-          <p>من خلال Mourilingo Academy، أريد أن أساعد الطلبة على بناء أساس قوي في اللغة الإنجليزية، بدءًا من الحروف والكلمات والجمل البسيطة، وصولًا إلى فهم المحاضرات والتعامل مع المراجع والمهام الجامعية باللغة الإنجليزية.</p>
-          <p>قد تكون هذه أول دورة أقدّمها، لكنها بداية مشروع أطمح إلى تطويره باستمرار، انطلاقًا من احتياجات الطلبة وتجاربهم الحقيقية.</p>
-          <p><strong>كل رحلة كبيرة تبدأ بخطوة، وهذه خطوتي الأولى نحو المساهمة في تعليم الإنجليزية في موريتانيا.</strong></p>
-        </div>
-      </div>
-
-      <div class="tl rev" style="margin-bottom:0">
-        <div class="img"><img src="https://res.cloudinary.com/dobbzalqp/image/upload/v1794320822/lgxgbuwctkuhaxgdssbv.png" alt="" loading="lazy"></div>
-        <div>
-          <span class="chip">خلاصة الرحلة</span>
-          <h3>وعشان كده أطلقت Mourilingo Academy</h3>
-          <p>قد تكون طالبًا جامعيًا وتجد صعوبة في فهم الإنجليزية، أو تبدأ من الصفر ولا تعرف كيف تتعلمها، أو تشعر أن ضعفك في اللغة يمنعك من الاستفادة الكاملة من دراستك والفرص المتاحة أمامك.</p>
-          <p>أعرف أن تعلّم لغة جديدة يحتاج إلى الصبر والممارسة، وأن البداية قد تكون صعبة، خصوصًا عندما لا تجد محتوى يراعي مستواك واحتياجاتك الحقيقية.</p>
-          <p>لهذا أطلقت Mourilingo Academy، وبدأت بأول ماستركلاس لي في 2026، بهدف مساعدة الطلبة الجامعيين الموريتانيين على بناء أساس في الإنجليزية وتعلّم كيفية استخدامها في دراستهم الجامعية، خطوة بخطوة.</p>
-          <p>هذه مجرد البداية. أطمح إلى تطوير التجربة باستمرار، والاستماع إلى احتياجات الطلبة، وبناء محتوى تعليمي يساعدهم على التقدم بثقة.</p>
-          <p><strong>إذا كنت تريد أن تبدأ رحلتك مع الإنجليزية، فابدأ من مستواك الحالي. ليس عليك أن تعرف كل شيء حتى تتخذ الخطوة الأولى.</strong></p>
-        </div>
-      </div>
-
-    </div>
-  </div>
+<section class="sec w"><h2>مسارك نحو إتقان الخوارزميات</h2>
+ <p class="sub">رحلة تعليمية تبدأ من المبادئ الأولى، وتنتهي بقدرتك على تحليل المسائل وكتابة الخوارزميات وحلّ التمارين بنفسك.</p>
+ <p class="sub"><b>🎬 17 درسًا | 📚 4 وحدات تعليمية | 💻 تطبيقات وتمارين ومشروع عملي</b></p>
+ <img src="https://res.cloudinary.com/dobbzalqp/image/upload/v1794320061/xqv9jsj0jqkyhtncydrp.png" alt="" style="display:block;max-width:420px;width:100%;margin:0 auto 20px;border-radius:14px">
+ <div class="mods" id="md"></div>
+ <p class="note"><b>ابدأ من الأساسيات، وطبّق مع كل درس، وابنِ مهارتك خطوة بخطوة مع Valide.</b></p>
 </section>
 
-<!-- 9 FOR WHOM -->
-<section>
-  <div class="container">
-    <h2 class="title">هذا الماستركلاس مناسب لك إذا كنت</h2>
-    <div class="who-grid" style="margin-top:30px">
-      <div class="who-card"><div class="ic">↗</div><h4>تبدأ تعلّم الإنجليزية من الصفر</h4><p>وتريد أن تتعلّم الحروف والكلمات والجمل الأساسية وفق مسار واضح يناسب مستواك.</p></div>
-      <div class="who-card"><div class="ic">▣</div><h4>طالبًا جامعيًا وتواجه صعوبة في الإنجليزية</h4><p>وتريد تحسين قدرتك على فهم المحاضرات، وقراءة المراجع، والاستعداد للامتحانات.</p></div>
-      <div class="who-card"><div class="ic">↻</div><h4>تعرف بعض الإنجليزية لكنك لا تستطيع استخدامها</h4><p>وتريد الانتقال من حفظ الكلمات والقواعد إلى تكوين الجمل والتعبير عن أفكارك.</p></div>
-      <div class="who-card hl"><div class="ic">◉</div><h4>تخشى التحدث باللغة الإنجليزية</h4><p>وتريد بناء ثقتك بنفسك تدريجيًا، والتدرّب على النطق والاستماع والمحادثة دون الخوف من ارتكاب الأخطاء.</p></div>
-      <div class="who-card"><div class="ic">✎</div><h4>تريد تطوير مستواك الأكاديمي</h4><p>وتبحث عن طريقة تساعدك على كتابة الإجابات، وفهم المصطلحات الجامعية، والاستعداد للعروض والمناقشات باللغة الإنجليزية.</p></div>
-      <div class="who-card"><div class="ic">★</div><h4>تريد الاستثمار في مستقبلك</h4><p>وتطمح إلى الاستفادة من المصادر التعليمية الإنجليزية، وتوسيع فرصك في الدراسة والتكوين والتطور المهني.</p></div>
-    </div>
-    <div class="cta-wrap">
-      <a class="btn" href="https://mourilingoacademy.vercel.app">ابدأ رحلتك مع Mourilingo Academy الآن</a>
-    </div>
-    <div class="special"><b>عرض خاص: 600 أوقية جديدة بدلًا من 15,000 أوقية جديدة</b>امنح نفسك فرصة للبدء من مستواك الحالي، والتقدّم خطوة بخطوة نحو استخدام الإنجليزية في حياتك الجامعية.</div>
-  </div>
+<section class="sec alt"><div class="w"><h2>هل أنت مستعد لإتقان <span class="hl">الخوارزميات</span>؟</h2>
+ <p class="sub">أجب عن الأسئلة التالية لتكتشف مدى فهمك للخوارزميات، وقدرتك على تحليل المسائل وتحويلها إلى خطوات منطقية قابلة للتنفيذ.<br><small>أربعة أسئلة · دقيقة واحدة · اكتشف ما تحتاج إلى تطويره</small></p>
+ <div class="qz" id="qz"></div>
+ <div class="cta"><button class="btn go">انضم للدورة الآن</button></div></div>
 </section>
 
-<!-- 10 MASTERCLASS CONTENT -->
-<section class="alt">
-  <div class="container">
-    <div class="eyebrow">محتوى الماستركلاس</div>
-    <h2 class="title">6 فصول تأخذك من أساسيات الإنجليزية إلى استخدامها في حياتك الجامعية</h2>
-    <p class="sub">رحلة تعليمية عملية تبدأ بالتعرّف على الدورة وعلاقة الإنجليزية بتخصصك الجامعي، ثم تنتقل إلى بناء أساس لغوي وكتابة فقرة متكاملة، وتطوير المهارات الأربع والمفردات، وصولًا إلى التطبيق العملي وخطة مواصلة التعلّم بعد انتهاء الدورة.</p>
-    <div class="stats-pills"><span>6 فصول تعليمية — من البداية إلى التطبيق العملي</span><span>32 درسًا — دروس منظّمة لبناء مهاراتك تدريجيًا</span><span>تطبيقات عملية — لتوظيف ما تتعلمه في دراستك الجامعية</span></div>
-
-    <div class="mod-grid">
-
-      <article class="mod">
-        <div class="pic"><img src="https://res.cloudinary.com/dobbzalqp/image/upload/v1794325033/rj3goygile8z7annfxkx.jpg" alt="" loading="lazy"><span class="ch">الفصل 01</span></div>
-        <div class="body">
-          <h3>البداية الصحيحة لتعلّم الإنجليزية</h3>
-          <p>تعرّف على الماستركلاس، وافهم كيف تتعلّم الإنجليزية بطريقة عملية، وابنِ عادات تساعدك على الاستمرار والتقدّم، حتى لو كنت تبدأ من الصفر ولا تستطيع نطق الكلمات الإنجليزية بشكل صحيح بعد.</p>
-          <ul>
-            <li>لماذا تحتاج إلى الإنجليزية في حياتك الجامعية؟</li>
-            <li>كيف تبدأ تعلّم الإنجليزية من مستواك الحالي؟</li>
-            <li>كيف تتعامل مع صعوبة النطق وفهم الكلمات؟</li>
-            <li>كيف تتدرّب دون خوف من ارتكاب الأخطاء؟</li>
-            <li>كيف تستفيد من الدروس وتحوّل ما تتعلّمه إلى مهارات تستخدمها في الجامعة؟</li>
-          </ul>
-          <p style="margin-top:10px">تقدّم لك هذه الوحدة مقدمة إلى الماستركلاس، وتشرح لك كيفية الاستفادة من محتواه والتدرّب على ما تتعلمه.</p>
-          <ul>
-            <li>الدرس 1: مقدمة إلى الماستركلاس ورحلتك مع الإنجليزية</li>
-            <li>الدرس 2: كيف تتعلّم الإنجليزية؟ وكيف تتدرّب على كل ما تتعلمه؟</li>
-          </ul>
-        </div>
-      </article>
-
-      <article class="mod">
-        <div class="pic"><img src="https://res.cloudinary.com/dobbzalqp/image/upload/v1794325047/ekqsaazhyjnhdhajbwf3.jpg" alt="" loading="lazy"><span class="ch">الفصل 02</span></div>
-        <div class="body">
-          <h3>الإنجليزية وتخصصك الجامعي</h3>
-          <p>تعلّم كيف تربط الإنجليزية بمجال دراستك، وتكتشف المفردات التي تحتاجها فعلًا، وتبني عادة أسبوعية تساعدك على توسيع حصيلتك اللغوية واستخدامها في دراستك.</p>
-          <ul>
-            <li>لماذا تحتاج إلى الإنجليزية في تخصصك؟</li>
-            <li>كيف تتعرّف على المصطلحات الإنجليزية المرتبطة بمجالك؟</li>
-            <li>كيف تستخدم الذكاء الاصطناعي لاكتشاف مفردات تخصصك؟</li>
-            <li>كيف تراجع المفردات وتثبّتها في ذاكرتك؟</li>
-            <li>كيف تضع خطة أسبوعية لتعلّم 5 إلى 10 مفردات جديدة؟</li>
-          </ul>
-          <p style="margin-top:10px">تساعدك هذه الوحدة على الانتقال من تعلّم كلمات عشوائية إلى بناء حصيلة لغوية مرتبطة بدراستك واحتياجاتك الجامعية.</p>
-          <ul>
-            <li>الدرس 3: الإنجليزية وتخصصك الجامعي: من أين تبدأ؟</li>
-            <li>الدرس 4: اكتشاف مفردات تخصصك باستخدام الذكاء الاصطناعي</li>
-            <li>الدرس 5: كيف تراجع المفردات وتتذكرها؟</li>
-            <li>الدرس 6: خطتك الأسبوعية لتعلّم 5 إلى 10 مفردات جديدة</li>
-          </ul>
-        </div>
-      </article>
-
-      <article class="mod">
-        <div class="pic"><img src="https://res.cloudinary.com/dobbzalqp/image/upload/v1794325052/vmdpqx9icmbz5uzjhlll.jpg" alt="" loading="lazy"><span class="ch">الفصل 03</span></div>
-        <div class="body">
-          <h3>أساسيات الإنجليزية وبناء أول فقرة</h3>
-          <p>ابدأ ببناء أساسك في اللغة الإنجليزية، من المفردات والجمل البسيطة إلى الأزمنة الأساسية والتعبير عن أفكارك في فقرة متكاملة. الهدف أن تنتقل من معرفة كلمات منفصلة إلى كتابة فقرة قصيرة باللغة الإنجليزية بنفسك.</p>
-          <ul>
-            <li>المفردات الأساسية وكيفية استخدامها</li>
-            <li>تكوين الجمل الإنجليزية وترتيب الكلمات</li>
-            <li>المضارع والماضي والمستقبل</li>
-            <li>العبارات الشائعة في الحياة الجامعية</li>
-            <li>الانتقال من الجملة إلى الفقرة</li>
-          </ul>
-          <p style="margin-top:10px">تأخذك هذه الوحدة خطوة بخطوة عبر أساسيات اللغة، لتصل في نهايتها إلى كتابة فقرة قصيرة ومترابطة باللغة الإنجليزية.</p>
-          <ul>
-            <li>الدرس 7: هدفك في نهاية الوحدة: كتابة فقرة قصيرة بالإنجليزية</li>
-            <li>الدرس 8: المفردات الأساسية والجامعية</li>
-            <li>الدرس 9: تكوين الجمل وترتيب الكلمات</li>
-            <li>الدرس 10: المضارع واستخداماته الأساسية</li>
-            <li>الدرس 11: الماضي واستخداماته الأساسية</li>
-            <li>الدرس 12: المستقبل والتعبير عن الخطط</li>
-            <li>الدرس 13: بناء جمل واضحة وصحيحة</li>
-            <li>الدرس 14: العبارات والتعبيرات الشائعة</li>
-            <li>الدرس 15: كيف تبني فقرة إنجليزية متكاملة؟</li>
-          </ul>
-        </div>
-      </article>
-
-      <article class="mod w3">
-        <div class="pic"><img src="https://res.cloudinary.com/dobbzalqp/image/upload/v1794325058/leiivn1pnuvo7ncks79g.jpg" alt="" loading="lazy"><span class="ch">الفصل 04</span></div>
-        <div class="body">
-          <h3>المهارات الأربع للغة الإنجليزية</h3>
-          <p>طوّر مهاراتك في الكتابة والاستماع والتحدث والقراءة، وتعلّم كيف تستخدم الإنجليزية في حياتك الجامعية، من فهم الدروس والمراجع إلى كتابة الإجابات والتعبير عن أفكارك بثقة.</p>
-          <ul>
-            <li>كيف تطوّر مهاراتك الأربع في الإنجليزية؟</li>
-            <li>كيف تكتب بطريقة واضحة ومناسبة للدراسة الجامعية؟</li>
-            <li>كيف تفهم الإنجليزية عند الاستماع إلى الدروس والفيديوهات؟</li>
-            <li>كيف تتحدث بالإنجليزية وتعبّر عن أفكارك؟</li>
-            <li>كيف تقرأ النصوص والمراجع الجامعية وتفهم معناها؟</li>
-            <li>كيف تطبّق هذه المهارات في دراستك اليومية؟</li>
-          </ul>
-          <h5>قسم الكتابة</h5>
-          <ul>
-            <li>الدرس 15: الكتابة باللغة الإنجليزية في الجامعة</li>
-            <li>الدرس 16: كتابة الملاحظات والرسائل والنصوص الأكاديمية القصيرة</li>
-            <li>الدرس 17: من كتابة فقرة إلى صياغة إجابة أكاديمية قصيرة</li>
-          </ul>
-          <h5>قسم الاستماع</h5>
-          <ul>
-            <li>الدرس 18: كيف تطوّر مهارة الاستماع باللغة الإنجليزية؟</li>
-            <li>الدرس 19: كيف تستفيد من فيديوهات YouTube لتحسين فهمك للإنجليزية؟</li>
-            <li>الدرس 20: تطبيق عملي على الاستماع — الجزء الأول</li>
-          </ul>
-          <h5>قسم التحدث</h5>
-          <ul>
-            <li>الدرس 21: كيف تتعلّم التحدث بالإنجليزية خطوة بخطوة؟</li>
-            <li>الدرس 22: استخدام الإنجليزية في المواقف الجامعية</li>
-            <li>الدرس 23: كيف تعبّر عن أفكارك وآرائك بالإنجليزية؟ — الجزء الثاني</li>
-          </ul>
-          <h5>قسم القراءة</h5>
-          <ul>
-            <li>الدرس 24: كيف تطوّر مهارة القراءة باللغة الإنجليزية؟</li>
-            <li>الدرس 25: قراءة النصوص والمراجع الجامعية وفهمها</li>
-            <li>الدرس 26: تطبيق عملي على القراءة — الجزء الثالث</li>
-          </ul>
-        </div>
-      </article>
-
-      <article class="mod w3">
-        <div class="pic"><img src="https://res.cloudinary.com/dobbzalqp/image/upload/v1788201930/wdulul0jzcz9zu10li16.png" alt="" loading="lazy"><span class="ch">الفصل 05</span></div>
-        <div class="body">
-          <h3>استخدام الإنجليزية في الدراسة الجامعية</h3>
-          <p>انتقل من تعلّم اللغة إلى استخدامها فعليًا في دراستك الجامعية. تعرّف على طرق الدراسة والبحث والتعلّم باللغة الإنجليزية، واستعد لتقديم أفكارك أمام الآخرين من خلال أول عرض تقديمي لك.</p>
-          <ul>
-            <li>كيف تدرس وتفهم دروسك باللغة الإنجليزية؟</li>
-            <li>كيف تبحث عن المعلومات وتستفيد من المراجع الإنجليزية؟</li>
-            <li>كيف تتعلّم تخصصك باستخدام مصادر باللغة الإنجليزية؟</li>
-            <li>كيف تحضّر عرضًا تقديميًا بسيطًا باللغة الإنجليزية؟</li>
-            <li>كيف تعرض أفكارك أمام زملائك بثقة؟</li>
-          </ul>
-          <h5>التطبيق العملي</h5>
-          <ul>
-            <li>الدرس 27: كيف تدرس باللغة الإنجليزية؟</li>
-            <li>الدرس 28: البحث والدراسة والتعلّم باستخدام المصادر الإنجليزية</li>
-            <li>الدرس 29: إعداد وتقديم أول عرض تقديمي قصير باللغة الإنجليزية</li>
-          </ul>
-        </div>
-      </article>
-
-      <article class="mod full">
-        <div class="pic"><img src="https://res.cloudinary.com/dobbzalqp/image/upload/v1794325027/ujfuzzjgepxw6tol59dz.jpg" alt="" loading="lazy"><span class="ch">الفصل 06</span></div>
-        <div class="body">
-          <h3>كيف تواصل تعلّم الإنجليزية بعد الدورة؟</h3>
-          <p>انتهاء الدورة ليس نهاية رحلتك، بل بداية مرحلة جديدة. تعرّف على كيفية مواصلة التعلّم، وتنظيم وقتك، وبناء خطة تساعدك على تطوير مستواك واستخدام الإنجليزية في دراستك وحياتك اليومية.</p>
-          <ul>
-            <li>نصائح عملية للاستمرار في تعلّم الإنجليزية</li>
-            <li>كيف تضع خطة تناسب مستواك وأهدافك؟</li>
-            <li>كيف تتابع تطوّرك وتحافظ على التقدّم؟</li>
-            <li>ماذا تفعل بعد إكمال الدورة؟</li>
-          </ul>
-          <h5>دروس الوحدة الختامية</h5>
-          <ul>
-            <li>الدرس 30: نصائح لمواصلة تعلّم الإنجليزية</li>
-            <li>الدرس 31: خطتك المتكاملة لتطوير مستواك في الإنجليزية</li>
-            <li>الدرس 32: ختام الدورة وخطواتك القادمة</li>
-          </ul>
-        </div>
-      </article>
-
-    </div>
-  </div>
+<section class="sec w"><div class="fd">
+ <div><span class="tag">مع من ستتعلّم؟</span>
+  <h2 style="text-align:right;margin-top:8px">إنيجيه سيد محمد عبد الرحمن</h2>
+  <p class="hl"><b>مؤسس دورة Algorithms Masterclass على منصة Valide</b> — <a href="https://inejih-sid-mhamed-protofolio.vercel.app/" target="_blank">بورتفوليو</a></p>
+  <p>أنا إنيجيه سيد محمد عبد الرحمن، طالب ماستر في هندسة البيانات وتعلّم الآلة، ومطوّر أعمل على بناء منتجات تقنية، وأهتم بالذكاء الاصطناعي والبرمجة ومشاركة المعرفة.</p>
+  <p>بدأت علاقتي بالخوارزميات بتجربة لم تكن سهلة. حصلت في مرحلة من دراستي على 5/20، وكانت هذه النتيجة سببًا في أن أراجع طريقتي في التعلّم، وأعيد بناء فهمي للمادة بدلًا من الاكتفاء بحفظ الحلول. ومن هنا جاءت فكرة دورة <b>Algorithms Masterclass</b>.</p>
+  <p>أعرف أن بعض الطلاب يواجهون صعوبة في الانتقال من فهم شرح الأستاذ إلى حل التمرين بأنفسهم، لهذا أقدّم الدورة بالحسانية، مع المصطلحات الفرنسية المستخدمة في الدراسة الجامعية، حتى تكون المفاهيم أقرب إلى واقع الطالب الموريتاني.</p>
+  <p><b>هدفي ليس أن تحفظ الخوارزميات وتعيد كتابتها كما هي، بل أن تفهم منطقها، وتعرف كيف تحلّ المسائل بنفسك، وتصبح أكثر استعدادًا لامتحاناتك ومشاريعك الجامعية.</b></p>
+ </div>
+ <div><img src="https://res.cloudinary.com/dobbzalqp/image/upload/v1794320838/dwampd7frszbf8suinkk.jpg" alt="إنيجيه"></div></div>
+ <div class="cta"><button class="btn go">اشترك الآن</button></div>
 </section>
 
-<!-- 11 IMPACT 500 -->
-<section class="impact">
-  <div class="container">
-    <h2 class="title">رحلتي مع الإنجليزية صنعت أثرًا لدى أكثر من 500 طالب</h2>
-    <p class="sub" style="margin-bottom:30px">أكثر من 500 طالب تعلّموا معي الإنجليزية عبر الإنترنت وعلى أرض الواقع، في رحلة أهدف من خلالها إلى جعل اللغة أقرب إلى الطالب الموريتاني.</p>
-    <div class="big"><img src="https://res.cloudinary.com/dobbzalqp/image/upload/v1788266055/ooqvw0zhqdqjd7q1cuto.jpg" alt="أثر الرحلة" loading="lazy"></div>
-    <p class="cap">من تعلّم الإنجليزية إلى تعليمها للطلاب الموريتانيين، أشاركك تجربتي في تعلّم اللغة وتعليمها عبر الإنترنت وعلى أرض الواقع، وما تعلّمته من التواصل مع أكثر من 500 طالب ومساعدتهم في رحلتهم مع الإنجليزية.<br><br>هذه الدورة ليست مجرد دروس نظرية؛ إنها خلاصة تجربة أريد من خلالها أن أقرّب الإنجليزية من الطالب الموريتاني، وأساعده على تجاوز صعوبات البداية واستخدام اللغة في دراسته الجامعية وحياته اليومية.</p>
-  </div>
+<section class="sec alt"><div class="w"><h2>لمن صُمّم هذا الكورس؟</h2>
+ <p class="sub"><b>لطلاب الجامعات الموريتانية الذين يريدون فهم الخوارزميات، والتغلّب على صعوباتها، وتحسين نتائجهم في الامتحانات</b></p>
+ <div class="g" id="fw"></div></div>
 </section>
 
-<!-- 12 FOUNDER -->
-<section class="founder">
-  <div class="container">
-    <div class="grid">
-      <div>
-        <div class="kick">من هو إنيجيه سيد محمد عبد الرحمن؟</div>
-        <h2>مهندس ومعلّم إنجليزية ومتحدث عام يجمع بين التقنية والتعليم</h2>
-        <p>إنيجيه سيد محمد عبد الرحمن مهندس برمجيات ومعلّم لغة إنجليزية ومتحدث عام موريتاني، يمتلك أكثر من 4 سنوات من الخبرة في مجالات البرمجة والتعليم والتواصل. يجمع بين شغفه بالتقنية ورغبته في مساعدة الطلاب الموريتانيين على تطوير لغتهم الإنجليزية.</p>
-        <p>من خلال تجربته في تعليم الإنجليزية والعمل مع الطلاب عبر الإنترنت وعلى أرض الواقع، يسعى إلى جعل تعلّم اللغة أكثر سهولة وعملية، وربطها بالدراسة الجامعية والفرص المستقبلية. كما يشارك محتوى تعليميًا على منصات التواصل، وحقق المركز الأول في مسابقة للإلقاء باللغة الإنجليزية.</p>
-        <div class="stat-row">
-          <div class="stat r"><b>+10K</b><span>متابع عبر منصات التواصل الاجتماعي</span></div>
-          <div class="stat"><b>+4 سنوات</b><span>من الخبرة في التقنية والتعليم</span></div>
-          <div class="stat"><b>المركز الأول</b><span>في مسابقة للإلقاء باللغة الإنجليزية</span></div>
-        </div>
-      </div>
-      <div class="photo"><img src="https://res.cloudinary.com/dobbzalqp/image/upload/v1788201930/wdulul0jzcz9zu10li16.png" alt="إنيجيه سيد محمد عبد الرحمن" loading="lazy"></div>
-    </div>
-  </div>
+<section class="sec w"><h2>كيف يعمل الكورس؟</h2>
+ <p class="sub">رحلة عملية تأخذك من فهم أساسيات الخوارزميات إلى كتابة الحلول بنفسك، دون التشتت بين المصادر أو الاكتفاء بحفظ التمارين الجاهزة.</p>
+ <div class="stp" id="sp"></div>
+ <p class="note">هذا التدرّج يساعدك على بناء أساس واضح في الخوارزميات، وممارسة حل المسائل بصورة منتظمة، والاستعداد لامتحاناتك الجامعية بثقة أكبر.</p>
+ <div class="cta"><button class="btn go">ابدأ رحلتك مع Valide الآن</button></div>
 </section>
 
-<!-- 13 GIFTS -->
-<section>
-  <div class="container">
-    <div class="eyebrow">هدايا مجانية</div>
-    <h2 class="title">3 هدايا مجانية ترافقك في رحلتك لتعلّم الإنجليزية</h2>
-    <div class="gifts" style="margin-top:30px">
-      <div class="gift"><span class="badge">مجانًا</span><div class="ic">✉</div><h4>مجتمع Mourilingo على واتساب وتيليجرام</h4><p>انضم إلى مجتمعنا، وتواصل مع المتعلمين الآخرين، وشارك الأسئلة والتجارب، وواصل ممارسة الإنجليزية مع مجتمع يشجعك على التقدّم.</p></div>
-      <div class="gift"><span class="badge">مجانًا</span><div class="ic">▤</div><h4>جميع موارد الدورة مجانًا</h4><p>احصل على الدروس والفيديوهات والملخصات والموارد التعليمية كاملة، دون تكاليف إضافية أو رسوم مخفية.</p></div>
-      <div class="gift"><span class="badge">مجانًا</span><div class="ic">◎</div><h4>استشارة شخصية لبناء خطتك لتعلّم الإنجليزية</h4><p>احصل على استشارة شخصية لتحديد مستواك وأهدافك، وبناء خطة تعلّم تناسب احتياجاتك الجامعية. خدمة تبلغ قيمتها 30,000 أوقية جديدة شهريًا، متاحة لك مجانًا.</p></div>
-    </div>
-    <div class="cta-wrap">
-      <a class="btn" href="https://mourilingoacademy.vercel.app">اشترك الآن في عرض الجمعة البيضاء</a>
-      <p class="cta-note">هذا الخصم متاح فقط ضمن عروض الجمعة البيضاء ولن يتكرر بنفس السعر مجدداً</p>
-    </div>
-  </div>
+<section class="sec alt"><div class="w"><h2>بعد إتمام الكورس</h2>
+ <p class="sub"><b>لن تكتفي بحفظ الخوارزميات، بل ستتعلم كيف تستفيد منها بوعي وثقة في دراستك وعملك</b></p>
+ <div class="g" id="af"></div></div>
 </section>
 
-<!-- 14 REAL IMPACT -->
-<section class="alt">
-  <div class="container">
-    <h2 class="title">أثر المحتوى على أرض الواقع</h2>
-    <div class="shots" style="margin-top:30px">
-      <div class="shot"><img src="https://res.cloudinary.com/dobbzalqp/image/upload/v1788260303/ihknml6gztfjhlvvjinh.jpg" alt="" loading="lazy"></div>
-      <div class="shot"><img src="https://res.cloudinary.com/dobbzalqp/image/upload/v1788260910/hnmfecin5w3v5lsqvwgg.jpg" alt="" loading="lazy"></div>
-      <div class="shot"><img src="https://res.cloudinary.com/dobbzalqp/image/upload/v1788260920/a0ljkfn4xqgo0x630ee6.jpg" alt="" loading="lazy"></div>
-      <div class="shot"><img src="https://res.cloudinary.com/dobbzalqp/image/upload/v1788778471/kdznuxebrpge4ewezauf.jpg" alt="" loading="lazy"></div>
-      <div class="shot"><img src="https://res.cloudinary.com/dobbzalqp/image/upload/v1788778382/ds0hnuhbid9g0pzrgmwu.jpg" alt="" loading="lazy"></div>
-      <div class="shot"><img src="https://res.cloudinary.com/dobbzalqp/image/upload/v1788778347/e1qeoifjsuwgme8xtbc1.jpg" alt="" loading="lazy"></div>
-    </div>
-  </div>
+<section class="sec w"><h2>ماذا يقول الطلاب عن الدورة؟</h2><br><div class="rv" id="rv"></div></section>
+
+<section class="sec alt"><div class="w"><h2>كيف <span class="hl">ستتغير</span> طريقة تعاملك مع الخوارزميات؟</h2><br>
+ <div class="cmp">
+  <div class="c a"><h3>✦ بعد الكورس</h3><ul id="ca"></ul></div>
+  <div class="c"><h3>✕ قبل الكورس</h3><ul id="cb"></ul></div>
+ </div></div>
 </section>
 
-<!-- 14b BY THE END -->
-<section class="ends">
-  <div class="container">
-    <h2>بنهاية هذه الدورة، ستكون قادرًا على</h2>
-    <div class="grid">
-      <div class="e"><span class="ck">✓</span>فهم أساسيات الإنجليزية واستخدامها بثقة أكبر في دراستك الجامعية وحياتك اليومية.</div>
-      <div class="e"><span class="ck">✓</span>تكوين جمل صحيحة وكتابة فقرات قصيرة باللغة الإنجليزية.</div>
-      <div class="e"><span class="ck">✓</span>تطوير مهارات الاستماع والتحدث والقراءة والكتابة خطوة بخطوة.</div>
-      <div class="e"><span class="ck">✓</span>فهم الدروس والمراجع الجامعية والاستفادة من المصادر الإنجليزية.</div>
-      <div class="e"><span class="ck">✓</span>التعبير عن أفكارك والمشاركة في النقاشات وتقديم عرض قصير باللغة الإنجليزية.</div>
-      <div class="e"><span class="ck">✓</span>بناء خطة عملية لمواصلة تعلّم الإنجليزية وتطوير مستواك حتى بعد انتهاء الدورة.</div>
-    </div>
-  </div>
+<section class="sec w"><h2>هدايا مجانية بقيمة <span class="hl">400 أوقية جديدة</span> ستحصل عليها مجانًا مع الكورس</h2><br>
+ <div class="g" id="gf"></div>
+ <div class="cta"><button class="btn go">اشترك الآن مقابل 500 أوقية جديدة</button><p>تعلّم بالوتيرة التي تناسبك، وراجع الدروس والتمارين كلما احتجت إلى ذلك.</p></div>
 </section>
 
-<!-- 15 COMPARISON -->
-<section>
-  <div class="container">
-    <h2 class="title">ما الذي يجعل هذا الماستركلاس مختلفًا فعلًا؟</h2>
-    <div class="tbl" style="margin-top:30px">
-      <table>
-        <thead><tr><th>المعيار</th><th>كورسات أخرى</th><th class="h">دورة Mourilingo Academy</th></tr></thead>
-        <tbody>
-          <tr><td>الهدف الأساسي</td><td>تعلّم الإنجليزية بشكل عام</td><td class="us">تعلّم الإنجليزية واستخدامها في الدراسة الجامعية</td></tr>
-          <tr><td>مستوى البداية</td><td>قد تفترض معرفة مسبقة باللغة</td><td class="us">مناسبة للمبتدئين ولمن يريد تطوير مستواه</td></tr>
-          <tr><td>طريقة التعلّم</td><td>شرح نظري وحفظ المفردات</td><td class="us">تعلّم تدريجي مع تطبيقات عملية</td></tr>
-          <tr><td>المهارات اللغوية</td><td>التركيز على جوانب محددة</td><td class="us">الكتابة والاستماع والتحدث والقراءة</td></tr>
-          <tr><td>التطبيق الجامعي</td><td>قد لا يرتبط بالدراسة الجامعية</td><td class="us">مفردات أكاديمية وقراءة مراجع وكتابة إجابات وعروض تقديمية</td></tr>
-          <tr><td>خطة الاستمرار</td><td>نصائح عامة متفرقة</td><td class="us">خطة تساعدك على مواصلة التعلّم بعد الدورة</td></tr>
-          <tr><td>الدعم والمجتمع</td><td>يختلف حسب الدورة</td><td class="us">مجتمع Mourilingo على واتساب وتيليجرام</td></tr>
-          <tr><td>التكلفة</td><td>تختلف حسب الدورة</td><td class="us">600 أوقية جديدة بدلًا من 15,000 أوقية جديدة</td></tr>
-        </tbody>
-      </table>
-    </div>
-    <div class="cta-wrap"><a class="btn" href="https://mourilingoacademy.vercel.app">اشترك الآن في عرض الجمعة البيضاء بـ600 MRU فقط</a></div>
+<section class="sec alt"><div class="w"><div class="all">
+ <img src="https://res.cloudinary.com/dobbzalqp/image/upload/v1794326394/ium7arjqikk5cyy2n7le.png" alt="">
+ <h2>كل ما ستحصل عليه عند الاشتراك في Valide</h2><div id="al"></div>
+ <p style="margin-top:14px;font-size:14px;color:var(--mut)">إجمالي القيمة المعلنة للدورة والهدايا: <s>1,900 أوقية جديدة</s></p>
+ <div class="big">السعر الآن: <span>500 أوقية جديدة</span> فقط</div>
+ <small style="color:var(--mut)">دفعة واحدة · دون اشتراك شهري</small><br><br>
+ <button class="btn go" style="width:100%">اشترك الآن</button>
+ <p style="font-size:13px;color:var(--mut);margin-top:8px">اشترك الآن وابدأ رحلتك في فهم الخوارزميات مع Valide.</p>
+</div></div></section>
+
+<section class="sec w"><h2>الأسئلة الشائعة</h2><br><div id="fq"></div></section>
+<footer>© 2026 Valide. جميع الحقوق محفوظة.</footer>
+</div>
+
+<!-- CHECKOUT -->
+<div id="co"><div class="w">
+ <button class="back" id="bk">← العودة إلى الصفحة الرئيسية</button>
+ <h1>دورة إتقان الخوارزميات — Algorithms Masterclass</h1>
+ <p class="sub"><b>ابدأ رحلتك في فهم الخوارزميات من الصفر، وتعلّم كيف تحلّ التمارين بنفسك، وتستعد لامتحاناتك الجامعية.</b><br>ادفع مرة واحدة، واحصل على الدورة كاملة مع الهدايا المرافقة، دون اشتراك شهري.</p>
+ <div class="ck">
+  <div class="c fm">
+   <h3>أدخل معلوماتك لإتمام الطلب</h3>
+   <label>الاسم الكامل</label><input type="text" id="nm" placeholder="الاسم الكامل...">
+   <label>رقم الهاتف</label><input type="tel" id="ph" placeholder="+222 ..." dir="ltr" style="text-align:right">
+   <label>اختر وسيلة الدفع المحلية</label><div id="pms"></div>
+   <label class="up"><input type="checkbox" id="fc"><span><b>أضف شرحًا مباشرًا وجهًا لوجه مع إنيجيه مقابل 200 أوقية جديدة فقط.</b><br>جلسة شرح كاملة معي شخصيًا لمراجعة الدورة والإجابة عن أسئلتك — يصبح السعر 700 أوقية جديدة بدل 500.</span></label>
+   <div class="tot"><span>المجموع</span><span id="tt">500 أوقية جديدة</span></div>
+   <div id="err"></div>
+   <button class="btn" id="pay" style="width:100%">أكمل الطلب عبر واتساب</button>
+   <p style="font-size:13px;color:var(--mut);margin-top:8px">حوّل المبلغ ثم أرسل صورة التحويل واسمك ورقمك ووسيلة الدفع عبر واتساب. بعد التحقق نؤكد طلبك ونرشدك للوصول إلى الدورة. لا حاجة لبطاقة بنكية.</p>
   </div>
-</section>
-
-<!-- 17 WHAT YOU GET -->
-<section class="wm" style="padding-top:130px">
-  <div class="container">
-    <div class="get">
-      <div class="top"><img src="https://res.cloudinary.com/dobbzalqp/image/upload/v1794326394/ium7arjqikk5cyy2n7le.png" alt="Mourilingo Academy"></div>
-      <h2>كل ما ستحصل عليه عند الاشتراك</h2>
-      <p class="s">دورة Mourilingo Academy الكاملة مع الموارد المجانية والدعم الذي يساعدك على مواصلة رحلتك في تعلّم الإنجليزية.</p>
-      <div class="row"><div class="l"><span class="ck">✓</span>دورة تعلّم الإنجليزية — 32 درسًا</div><span class="p">15,000 أوقية جديدة</span></div>
-      <div class="row"><div class="l"><span class="ck">✓</span>ملخصات وموارد الدورة كاملة</div><span class="p free">متضمنة في الدورة</span></div>
-      <div class="row"><div class="l"><span class="ck">✓</span>استشارة شخصية لبناء خطة تعلّم الإنجليزية</div><span class="p">30,000 أوقية جديدة شهريًا</span></div>
-      <div class="row"><div class="l"><span class="ck">✓</span>مجتمع Mourilingo على واتساب وتيليجرام</div><span class="p free">هدية مجانية</span></div>
-      <div class="total">
-        <div>إجمالي القيمة المعلنة للخدمات: <s>45,000 أوقية جديدة</s></div>
-        <div>السعر الأساسي للدورة: <s>15,000 أوقية جديدة</s></div>
-        <div style="font-weight:700;margin-top:6px">عرض Mourilingo Academy</div>
-        <div class="big">600 أوقية جديدة</div>
-        <small>احصل على الدورة كاملة والموارد التعليمية والاستشارة الشخصية والمجتمع مجانًا ضمن العرض.</small>
-      </div>
-      <a class="btn block" href="https://mourilingoacademy.vercel.app">اشترك الآن في دورة Mourilingo Academy</a>
-      <p class="cta-note" style="text-align:center">وصول إلى محتوى الدورة والموارد التعليمية المشمولة في العرض.</p>
-    </div>
+  <div class="c" style="text-align:center">
+   <img src="https://res.cloudinary.com/dobbzalqp/image/upload/v1794326394/ium7arjqikk5cyy2n7le.png" alt="" style="max-width:100%">
+   <h3 style="font-size:26px">القيمة الكلية: <s style="color:#e03131">1,900</s></h3>
+   <div class="big">ولكن الآن بـ <span style="color:var(--green)">500 أوقية جديدة</span></div>
+   <div id="al2" style="text-align:right;margin-top:14px"></div>
+   <p style="margin-top:12px"><b>للدفع أو الاستفسار: +222 31 70 88 35</b></p>
+   <a class="btn" style="margin-top:10px;text-decoration:none" href="https://wa.me/22231708835" target="_blank">تواصل عبر واتساب</a>
   </div>
-</section>
+ </div>
+ <div class="c" style="margin-top:22px"><h3>لماذا صُمّمت هذه الدورة؟</h3><p>مررت بتجربة الحصول على 5/20 في الخوارزميات، فأعدت بناء فهمي للمادة بدلًا من الاستسلام. ومن هذه التجربة جاءت الدورة: مساعدة الطلاب الموريتانيين على فهم الخوارزميات من الأساس، بالحسانية والمصطلحات الفرنسية، مع التركيز على التطبيق — لطلاب FST وLISCAE وSUPNUM ولكل طالب يريد تقوية أساسياته. <b>هدفنا أن تفهم طريقة الحل، لا أن تحفظ الإجابة فقط.</b></p></div>
+</div></div>
 
-<!-- 19 FAQ -->
-<section>
-  <div class="container">
-    <h2 class="title">الأسئلة الشائعة</h2>
-    <div class="faq" style="margin-top:30px">
-      <div class="faq-i"><button class="faq-q">هل الدورة مناسبة لي إذا كنت أبدأ تعلّم الإنجليزية من الصفر؟</button><div class="faq-a">نعم، الدورة مناسبة للمبتدئين وللطلاب الذين يريدون بناء أساس قوي في الإنجليزية وتطوير مهاراتهم خطوة بخطوة.</div></div>
-      <div class="faq-i"><button class="faq-q">هل يمكنني مشاهدة الدروس في أي وقت يناسبني؟</button><div class="faq-a">نعم، يمكنك متابعة الدروس وفق وقتك الخاص، وإعادة مشاهدتها كلما احتجت إلى مراجعة أو فهم نقطة معينة.</div></div>
-      <div class="faq-i"><button class="faq-q">ماذا لو شعرت أن المحتوى لا يناسبني؟</button><div class="faq-a">صُمّمت الدورة لتكون عملية ومناسبة لاحتياجات الطلاب الموريتانيين، ويمكنك مراجعة تفاصيل محتواها قبل الاشتراك للتأكد من أنها تناسب أهدافك.</div></div>
-      <div class="faq-i"><button class="faq-q">هل أحصل على الموارد والاستشارة والمجتمع فور الاشتراك؟</button><div class="faq-a">الدورة تشمل الموارد التعليمية، والاستشارة الشخصية المجانية لبناء خطة تعلّم، والانضمام إلى مجتمع Mourilingo على واتساب وتيليجرام، وفق آلية الوصول المعتمدة عند الاشتراك.</div></div>
-      <div class="faq-i"><button class="faq-q">هل سيتكرر هذا العرض مرة أخرى؟</button><div class="faq-a">السعر الحالي هو 600 أوقية جديدة بدلًا من 15,000 أوقية جديدة. اغتنم العرض الحالي إذا كان مناسبًا لك، إذ لا يمكنني تأكيد موعد تكراره مستقبلًا.</div></div>
-    </div>
-  </div>
-</section>
-
-</main>
-
-<footer>© <span id="yr"></span> <b>Mourilingo Academy</b> — جميع الحقوق محفوظة</footer>
+<div id="toast"></div>
+<a id="wa" href="https://wa.me/22231708835" target="_blank">💬 المساعدة</a>
 
 <script>
-/* Countdown (persists per browser, restarts when it reaches zero) */
-(function(){
-  var KEY='mq_deadline', end;
-  try{ end=parseInt(localStorage.getItem(KEY)||'0',10); }catch(e){ end=0; }
-  function fresh(){ end=Date.now()+ (8*3600+13*60+10)*1000; try{localStorage.setItem(KEY,String(end));}catch(e){} }
-  if(!end || end<Date.now()) fresh();
-  var el=document.getElementById('cd');
-  function p(n){return String(n).padStart(2,'0');}
-  function tick(){
-    var d=end-Date.now(); if(d<=0){fresh(); d=end-Date.now();}
-    var s=Math.floor(d/1000), dd=Math.floor(s/86400); s%=86400;
-    var h=Math.floor(s/3600); s%=3600; var m=Math.floor(s/60); s%=60;
-    el.textContent=p(dd)+'d : '+p(h)+'h : '+p(m)+'m : '+p(s)+'s';
-  }
-  tick(); setInterval(tick,1000);
-})();
-
-/* Video: Google Drive preview embed (loads on click) */
-document.getElementById('vplay').addEventListener('click',function(){
-  var box=document.getElementById('vbox');
-  var f=document.createElement('iframe');
-  f.src='https://drive.google.com/file/d/1dQztzSE3yR284QXmHQjHaKBY8nTuUH8k/preview';
-  f.allow='autoplay; fullscreen; picture-in-picture';
-  f.allowFullscreen=true;
-  f.title='Mourilingo Academy';
-  box.innerHTML=''; box.appendChild(f);
-});
-
-/* FAQ accordion */
-document.querySelectorAll('.faq-i').forEach(function(i){
-  var q=i.querySelector('.faq-q'), a=i.querySelector('.faq-a');
-  q.addEventListener('click',function(){
-    var open=i.classList.contains('open');
-    document.querySelectorAll('.faq-i.open').forEach(function(o){o.classList.remove('open');o.querySelector('.faq-a').style.maxHeight=0;});
-    if(!open){i.classList.add('open');a.style.maxHeight=a.scrollHeight+'px';}
-  });
-});
-document.getElementById('yr').textContent=new Date().getFullYear();
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const I=(i,t,p)=>`<div class="c"><div class="ic">${i}</div><h3>${t}</h3><p>${p}</p></div>`;
+// countdown (24h, loops forever)
+const t0=Date.now(),p2=n=>String(n).padStart(2,'0');
+function tick(){const e=Math.floor((Date.now()-t0)/1000)%86400,r=86400-e,h=p2(r/3600|0),m=p2(r%3600/60|0),s=p2(r%60);
+$$('.tm3').forEach(el=>el.innerHTML=`<span class="cd" style="display:inline-flex"><b>${s}<small>ثانية</small></b>:<b>${m}<small>دقيقة</small></b>:<b>${h}<small>ساعة</small></b></span>`)}
+tick();setInterval(tick,1000);
+// video
+$('#vid').onclick=()=>$('#vid').innerHTML='<iframe src="https://drive.google.com/file/d/1dQztzSE3yR284QXmHQjHaKBY8nTuUH8k/preview" allow="autoplay;fullscreen" allowfullscreen></iframe>';
+// testimonials 1
+const U='https://res.cloudinary.com/dobbzalqp/image/upload/';
+$('#t1').innerHTML=[
+['«كنت نجيب 5/20 في الخوارزميات، وقررت ما نستسلمش ونعاود نفهم المادة من الأساس. مع الوقت، بديت نطوّر مستواي ونفهم كيفاش نحلّ التمارين بطريقة صحيحة.»','إنيجيه سيد محمد عبد الرحمن','طالب ماستر في هندسة البيانات وتعلّم الآلة (Data Engineering & Machine Learning)','v1794319948/ludbjvzpv5put962md49.jpg'],
+['«أكثر شيء نحتاجه في الخوارزميات هو أن نفهم طريقة التفكير في التمرين، ماشي غير نحفظ الحل ونعاود نكتبه في الامتحان.»','طالب في تخصص تقني','طالب جامعي في مجال المعلوماتية (Informatique)','v1794320838/dwampd7frszbf8suinkk.jpg'],
+['«الشرح بالحسانية مع المصطلحات الفرنسية يخلّي المفاهيم أقرب للفهم، خاصةً للطلاب اللي يواجهوا صعوبة في متابعة الشرح النظري وحده.»','طالبة في تخصص تقني','طالبة جامعية في مجال التكنولوجيا','v1794320829/kpdrwjnkzcazsm5jxbdr.jpg'],
+['«التطبيق وحلّ التمارين هما اللي يساعدوك تعرف واش فهمت الدرس فعلًا، وواش ما زلت تحتاج تتدرّب عليه.»','طالب جامعي','طالب في تخصص علمي أو تقني','v1794320822/lgxgbuwctkuhaxgdssbv.png']
+].map(a=>`<div class="c tm"><div class="st">★★★★★</div><p>${a[0]}</p><div class="who"><img src="${U+a[3]}" alt=""><div><b>${a[1]}</b><span>${a[2]}</span></div></div></div>`).join('');
+$('#pb').innerHTML=[['📝','الاعتماد على حفظ الحلول الجاهزة','حفظ خوارزمية أو تمرين دون فهم خطوات الحل يجعلك تواجه صعوبة عندما يتغيّر السؤال أو يأتيك تمرين جديد في الامتحان.'],
+['🧩','فهم الدرس دون القدرة على التطبيق','قد تفهم شرح الأستاذ أثناء المحاضرة، لكن عندما تمسك ورقة التمرين وحدك، تجد صعوبة في تحديد نقطة البداية وكيفية بناء الحل.'],
+['⚡','التسرّع في كتابة الخوارزمية','الانتقال مباشرةً إلى كتابة التعليمات دون تحليل المسألة وفهم المعطيات والنتيجة المطلوبة قد يؤدي إلى أخطاء يصعب اكتشافها لاحقًا.'],
+['🧭','الدراسة دون منهج واضح للتدريب','التنقل بين الدروس والمصادر المختلفة دون التدرّج من الأساسيات إلى التمارين التطبيقية يجعل التعلّم مشتتًا ويصعّب معرفة النقاط التي تحتاج إلى تحسينها.']].map(a=>I(...a)).join('');
+// modules
+$('#md').innerHTML=[
+['الأولى','١','ابدأ من الصفر واستعد للتعلّم','قبل الدخول في التفاصيل، ستتعرّف على الدورة وكيفية الاستفادة منها، وستجهّز الأدوات والبرامج اللازمة لمتابعة الدروس والتطبيق معها.',['مقدمة عن الدورة وطريقة الدراسة','البرامج والأدوات التي تحتاج إلى تثبيتها'],'افهم كيف تبدأ رحلتك في الخوارزميات من الأساس.','v1794321541/ldidunw24cltsjd1odks.png'],
+['الثانية','٢','افهم أساسيات الخوارزميات خطوة بخطوة','تعرّف على طريقة التفكير الخوارزمي، وتعلّم كيف تستخدم التعليمات والعمليات والشروط والتكرار لبناء حلول منطقية للمسائل.',['مقدمة في الخوارزميات (Introduction aux algorithmes)','العمليات والمعاملات (Les opérateurs)','التراكيب الشرطية (Les structures conditionnelles)','الحلقات التكرارية (Les itérations)','المصفوفات (Les tableaux)','الإجراءات والدوال (Les procédures et fonctions)','الخوارزميات المتقدمة (Algorithmes avancés)'],'بدل أن تحفظ التعليمات دون فهمها، تعلّم كيف تختار التعليمة المناسبة، ومتى تستخدمها، وكيف تربطها ببقية خطوات الحل.','v1794321944/bhcawqbfvzejsxv5algf.png'],
+['الثالثة','٣','انتقل من فهم الدروس إلى حلّ التمارين','المعرفة النظرية وحدها لا تكفي. ستعمل على خمس سلاسل من التمارين لتطبّق ما تعلّمته، وتتدرّب على تحليل المسائل والوصول إلى حلول واضحة ومنظمة.',['سلسلة التمارين الأولى','سلسلة التمارين الثانية','سلسلة التمارين الثالثة','سلسلة التمارين الرابعة','سلسلة التمارين الخامسة'],'كل تمرين هو فرصة لتختبر فهمك، وتكتشف أخطاءك، وتطوّر طريقة تفكيرك قبل الامتحان.','v1794320209/qr0r9njwakno3orwo4zc.png'],
+['الرابعة','٤','طبّق ما تعلّمته في مشروع عملي','بعد التعرّف على المفاهيم الأساسية والتدرّب على التمارين، ستنتقل إلى المشروع التطبيقي لتجمع معارفك وتستخدمها في حل مشكلة متكاملة.',['التعرّف على المشروع ومتطلباته','حل المشروع خطوة بخطوة','نصائح لمواصلة التعلّم والاستعداد للامتحانات'],'الهدف ليس أن تنهي مشاهدة الدروس فحسب، بل أن تخرج بفهم أفضل للخوارزميات، وخبرة عملية تساعدك على التعامل مع تمارين جديدة بثقة أكبر.','v1794319948/ludbjvzpv5put962md49.jpg']
+].map(m=>`<div class="mod"><img src="${U+m[6]}" alt=""><span class="num">${m[1]}</span><div><small>الوحدة ${m[0]}</small><h3>${m[2]}</h3><p>${m[3]}</p><ul>${m[4].map(x=>`<li><b>${x}</b></li>`).join('')}</ul><em>${m[5]}</em></div></div>`).join('');
+// quiz
+const Q=[['كيف تبدأ عادةً حل تمرين خوارزمي جديد؟',['أحاول تذكّر حل محفوظ يشبهه','أحدد المعطيات والنتيجة المطلوبة أولًا','أكتب التعليمات مباشرة دون تفكير','أنتظر حل الأستاذ']],
+['أي تركيب تستخدمه لاتخاذ قرار بناءً على شرط؟',['Si ... Alors ... Sinon','Pour','Lire','Tableau']],
+['أي حلقة تستخدمها لتكرار تعليمات عددًا محددًا من المرات؟',['Si','Pour','Écrire','Fonction']],
+['ما فائدة المصفوفة (Tableau)؟',['تخزين عدة قيم من نفس النوع تحت اسم واحد','طباعة النتائج فقط','حذف المتغيرات','لا أعرف']]];
+let qi=0,sel=null;
+function qr(){const q=$('#qz');
+if(qi>=4){q.innerHTML=`<div class="bar"><i style="width:100%"></i></div><div class="score">15 من 100</div><h3 style="text-align:center">لديك أساس تبني عليه، لكن الطريق ما زال في بدايته</h3><p>ربما درست الخوارزميات من قبل، وتعرّفت على بعض التعليمات والقواعد، لكنك لا تزال تواجه صعوبة عندما يتطلب التمرين تحليلًا أو اختيارًا للطريقة المناسبة للحل.</p><p>هذا لا يعني أنك غير قادر على التقدّم. قد تحتاج إلى مراجعة الأساسيات، والتدرّب بطريقة منظمة، وفهم كيفية الانتقال من نص المسألة إلى خوارزمية واضحة.</p><p><b>معرفة بعض التعليمات شيء، والقدرة على استخدامها لحل مسألة جديدة شيء آخر.</b></p><p><b>🔒 أمامك مهارات يمكنك تطويرها بالممارسة والفهم الصحيح.</b></p><h4>ما تحتاج إلى التركيز عليه:</h4><ul>${['فهم المسألة وتحديد المعطيات والنتائج المطلوبة قبل كتابة الحل.','اختيار العمليات والمعاملات المناسبة لكل حالة.','استخدام التراكيب الشرطية لاتخاذ القرارات داخل الخوارزمية.','فهم الحلقات التكرارية والمصفوفات وكيفية توظيفها في حل التمارين.','تقسيم المشكلات إلى خطوات واضحة واستخدام الإجراءات والدوال عند الحاجة.','اختبار الحلول واكتشاف الأخطاء وتصحيحها بدلًا من الاكتفاء بحفظ الإجابات.'].map(x=>`<li>← ${x}</li>`).join('')}</ul><h4>حان الوقت لتنتقل من الحفظ إلى الفهم والتطبيق</h4><p>مع دورة <b>Algorithms Masterclass من Valide</b>، ستبدأ من الأساسيات، ثم تتدرّج عبر الدروس والتمارين التطبيقية وصولًا إلى المشروع العملي. هدفك ليس حفظ خوارزمية واحدة، بل تعلّم طريقة تفكير تساعدك على الاستعداد لامتحاناتك بمستوى أفضل.</p>`;return}
+sel=null;q.innerHTML=`<small>السؤال ${qi+1} من 4</small><div class="bar"><i style="width:${qi*25}%"></i></div><h3>${Q[qi][0]}</h3>${Q[qi][1].map((o,i)=>`<button class="op" data-i="${i}">${o}</button>`).join('')}<div class="nx"><button id="qn" disabled>${qi==3?'عرض النتيجة':'التالي'}</button><span></span></div>`;
+$$('.op').forEach(b=>b.onclick=()=>{$$('.op').forEach(x=>x.classList.remove('on'));b.classList.add('on');$('#qn').disabled=false});
+$('#qn').onclick=()=>{qi++;qr()}}
+qr();
+$('#fw').innerHTML=[['🧠','تريد فهم الخوارزميات بدلًا من حفظها','إذا كنت تدرس في FST أو LISCAE أو SUPNUM أو أي مؤسسة جامعية أخرى، فستتعلّم كيف تفهم منطق الخوارزميات وتطبّقه بنفسك، بدلًا من حفظ الحلول دون استيعابها.'],
+['🌱','تبدأ من الصفر وتحتاج إلى شرح واضح','لا بأس إن كانت الأساسيات ما زالت غير واضحة لك. ستبدأ خطوة بخطوة، من المفاهيم الأولى إلى التمارين الأكثر تقدّمًا، مع شرح بالحسانية والمصطلحات الفرنسية التي تستخدمها في دراستك.'],
+['📈','تريد تحسين مستواك في التمارين والامتحانات','ستتدرّب على حلّ التمارين تدريجيًا، وتتعلم كيف تحلّل المسألة، وترتّب خطوات الحل، وتكتب خوارزمية بنفسك بدلًا من الاعتماد على أمثلة جاهزة.'],
+['🛠️','تريد الانتقال من الدروس إلى التطبيق','لن تكتفي بمشاهدة الشرح؛ ستطبّق ما تتعلّمه من خلال سلاسل تمارين ومشروع عملي يساعدك على ترسيخ المفاهيم واستخدامها بثقة أكبر في دراستك.']].map((a,i)=>I(...a).replace('class="c"',i?'class="c"':'class="c yl"')).join('');
+$('#sp').innerHTML=[['الأولى','💡','الفهم','ستتعرّف على أساسيات الخوارزميات، وتفهم العمليات والمعاملات، والتراكيب الشرطية، والحلقات التكرارية، والمصفوفات، والدوال، وكيف تعمل هذه العناصر معًا لبناء حل منطقي.'],
+['الثانية','✍️','التدريب','ستطبّق ما تعلّمته على خمس سلاسل من التمارين، وتتدرّب على تحليل المسائل وترتيب خطوات الحل وكتابة الخوارزميات بنفسك، بدلًا من الاعتماد على الحفظ والتقليد.'],
+['الثالثة','🚀','التطبيق','ستنتقل إلى مشروع عملي تجمع فيه المفاهيم التي درستها، وتستخدمها في حل مشكلة متكاملة، مع التعرّف على خطوات الحل والاستعداد لمواصلة التعلّم بشكل مستقل.']].map(a=>`<div><div class="ic">${a[1]}</div><small>الخطوة ${a[0]}</small><h3>${a[2]}</h3><p>${a[3]}</p></div>`).join('');
+$('#af').innerHTML=[['✨','استخدام أي أداة ذكاء اصطناعي','تكتسب أساسًا يمكّنك من التعامل مع أدوات الذكاء الاصطناعي المختلفة، وفهم الأدوات الجديدة دون الحاجة إلى البدء من الصفر في كل مرة.'],
+['🛡️','فهم أساسيات الذكاء الاصطناعي','تفهم كيف يعمل الذكاء الاصطناعي، وما الذي يمكنه فعله، وكيف تستفيد منه مع معرفة حدوده.'],
+['👁️','التمييز بين المعلومات الصحيحة والخاطئة','تتعلم كيف تكتشف الإجابات غير الدقيقة، وتتحقق من المعلومات قبل الاعتماد عليها.'],
+['💡','اتخاذ قرارات أكثر ذكاءً','تستفيد من الذكاء الاصطناعي في التخطيط، وتنظيم الأفكار، وتحليل المعلومات، مع الاحتفاظ بدورك في التفكير واتخاذ القرار.'],
+['🎯','صياغة أوامر أكثر دقة','تتعلم كيف تصوغ طلبات واضحة ومحددة للحصول على نتائج أقرب إلى ما تحتاجه، مع تقليل المحاولات غير الضرورية.'],
+['🏆','ميزة تنافسية في 2026 وما بعدها','تطوّر مهارة أصبحت مهمة في الدراسة والعمل، وتتعلم كيف تستخدم الذكاء الاصطناعي لإنجاز مهامك بفاعلية أكبر.']].map(a=>I(...a)).join('');
+$('#rv').innerHTML=['v1794322395/p9i1o1qxxdx2zsc2vjfg.jpg','v1794320838/dwampd7frszbf8suinkk.jpg','v1794320829/kpdrwjnkzcazsm5jxbdr.jpg','v1794321528/rxaz7tsplywdiuzgzuh6.png','v1794325033/rj3goygile8z7annfxkx.jpg','v1794325047/ekqsaazhyjnhdhajbwf3.jpg','v1794325052/vmdpqx9icmbz5uzjhlll.jpg'].map(x=>`<img src="${U+x}" alt="" loading="lazy">`).join('');
+const L=a=>a.map(x=>`<li><b>${x[0]}</b><span>${x[1]}</span></li>`).join('');
+$('#cb').innerHTML=L([['تحفظ الخوارزميات دون أن تفهم طريقة حلّ التمارين','تراجع الأمثلة وتعيد كتابة الحلول، لكنك تجد صعوبة عندما تواجه مسألة جديدة في الامتحان.'],['تعتقد أن الخوارزميات أصعب مما تستطيع فهمه','تتراكم عليك المفاهيم، وتصبح العمليات والشروط والحلقات مربكة بدلًا من أن تكون أدوات تساعدك على الحل.'],['تحتار عندما تبدأ حلّ تمرين وحدك','تفهم شرح الأستاذ، لكنك لا تعرف كيف تحوّل نص المسألة إلى خطوات واضحة وخوارزمية صحيحة.'],['تدرس دون تدريب كافٍ أو منهج واضح','تتنقل بين الدروس والمصادر، دون أن تعرف كيف تربط المفاهيم ببعضها أو تحدد نقاط ضعفك.']]);
+$('#ca').innerHTML=L([['تفهم الخوارزميات بدلًا من الاكتفاء بحفظها','تتعرّف على منطق التعليمات، وتفهم كيف تستخدم العمليات والشروط والحلقات والمصفوفات في بناء الحلول.'],['تتعلم كيف تحلّ التمارين خطوة بخطوة','تتدرّب على تحليل المسألة، وتحديد المعطيات، وترتيب خطوات الحل، وكتابة الخوارزمية بنفسك.'],['تصبح أكثر استعدادًا للامتحانات الجامعية','تطبّق ما تعلّمته على خمس سلاسل من التمارين، وتكتشف أخطاءك وتعمل على تحسين طريقة تفكيرك.'],['تنتقل من المعرفة النظرية إلى التطبيق العملي','تجمع المفاهيم التي درستها في مشروع تطبيقي، وتبني أساسًا يساعدك على مواصلة التعلّم والتقدّم في دراستك التقنية.']]);
+$('#gf').innerHTML=[['البونص ١','📄','حلول التمارين','ملف يضم حلول التمارين التي ستتدرب عليها خلال الكورس، لتتمكن من مراجعة إجاباتك ومقارنة خطوات الحل وفهم الأخطاء التي قد تقع فيها.','100'],['البونص ٢','📘','الملخص الكامل للخوارزميات','ملخص منظم لأهم مفاهيم الخوارزميات، من المتغيرات والعمليات إلى الشروط والحلقات والمصفوفات والدوال، لتسهيل المراجعة والاستعداد للامتحانات.','200'],['البونص ٣','🗂️','ملفات وموارد الكورس','مجموعة من الملفات والموارد المرافقة للدروس، تساعدك على متابعة التطبيق العملي وتنظيم تعلمك والرجوع إلى المفاهيم التي تحتاج إلى مراجعتها.','100']].map(a=>`<div class="c gf"><span class="t">${a[0]}</span><div class="ic">${a[1]}</div><h3>${a[2]}</h3><p>${a[3]}</p><div class="pr"><s>${a[4]} أوقية جديدة</s> مجانًا</div></div>`).join('');
+const AL=[['دورة إتقان الخوارزميات — Algorithms Masterclass','تعلّم أساسيات الخوارزميات من الصفر، وتدرّب على حل التمارين، وطبّق ما تعلّمته في مشروع عملي، بشرح بالحسانية مع المصطلحات الفرنسية المستخدمة في الجامعة.','القيمة المعلنة: <s>1,500 أوقية جديدة</s>'],['ملف حلول التمارين','راجع حلول التمارين، وقارن خطواتك بالحلول المقترحة، واستفد من أخطائك لتطوير طريقة تفكيرك.','القيمة: <s>100 أوقية جديدة</s> — مجانًا'],['الملخص الكامل للخوارزميات','ملخص يساعدك على مراجعة المفاهيم الأساسية والرجوع إلى أهم النقاط أثناء الدراسة والاستعداد للامتحانات.','القيمة: <s>200 أوقية جديدة</s> — مجانًا'],['موارد الدورة','ملفات وموارد إضافية تساعدك على متابعة الدروس والتطبيق العملي وتنظيم رحلتك التعليمية.','القيمة: <s>100 أوقية جديدة</s> — مجانًا']];
+$('#al').innerHTML=AL.map(a=>`<div class="it"><b>${a[0]}</b><p>${a[1]}</p><p>${a[2]}</p></div>`).join('');
+$('#al2').innerHTML=AL.map(a=>`<div class="it"><b>${a[0]}</b> <span style="float:left">${a[2].split(':')[1]}</span></div>`).join('');
+$('#fq').innerHTML=[['هل دورة إتقان الخوارزميات مناسبة لجميع المستويات؟','نعم، الدورة مناسبة للمبتدئين الذين يريدون تعلّم الخوارزميات من الصفر، وكذلك للطلاب الذين لديهم أساسيات ويريدون تقوية فهمهم والتدرّب أكثر على حل التمارين. ستتعلّم خطوة بخطوة، من المفاهيم الأساسية إلى التمارين المتقدمة والمشروع التطبيقي.'],
+['هل سيتم تحديث محتوى الدورة مع ظهور أدوات وتقنيات جديدة؟','تركّز الدورة على أساسيات الخوارزميات ومبادئ التفكير المنطقي وحل المشكلات، وهي مهارات تبقى مهمة مهما تغيّرت الأدوات والتقنيات. وأي تحديثات مستقبلية للمحتوى ستكون وفقًا لما يتم توفيره فعليًا ضمن الدورة.'],
+['كم من الوقت أحتاج حتى ألاحظ تحسّنًا في مستواي؟','يعتمد ذلك على مستواك الحالي والوقت الذي تخصصه للتعلّم والتطبيق. كلما تابعت الدروس بانتظام وحللت التمارين بنفسك، ستتاح لك فرصة أفضل لفهم الخوارزميات وتحسين طريقة حلّك للمسائل. الأهم ليس مشاهدة الدروس فقط، بل الممارسة المستمرة.'],
+['هل يمكنني استرداد أموالي إذا لم تناسبني الدورة؟','يُرجى الاطلاع على سياسة الاسترداد المعتمدة لدى Valide قبل الاشتراك لمعرفة الشروط والأحكام المطبّقة.']].map(a=>`<details><summary>${a[0]}</summary><p>${a[1]}</p></details>`).join('');
+// social-proof toast
+const N=['محمد','فاطمة','أحمد','مريم','سيدي','خديجة','عبد الله','عائشة','الشيخ','زينب','إبراهيم','آمنة'],C=['نواكشوط','نواذيبو','روصو','كيفة','أطار','ألاك'],S=['FST','SUPNUM','LISCAE'],T=['الآن','منذ دقيقة','منذ 3 دقائق','منذ 5 دقائق'];
+const rnd=a=>a[Math.random()*a.length|0];
+setInterval(()=>{const t=$('#toast');t.innerHTML=`<b>${rnd(N)}</b> من ${rnd(C)} (${rnd(S)}) اشترك في دورة الخوارزميات<small>${rnd(T)}</small>`;t.classList.add('s');setTimeout(()=>t.classList.remove('s'),1700)},2500);
+// checkout
+const PM=[['bankily','بنكيلي / Bankily','v1784469744/rdhnjzqxyp4qmqsm40ck.png','31708835'],['masrivi','مصرفي / Masrivi','v1784469739/wftfghzhkm16ndfcpuud.avif','31708835'],['bim','بيم بانك / BIM','v1784469733/ay8ln66pk15asfkvp28h.jpg','31708835'],['sedad','سداد / Sedad','v1789464497/yau8yruich0sebr18qax.jpg','41882214']];
+let pm=0;
+function rp(){$('#pms').innerHTML=PM.map((p,i)=>`<div class="pm ${i==pm?'on':''}" data-i="${i}"><img src="${U+p[2]}" alt=""><div><b>${p[1]}</b><br><small>رقم الحساب:</small> <code>${p[3]}</code></div><button type="button" data-c="${p[3]}">نسخ</button></div>`).join('');
+$$('.pm').forEach(e=>e.onclick=ev=>{pm=+e.dataset.i;if(ev.target.dataset.c)navigator.clipboard&&navigator.clipboard.writeText(ev.target.dataset.c);rp()})}
+rp();
+const tot=()=>$('#fc').checked?700:500;
+$('#fc').onchange=()=>$('#tt').textContent=tot()+' أوقية جديدة';
+const open=()=>{$('#lp').style.display='none';$('#co').style.display='block';$('#wa').style.display=$('#toast').style.display='none';scrollTo(0,0)};
+$$('.go').forEach(b=>b.onclick=open);
+$('#bk').onclick=()=>{$('#co').style.display='none';$('#lp').style.display='block';$('#wa').style.display=$('#toast').style.display='';scrollTo(0,0)};
+$('#pay').onclick=()=>{const n=$('#nm').value.trim(),p=$('#ph').value.trim();
+if(n.length<2||p.replace(/\D/g,'').length<8){$('#err').textContent='يرجى إدخال اسمك الكامل ورقم هاتفك الصحيح.';return}
+$('#err').textContent='';
+const m=`مرحبا، أريد الدفع لدورة إتقان الخوارزميات (Algorithms Masterclass) على Valide.\nالاسم: ${n}\nالهاتف: ${p}\nوسيلة الدفع: ${PM[pm][1]}\nالمبلغ: ${tot()} أوقية جديدة${$('#fc').checked?' (مع الشرح المباشر وجهًا لوجه)':''}\nسأرسل صورة التحويل الآن.`;
+location.href='https://wa.me/22231708835?text='+encodeURIComponent(m)};
 </script>
 </body>
 </html>
