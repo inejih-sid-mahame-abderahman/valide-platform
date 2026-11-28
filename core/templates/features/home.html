@@ -4,10 +4,6 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Valide — دورة إتقان الخوارزميات | Algorithms Masterclass</title>
-<link rel="icon" href="https://res.cloudinary.com/dobbzalqp/image/upload/v1788201363/hjhnk1iaf0ostfhqhc4k.jpg">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
 <style>
 :root{--navy:#1b2f7a;--ink:#0f1747;--blue:#3454b4;--bg:#f0f6ff;--green:#1abf80;--yel:#f7c948;--mut:#5b6486;--line:#e3e9f6}
@@ -63,10 +59,11 @@ h2{font-size:clamp(24px,4vw,36px);text-align:center;margin-bottom:12px}
 /* modules */
 .mods{position:relative;max-width:940px;margin:auto}
 .mods:before{content:"";position:absolute;top:0;bottom:0;right:50%;width:1px;background:var(--line)}
-.mod{display:flex;gap:56px;align-items:center;margin:34px 0;position:relative}
-.mod:nth-child(even){flex-direction:row-reverse}
-.mod>*{flex:1}
-.mod img{width:100%;border-radius:14px;box-shadow:0 8px 24px #0002}
+.mod{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:100px;align-items:center;margin:44px 0;position:relative}
+.mod>div{grid-column:1;grid-row:1}
+.mod img{grid-column:2;grid-row:1;justify-self:start;width:100%;max-width:410px;aspect-ratio:16/9;object-fit:cover;border-radius:12px;box-shadow:0 6px 18px #0002}
+.mod:nth-child(even)>div{grid-column:2}
+.mod:nth-child(even) img{grid-column:1;justify-self:end}
 .num{position:absolute;right:50%;transform:translateX(50%);flex:none!important;width:46px;height:46px;border-radius:50%;background:#fff;border:2px solid var(--blue);display:grid;place-items:center;color:var(--blue);font-weight:800}
 .mod small{color:var(--blue);font-weight:700}.mod h3{color:var(--ink);font-size:22px}
 .mod p,.mod li{color:var(--mut);font-size:15px}.mod ul{margin:10px 18px 10px 0;list-style:"◆ "}.mod ul li::marker{color:var(--blue)}
@@ -129,14 +126,14 @@ footer{background:#24408f;color:#fff;text-align:center;padding:18px;font-size:14
 .tot{display:flex;justify-content:space-between;font-weight:800;font-size:20px;border-top:1px solid var(--line);margin-top:16px;padding-top:12px}
 #err{color:#d6336c;font-size:14px;min-height:22px;margin-top:8px}
 .back{background:none;border:0;color:var(--blue);font:700 15px Cairo;cursor:pointer;margin-bottom:10px}
-@media(max-width:760px){.mods:before,.num{display:none}.mod,.mod:nth-child(even){flex-direction:column;gap:14px}#nav{justify-content:center}}
+@media(max-width:760px){.mods:before,.num{display:none}.mod{grid-template-columns:1fr;gap:14px}.mod>div,.mod img,.mod:nth-child(even)>div,.mod:nth-child(even) img{grid-column:1!important;grid-row:auto!important;justify-self:center!important}.mod img{order:-1}#nav{justify-content:center}}
 </style>
 </head>
 <body>
 <div id="lp">
 <div id="nav">
  <img src="https://res.cloudinary.com/dobbzalqp/image/upload/v1795866215/y5b17ct10gwge8vavgup.jpg" alt="Valide">
- <span class="pill">👥 انضم إلى +500 طالب من FST وSUPNUM وLISCAE</span>
+ <span class="pill">👥 انضم إلى +500 طالب في <bdi>FST</bdi> · <bdi>SUPNUM</bdi> · <bdi>LISCAE</bdi></span>
  <span class="off">70% خصم <s>1,500</s> 500 أوقية جديدة</span>
  <span class="cd">ينتهي الخصم خلال: <span class="tm3"></span></span>
 </div>
