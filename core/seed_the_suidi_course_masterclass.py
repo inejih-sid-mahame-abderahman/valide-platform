@@ -16,7 +16,7 @@ import django
 BASE_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, BASE_DIR)
 
-os.environ.setdefault('DJANGO_SETTINGS_MODULE', 'mourischolar.settings')
+os.environ.setdefault('DJANGO_SETTINGS_MODULE', 'valide.settings')
 django.setup()
 
 from decimal import Decimal
@@ -118,7 +118,6 @@ def _make_lesson(module, order, title, description, content_html, duration, is_p
         duration_minutes=duration,
         is_open=True,
         is_preview=is_preview,
-        thumbnail_url=LESSON_THUMBNAIL,
     )
     return lesson
 
@@ -214,7 +213,6 @@ def build_course():
         duration_minutes=8,
         is_open=True,
         is_preview=True,
-        thumbnail_url=LESSON_THUMBNAIL,
     )
     print("  📘 Lesson 1 created")
 
@@ -297,7 +295,6 @@ def build_course():
         ),
         duration_minutes=12,
         is_open=True,
-        thumbnail_url=LESSON_THUMBNAIL,
     )
     print("  📘 Lesson 2 created")
 
@@ -399,7 +396,6 @@ def build_course():
         ),
         duration_minutes=14,
         is_open=True,
-        thumbnail_url=LESSON_THUMBNAIL,
     )
     print("  📘 Lesson 3 created")
 
@@ -499,7 +495,6 @@ def build_course():
         ),
         duration_minutes=12,
         is_open=True,
-        thumbnail_url=LESSON_THUMBNAIL,
     )
     print("  📘 Lesson 4 created")
 
@@ -598,7 +593,6 @@ def build_course():
         ),
         duration_minutes=15,
         is_open=True,
-        thumbnail_url=LESSON_THUMBNAIL,
     )
     print("  📘 Lesson 5 created")
 
@@ -718,7 +712,6 @@ def build_course():
         ),
         duration_minutes=16,
         is_open=True,
-        thumbnail_url=LESSON_THUMBNAIL,
     )
     print("  📘 Lesson 6 created")
 
@@ -819,7 +812,6 @@ def build_course():
         ),
         duration_minutes=14,
         is_open=True,
-        thumbnail_url=LESSON_THUMBNAIL,
     )
     print("  📘 Lesson 7 created")
 
@@ -907,7 +899,6 @@ def build_course():
         ),
         duration_minutes=15,
         is_open=True,
-        thumbnail_url=LESSON_THUMBNAIL,
     )
     print("  📘 Lesson 8 created")
 
@@ -1020,7 +1011,6 @@ def build_course():
         ),
         duration_minutes=14,
         is_open=True,
-        thumbnail_url=LESSON_THUMBNAIL,
     )
     print("  📘 Lesson 9 created")
 
@@ -1107,7 +1097,6 @@ def build_course():
         ),
         duration_minutes=16,
         is_open=True,
-        thumbnail_url=LESSON_THUMBNAIL,
     )
     print("  📘 Lesson 10 created")
 
@@ -1221,7 +1210,6 @@ def build_course():
         ),
         duration_minutes=18,
         is_open=True,
-        thumbnail_url=LESSON_THUMBNAIL,
     )
     print("  📘 Lesson 11 created")
 
@@ -1316,7 +1304,6 @@ def build_course():
         ),
         duration_minutes=20,
         is_open=True,
-        thumbnail_url=LESSON_THUMBNAIL,
     )
     print("  📘 Lesson 12 created")
 
@@ -1410,7 +1397,6 @@ def build_course():
         ),
         duration_minutes=22,
         is_open=True,
-        thumbnail_url=LESSON_THUMBNAIL,
     )
     print("  📘 Lesson 13 created")
 
@@ -1507,7 +1493,6 @@ def build_course():
         ),
         duration_minutes=15,
         is_open=True,
-        thumbnail_url=LESSON_THUMBNAIL,
     )
     print("  📘 Lesson 14 created")
 
@@ -1592,7 +1577,6 @@ def build_course():
         ),
         duration_minutes=25,
         is_open=True,
-        thumbnail_url=LESSON_THUMBNAIL,
     )
     print("  📘 Lesson 15 created")
 
@@ -1688,7 +1672,6 @@ def build_course():
         ),
         duration_minutes=12,
         is_open=True,
-        thumbnail_url=LESSON_THUMBNAIL,
     )
     print("  📘 Lesson 16 created")
 
@@ -1772,7 +1755,6 @@ def build_course():
         ),
         duration_minutes=14,
         is_open=True,
-        thumbnail_url=LESSON_THUMBNAIL,
     )
     print("  📘 Lesson 17 created")
 
