@@ -1,11 +1,11 @@
-# core/seed_the_suidi_course_masterclass.py
+# core/seed_french_algorithms_course.py
 """
-Seed: Saudi Scholarship Masterclass Course
+Seed: French Pseudocode Algorithms Masterclass Course
 - Course
 - 5 Modules
-- 13 Lessons (with real Google Drive video links)
-- 13 Quizzes (one per lesson)
-- Questions per quiz (5 / 7 / 10 depending on lesson)
+- 17 Lessons (with real Google Drive video links)
+- 17 Quizzes (one per lesson, questions in French)
+- Questions per quiz (4-7 questions, content-relevant)
 """
 
 import os
@@ -30,28 +30,36 @@ from core.models import (
 # CONSTANTS
 # =========================================================
 
-COURSE_SLUG = 'saudi-scholarship-masterclass'
+COURSE_SLUG = 'french-algorithms-masterclass'
 
 COURSE_THUMBNAIL = (
-    'https://res.cloudinary.com/dobbzalqp/image/upload/v1791033319/z7mta2rygns5zysye21x.png'
+    'https://res.cloudinary.com/dobbzalqp/image/upload/v1796053003/rchfvdqiar1ceghynsnh.png'
 )
 
-# Thumbnails for lessons (rotate through these)
-LESSON_THUMBS = [
-    'https://res.cloudinary.com/dobbzalqp/image/upload/v1791033319/z7mta2rygns5zysye21x.png',
-    'https://res.cloudinary.com/dobbzalqp/image/upload/v1791033298/tfrywd2b7iyl2pvhssmp.jpg',
-    'https://res.cloudinary.com/dobbzalqp/image/upload/v1791033305/ffj0thkcwh5nrlskiose.png',
-    'https://res.cloudinary.com/dobbzalqp/image/upload/v1791033305/ffj0thkcwh5nrlskiose.png',
-    'https://res.cloudinary.com/dobbzalqp/image/upload/v1791033305/ffj0thkcwh5nrlskiose.png',
-    'https://res.cloudinary.com/dobbzalqp/image/upload/v1791033305/ffj0thkcwh5nrlskiose.png',
-    'https://res.cloudinary.com/dobbzalqp/image/upload/v1791033292/scft4wyfjnd6oyvvwht0.jpg',
-    'https://res.cloudinary.com/dobbzalqp/image/upload/v1791033292/scft4wyfjnd6oyvvwht0.jpg',
-    'https://res.cloudinary.com/dobbzalqp/image/upload/v1791033292/scft4wyfjnd6oyvvwht0.jpg',
-    'https://res.cloudinary.com/dobbzalqp/image/upload/v1791033292/scft4wyfjnd6oyvvwht0.jpg',
-    'https://res.cloudinary.com/dobbzalqp/image/upload/v1791033292/scft4wyfjnd6oyvvwht0.jpg',
-    'https://res.cloudinary.com/dobbzalqp/image/upload/v1791033305/ffj0thkcwh5nrlskiose.png',
-    'https://res.cloudinary.com/dobbzalqp/image/upload/v1791033305/ffj0thkcwh5nrlskiose.png',
-]
+LESSON_THUMBNAIL = (
+    'https://res.cloudinary.com/dobbzalqp/image/upload/v1796053114/myd2avbdy0osohyc4tnc.png'
+)
+
+# Video links mapped to lesson numbers (1-17)
+LESSON_VIDEOS = {
+    1:  'https://drive.google.com/file/d/1QrJufa3UCn6X_B_sA3mi99WuZMt2fb_3/view?usp=drive_link',
+    2:  'https://drive.google.com/file/d/1p9TsWP1NVKEqC_yM4bqzHcS1AXrN7Plk/view?usp=drive_link',
+    3:  'https://drive.google.com/file/d/1jjT7ToifYHiyBqzResnJq-pb7_6F7KW3/view?usp=drive_link',
+    4:  'https://drive.google.com/file/d/1ni18_zAdNNUNIRXFGDUNZ_OeNBH4fQS-/view?usp=drive_link',
+    5:  'https://drive.google.com/file/d/1hkWk7KLKSQNg44eXByMwH-xSEKm2J25S/view?usp=drive_link',
+    6:  'https://drive.google.com/file/d/1vwLfgM3ZML3XkxlFmZETHKHILjD2Pze2/view?usp=drive_link',
+    7:  'https://drive.google.com/file/d/1V-B0B9h2pPRNde_wQEOhxPUv3QMV9NMp/view?usp=drive_link',
+    8:  'https://drive.google.com/file/d/1eLtvD3-SUKLx3_lwPjqDHlvit9eff6Sn/view?usp=drive_link',
+    9:  'https://drive.google.com/file/d/1DSKgm049kJ6TdEA1C9uNaoqJEJ5teFIq/view?usp=drive_link',
+    10: 'https://drive.google.com/file/d/1ieisQUEO5Ae9QYQdC31FqzrB5uHDBNzj/view?usp=drive_link',
+    11: 'https://drive.google.com/file/d/1mnu3g8hmzN4kT0eCLwIAe715pd4TynW5/view?usp=drive_link',
+    12: 'https://drive.google.com/file/d/1Zd4ziQF8slQo1xLeiVHYhAGdv6Yq6bvL/view?usp=drive_link',
+    13: 'https://drive.google.com/file/d/1l88oTG6lD22EiyNCpQbRIg7Zhsa7zLsX/view?usp=drive_link',
+    14: 'https://drive.google.com/file/d/1I1MtiWYdFASfMDx6fs5XKfTScf4yli05/view?usp=drive_link',
+    15: 'https://drive.google.com/file/d/1y9wlvpdeG_CEutd2uF_e-f1Ry8tsPrDt/view?usp=drive_link',
+    16: 'https://drive.google.com/file/d/15l1dPDUKRDut52gUgjc-Nkru7C7RWi0B/view?usp=drive_link',
+    17: 'https://drive.google.com/file/d/1aJZwCZIZsglWzpopsMudddZzdBxIDz49/view?usp=drive_link',
+}
 
 
 # =========================================================
@@ -75,14 +83,13 @@ def _create_quiz(lesson, quiz_title, pass_percentage, questions):
         lesson=lesson,
         defaults={
             'title': quiz_title,
-            'description': f'اختبار قصير لدرس: {lesson.title}',
+            'description': f'Quiz du cours: {lesson.title}',
             'pass_percentage': pass_percentage,
             'is_active': True,
             'max_attempts': 0,
         }
     )
 
-    # احذف الأسئلة القديمة
     quiz.questions.all().delete()
 
     for i, q in enumerate(questions, start=1):
@@ -99,36 +106,57 @@ def _create_quiz(lesson, quiz_title, pass_percentage, questions):
         )
 
 
+def _make_lesson(module, order, title, description, content_html, duration, is_preview=False):
+    """Helper to create a lesson with the shared thumbnail and proper video."""
+    lesson = Lesson.objects.create(
+        module=module,
+        title=title,
+        description=description,
+        order=order,
+        video_url=LESSON_VIDEOS[order if module.order == 1 else _global_lesson_index(module, order)],
+        content_html=content_html,
+        duration_minutes=duration,
+        is_open=True,
+        is_preview=is_preview,
+        thumbnail_url=LESSON_THUMBNAIL,
+    )
+    return lesson
+
+
+# Since each module restarts order, we track global index manually below.
+
 # =========================================================
 # COURSE CONTENT
 # =========================================================
 
 def build_course():
     print("=" * 60)
-    print("🌱 Seeding: Saudi Scholarship Masterclass Course")
+    print("🌱 Seeding: French Pseudocode Algorithms Masterclass")
     print("=" * 60)
 
     _clear_existing()
 
     # ---------- COURSE ----------
     course = Course.objects.create(
-        title='الماستر كلاس الشامل للتقديم على المنح السعودية',
+        title='الماستر كلاس الشامل في الخوارزميات (بالفرنسية)',
         slug=COURSE_SLUG,
         short_description=(
-            'دورة عملية متكاملة تأخذك خطوة بخطوة من الصفر إلى الاحتراف في التقديم '
-            'على المنح الدراسية السعودية — من فهم الفرصة إلى تجهيز الملف وبدء الطلب.'
+            'دورة عملية متكاملة تأخذك من الصفر إلى بناء خوارزميات احترافية بلغة '
+            'البسودوكود الفرنسية — من تثبيت بيئة العمل إلى إنجاز مشروع كامل.'
         ),
         full_description=(
-            "هذه الدورة الشاملة مصممة خصيصًا للطلاب الذين يريدون الدراسة في المملكة العربية "
-            "السعودية والحصول على منحة دراسية كاملة. خلال 13 درسًا عمليًا و5 وحدات متكاملة، "
-            "ستتعلم:\n\n"
-            "• كيف تفهم طبيعة المنح السعودية وما الذي يميزها عن غيرها.\n"
-            "• ما هي المتطلبات والشروط الرسمية وما الوثائق الأساسية.\n"
-            "• كيف تكتب خطاب دافع قوي، وكيف تحصل على خطابات توصية حقيقية.\n"
-            "• كيف تجتاز متطلبات اللغة، وتتعامل مع منصة الدراسة في السعودية خطوة بخطوة.\n"
-            "• كيف تبني ملفًا أكاديميًا متكاملًا وترفع فرص قبولك.\n\n"
-            "الدورة مبنية على تجربة شخصية حقيقية — بما فيها الرفض — مع خطوات واضحة "
-            "يمكنك تطبيقها مباشرة."
+            "هذه الدورة الشاملة مصممة للطلاب الذين يريدون إتقان الخوارزميات "
+            "بالبسودوكود الفرنسي (Algorithme / Pseudocode) من الأساس حتى المستوى "
+            "المتقدم. خلال 17 درسًا عمليًا و5 وحدات متكاملة، ستتعلم:\n\n"
+            "• كيف تفكر بطريقة خوارزمية وتحل أي مشكلة برمجية بمنهجية.\n"
+            "• تثبيت VS Code وإعداد الإضافات لتشغيل البسودوكود الفرنسي.\n"
+            "• المتغيرات، العمليات الحسابية والمنطقية، والشروط (Si / Sinon).\n"
+            "• الحلقات التكرارية (Pour / TantQue / Répéter...Jusqu'à).\n"
+            "• الجداول (Tableaux) والإجراءات والدوال (Procédures et Fonctions).\n"
+            "• حل أكثر من 20 تمرينًا متدرجًا من البسيط إلى المتقدم.\n"
+            "• بناء مشروع كامل: نظام إدارة الطلاب (Student Management System).\n\n"
+            "الدورة مبنية على منهجية عملية واضحة، مع تمارين وحلول خطوة بخطوة، "
+            "وتُختتم بخطة عملية لتعلم البرمجة في عصر الذكاء الاصطناعي."
         ),
         thumbnail_url=COURSE_THUMBNAIL,
         intro_video_url='',
@@ -141,20 +169,20 @@ def build_course():
     print(f"✅ Course created: {course.title}")
 
     # =========================================================
-    # MODULE 1 — Introduction
+    # MODULE 1 — Introduction & Environment
     # =========================================================
     m1 = Module.objects.create(
         course=course,
-        title='الوحدة 1: مقدمة عن الدورة',
+        title='الوحدة 1: مقدمة وإعداد بيئة العمل',
         description=(
-            'نظرة عامة على الدورة، هيكلها، وما ستتعلمه في الرحلة كاملة. '
-            'هذه الوحدة تؤسس لفهم كيف تستفيد من الدورة بأفضل شكل.'
+            'نظرة عامة على الدورة، ثم إعداد VS Code مع الإضافات اللازمة '
+            'لتشغيل البسودوكود الفرنسي خطوة بخطوة.'
         ),
         order=1,
         is_open=True,
         is_published=True,
     )
-    print(f"✅ Module 1 created")
+    print("✅ Module 1 created")
 
     # ---------- Lesson 1 ----------
     l1 = Lesson.objects.create(
@@ -162,1285 +190,1654 @@ def build_course():
         title='الدرس 1: مقدمة عن الدورة والهيكل العام',
         description=(
             'في هذا الدرس الأول نعرّف بالدورة وهيكلها الكامل: ما هي الوحدات الخمس، '
-            'وكيف ستبني طريقك من الفهم إلى التطبيق. ستتعرف على هدف الدورة، طبيعة '
-            'المحتوى، وكيف تستفيد منه بأقصى شكل، بالإضافة إلى نصائح لترتيب وقتك '
-            'ومتابعة الدروس بشكل منهجي.'
+            'وما المشروع النهائي، وكيف تراجع الدورة بشكل منهجي. ستتعرف على هدف '
+            'الدورة وطبيعة المحتوى ونصائح لترتيب وقتك.'
         ),
         order=1,
-        video_url='https://drive.google.com/file/d/1AJHQxpYDu7YzGRUgoAbRu8mON6PhfUEa/view?usp=sharing',
+        video_url=LESSON_VIDEOS[1],
         content_html=(
-            '<h2>مرحبًا بك في رحلة المنحة السعودية</h2>'
-            '<p>هذه الدورة هي خلاصة سنوات من التجربة الشخصية، بما فيها الرفض، حتى لا تكرر '
-            'نفس الأخطاء. سنسير معك خطوة بخطوة:</p>'
+            '<h2>مرحبًا بك في رحلة الخوارزميات</h2>'
+            '<p>هذه الدورة ستأخذك من الصفر إلى بناء خوارزميات احترافية '
+            'بالبسودوكود الفرنسي. سنسير معك خطوة بخطوة:</p>'
             '<ul>'
-            '<li>ماذا تعني المنحة السعودية تحديدًا، ولماذا هي من أفضل الفرص المتاحة للطلاب العرب.</li>'
-            '<li>الوثائق التي ستحتاجها فعليًا، وكيف تجهّز كل واحدة منها بجودة عالية.</li>'
-            '<li>كيف تتعامل مع المنصة الرسمية "ادرس في السعودية" من التسجيل حتى رفع الملف.</li>'
-            '<li>النصائح الحاسمة التي تجعل ملفك يمر من بين آلاف الطلبات.</li>'
+            '<li>ما هي الخوارزمية وكيف تفكر بطريقة خوارزمية.</li>'
+            '<li>إعداد بيئة العمل (VS Code + الإضافات).</li>'
+            '<li>المتغيرات، العمليات، الشروط، الحلقات، الجداول، الدوال.</li>'
+            '<li>تمارين متدرجة من البسيط إلى المتقدم.</li>'
+            '<li>مشروع نهائي كامل: نظام إدارة الطلاب.</li>'
             '</ul>'
-            '<p><strong>تنبيه مهم:</strong> خصّص وقتًا كافيًا لكل درس، ولا تنتقل للدرس '
-            'التالي إلا بعد تنفيذ المهام العملية المطلوبة.</p>'
+            '<p><strong>المشروع النهائي:</strong> نظام إدارة الطلاب (Student '
+            'Management System) حيث يمكن للمسؤول إضافة، تعديل، حذف، وعرض الطلاب.</p>'
+            '<p><strong>تنبيه:</strong> خصّص وقتًا كافيًا لكل درس، ولا تنتقل '
+            'للتالي إلا بعد تنفيذ التمارين.</p>'
         ),
         duration_minutes=8,
         is_open=True,
         is_preview=True,
+        thumbnail_url=LESSON_THUMBNAIL,
     )
-    print(f"  📘 Lesson 1 created")
+    print("  📘 Lesson 1 created")
 
     _create_quiz(
         lesson=l1,
-        quiz_title='اختبار الدرس 1: مقدمة عن الدورة',
+        quiz_title='Quiz 1: Introduction au cours',
         pass_percentage=70,
         questions=[
             {
-                'q': 'ما هو الهدف الأساسي من دورة الماستر كلاس للتقديم على المنح السعودية؟',
-                'a': 'تعليم اللغة العربية للطلاب الأجانب',
-                'b': 'تأخذك خطوة بخطوة من فهم الفرصة إلى تجهيز الملف وبدء الطلب',
-                'c': 'تدريب على اختبارات IELTS',
-                'd': 'تدريس الطب في السعودية',
+                'q': "Quel est l'objectif principal de ce cours ?",
+                'a': 'Apprendre le HTML et CSS',
+                'b': "Maîtriser les algorithmes en pseudocode français",
+                'c': 'Étudier la médecine',
+                'd': 'Apprendre le russe',
                 'correct': 'b',
-                'explain': 'الدورة تُعنى بالجانب العملي للتقديم على المنح، لا بتعليم اللغة أو التخصصات.',
+                'explain': "Le cours porte sur les algorithmes en pseudocode français.",
             },
             {
-                'q': 'كم عدد الوحدات والدروس في هذه الدورة؟',
-                'a': '3 وحدات و6 دروس',
-                'b': '5 وحدات و13 درسًا',
-                'c': '4 وحدات و10 دروس',
-                'd': '6 وحدات و15 درسًا',
+                'q': "Combien de leçons contient ce cours ?",
+                'a': '10 leçons',
+                'b': '17 leçons',
+                'c': '5 leçons',
+                'd': '20 leçons',
                 'correct': 'b',
-                'explain': 'الدورة مبنية على 5 وحدات موزعة على 13 درسًا.',
+                'explain': "Le cours contient 17 leçons réparties en 5 modules.",
             },
             {
-                'q': 'ما الذي يميز هذه الدورة عن غيرها من مصادر المعلومات عن المنح؟',
-                'a': 'أنها مجانية بالكامل',
-                'b': 'أنها مبنية على تجربة شخصية حقيقية ومنظمة خطوة بخطوة',
-                'c': 'أنها طويلة جدًا',
-                'd': 'أنها باللغة الإنجليزية',
-                'correct': 'b',
-                'explain': 'المحتوى مبني على رحلة حقيقية، بما فيها الرفض، ثم القبول.',
+                'q': "Quel est le projet final du cours ?",
+                'a': 'Un site web',
+                'b': 'Un jeu vidéo',
+                'c': 'Un système de gestion des étudiants',
+                'd': 'Une application mobile',
+                'correct': 'c',
+                'explain': "Le projet final est un système de gestion des étudiants.",
             },
             {
-                'q': 'ما نصيحة الدورة حول وقت مشاهدة الدروس؟',
-                'a': 'شاهد كل الدروس في يوم واحد',
-                'b': 'خصص وقتًا كافيًا لكل درس ولا تنتقل للتالي إلا بعد التنفيذ',
-                'c': 'شاهدها بدون تنفيذ',
-                'd': 'شاهدها فقط قبل التقديم بيوم',
-                'correct': 'b',
-                'explain': 'التعلم الحقيقي يحتاج تنفيذًا لا مجرد مشاهدة.',
+                'q': "Que doit faire l'administrateur dans le projet final ?",
+                'a': 'Ajouter, modifier, supprimer et afficher les étudiants',
+                'b': 'Vendre des produits',
+                'c': 'Créer des images',
+                'd': 'Écrire des poèmes',
+                'correct': 'a',
+                'explain': "L'admin gère les étudiants (CRUD).",
             },
             {
-                'q': 'ما نوع المحتوى الذي ستحتاجه فعليًا أثناء التقديم؟',
-                'a': 'معلومات عامة عن السعودية',
-                'b': 'وثائق مثل خطاب الدافع وخطابات التوصية وإثبات اللغة',
-                'c': 'صور من الجامعات',
-                'd': 'فيديوهات سياحية',
+                'q': "Comment doit-on étudier ce cours ?",
+                'a': 'Regarder toutes les vidéos en un jour',
+                'b': 'Prendre son temps et faire les exercices',
+                'c': 'Sauter les exercices',
+                'd': 'Ne rien pratiquer',
                 'correct': 'b',
-                'explain': 'الملف الأكاديمي هو جوهر التقديم.',
+                'explain': "La pratique et le temps sont essentiels.",
             },
         ],
     )
-    print(f"    ✍️  Quiz added (5 questions)")
+    print("    ✍️  Quiz added (5 questions)")
+
+    # ---------- Lesson 2 ----------
+    l2 = Lesson.objects.create(
+        module=m1,
+        title='الدرس 2: تجهيز بيئة العمل — VS Code والإضافات',
+        description=(
+            'في هذا الدرس نجهّز بيئة العمل: تثبيت VS Code، تثبيت الإضافات '
+            'اللازمة لتشغيل البسودوكود الفرنسي، وضبط الإعدادات. سنتعلم أيضًا '
+            'كيفية تحرير الملفات وتشغيل أول سكربت.'
+        ),
+        order=2,
+        video_url=LESSON_VIDEOS[2],
+        content_html=(
+            '<h2>إعداد بيئة العمل</h2>'
+            '<ol>'
+            '<li>حمّل VS Code من الموقع الرسمي.</li>'
+            '<li>ثبّت الإضافة الخاصة بالبسودوكود الفرنسي (Algo / Pseudocode).</li>'
+            '<li>اضبط الإعدادات الأساسية (الخط، الحجم، التشغيل).</li>'
+            '<li>أنشئ مجلد المشروع وافتحه في VS Code.</li>'
+            '<li>اكتب أول ملف .algo وشغّله.</li>'
+            '</ol>'
+            '<p><strong>ملاحظة:</strong> الإضافات قد تختلف حسب النظام، لكن الخطوات '
+            'الأساسية واحدة.</p>'
+        ),
+        duration_minutes=12,
+        is_open=True,
+        thumbnail_url=LESSON_THUMBNAIL,
+    )
+    print("  📘 Lesson 2 created")
+
+    _create_quiz(
+        lesson=l2,
+        quiz_title='Quiz 2: Environnement de travail',
+        pass_percentage=70,
+        questions=[
+            {
+                'q': "Quel éditeur de code utilise-t-on dans ce cours ?",
+                'a': 'Sublime Text',
+                'b': 'VS Code',
+                'c': 'Notepad',
+                'd': 'Eclipse',
+                'correct': 'b',
+                'explain': "On utilise VS Code.",
+            },
+            {
+                'q': "Que doit-on installer dans VS Code pour exécuter le pseudocode français ?",
+                'a': 'Une extension dédiée',
+                'b': 'Un jeu',
+                'c': 'Un antivirus',
+                'd': 'Un navigateur',
+                'correct': 'a',
+                'explain': "Une extension dédiée au pseudocode français.",
+            },
+            {
+                'q': "Quelle est la première étape pour préparer l'environnement ?",
+                'a': 'Télécharger VS Code',
+                'b': 'Créer un site web',
+                'c': 'Acheter un PC',
+                'd': 'Installer Photoshop',
+                'correct': 'a',
+                'explain': "On commence par télécharger VS Code.",
+            },
+            {
+                'q': "Pourquoi faut-il configurer l'éditeur ?",
+                'a': "Pour le rendre plus joli uniquement",
+                'b': "Pour faciliter l'écriture et l'exécution du code",
+                'c': 'Pour jouer',
+                'd': 'Pour rien',
+                'correct': 'b',
+                'explain': "La configuration facilite le travail.",
+            },
+            {
+                'q': "Que doit-on créer avant d'écrire du code ?",
+                'a': 'Un dossier de projet',
+                'b': 'Un compte bancaire',
+                'c': 'Une carte SIM',
+                'd': 'Une imprimante',
+                'correct': 'a',
+                'explain': "On crée un dossier de projet.",
+            },
+        ],
+    )
+    print("    ✍️  Quiz added (5 questions)")
 
     # =========================================================
-    # MODULE 2 — Saudi Scholarships
+    # MODULE 2 — Algorithm Fundamentals
     # =========================================================
     m2 = Module.objects.create(
         course=course,
-        title='الوحدة 2: المنح الدراسية السعودية',
+        title='الوحدة 2: أساسيات الخوارزميات',
         description=(
-            'تعرّف على المنح الدراسية السعودية، ما الذي يميزها، فوائدها، وشروطها '
-            'الرسمية، والوثائق التي تحتاجها للتقديم.'
+            'مقدمة في الخوارزميات، التفكير الخوارزمي، العمليات الحسابية والمنطقية، '
+            'وأول برنامج.'
         ),
         order=2,
         is_open=True,
         is_published=True,
     )
-    print(f"✅ Module 2 created")
-
-    # ---------- Lesson 2 ----------
-    l2 = Lesson.objects.create(
-        module=m2,
-        title='الدرس 2: المنح السعودية — ما هي، ولماذا هي الأفضل للتقديم؟',
-        description=(
-            'في هذا الدرس نغوص في تفاصيل المنح الدراسية السعودية: ما الذي يجعلها من '
-            'أفضل الخيارات للطلاب العرب؟ نتحدث عن التمويل الكامل، السكن، الرعاية '
-            'الصحية، تذاكر السفر، المكافآت الشهرية، والمكانة الأكاديمية للجامعات '
-            'السعودية، مع أمثلة حقيقية.'
-        ),
-        order=1,
-        video_url='https://drive.google.com/file/d/1fxSWnkAwzS-aEcSFeLs3xnvi_tWp9Sfy/view?usp=drive_link',
-        content_html=(
-            '<h2>لماذا المنح السعودية؟</h2>'
-            '<p>المنح السعودية تُعتبر من أكثر المنح جاذبية للطلاب العرب لعدة أسباب:</p>'
-            '<ul>'
-            '<li><strong>تمويل كامل:</strong> رسوم الدراسة + السكن الجامعي + رعاية صحية.</li>'
-            '<li><strong>مكافأة شهرية:</strong> تُصرف بشكل منتظم للطالب.</li>'
-            '<li><strong>تذاكر سفر سنوية:</strong> ذهاب وعودة إلى بلدك الأصلي.</li>'
-            '<li><strong>بيئة أكاديمية قوية:</strong> جامعات مصنفة عالميًا.</li>'
-            '<li><strong>قرب ثقافي:</strong> بيئة إسلامية عربية تناسب الطالب العربي.</li>'
-            '</ul>'
-            '<p>هذه المزايا مجتمعة تجعل السعودية وجهة مثالية لمن يريد الدراسة بدون قلق مالي.</p>'
-        ),
-        duration_minutes=14,
-        is_open=True,
-        is_preview=False,
-    )
-    print(f"  📘 Lesson 2 created")
-
-    _create_quiz(
-        lesson=l2,
-        quiz_title='اختبار الدرس 2: مزايا المنح السعودية',
-        pass_percentage=70,
-        questions=[
-            {
-                'q': 'ما الذي يجعل المنح السعودية من الأفضل للطلاب العرب؟',
-                'a': 'لأنها قريبة من أوروبا',
-                'b': 'لأنها تمويل كامل + سكن + رعاية صحية + مكافأة شهرية',
-                'c': 'لأنها مجانية بدون شروط',
-                'd': 'لأنها باللغة الإنجليزية فقط',
-                'correct': 'b',
-                'explain': 'المزايا المالية والبيئة الأكاديمية هي أهم ما يميزها.',
-            },
-            {
-                'q': 'من أهم المزايا المذكورة في الدرس للطالب العربي:',
-                'a': 'تذاكر سياحية فقط',
-                'b': 'القرب الثقافي والبيئة العربية الإسلامية',
-                'c': 'الدراسة بالمجان بدون وثائق',
-                'd': 'الانتقال إلى أوروبا بعد التخرج',
-                'correct': 'b',
-                'explain': 'القرب الثقافي ميزة حقيقية للطالب العربي.',
-            },
-            {
-                'q': 'ما هي "المكافأة الشهرية" المذكورة في مزايا المنحة؟',
-                'a': 'زيادة راتب بعد التخرج',
-                'b': 'مبلغ شهري يُصرف للطالب بانتظام',
-                'c': 'خصم على رسوم السكن',
-                'd': 'قسيمة شراء للكتب',
-                'correct': 'b',
-                'explain': 'المكافأة الشهرية راتب منتظم للطالب أثناء الدراسة.',
-            },
-            {
-                'q': 'هل الجامعات السعودية معترف بها دوليًا؟',
-                'a': 'لا، فقط محليًا',
-                'b': 'نعم، العديد منها مصنف عالميًا',
-                'c': 'مقبولة في السعودية فقط',
-                'd': 'لا توجد تصنيفات',
-                'correct': 'b',
-                'explain': 'العديد من الجامعات السعودية مصنف عالميًا.',
-            },
-            {
-                'q': 'بماذا يشعر الطالب داخل البيئة السعودية؟',
-                'a': 'بالغربة الشديدة',
-                'b': 'بالقرب الثقافي والانتماء العربي الإسلامي',
-                'c': 'بعدم الأمان',
-                'd': 'بالإجبار على التخصص',
-                'correct': 'b',
-                'explain': 'القرب الثقافي ميزة كبيرة للمنح السعودية.',
-            },
-            {
-                'q': 'أي مما يلي من مزايا المنحة السعودية؟',
-                'a': 'الرعاية الصحية',
-                'b': 'السكن الجامعي',
-                'c': 'تذاكر سفر سنوية',
-                'd': 'كل ما سبق',
-                'correct': 'd',
-                'explain': 'كل هذه المزايا متوفرة في المنح السعودية.',
-            },
-            {
-                'q': 'هل يحتاج الطالب إلى دفع رسوم دراسة؟',
-                'a': 'نعم، رسوم كاملة',
-                'b': 'لا، التمويل يشمل الرسوم الدراسية',
-                'c': 'يدفع نصفها',
-                'd': 'يدفع بعد التخرج',
-                'correct': 'b',
-                'explain': 'المنحة السعودية تغطي رسوم الدراسة كاملة.',
-            },
-        ],
-    )
-    print(f"    ✍️  Quiz added (7 questions)")
+    print("✅ Module 2 created")
 
     # ---------- Lesson 3 ----------
     l3 = Lesson.objects.create(
         module=m2,
-        title='الدرس 3: متطلبات المنح السعودية والوثائق المطلوبة',
+        title='الدرس 3: مقدمة في الخوارزميات والتفكير الخوارزمي',
         description=(
-            'نظرة شاملة على المتطلبات الرسمية للقبول في المنح السعودية: الشهادة، '
-            'المعدل التراكمي، الجواز، الصور الشخصية، وخطاب الدافع. ثم نستعرض '
-            'الوثائق التي ستحتاجها في ملفك الأكاديمي.'
+            'ما هي الخوارزمية؟ كيف نفكر بطريقة خوارزمية؟ ما هي معمارية الخوارزمية '
+            '(المدخلات، المعالجة، المخرجات)؟ هذا الدرس يؤسس لكل ما سيأتي بعده.'
         ),
-        order=2,
-        video_url='https://drive.google.com/file/d/1Tziq3TaZ8ECZLFhmuOLpUn4ZdM0DO5bC/view?usp=drive_link',
+        order=1,
+        video_url=LESSON_VIDEOS[3],
         content_html=(
-            '<h2>الوثائق الأساسية</h2>'
+            '<h2>ما هي الخوارزمية؟</h2>'
+            '<p>الخوارزمية هي مجموعة خطوات محددة ومنتهية لحل مشكلة معينة.</p>'
+            '<h3>معمارية الخوارزمية:</h3>'
             '<ul>'
-            '<li>جواز سفر ساري.</li>'
-            '<li>شهادة الثانوية أو البكالوريوس مترجمة ومصدقة.</li>'
-            '<li>كشف درجات رسمي.</li>'
-            '<li>خطاب الدافع (Motivation Letter).</li>'
-            '<li>خطابات التوصية (Recommendation Letters).</li>'
-            '<li>إثبات اللغة (إن طُلب).</li>'
-            '<li>صورة شخصية بخلفية بيضاء.</li>'
-            '<li>شهادة طبية.</li>'
+            '<li><strong>المدخلات (Entrées):</strong> البيانات التي تستقبلها.</li>'
+            '<li><strong>المعالجة (Traitement):</strong> الخطوات التي تنفذها.</li>'
+            '<li><strong>المخرجات (Sorties):</strong> النتيجة النهائية.</li>'
             '</ul>'
-            '<p>كل وثيقة لها معايير دقيقة. سنتعلم في الوحدات التالية كيف نجهّز كل واحدة بأعلى جودة.</p>'
+            '<h3>خصائص الخوارزمية الجيدة:</h3>'
+            '<ul>'
+            '<li>واضحة ومحددة.</li>'
+            '<li>منتهية (تنتهي بعد عدد خطوات).</li>'
+            '<li>فعالة (تحل المشكلة فعلًا).</li>'
+            '</ul>'
         ),
-        duration_minutes=12,
+        duration_minutes=14,
         is_open=True,
-        is_preview=False,
+        thumbnail_url=LESSON_THUMBNAIL,
     )
-    print(f"  📘 Lesson 3 created")
+    print("  📘 Lesson 3 created")
 
     _create_quiz(
         lesson=l3,
-        quiz_title='اختبار الدرس 3: المتطلبات والوثائق',
+        quiz_title='Quiz 3: Introduction aux algorithmes',
         pass_percentage=70,
         questions=[
             {
-                'q': 'أي مما يلي من الوثائق الأساسية للتقديم؟',
-                'a': 'رخصة قيادة',
-                'b': 'جواز سفر ساري',
-                'c': 'بطاقة ائتمان',
-                'd': 'شهادة ميلاد',
+                'q': "Qu'est-ce qu'un algorithme ?",
+                'a': 'Un jeu vidéo',
+                'b': 'Une suite d\'étapes finies pour résoudre un problème',
+                'c': 'Un langage de programmation',
+                'd': 'Un ordinateur',
                 'correct': 'b',
-                'explain': 'جواز السفر شرط أساسي لكل التقديمات الدولية.',
+                'explain': "Un algorithme est une suite d'étapes finies.",
             },
             {
-                'q': 'هل يحتاج الطالب إلى ترجمة شهادته؟',
-                'a': 'لا، العربية كافية',
-                'b': 'نعم، ترجمة معتمدة',
-                'c': 'لا، الإنجليزية كافية',
-                'd': 'فقط للدكتوراه',
-                'correct': 'b',
-                'explain': 'الترجمة المعتمدة إلزامية للشهادات والكشوفات.',
+                'q': "Quelles sont les trois parties de l'architecture d'un algorithme ?",
+                'a': 'Entrées, Traitement, Sorties',
+                'b': 'Début, Milieu, Fin',
+                'c': 'Rouge, Vert, Bleu',
+                'd': 'Lundi, Mardi, Mercredi',
+                'correct': 'a',
+                'explain': "Entrées, Traitement, Sorties.",
             },
             {
-                'q': 'ما هو خطاب الدافع؟',
-                'a': 'خطاب من الأستاذ',
-                'b': 'خطاب شخصي يشرح لماذا تريد الدراسة ولماذا هذا التخصص',
-                'c': 'شهادة خبرة',
-                'd': 'قائمة نقاط',
-                'correct': 'b',
-                'explain': 'خطاب الدافع وثيقة شخصية جوهرية في التقديم.',
+                'q': "Une bonne algorithme doit être :",
+                'a': 'Infinie',
+                'b': 'Floue',
+                'c': 'Finie et claire',
+                'd': 'Inutile',
+                'correct': 'c',
+                'explain': "Une bonne algorithme est finie et claire.",
             },
             {
-                'q': 'من يكتب خطابات التوصية عادة؟',
-                'a': 'صديقك',
-                'b': 'أستاذ أو مشرف سابق يعرف مستواك',
-                'c': 'مدير الشركة',
-                'd': 'أنت نفسك',
-                'correct': 'b',
-                'explain': 'خطاب التوصية يجب أن يأتي من شخص يعرف أداءك الأكاديمي أو المهني.',
+                'q': "Que signifie 'Entrées' dans un algorithme ?",
+                'a': 'Les données reçues',
+                'b': 'Le résultat final',
+                'c': 'Les erreurs',
+                'd': 'Les commentaires',
+                'correct': 'a',
+                'explain': "Les entrées sont les données reçues.",
             },
             {
-                'q': 'ما نوع الصورة الشخصية المطلوبة؟',
-                'a': 'صورة عادية من الجوال',
-                'b': 'صورة رسمية بخلفية بيضاء',
-                'c': 'صورة سيلفي',
-                'd': 'صورة جماعية',
+                'q': "Que signifie 'Sorties' ?",
+                'a': 'Les données reçues',
+                'b': 'Le résultat final',
+                'c': 'Le début',
+                'd': 'Le processeur',
                 'correct': 'b',
-                'explain': 'الصور الرسمية بخلفية بيضاء مطلوبة في كل التقديمات.',
+                'explain': "Les sorties sont le résultat final.",
             },
             {
-                'q': 'ما هو المعدل التراكمي؟',
-                'a': 'عدد الساعات',
-                'b': 'متوسط درجاتك في المرحلة السابقة',
-                'c': 'عدد سنوات الدراسة',
-                'd': 'درجة التخرج',
+                'q': "Pourquoi faut-il penser algorithmiquement avant de coder ?",
+                'a': "Pour perdre du temps",
+                'b': "Pour organiser la solution et éviter les erreurs",
+                'c': 'Pour rien',
+                'd': 'Pour faire joli',
                 'correct': 'b',
-                'explain': 'المعدل التراكمي مؤشر على أدائك الأكاديمي.',
+                'explain': "Penser d'abord aide à organiser la solution.",
             },
         ],
     )
-    print(f"    ✍️  Quiz added (6 questions)")
+    print("    ✍️  Quiz added (6 questions)")
+
+    # ---------- Lesson 4 ----------
+    l4 = Lesson.objects.create(
+        module=m2,
+        title='الدرس 4: أساسيات الخوارزميات — أول برنامج (Écrire et Lire)',
+        description=(
+            'في هذا الدرس نكتب أول برنامج بلغة البسودوكود الفرنسي: كيف نطبع نصًا '
+            '(Écrire)، كيف نقرأ مدخلات (Lire)، وكيف نجمع بينهما.'
+        ),
+        order=2,
+        video_url=LESSON_VIDEOS[4],
+        content_html=(
+            '<h2>أول برنامج</h2>'
+            '<pre>'
+            'Algorithme Premier\n'
+            'Début\n'
+            '    Écrire("Bonjour le monde")\n'
+            'Fin\n'
+            '</pre>'
+            '<h3>قراءة المدخلات:</h3>'
+            '<pre>'
+            'Algorithme Saisie\n'
+            'Variables\n'
+            '    nom : Chaîne\n'
+            'Début\n'
+            '    Écrire("Entrez votre nom: ")\n'
+            '    Lire(nom)\n'
+            '    Écrire("Bonjour ", nom)\n'
+            'Fin\n'
+            '</pre>'
+            '<p><strong>ملاحظة:</strong> Écrire للطباعة، Lire للقراءة.</p>'
+        ),
+        duration_minutes=12,
+        is_open=True,
+        thumbnail_url=LESSON_THUMBNAIL,
+    )
+    print("  📘 Lesson 4 created")
+
+    _create_quiz(
+        lesson=l4,
+        quiz_title='Quiz 4: Premier programme',
+        pass_percentage=70,
+        questions=[
+            {
+                'q': "Quelle instruction permet d'afficher un texte ?",
+                'a': 'Lire',
+                'b': 'Écrire',
+                'c': 'Si',
+                'd': 'Pour',
+                'correct': 'b',
+                'explain': "Écrire permet d'afficher un texte.",
+            },
+            {
+                'q': "Quelle instruction permet de lire une entrée ?",
+                'a': 'Écrire',
+                'b': 'Lire',
+                'c': 'Sinon',
+                'd': 'TantQue',
+                'correct': 'b',
+                'explain': "Lire permet de lire une entrée.",
+            },
+            {
+                'q': "Comment déclare-t-on une variable de type chaîne ?",
+                'a': 'nom : Entier',
+                'b': 'nom : Chaîne',
+                'c': 'nom : Réel',
+                'd': 'nom : Booléen',
+                'correct': 'b',
+                'explain': "Chaîne = texte.",
+            },
+            {
+                'q': "Que fait le programme : Écrire(\"Bonjour\") ?",
+                'a': 'Il lit une entrée',
+                'b': 'Il affiche Bonjour',
+                'c': 'Il calcule',
+                'd': 'Il supprime un fichier',
+                'correct': 'b',
+                'explain': "Écrire affiche le texte.",
+            },
+            {
+                'q': "Quel est le rôle de 'Début' et 'Fin' ?",
+                'a': 'Décorer le code',
+                'b': 'Délimiter le bloc de l\'algorithme',
+                'c': 'Rien',
+                'd': 'Afficher du texte',
+                'correct': 'b',
+                'explain': "Début et Fin délimitent l'algorithme.",
+            },
+        ],
+    )
+    print("    ✍️  Quiz added (5 questions)")
+
+    # ---------- Lesson 5 ----------
+    l5 = Lesson.objects.create(
+        module=m2,
+        title='الدرس 5: العمليات الحسابية والمنطقية + تمارين',
+        description=(
+            'نتعلم العمليات الحسابية (+, -, *, /, Mod, Div) والعمليات المنطقية '
+            '(ET, OU, NON)، ثم نطبقها في تمارين عملية.'
+        ),
+        order=3,
+        video_url=LESSON_VIDEOS[5],
+        content_html=(
+            '<h2>العمليات الحسابية</h2>'
+            '<ul>'
+            '<li>الجمع: +</li>'
+            '<li>الطرح: -</li>'
+            '<li>الضرب: *</li>'
+            '<li>القسمة: /</li>'
+            '<li>باقي القسمة: Mod</li>'
+            '<li>القسمة الصحيحة: Div</li>'
+            '</ul>'
+            '<h2>العمليات المنطقية</h2>'
+            '<ul>'
+            '<li>و: ET</li>'
+            '<li>أو: OU</li>'
+            '<li>ليس: NON</li>'
+            '</ul>'
+            '<h3>مثال:</h3>'
+            '<pre>'
+            'Algorithme Calcul\n'
+            'Variables\n'
+            '    a, b, somme : Entier\n'
+            'Début\n'
+            '    a <- 5\n'
+            '    b <- 3\n'
+            '    somme <- a + b\n'
+            '    Écrire("Somme = ", somme)\n'
+            'Fin\n'
+            '</pre>'
+        ),
+        duration_minutes=15,
+        is_open=True,
+        thumbnail_url=LESSON_THUMBNAIL,
+    )
+    print("  📘 Lesson 5 created")
+
+    _create_quiz(
+        lesson=l5,
+        quiz_title='Quiz 5: Opérations',
+        pass_percentage=70,
+        questions=[
+            {
+                'q': "Quel opérateur donne le reste d'une division ?",
+                'a': '/',
+                'b': 'Mod',
+                'c': '*',
+                'd': '+',
+                'correct': 'b',
+                'explain': "Mod donne le reste de la division.",
+            },
+            {
+                'q': "Quel opérateur donne la division entière ?",
+                'a': 'Div',
+                'b': 'Mod',
+                'c': '+',
+                'd': '-',
+                'correct': 'a',
+                'explain': "Div donne la division entière.",
+            },
+            {
+                'q': "Que signifie ET en logique ?",
+                'a': 'Ou',
+                'b': 'Et',
+                'c': 'Non',
+                'd': 'Xor',
+                'correct': 'b',
+                'explain': "ET signifie 'et' logique.",
+            },
+            {
+                'q': "Quel est le résultat de 7 Mod 2 ?",
+                'a': '1',
+                'b': '2',
+                'c': '3',
+                'd': '0',
+                'correct': 'a',
+                'explain': "7 = 2*3 + 1, donc Mod = 1.",
+            },
+            {
+                'q': "Que signifie OU en logique ?",
+                'a': 'Et',
+                'b': 'Ou',
+                'c': 'Non',
+                'd': 'Pas',
+                'correct': 'b',
+                'explain': "OU = ou logique.",
+            },
+            {
+                'q': "Quel est le résultat de 10 Div 3 ?",
+                'a': '3',
+                'b': '1',
+                'c': '4',
+                'd': '0',
+                'correct': 'a',
+                'explain': "10 / 3 = 3.33, division entière = 3.",
+            },
+        ],
+    )
+    print("    ✍️  Quiz added (6 questions)")
 
     # =========================================================
-    # MODULE 3 — Documents Preparation
+    # MODULE 3 — Conditions & Loops
     # =========================================================
     m3 = Module.objects.create(
         course=course,
-        title='الوحدة 3: الوثائق المطلوبة وكيفية تجهيزها',
+        title='الوحدة 3: الشروط والحلقات التكرارية',
         description=(
-            'القلب النابض للملف: خطاب التوصية، خطاب الدافع، وإثبات اللغة. '
-            'في هذه الوحدة نتعلم كيف نجهّز كل وثيقة بجودة عالية.'
+            'نتعلم الشروط (Si / Sinon / Selon) والحلقات التكرارية '
+            '(Pour / TantQue / Répéter...Jusqu\'à).'
         ),
         order=3,
         is_open=True,
         is_published=True,
     )
-    print(f"✅ Module 3 created")
-
-    # ---------- Lesson 4 ----------
-    l4 = Lesson.objects.create(
-        module=m3,
-        title='الدرس 4: خطاب التوصية — من تطلبه وكيف تحصل عليه',
-        description=(
-            'خطاب التوصية وثيقة حساسة — لو لم تُكتب بأسلوب صحيح، قد تُضعف ملفك. '
-            'في هذا الدرس نتعرف على: من تطلب منه الخطاب؟ كيف تختار الأستاذ المناسب؟ '
-            'كيف تطلب منه بطريقة محترمة؟ ما المعلومات التي يجب أن يذكرها؟ وما '
-            'الأخطاء التي يجب تجنّبها؟'
-        ),
-        order=1,
-        video_url='https://drive.google.com/file/d/1oekUL3i4ZjbtoZneKFvsbGSGOkutP3jy/view?usp=drive_link',
-        content_html=(
-            '<h2>كيف تبني خطاب توصية قوي؟</h2>'
-            '<p>خطاب التوصية ليس مجرد كلام إطراء. هو وثيقة لها معايير:</p>'
-            '<ol>'
-            '<li>يجب أن يُكتب من شخص يعرفك فعليًا (أستاذ، مشرف، مدير).</li>'
-            '<li>يجب أن يتضمن أمثلة ملموسة (مشروع، بحث، إنجاز).</li>'
-            '<li>يجب أن يكون على ترويسة الجامعة/الشركة الرسمية.</li>'
-            '<li>يجب أن يكون موقّعًا ومختومًا.</li>'
-            '</ol>'
-            '<h3>كيف تطلب الخطاب؟</h3>'
-            '<p>اطلب قبل 4 أسابيع على الأقل. أرسل للأستاذ: سيرتك الذاتية، قائمة '
-            'إنجازاتك، والمنحة التي تتقدم إليها. لا تطلب الخطاب قبل أسبوع من '
-            'الموعد النهائي.</p>'
-            '<h3>أخطاء شائعة:</h3>'
-            '<ul>'
-            '<li>طلب الخطاب من شخص لا يعرفك.</li>'
-            '<li>طلب الخطاب عبر البريد دون لقاء.</li>'
-            '<li>عدم إعطاء الأستاذ معلومات كافية.</li>'
-            '<li>تأخير الطلب حتى اللحظة الأخيرة.</li>'
-            '</ul>'
-        ),
-        duration_minutes=16,
-        is_open=True,
-        is_preview=False,
-    )
-    print(f"  📘 Lesson 4 created")
-
-    _create_quiz(
-        lesson=l4,
-        quiz_title='اختبار الدرس 4: خطاب التوصية',
-        pass_percentage=70,
-        questions=[
-            {
-                'q': 'من الذي يجب أن يكتب خطاب التوصية؟',
-                'a': 'صديق مقرب',
-                'b': 'شخص يعرفك أكاديميًا أو مهنيًا',
-                'c': 'أنت شخصيًا',
-                'd': 'أي شخص يعرف اسمك',
-                'correct': 'b',
-                'explain': 'الكاتب يجب أن يعرفك فعليًا وليس بالاسم فقط.',
-            },
-            {
-                'q': 'متى الأفضل أن تطلب خطاب التوصية؟',
-                'a': 'قبل 3 أيام من الموعد',
-                'b': 'قبل 4 أسابيع على الأقل',
-                'c': 'بعد التقديم',
-                'd': 'في يوم الموعد',
-                'correct': 'b',
-                'explain': 'الوقت الكافي يحترم الأستاذ ويعطي جودة أفضل.',
-            },
-            {
-                'q': 'ما المعلومات التي يجب أن ترسلها للأستاذ مع طلب الخطاب؟',
-                'a': 'اسمك فقط',
-                'b': 'سيرتك الذاتية + قائمة إنجازاتك + المنحة المستهدفة',
-                'c': 'صورة من جوازك',
-                'd': 'لا شيء',
-                'correct': 'b',
-                'explain': 'المعلومات الكافية تساعد الأستاذ على كتابة خطاب قوي.',
-            },
-            {
-                'q': 'هل يجب أن يكون الخطاب على ترويسة رسمية؟',
-                'a': 'لا، ورق عادي يكفي',
-                'b': 'نعم، ترويسة الجامعة أو الشركة + ختم',
-                'c': 'فقط للتقديم على الدكتوراه',
-                'd': 'اختياري',
-                'correct': 'b',
-                'explain': 'الترويسة الرسمية تعطي الخطاب مصداقية.',
-            },
-            {
-                'q': 'ما أحد الأخطاء الشائعة عند طلب خطاب التوصية؟',
-                'a': 'الطلب مبكرًا',
-                'b': 'إرسال معلومات كافية',
-                'c': 'طلب الخطاب من شخص لا يعرفك',
-                'd': 'الطلب كتابة',
-                'correct': 'c',
-                'explain': 'الطلب من شخص لا يعرفك يجعل الخطاب ضعيفًا وغير مقنع.',
-            },
-            {
-                'q': 'ما القيمة الحقيقية لخطاب التوصية؟',
-                'a': 'مجرد شكل رسمي',
-                'b': 'دعم حقيقي لملفك بأمثلة ملموسة',
-                'c': 'نسخة من سيرتك',
-                'd': 'خطاب قصير',
-                'correct': 'b',
-                'explain': 'خطاب التوصية يجب أن يدعم ملفك بأمثلة، لا أن يكون شكليًا.',
-            },
-            {
-                'q': 'كيف يجب أن يكون أسلوب الخطاب؟',
-                'a': 'مبالغ فيه',
-                'b': 'واقعي مع أمثلة',
-                'c': 'مكتوب بلغة صعبة',
-                'd': 'بدون تفاصيل',
-                'correct': 'b',
-                'explain': 'الواقعية مع الأمثلة هي ما يجعل الخطاب مقنعًا.',
-            },
-        ],
-    )
-    print(f"    ✍️  Quiz added (7 questions)")
-
-    # ---------- Lesson 5 ----------
-    l5 = Lesson.objects.create(
-        module=m3,
-        title='الدرس 5: خطاب الدافع (Motivation Letter) — كيف تكتبه بأفضل صيغة؟',
-        description=(
-            'خطاب الدافع هو أهم وثيقة في ملفك. في هذا الدرس نتعلم هيكل خطاب '
-            'الدافع الرابح: كيف تبدأ بقوة، كيف تروي قصتك، كيف تربط خبرتك بالتخصص، '
-            'وكيف تختم بشكل مؤثر. سنستعرض أمثلة حقيقية.'
-        ),
-        order=2,
-        video_url='https://drive.google.com/file/d/1FBxl9lfBy2R6bwrpNmZbI83yHcSde8Jt/view?usp=drive_link',
-        content_html=(
-            '<h2>هيكل خطاب الدافع (5 فقرات)</h2>'
-            '<ol>'
-            '<li><strong>المقدمة:</strong> موقف شخصي أثار شغفك بالتخصص.</li>'
-            '<li><strong>خبراتك:</strong> ما فعلته فعليًا (دراسة، عمل، تطوع).</li>'
-            '<li><strong>لماذا هذا التخصص؟</strong> ارتباط أهدافك بالتخصص.</li>'
-            '<li><strong>لماذا السعودية؟</strong> لماذا هذه الجامعة تحديدًا.</li>'
-            '<li><strong>الخاتمة:</strong> ما ستقدمه للمجتمع بعد التخرج.</li>'
-            '</ol>'
-            '<h3>نصائح ذهبية:</h3>'
-            '<ul>'
-            '<li>اكتب بصيغة "أنا" وليس "نحن".</li>'
-            '<li>احكِ قصة، لا تعدد صفات.</li>'
-            '<li>اجعل كل فقرة تخدم هدفًا واضحًا.</li>'
-            '<li>راجع الخطاب 3-4 مرات قبل الإرسال.</li>'
-            '</ul>'
-        ),
-        duration_minutes=18,
-        is_open=True,
-        is_preview=False,
-    )
-    print(f"  📘 Lesson 5 created")
-
-    _create_quiz(
-        lesson=l5,
-        quiz_title='اختبار الدرس 5: خطاب الدافع',
-        pass_percentage=70,
-        questions=[
-            {
-                'q': 'كم فقرة أساسية يُنصح بها في خطاب الدافع؟',
-                'a': '2 فقرات',
-                'b': '5 فقرات',
-                'c': '8 فقرات',
-                'd': '10 فقرات',
-                'correct': 'b',
-                'explain': 'الهيكل الموصى به: مقدمة + خبرات + لماذا التخصص + لماذا السعودية + خاتمة.',
-            },
-            {
-                'q': 'كيف يجب أن تبدأ خطاب الدافع؟',
-                'a': 'بعبارة عامة مثل "أنا شغوف بـ..."',
-                'b': 'بقصة شخصية محددة أثارت شغفك',
-                'c': 'باسم الجامعة',
-                'd': 'بتحية رسمية طويلة',
-                'correct': 'b',
-                'explain': 'القصص المحددة أقوى من العبارات العامة.',
-            },
-            {
-                'q': 'ما الصيغة الصحيحة للكتابة؟',
-                'a': 'نحن',
-                'b': 'أنا',
-                'c': 'هم',
-                'd': 'أنتَ',
-                'correct': 'b',
-                'explain': 'الخطاب شخصي، اكتب بصيغة "أنا".',
-            },
-            {
-                'q': 'ما الذي يجب أن يعكسه خطاب الدافع؟',
-                'a': 'صفات عامة',
-                'b': 'قصة تربط خبرتك بأهدافك الدراسية',
-                'c': 'نسخة من السيرة',
-                'd': 'عناوين فرعية',
-                'correct': 'b',
-                'explain': 'الخطاب يربط بين ماضيك ومستقبلك.',
-            },
-            {
-                'q': 'كم مرة يُنصح بمراجعة الخطاب قبل الإرسال؟',
-                'a': 'مرة واحدة',
-                'b': '3-4 مرات على الأقل',
-                'c': 'بدون مراجعة',
-                'd': '10 مرات',
-                'correct': 'b',
-                'explain': 'المراجعة المتكررة تحسن الجودة بشكل كبير.',
-            },
-            {
-                'q': 'ما الذي يجب أن تذكره في فقرة "لماذا السعودية"؟',
-                'a': 'مزايا سياحية',
-                'b': 'لماذا هذه الجامعة تحديدًا وما تقدمه من تخصص',
-                'c': 'عدد سكان السعودية',
-                'd': 'المناخ',
-                'correct': 'b',
-                'explain': 'يجب أن تُبيّن لماذا الجامعة السعودية تحديدًا.',
-            },
-            {
-                'q': 'ما الفرق بين خطاب الدافع والسيرة الذاتية؟',
-                'a': 'لا فرق',
-                'b': 'خطاب الدافع يحكي قصة، السيرة تعرض إنجازات',
-                'c': 'الاثنان متطابقان',
-                'd': 'السيرة أطول',
-                'correct': 'b',
-                'explain': 'الخطاب قصصي، والسيرة تقريرية.',
-            },
-        ],
-    )
-    print(f"    ✍️  Quiz added (7 questions)")
+    print("✅ Module 3 created")
 
     # ---------- Lesson 6 ----------
     l6 = Lesson.objects.create(
         module=m3,
-        title='الدرس 6: إثبات اللغة — كيف تتجاوزه بدون شهادة رسمية؟',
+        title='الدرس 6: الشروط — Si, Sinon, Sinon Si, Selon',
         description=(
-            'إثبات اللغة قد يكون العقبة الكبرى. في هذا الدرس نتعلم: متى تحتاج '
-            'إثبات اللغة؟ ما البدائل المتاحة؟ كيف تتعامل مع المتطلب إذا كانت '
-            'شهادتك غير متوفرة؟ نصائح عملية من تجارب واقعية.'
+            'نتعلم الشروط في البسودوكود الفرنسي: Si (بسيط)، Si...Sinon، '
+            'Si...Sinon Si...Sinon، وSelon (حالة متعددة).'
         ),
-        order=3,
-        video_url='https://drive.google.com/file/d/1eg0LQ1ri86HLMvriBPB-6sg5squdjCvj/view?usp=drive_link',
+        order=1,
+        video_url=LESSON_VIDEOS[6],
         content_html=(
-            '<h2>هل اللغة عائق؟</h2>'
-            '<p>ليس بالضرورة. العديد من المنح السعودية تقبل الطلاب بدون شهادة '
-            'لغة رسمية إذا كان:</p>'
-            '<ul>'
-            '<li>التخصص بالعربية (للبكالوريوس).</li>'
-            '<li>برنامج المنحة يشترط لغة معينة عند التقديم وليس عند القبول.</li>'
-            '<li>هناك برامج تحضيرية للغة داخل الجامعة.</li>'
-            '</ul>'
-            '<h3>بدائل عملية:</h3>'
-            '<ul>'
-            '<li>استخدام IELTS/TOEFL إذا كانت متوفرة.</li>'
-            '<li>اختبار العربية للناطقين بغيرها (للتخصصات العربية).</li>'
-            '<li>خطاب توضيحي يشرح ظروفك.</li>'
-            '<li>الالتزام بتعلم اللغة خلال السنة التحضيرية.</li>'
-            '</ul>'
+            '<h2>الشروط</h2>'
+            '<h3>Si simple :</h3>'
+            '<pre>'
+            'Si age >= 18 Alors\n'
+            '    Écrire("Majeur")\n'
+            'FinSi\n'
+            '</pre>'
+            '<h3>Si...Sinon :</h3>'
+            '<pre>'
+            'Si note >= 10 Alors\n'
+            '    Écrire("Admis")\n'
+            'Sinon\n'
+            '    Écrire("Échoué")\n'
+            'FinSi\n'
+            '</pre>'
+            '<h3>Selon :</h3>'
+            '<pre>'
+            'Selon jour\n'
+            '    Cas 1 : Écrire("Lundi")\n'
+            '    Cas 2 : Écrire("Mardi")\n'
+            '    Autre : Écrire("Inconnu")\n'
+            'FinSelon\n'
+            '</pre>'
         ),
-        duration_minutes=10,
+        duration_minutes=16,
         is_open=True,
-        is_preview=False,
+        thumbnail_url=LESSON_THUMBNAIL,
     )
-    print(f"  📘 Lesson 6 created")
+    print("  📘 Lesson 6 created")
 
     _create_quiz(
         lesson=l6,
-        quiz_title='اختبار الدرس 6: إثبات اللغة',
+        quiz_title='Quiz 6: Conditions',
         pass_percentage=70,
         questions=[
             {
-                'q': 'هل إثبات اللغة دائمًا شرط إلزامي؟',
-                'a': 'نعم، دائمًا',
-                'b': 'لا، يعتمد على البرنامج والتخصص',
-                'c': 'فقط للماجستير',
-                'd': 'فقط للسعودية',
+                'q': "Quelle instruction exprime une condition simple ?",
+                'a': 'Pour',
+                'b': 'Si',
+                'c': 'TantQue',
+                'd': 'Lire',
                 'correct': 'b',
-                'explain': 'بعض البرامج لا تشترط إثبات لغة عند التقديم.',
+                'explain': "Si exprime une condition.",
             },
             {
-                'q': 'ما أحد البدائل إذا لم تكن لديك شهادة IELTS؟',
-                'a': 'استخدام خطاب توضيحي مع الالتزام بالتعلم',
-                'b': 'لا بديل',
-                'c': 'دفع رسوم إضافية',
-                'd': 'إلغاء التقديم',
+                'q': "Quelle est la bonne syntaxe d'une condition en français ?",
+                'a': 'Si condition Alors ... FinSi',
+                'b': 'If condition Then ... End',
+                'c': 'Si condition ... EndSi',
+                'd': 'Condition Si ...',
                 'correct': 'a',
-                'explain': 'خطاب توضيحي + الالتزام يمكن أن يحل المشكلة.',
+                'explain': "Si ... Alors ... FinSi.",
             },
             {
-                'q': 'ما الفائدة من السنة التحضيرية للغة؟',
-                'a': 'لا فائدة',
-                'b': 'تتيح لك تعلم اللغة داخل الجامعة قبل التخصص',
-                'c': 'تأخير التخرج',
-                'd': 'رسوم إضافية',
-                'correct': 'b',
-                'explain': 'سنة تحضيرية مفيدة لتعلم اللغة داخل الجامعة.',
-            },
-            {
-                'q': 'هل يمكن التقديم بتخصص بالعربية بدون شهادة لغة أجنبية؟',
-                'a': 'لا',
-                'b': 'نعم، في بعض الحالات',
-                'c': 'فقط للدكتوراه',
-                'd': 'فقط للمواطنين',
-                'correct': 'b',
-                'explain': 'التخصصات العربية لا تشترط لغة أجنبية غالبًا.',
-            },
-            {
-                'q': 'ما الذي يجب أن تذكره في الخطاب التوضيحي حول اللغة؟',
-                'a': 'تبريرات وهمية',
-                'b': 'ظروفك الحقيقية والتزامك بالتعلم',
-                'c': 'شكاوى',
-                'd': 'لا شيء',
-                'correct': 'b',
-                'explain': 'الصدق والالتزام مطلوبان.',
-            },
-            {
-                'q': 'هل يمكن تحضير اللغة قبل التقديم في وقت قصير؟',
-                'a': 'لا، يحتاج وقتًا',
-                'b': 'نعم، في أسبوع',
-                'c': 'بدون تحضير',
-                'd': 'مستحيل',
+                'q': "Que fait 'Sinon' ?",
+                'a': 'Exécute le bloc si la condition est fausse',
+                'b': 'Exécute le bloc si la condition est vraie',
+                'c': 'Rien',
+                'd': 'Arrête le programme',
                 'correct': 'a',
-                'explain': 'تعلم اللغة يحتاج وقتًا، لكنه ممكن مع خطة واضحة.',
+                'explain': "Sinon s'exécute si la condition est fausse.",
+            },
+            {
+                'q': "Quelle structure gère plusieurs cas ?",
+                'a': 'Pour',
+                'b': 'Selon',
+                'c': 'Lire',
+                'd': 'Écrire',
+                'correct': 'b',
+                'explain': "Selon gère plusieurs cas.",
+            },
+            {
+                'q': "Que signifie 'FinSi' ?",
+                'a': 'Fin de la condition Si',
+                'b': 'Début du programme',
+                'c': 'Fin du programme',
+                'd': 'Début de la boucle',
+                'correct': 'a',
+                'explain': "FinSi ferme le bloc Si.",
+            },
+            {
+                'q': "Peut-on imbriquer des conditions ?",
+                'a': 'Non',
+                'b': 'Oui',
+                'c': 'Seulement avec Pour',
+                'd': 'Seulement avec Selon',
+                'correct': 'b',
+                'explain': "On peut imbriquer des conditions.",
             },
         ],
     )
-    print(f"    ✍️  Quiz added (6 questions)")
+    print("    ✍️  Quiz added (6 questions)")
+
+    # ---------- Lesson 7 ----------
+    l7 = Lesson.objects.create(
+        module=m3,
+        title='الدرس 7: الحلقات — Pour (حلقة counted)',
+        description=(
+            'نتعلم حلقة Pour (For) في البسودوكود الفرنسي: كيف نكرر عملية عددًا '
+            'محددًا من المرات، مع أمثلة عملية.'
+        ),
+        order=2,
+        video_url=LESSON_VIDEOS[7],
+        content_html=(
+            '<h2>حلقة Pour</h2>'
+            '<pre>'
+            'Pour i de 1 à 10 Faire\n'
+            '    Écrire(i)\n'
+            'FinPour\n'
+            '</pre>'
+            '<p>تكرر العملية من 1 إلى 10.</p>'
+            '<h3>مثال: مجموع الأعداد من 1 إلى n</h3>'
+            '<pre>'
+            'Algorithme Somme\n'
+            'Variables\n'
+            '    i, n, s : Entier\n'
+            'Début\n'
+            '    s <- 0\n'
+            '    Pour i de 1 à n Faire\n'
+            '        s <- s + i\n'
+            '    FinPour\n'
+            '    Écrire("Somme = ", s)\n'
+            'Fin\n'
+            '</pre>'
+        ),
+        duration_minutes=14,
+        is_open=True,
+        thumbnail_url=LESSON_THUMBNAIL,
+    )
+    print("  📘 Lesson 7 created")
+
+    _create_quiz(
+        lesson=l7,
+        quiz_title='Quiz 7: Boucle Pour',
+        pass_percentage=70,
+        questions=[
+            {
+                'q': "Quelle boucle répète un nombre fixe de fois ?",
+                'a': 'TantQue',
+                'b': 'Pour',
+                'c': 'Répéter',
+                'd': 'Si',
+                'correct': 'b',
+                'explain': "Pour répète un nombre fixe de fois.",
+            },
+            {
+                'q': "Quelle est la syntaxe correcte ?",
+                'a': 'Pour i de 1 à 10 Faire ... FinPour',
+                'b': 'For i = 1 to 10 ...',
+                'c': 'Pour 1 à 10 ...',
+                'd': 'Pour i ... Fin',
+                'correct': 'a',
+                'explain': "Pour i de 1 à 10 Faire ... FinPour.",
+            },
+            {
+                'q': "Que fait 'FinPour' ?",
+                'a': 'Ferme la boucle Pour',
+                'b': 'Ouvre la boucle',
+                'c': 'Arrête le programme',
+                'd': 'Rien',
+                'correct': 'a',
+                'explain': "FinPour ferme la boucle.",
+            },
+            {
+                'q': "Combien de fois s'exécute : Pour i de 1 à 5 Faire ?",
+                'a': '4 fois',
+                'b': '5 fois',
+                'c': '6 fois',
+                'd': '0 fois',
+                'correct': 'b',
+                'explain': "De 1 à 5 inclus = 5 fois.",
+            },
+            {
+                'q': "Peut-on utiliser Pour pour sommer des nombres ?",
+                'a': 'Non',
+                'b': 'Oui',
+                'c': 'Seulement avec TantQue',
+                'd': 'Seulement avec Selon',
+                'correct': 'b',
+                'explain': "Oui, Pour permet de sommer.",
+            },
+        ],
+    )
+    print("    ✍️  Quiz added (5 questions)")
+
+    # ---------- Lesson 8 ----------
+    l8 = Lesson.objects.create(
+        module=m3,
+        title='الدرس 8: TantQue و Répéter...Jusqu\'à',
+        description=(
+            'نتعلم الحلقات الشرطية: TantQue (While) و Répéter...Jusqu\'à '
+            '(Do...While)، والفرق بينهما، مع أمثلة وتمارين.'
+        ),
+        order=3,
+        video_url=LESSON_VIDEOS[8],
+        content_html=(
+            '<h2>TantQue</h2>'
+            '<pre>'
+            'TantQue i < 10 Faire\n'
+            '    Écrire(i)\n'
+            '    i <- i + 1\n'
+            'FinTantQue\n'
+            '</pre>'
+            '<h2>Répéter...Jusqu\'à</h2>'
+            '<pre>'
+            'Répéter\n'
+            '    Écrire(i)\n'
+            '    i <- i + 1\n'
+            'Jusqu\'à i >= 10\n'
+            '</pre>'
+            '<p><strong>الفرق:</strong> TantQue تتحقق قبل التنفيذ، '
+            'Répéter تنفذ أولًا ثم تتحقق.</p>'
+        ),
+        duration_minutes=15,
+        is_open=True,
+        thumbnail_url=LESSON_THUMBNAIL,
+    )
+    print("  📘 Lesson 8 created")
+
+    _create_quiz(
+        lesson=l8,
+        quiz_title='Quiz 8: TantQue et Répéter',
+        pass_percentage=70,
+        questions=[
+            {
+                'q': "Quelle boucle teste la condition avant l'exécution ?",
+                'a': 'Répéter',
+                'b': 'TantQue',
+                'c': 'Pour',
+                'd': 'Si',
+                'correct': 'b',
+                'explain': "TantQue teste avant.",
+            },
+            {
+                'q': "Quelle boucle s'exécute au moins une fois ?",
+                'a': 'TantQue',
+                'b': 'Répéter',
+                'c': 'Pour',
+                'd': 'Si',
+                'correct': 'b',
+                'explain': "Répéter s'exécute au moins une fois.",
+            },
+            {
+                'q': "Quelle est la syntaxe correcte de TantQue ?",
+                'a': 'TantQue condition Faire ... FinTantQue',
+                'b': 'While condition ...',
+                'c': 'TantQue ... Fin',
+                'd': 'TantQue condition',
+                'correct': 'a',
+                'explain': "TantQue ... Faire ... FinTantQue.",
+            },
+            {
+                'q': "Quelle est la syntaxe correcte de Répéter ?",
+                'a': 'Répéter ... Jusqu\'à condition',
+                'b': 'Répéter ... Fin',
+                'c': 'Jusqu\'à ... Répéter',
+                'd': 'Répéter condition',
+                'correct': 'a',
+                'explain': "Répéter ... Jusqu'à condition.",
+            },
+            {
+                'q': "Quel est le risque avec TantQue ?",
+                'a': 'Boucle infinie si la condition ne change pas',
+                'b': 'Aucun risque',
+                'c': 'Toujours une erreur',
+                'd': 'Le programme s\'arrête',
+                'correct': 'a',
+                'explain': "Boucle infinie si la condition reste vraie.",
+            },
+            {
+                'q': "Peut-on utiliser TantQue pour lire plusieurs entrées ?",
+                'a': 'Non',
+                'b': 'Oui',
+                'c': 'Seulement avec Pour',
+                'd': 'Seulement avec Si',
+                'correct': 'b',
+                'explain': "Oui, TantQue permet de lire plusieurs entrées.",
+            },
+        ],
+    )
+    print("    ✍️  Quiz added (6 questions)")
 
     # =========================================================
-    # MODULE 4 — Practical Application
+    # MODULE 4 — Tables, Procedures & Functions
     # =========================================================
     m4 = Module.objects.create(
         course=course,
-        title='الوحدة 4: الجانب العملي — التقديم على منصة "ادرس في السعودية"',
+        title='الوحدة 4: الجداول والإجراءات والدوال',
         description=(
-            'ننتقل الآن إلى الجانب العملي: من إضافات الوثائق الإضافية، إلى فهم '
-            'منصة "ادرس في السعودية"، إلى إنشاء الحساب، استكمال الملف الشخصي، '
-            'واختيار المنحة المناسبة.'
+            'نتعلم الجداول (Tableaux) وكيفية التعامل معها، ثم الإجراءات '
+            '(Procédures) والدوال (Fonctions).'
         ),
         order=4,
         is_open=True,
         is_published=True,
     )
-    print(f"✅ Module 4 created")
-
-    # ---------- Lesson 7 ----------
-    l7 = Lesson.objects.create(
-        module=m4,
-        title='الدرس 7: الوثائق الإضافية التي تطلبها المنحة السعودية',
-        description=(
-            'هناك وثائق إضافية لم نتطرق لها في الوحدة 3: مثل السيرة الذاتية '
-            'الأكاديمية، إثبات الخبرة، شهادة التطوع، وغيرها. في هذا الدرس نغطي '
-            'كل هذه الوثائق وكيفية الحصول عليها.'
-        ),
-        order=1,
-        video_url='https://drive.google.com/file/d/1QH4Bey2wdbtvUmNgq6lMA-yLhjGY-LLh/view?usp=drive_link',
-        content_html=(
-            '<h2>الوثائق الإضافية</h2>'
-            '<ul>'
-            '<li><strong>السيرة الذاتية الأكاديمية (Academic CV):</strong> مُفصّلة بشكل أكاديمي.</li>'
-            '<li><strong>إثبات الخبرة:</strong> إذا كانت لديك خبرة عمل سابقة.</li>'
-            '<li><strong>شهادات التطوع:</strong> العمل التطوعي يعزز ملفك.</li>'
-            '<li><strong>شهادة طبية:</strong> معتمدة من طبيب.</li>'
-            '<li><strong>صور شخصية:</strong> خلفية بيضاء، حجم محدد.</li>'
-            '<li><strong>خطاب توضيحي:</strong> إذا كانت هناك ظروف خاصة.</li>'
-            '</ul>'
-        ),
-        duration_minutes=12,
-        is_open=True,
-        is_preview=False,
-    )
-    print(f"  📘 Lesson 7 created")
-
-    _create_quiz(
-        lesson=l7,
-        quiz_title='اختبار الدرس 7: الوثائق الإضافية',
-        pass_percentage=70,
-        questions=[
-            {
-                'q': 'ما الوثيقة الإضافية التي تُظهر خبرتك العملية؟',
-                'a': 'خطاب الدافع',
-                'b': 'إثبات الخبرة',
-                'c': 'جواز السفر',
-                'd': 'شهادة الميلاد',
-                'correct': 'b',
-                'explain': 'إثبات الخبرة ضروري إن كانت لديك خبرة عمل.',
-            },
-            {
-                'q': 'هل العمل التطوعي يعزز ملفك؟',
-                'a': 'لا',
-                'b': 'نعم، يمكن ذكره بشهادات',
-                'c': 'فقط للتخصصات الاجتماعية',
-                'd': 'اختياري',
-                'correct': 'b',
-                'explain': 'العمل التطوعي يُقوّي ملفك خاصة في المنح التنافسية.',
-            },
-            {
-                'q': 'ما مواصفات الصورة الشخصية المطلوبة؟',
-                'a': 'أي حجم',
-                'b': 'خلفية بيضاء، حجم محدد، رسمية',
-                'c': 'سيلفي',
-                'd': 'جماعية',
-                'correct': 'b',
-                'explain': 'الصور الرسمية لها مواصفات دقيقة.',
-            },
-            {
-                'q': 'متى تحتاج خطابًا توضيحيًا إضافيًا؟',
-                'a': 'دائمًا',
-                'b': 'إذا كانت هناك ظروف خاصة تشرحها',
-                'c': 'بدل السيرة',
-                'd': 'بدل خطاب الدافع',
-                'correct': 'b',
-                'explain': 'الخطاب التوضيحي يُستخدم لظروف خاصة فقط.',
-            },
-            {
-                'q': 'هل السيرة الذاتية الأكاديمية مثل السيرة العادية؟',
-                'a': 'نعم، متطابقة',
-                'b': 'لا، الأكاديمية أكثر تفصيلًا وتخصصًا',
-                'c': 'الأكاديمية أقصر',
-                'd': 'لا فرق',
-                'correct': 'b',
-                'explain': 'السيرة الأكاديمية تحتوي على تفاصيل البحث والنشر.',
-            },
-            {
-                'q': 'ما أحد الأمثلة على الوثائق الإضافية؟',
-                'a': 'جواز السفر',
-                'b': 'شهادة التطوع',
-                'c': 'بطاقة الهوية',
-                'd': 'رخصة القيادة',
-                'correct': 'b',
-                'explain': 'شهادات التطوع من الوثائق الإضافية المعزّزة.',
-            },
-        ],
-    )
-    print(f"    ✍️  Quiz added (6 questions)")
-
-    # ---------- Lesson 8 ----------
-    l8 = Lesson.objects.create(
-        module=m4,
-        title='الدرس 8: التعرف على منصة "ادرس في السعودية"',
-        description=(
-            'منصة "ادرس في السعودية" هي البوابة الرسمية للتقديم. في هذا الدرس '
-            'نتعرف على: أقسام المنصة، كيف تتنقل فيها، ما الخدمات التي تقدمها، '
-            'وما الفروق بين البرامج المتاحة.'
-        ),
-        order=2,
-        video_url='https://drive.google.com/file/d/13hhDYZ1O8MCE2AVjPuJQYqySJgfEfa3W/view?usp=drive_link',
-        content_html=(
-            '<h2>منصة Study in Saudi</h2>'
-            '<p>الرابط الرسمي: <code>studyinsaudi.moe.gov.sa</code></p>'
-            '<h3>أقسام المنصة:</h3>'
-            '<ul>'
-            '<li>الجامعات: قائمة كاملة بالجامعات السعودية.</li>'
-            '<li>البرامج: التخصصات المتاحة لكل جامعة.</li>'
-            '<li>المنح: المنح الحكومية والمتاحة.</li>'
-            '<li>دليل الطالب: معلومات للطلاب الأجانب.</li>'
-            '</ul>'
-            '<p>المنصة بالعربية والإنجليزية، والتنقل فيها سلس.</p>'
-        ),
-        duration_minutes=14,
-        is_open=True,
-        is_preview=False,
-    )
-    print(f"  📘 Lesson 8 created")
-
-    _create_quiz(
-        lesson=l8,
-        quiz_title='اختبار الدرس 8: منصة Study in Saudi',
-        pass_percentage=70,
-        questions=[
-            {
-                'q': 'ما هو الرابط الرسمي لمنصة Study in Saudi؟',
-                'a': 'studyinsaudi.moe.gov.sa',
-                'b': 'saudiedu.com',
-                'c': 'saudischolarship.org',
-                'd': 'study-saudi.net',
-                'correct': 'a',
-                'explain': 'المنصة الرسمية تحت نطاق gov.sa.',
-            },
-            {
-                'q': 'ما أحد أقسام المنصة؟',
-                'a': 'قائمة الجامعات',
-                'b': 'متجر إلكتروني',
-                'c': 'أخبار رياضية',
-                'd': 'خدمات بنكية',
-                'correct': 'a',
-                'explain': 'قائمة الجامعات والبرامج والمنح أساسية في المنصة.',
-            },
-            {
-                'q': 'ما الذي تجده في قسم "البرامج"؟',
-                'a': 'التخصصات المتاحة في كل جامعة',
-                'b': 'أخبار الجامعات',
-                'c': 'المنشورات البحثية',
-                'd': 'أسعار السكن',
-                'correct': 'a',
-                'explain': 'قسم البرامج يعرض كل التخصصات.',
-            },
-            {
-                'q': 'هل المنصة بالعربية فقط؟',
-                'a': 'نعم',
-                'b': 'لا، بالعربية والإنجليزية',
-                'c': 'بالفرنسية فقط',
-                'd': 'بدون لغة',
-                'correct': 'b',
-                'explain': 'المنصة تدعم العربية والإنجليزية.',
-            },
-            {
-                'q': 'ما الفائدة الأساسية من المنصة للطالب؟',
-                'a': 'البحث عن المنح والتقديم عليها',
-                'b': 'مشاهدة الأفلام',
-                'c': 'الشراء الإلكتروني',
-                'd': 'الدردشة',
-                'correct': 'a',
-                'explain': 'المنصة مخصصة للبحث عن المنح والتقديم.',
-            },
-        ],
-    )
-    print(f"    ✍️  Quiz added (5 questions)")
+    print("✅ Module 4 created")
 
     # ---------- Lesson 9 ----------
     l9 = Lesson.objects.create(
         module=m4,
-        title='الدرس 9: إنشاء حسابك على منصة Study in Saudi',
+        title='الدرس 9: الجداول (Tableaux)',
         description=(
-            'في هذا الدرس العملي ننشئ حسابًا على المنصة خطوة بخطوة: كيف تسجل '
-            'بالبريد الإلكتروني، كيف تُفعّل الحساب، وكيف تبدأ بإضافة بياناتك '
-            'الأساسية.'
+            'نتعلم الجداول (Arrays) في البسودوكود الفرنسي: كيف نعرّفها، كيف '
+            'نملؤها، كيف نقرأ منها، وكيف نمر عليها بحلقة.'
         ),
-        order=3,
-        video_url='https://drive.google.com/file/d/1I-0IM_BS-T0JGOWzj-kwogLjuuuOb7Qg/view?usp=drive_link',
+        order=1,
+        video_url=LESSON_VIDEOS[9],
         content_html=(
-            '<h2>خطوات إنشاء الحساب</h2>'
-            '<ol>'
-            '<li>اذهب إلى studyinsaudi.moe.gov.sa.</li>'
-            '<li>اضغط على "تسجيل" أو "Sign Up".</li>'
-            '<li>أدخل بريدك الإلكتروني.</li>'
-            '<li>تحقق من بريدك واضغط رابط التفعيل.</li>'
-            '<li>أدخل كلمة المرور القوية.</li>'
-            '<li>أدخل بياناتك الشخصية (الاسم، الجنسية، تاريخ الميلاد).</li>'
-            '<li>احفظ البيانات وأكمل ملفك.</li>'
-            '</ol>'
-            '<p><strong>تنبيه:</strong> احتفظ ببياناتك في مكان آمن.</p>'
+            '<h2>تعريف جدول</h2>'
+            '<pre>'
+            'Variables\n'
+            '    notes : Tableau[1..10] de Réel\n'
+            'Début\n'
+            '    notes[1] <- 15\n'
+            '    notes[2] <- 18\n'
+            '    Écrire(notes[1])\n'
+            'Fin\n'
+            '</pre>'
+            '<h3>المرور على جدول:</h3>'
+            '<pre>'
+            'Pour i de 1 à 10 Faire\n'
+            '    Écrire(notes[i])\n'
+            'FinPour\n'
+            '</pre>'
         ),
-        duration_minutes=10,
+        duration_minutes=14,
         is_open=True,
-        is_preview=False,
+        thumbnail_url=LESSON_THUMBNAIL,
     )
-    print(f"  📘 Lesson 9 created")
+    print("  📘 Lesson 9 created")
 
     _create_quiz(
         lesson=l9,
-        quiz_title='اختبار الدرس 9: إنشاء الحساب',
+        quiz_title='Quiz 9: Tableaux',
         pass_percentage=70,
         questions=[
             {
-                'q': 'ما أول خطوة في إنشاء الحساب؟',
-                'a': 'إدخال كلمة المرور',
-                'b': 'التسجيل بالبريد الإلكتروني',
-                'c': 'رفع الصورة',
-                'd': 'الدخول للبرامج',
+                'q': "Qu'est-ce qu'un tableau ?",
+                'a': 'Une variable simple',
+                'b': 'Une collection d\'éléments du même type',
+                'c': 'Une condition',
+                'd': 'Une boucle',
                 'correct': 'b',
-                'explain': 'التسجيل يبدأ بالبريد الإلكتروني.',
+                'explain': "Un tableau est une collection d'éléments.",
             },
             {
-                'q': 'كيف تُفعّل الحساب؟',
-                'a': 'بدون تفعيل',
-                'b': 'عبر رابط يُرسل إلى بريدك',
-                'c': 'عبر SMS',
-                'd': 'عبر الاتصال',
-                'correct': 'b',
-                'explain': 'رابط التفعيل يُرسل إلى بريدك الإلكتروني.',
-            },
-            {
-                'q': 'ما نوع كلمة المرور المنصوح بها؟',
-                'a': '12345678',
-                'b': 'كلمة قوية تحتوي حروفًا وأرقامًا ورموزًا',
-                'c': 'اسمك',
-                'd': 'تاريخ ميلادك',
-                'correct': 'b',
-                'explain': 'كلمة المرور القوية إلزامية لحماية حسابك.',
-            },
-            {
-                'q': 'أي بيانات شخصية يجب إدخالها؟',
-                'a': 'الاسم، الجنسية، تاريخ الميلاد',
-                'b': 'رقم حسابك البنكي',
-                'c': 'كلمة مرور بريدك',
-                'd': 'رقم هاتف والدك',
+                'q': "Comment déclare-t-on un tableau de 10 réels ?",
+                'a': 'notes : Tableau[1..10] de Réel',
+                'b': 'notes : Réel[10]',
+                'c': 'notes = 10',
+                'd': 'Tableau notes',
                 'correct': 'a',
-                'explain': 'البيانات الشخصية الأساسية مطلوبة.',
+                'explain': "Tableau[1..10] de Réel.",
             },
             {
-                'q': 'ماذا يجب أن تفعل بعد إنشاء الحساب؟',
-                'a': 'الخروج',
-                'b': 'إكمال الملف الشخصي',
-                'c': 'إعادة التسجيل',
-                'd': 'لا شيء',
+                'q': "Comment accéder au premier élément ?",
+                'a': 'notes[0]',
+                'b': 'notes[1]',
+                'c': 'notes[10]',
+                'd': 'notes',
                 'correct': 'b',
-                'explain': 'إكمال الملف هو الخطوة التالية المهمة.',
+                'explain': "notes[1] (indice 1 en français).",
+            },
+            {
+                'q': "Quelle boucle permet de parcourir un tableau ?",
+                'a': 'Pour',
+                'b': 'Si',
+                'c': 'Lire',
+                'd': 'Écrire',
+                'correct': 'a',
+                'explain': "Pour parcourt un tableau.",
+            },
+            {
+                'q': "Peut-on stocker des chaînes dans un tableau ?",
+                'a': 'Non',
+                'b': 'Oui, si déclaré de type Chaîne',
+                'c': 'Seulement des réels',
+                'd': 'Seulement des entiers',
+                'correct': 'b',
+                'explain': "Oui, si le type est Chaîne.",
             },
         ],
     )
-    print(f"    ✍️  Quiz added (5 questions)")
+    print("    ✍️  Quiz added (5 questions)")
 
     # ---------- Lesson 10 ----------
     l10 = Lesson.objects.create(
         module=m4,
-        title='الدرس 10: استكمال ملفك الشخصي خطوة بخطوة',
+        title='الدرس 10: الإجراءات والدوال (Procédures et Fonctions)',
         description=(
-            'الملف الشخصي هو أساس طلبك. في هذا الدرس نملأ الملف بالكامل: '
-            'المعلومات الشخصية، الخلفية الأكاديمية، الخبرات، اللغات، والوثائق. '
-            'سنمشي خطوة بخطوة حتى تُكمل ملفك بنجاح.'
+            'نتعلم الفرق بين الإجراء (Procédure) والدالة (Fonction)، كيف نعرّف '
+            'كلًا منهما، كيف نستدعيهما، مع أمثلة وتمارين.'
         ),
-        order=4,
-        video_url='https://drive.google.com/file/d/1eJMlTG8sAmkdmsUwl_3eMEcGrsdtJfxC/view?usp=drive_link',
+        order=2,
+        video_url=LESSON_VIDEOS[10],
         content_html=(
-            '<h2>مكونات الملف الشخصي</h2>'
-            '<ul>'
-            '<li><strong>البيانات الشخصية:</strong> الاسم، الجنسية، تاريخ الميلاد.</li>'
-            '<li><strong>الخلفية الأكاديمية:</strong> الشهادات، المعدل، التخصص.</li>'
-            '<li><strong>اللغات:</strong> العربية، الإنجليزية، وغيرها.</li>'
-            '<li><strong>الخبرات:</strong> عمل، تطوع، بحث.</li>'
-            '<li><strong>الوثائق:</strong> رفع كل الوثائق (جواز، شهادة، خطاب دافع).</li>'
-            '</ul>'
-            '<p>كل قسم يجب أن يُملأ بعناية. لا تترك أي حقل فارغًا إن كان إلزاميًا.</p>'
+            '<h2>Procédure</h2>'
+            '<pre>'
+            'Procédure AfficherBonjour()\n'
+            'Début\n'
+            '    Écrire("Bonjour")\n'
+            'Fin\n'
+            '</pre>'
+            '<h2>Fonction</h2>'
+            '<pre>'
+            'Fonction Carre(x : Entier) : Entier\n'
+            'Début\n'
+            '    Retourner x * x\n'
+            'Fin\n'
+            '</pre>'
+            '<p><strong>الفرق:</strong> الدالة ترجع قيمة، الإجراء لا يرجع.</p>'
         ),
-        duration_minutes=15,
+        duration_minutes=16,
         is_open=True,
-        is_preview=False,
+        thumbnail_url=LESSON_THUMBNAIL,
     )
-    print(f"  📘 Lesson 10 created")
+    print("  📘 Lesson 10 created")
 
     _create_quiz(
         lesson=l10,
-        quiz_title='اختبار الدرس 10: استكمال الملف',
+        quiz_title='Quiz 10: Procédures et Fonctions',
         pass_percentage=70,
         questions=[
             {
-                'q': 'ما الذي يجب ملؤه في قسم الخلفية الأكاديمية؟',
-                'a': 'الشهادات والمعدل والتخصص',
-                'b': 'رقم الهاتف',
-                'c': 'العنوان',
-                'd': 'الاسم فقط',
+                'q': "Quelle est la différence entre une procédure et une fonction ?",
+                'a': 'Aucune',
+                'b': 'La fonction retourne une valeur, la procédure non',
+                'c': 'La procédure retourne une valeur',
+                'd': 'La fonction ne retourne rien',
+                'correct': 'b',
+                'explain': "La fonction retourne une valeur.",
+            },
+            {
+                'q': "Quel mot-clé retourne une valeur ?",
+                'a': 'Écrire',
+                'b': 'Retourner',
+                'c': 'Lire',
+                'd': 'Si',
+                'correct': 'b',
+                'explain': "Retourner renvoie une valeur.",
+            },
+            {
+                'q': "Comment appelle-t-on une fonction ?",
+                'a': 'Par son nom suivi de parenthèses',
+                'b': 'Par un point',
+                'c': 'Par Écrire',
+                'd': 'Par Lire',
                 'correct': 'a',
-                'explain': 'الخلفية الأكاديمية تشمل الشهادات والمعدل والتخصص.',
+                'explain': "On appelle par nom + parenthèses.",
             },
             {
-                'q': 'هل يمكن ترك حقل إلزامي فارغًا؟',
-                'a': 'نعم',
-                'b': 'لا، يجب ملء الحقول الإلزامية',
-                'c': 'اختياري',
-                'd': 'حسب المزاج',
+                'q': "Une procédure peut-elle avoir des paramètres ?",
+                'a': 'Non',
+                'b': 'Oui',
+                'c': 'Seulement une fonction',
+                'd': 'Seulement deux',
                 'correct': 'b',
-                'explain': 'الحقول الإلزامية يجب أن تُملأ أو يُرفض طلبك.',
+                'explain': "Oui, une procédure peut avoir des paramètres.",
             },
             {
-                'q': 'ما الأقسام التي يجب تعبئتها في الملف؟',
-                'a': 'البيانات الشخصية فقط',
-                'b': 'كل الأقسام',
-                'c': 'الوثائق فقط',
-                'd': 'اللغات فقط',
-                'correct': 'b',
-                'explain': 'كل الأقسام المطلوبة ضرورية.',
+                'q': "Que retourne la fonction Carre(5) ?",
+                'a': '5',
+                'b': '10',
+                'c': '25',
+                'd': '0',
+                'correct': 'c',
+                'explain': "5*5 = 25.",
             },
             {
-                'q': 'ما الوثائق التي يجب رفعها؟',
-                'a': 'الجواز فقط',
-                'b': 'كل الوثائق المطلوبة (جواز، شهادة، خطاب دافع،...)',
-                'c': 'لا شيء',
-                'd': 'صور شخصية فقط',
+                'q': "Peut-on appeler une fonction dans une condition ?",
+                'a': 'Non',
+                'b': 'Oui',
+                'c': 'Seulement avec Pour',
+                'd': 'Seulement avec TantQue',
                 'correct': 'b',
-                'explain': 'رفع كل الوثائق يجعل الملف مكتملًا.',
-            },
-            {
-                'q': 'هل اللغات جزء من الملف الشخصي؟',
-                'a': 'لا',
-                'b': 'نعم، اللغات قسم أساسي',
-                'c': 'فقط للدكتوراه',
-                'd': 'اختياري',
-                'correct': 'b',
-                'explain': 'اللغات قسم أساسي يعكس قدراتك.',
-            },
-            {
-                'q': 'ما الفائدة من إكمال الملف بنسبة 100%؟',
-                'a': 'لا فائدة',
-                'b': 'يزيد فرص قبولك',
-                'c': 'يقلل الفرص',
-                'd': 'لا يؤثر',
-                'correct': 'b',
-                'explain': 'الملف المكتمل يزيد فرص القبول بشكل واضح.',
+                'explain': "Oui, on peut appeler une fonction dans une condition.",
             },
         ],
     )
-    print(f"    ✍️  Quiz added (6 questions)")
-
-    # ---------- Lesson 11 ----------
-    l11 = Lesson.objects.create(
-        module=m4,
-        title='الدرس 11: كيف تختار المنحة المناسبة في المنصة؟',
-        description=(
-            'بعد استكمال ملفك، تأتي خطوة اختيار المنحة. في هذا الدرس نتعرف على: '
-            'كيف تتصفح البرامج؟ كيف تقارن بينها؟ ما معايير الاختيار؟ كيف تعرف '
-            'البرنامج المناسب لك؟'
-        ),
-        order=5,
-        video_url='https://drive.google.com/file/d/1ajw0Wd9s54ZUQnGeW1xZMBxsyaOPZyDA/view?usp=drive_link',
-        content_html=(
-            '<h2>معايير اختيار المنحة</h2>'
-            '<ul>'
-            '<li><strong>التخصص:</strong> هل يناسب خبرتك وهدفك؟</li>'
-            '<li><strong>الجامعة:</strong> هل هي قوية في تخصصك؟</li>'
-            '<li><strong>اللغة:</strong> هل تتقن لغة التدريس؟</li>'
-            '<li><strong>المدينة:</strong> هل تفضل مدينة معينة؟</li>'
-            '<li><strong>المواعيد:</strong> هل الموعد النهائي يناسبك؟</li>'
-            '<li><strong>الشروط:</strong> هل تستوفي كل الشروط؟</li>'
-            '</ul>'
-            '<p>اطّلع على تفاصيل كل برنامج قبل اختياره. لا تختر عشوائيًا.</p>'
-        ),
-        duration_minutes=13,
-        is_open=True,
-        is_preview=False,
-    )
-    print(f"  📘 Lesson 11 created")
-
-    _create_quiz(
-        lesson=l11,
-        quiz_title='اختبار الدرس 11: اختيار المنحة',
-        pass_percentage=70,
-        questions=[
-            {
-                'q': 'ما أحد معايير اختيار المنحة؟',
-                'a': 'لون شعار الجامعة',
-                'b': 'مدى توافق التخصص مع خبرتك',
-                'c': 'عدد الطلاب',
-                'd': 'اسم المدينة',
-                'correct': 'b',
-                'explain': 'توافق التخصص مع خبرتك معيار أساسي.',
-            },
-            {
-                'q': 'لماذا يجب أن تتحقق من الشروط؟',
-                'a': 'لأنه شرط للقبول',
-                'b': 'لأنها تجعل التقديم أسهل',
-                'c': 'لأنها مطلوبة دائمًا',
-                'd': 'لأنها تُسرّع القبول',
-                'correct': 'a',
-                'explain': 'الشروط إذا لم تكن متوفرة، يرفض الطلب.',
-            },
-            {
-                'q': 'هل يجب أن تختار المنحة عشوائيًا؟',
-                'a': 'نعم',
-                'b': 'لا، يجب أن تدرس البرنامج قبل الاختيار',
-                'c': 'أحيانًا',
-                'd': 'حسب الوقت',
-                'correct': 'b',
-                'explain': 'دراسة البرنامج قبل الاختيار تُحسّن فرصك.',
-            },
-            {
-                'q': 'ما الذي يجب التحقق منه في الموعد؟',
-                'a': 'الموعد النهائي للتقديم',
-                'b': 'اسم الموقع',
-                'c': 'عدد الدروس',
-                'd': 'لون الصفحة',
-                'correct': 'a',
-                'explain': 'الالتزام بالموعد النهائي ضروري.',
-            },
-            {
-                'q': 'لماذا تعد اللغة أحد معايير الاختيار؟',
-                'a': 'لأن التدريس قد يكون بالإنجليزية',
-                'b': 'لأنها ترفع السعر',
-                'c': 'لأنها إلزامية',
-                'd': 'لا فائدة',
-                'correct': 'a',
-                'explain': 'يجب أن تتأكد أنك تستطيع متابعة الدراسة بلغة التخصص.',
-            },
-        ],
-    )
-    print(f"    ✍️  Quiz added (5 questions)")
+    print("    ✍️  Quiz added (6 questions)")
 
     # =========================================================
-    # MODULE 5 — Mistakes & Next Steps
+    # MODULE 5 — Revision, Exercises, Project
     # =========================================================
     m5 = Module.objects.create(
         course=course,
-        title='الوحدة 5: الأخطاء الشائعة والخطوات التالية',
+        title='الوحدة 5: المراجعة، التمارين، والمشروع النهائي',
         description=(
-            'في الوحدة الأخيرة نستعرض الأخطاء التي يقع فيها المتقدمون، وكيف '
-            'تتجنبها. ثم نختتم الدورة بخطة واضحة لما يجب فعله بعد التقديم.'
+            'مراجعة شاملة، ثم سلسلتان من التمارين (أكثر من 20 تمرينًا)، '
+            'ثم المشروع النهائي وحلّه، وأخيرًا خطة التعلم في عصر الذكاء الاصطناعي.'
         ),
         order=5,
         is_open=True,
         is_published=True,
     )
-    print(f"✅ Module 5 created")
+    print("✅ Module 5 created")
+
+    # ---------- Lesson 11 ----------
+    l11 = Lesson.objects.create(
+        module=m5,
+        title='الدرس 11: مراجعة عامة + منهجية حل المشكلات',
+        description=(
+            'مراجعة شاملة لكل ما تعلمناه، ثم منهجية حل المشكلات الخوارزمية: '
+            'كيف تقرأ المشكلة، كيف تفكر قبل الكتابة، كيف تقسّمها، وكيف تحلّها.'
+        ),
+        order=1,
+        video_url=LESSON_VIDEOS[11],
+        content_html=(
+            '<h2>مراجعة شاملة</h2>'
+            '<ul>'
+            '<li>المتغيرات والأنواع.</li>'
+            '<li>العمليات الحسابية والمنطقية.</li>'
+            '<li>الشروط (Si / Sinon / Selon).</li>'
+            '<li>الحلقات (Pour / TantQue / Répéter).</li>'
+            '<li>الجداول (Tableaux).</li>'
+            '<li>الإجراءات والدوال.</li>'
+            '</ul>'
+            '<h2>منهجية حل المشكلات</h2>'
+            '<ol>'
+            '<li>اقرأ المشكلة جيدًا.</li>'
+            '<li>حدد المدخلات والمخرجات.</li>'
+            '<li>قسّم المشكلة إلى خطوات صغيرة.</li>'
+            '<li>اكتب الخطوات بالبسودوكود.</li>'
+            '<li>راجع ثم نفّذ.</li>'
+            '</ol>'
+        ),
+        duration_minutes=18,
+        is_open=True,
+        thumbnail_url=LESSON_THUMBNAIL,
+    )
+    print("  📘 Lesson 11 created")
+
+    _create_quiz(
+        lesson=l11,
+        quiz_title='Quiz 11: Révision générale',
+        pass_percentage=70,
+        questions=[
+            {
+                'q': "Quelle est la première étape pour résoudre un problème ?",
+                'a': 'Écrire le code',
+                'b': 'Lire et comprendre le problème',
+                'c': 'Exécuter',
+                'd': 'Rien',
+                'correct': 'b',
+                'explain': "Comprendre le problème avant tout.",
+            },
+            {
+                'q': "Que doit-on identifier avant d'écrire l'algorithme ?",
+                'a': 'Les entrées et les sorties',
+                'b': 'Le prix du PC',
+                'c': 'La couleur du fond',
+                'd': 'Le nom du fichier',
+                'correct': 'a',
+                'explain': "Identifier entrées et sorties.",
+            },
+            {
+                'q': "Pourquoi diviser un problème en étapes ?",
+                'a': "Pour le rendre plus complexe",
+                'b': "Pour mieux organiser la solution",
+                'c': 'Pour rien',
+                'd': 'Pour perdre du temps',
+                'correct': 'b',
+                'explain': "Diviser aide à organiser la solution.",
+            },
+            {
+                'q': "Quelle structure permet de répéter un bloc ?",
+                'a': 'Si',
+                'b': 'Pour / TantQue / Répéter',
+                'c': 'Écrire',
+                'd': 'Lire',
+                'correct': 'b',
+                'explain': "Pour, TantQue, Répéter.",
+            },
+            {
+                'q': "Quelle structure permet de faire un choix ?",
+                'a': 'Si',
+                'b': 'Pour',
+                'c': 'Lire',
+                'd': 'Écrire',
+                'correct': 'a',
+                'explain': "Si permet de faire un choix.",
+            },
+            {
+                'q': "Quelle structure stocke plusieurs valeurs ?",
+                'a': 'Tableau',
+                'b': 'Entier',
+                'c': 'Chaîne',
+                'd': 'Booléen',
+                'correct': 'a',
+                'explain': "Le tableau stocke plusieurs valeurs.",
+            },
+        ],
+    )
+    print("    ✍️  Quiz added (6 questions)")
 
     # ---------- Lesson 12 ----------
     l12 = Lesson.objects.create(
         module=m5,
-        title='الدرس 12: الأخطاء الشائعة ونصائح مهمة',
+        title='الدرس 12: سلسلة تمارين 1 (+10 تمارين)',
         description=(
-            'هذا الدرس هو خلاصة تجارب حقيقية — بما فيها تجارب الرفض. نستعرض: '
-            'الأخطاء التي يجب تجنّبها، النصائح التي تُسرّع قبولك، والفرق بين '
-            'الملف الناجح والملف المرفوض.'
+            'نبدأ سلسلة التمارين الأولى: أكثر من 10 تمارين متدرجة من البسيط '
+            'إلى المتقدم، مع التركيز على التفكير قبل كتابة أي كود.'
         ),
-        order=1,
-        video_url='https://drive.google.com/file/d/1jFCrjaouttZpY3nnJRZqj4L8PNeFMJkb/view?usp=drive_link',
+        order=2,
+        video_url=LESSON_VIDEOS[12],
         content_html=(
-            '<h2>أخطاء شائعة يجب تجنّبها</h2>'
+            '<h2>تمارين متنوعة</h2>'
             '<ul>'
-            '<li><strong>الاستعجال:</strong> التقديم بدون استعداد كافٍ.</li>'
-            '<li><strong>الوثائق الناقصة:</strong> إرسال ملف ناقص يرفض مباشرة.</li>'
-            '<li><strong>أخطاء اللغة:</strong> الإنجليزية الركيكة أو الترجمة الحرفية.</li>'
-            '<li><strong>عدم التحقق:</strong> إرسال الملف دون مراجعة نهائية.</li>'
-            '<li><strong>خطاب دافع ضعيف:</strong> خطاب عام لا يُبرز شخصيتك.</li>'
-            '<li><strong>مواعيد متأخرة:</strong> إرسال الطلب قبل ساعات من الإغلاق.</li>'
-            '<li><strong>التقديم على برنامج لا يناسبك:</strong> بسبب الشروط.</li>'
+            '<li>حساب مجموع الأعداد.</li>'
+            '<li>إيجاد الأكبر من بين عددين.</li>'
+            '<li>التحقق من عدد زوجي/فردي.</li>'
+            '<li>حساب المضروب (Factorielle).</li>'
+            '<li>التحقق من عدد أولي.</li>'
+            '<li>عكس جدول.</li>'
+            '<li>البحث عن عنصر في جدول.</li>'
+            '<li>حساب المتوسط.</li>'
+            '<li>ترتيب جدول (بدائي).</li>'
+            '<li>العد التنازلي.</li>'
             '</ul>'
-            '<h3>نصائح ذهبية:</h3>'
-            '<ul>'
-            '<li>ابدأ مبكرًا. الوقت هو سلاحك.</li>'
-            '<li>اطلب خطابات التوصية قبل شهر على الأقل.</li>'
-            '<li>راجع كل وثيقة 3 مرات.</li>'
-            '<li>اجعل خطابك قصة شخصية.</li>'
-            '<li>تابع البريد الإلكتروني بشكل يومي.</li>'
-            '</ul>'
+            '<p>لكل تمرين: اقرأ، فكّر، اكتب، جرّب، راجع.</p>'
         ),
-        duration_minutes=17,
+        duration_minutes=20,
         is_open=True,
-        is_preview=False,
+        thumbnail_url=LESSON_THUMBNAIL,
     )
-    print(f"  📘 Lesson 12 created")
+    print("  📘 Lesson 12 created")
 
     _create_quiz(
         lesson=l12,
-        quiz_title='اختبار الدرس 12: الأخطاء والنصائح',
+        quiz_title='Quiz 12: Série 1',
         pass_percentage=70,
         questions=[
             {
-                'q': 'ما الخطأ الأول الذي يجب تجنّبه؟',
-                'a': 'الاستعجال والتقديم بدون استعداد',
-                'b': 'التقديم مبكرًا',
-                'c': 'قراءة الشروط',
-                'd': 'التحقق من الوثائق',
+                'q': "Quel algorithme calcule la somme de 1 à n ?",
+                'a': 'Pour i de 1 à n, s <- s + i',
+                'b': 'Écrire(i)',
+                'c': 'Lire(i)',
+                'd': 'Si i = n',
                 'correct': 'a',
-                'explain': 'الاستعجال أكثر خطأ يقع فيه المتقدمون.',
+                'explain': "Somme cumulative via Pour.",
             },
             {
-                'q': 'لماذا يُرفض الملف الناقص؟',
-                'a': 'لأنه لا يستوفي الشروط',
-                'b': 'لأنه ملف غير مكتمل',
-                'c': 'لأنه يحتوي على خطاب دافع',
-                'd': 'لأنه مكتوب بالعربية',
+                'q': "Comment vérifier si un nombre est pair ?",
+                'a': 'n Mod 2 = 0',
+                'b': 'n / 2 = 0',
+                'c': 'n + 2 = 0',
+                'd': 'n - 2 = 0',
+                'correct': 'a',
+                'explain': "Pair si n Mod 2 = 0.",
+            },
+            {
+                'q': "Quel est le résultat de 5! (factorielle) ?",
+                'a': '20',
+                'b': '120',
+                'c': '60',
+                'd': '100',
                 'correct': 'b',
-                'explain': 'الملف الناقص يرفض مباشرة قبل الفحص.',
+                'explain': "5! = 120.",
             },
             {
-                'q': 'ما أحد أخطاء اللغة الشائعة؟',
-                'a': 'الترجمة الحرفية الركيكة',
-                'b': 'استخدام العربية',
-                'c': 'كتابة أسماء صحيحة',
-                'd': 'قراءة الشروط',
+                'q': "Comment trouver le maximum de deux nombres ?",
+                'a': 'Si a > b Alors max <- a Sinon max <- b',
+                'b': 'max <- a + b',
+                'c': 'max <- a * b',
+                'd': 'max <- 0',
                 'correct': 'a',
-                'explain': 'الترجمة الحرفية تجعل الخطاب ضعيفًا.',
+                'explain': "Comparaison Si.",
             },
             {
-                'q': 'متى يجب أن تطلب خطابات التوصية؟',
-                'a': 'قبل شهر',
-                'b': 'قبل يوم',
-                'c': 'بعد التقديم',
-                'd': 'في يوم التقديم',
+                'q': "Comment parcourir un tableau ?",
+                'a': 'Pour i de 1 à taille',
+                'b': 'Écrire(i)',
+                'c': 'Lire(i)',
+                'd': 'Si i',
                 'correct': 'a',
-                'explain': 'قبل شهر على الأقل يعطي الأستاذ وقتًا كافيًا.',
+                'explain': "Pour parcourt un tableau.",
             },
             {
-                'q': 'كيف يجب أن تتعامل مع مواعيد التقديم؟',
-                'a': 'التقديم قبل ساعات من الإغلاق',
-                'b': 'التقديم مبكرًا وترك هامش زمني',
-                'c': 'بعد الإغلاق',
-                'd': 'في يوم الإغلاق فقط',
-                'correct': 'b',
-                'explain': 'التقديم المبكر يمنع المشاكل التقنية.',
-            },
-            {
-                'q': 'لماذا يجب أن يكون خطابك قصصيًا؟',
-                'a': 'لأنه يبرز شخصيتك ويجعلك تتذكر',
-                'b': 'لأنه مطلوب',
-                'c': 'لأنه أسهل',
-                'd': 'لا فائدة',
+                'q': "Avant d'écrire du code, il faut :",
+                'a': 'Réfléchir à la logique',
+                'b': 'Écrire au hasard',
+                'c': 'Copier',
+                'd': 'Rien',
                 'correct': 'a',
-                'explain': 'القصة الشخصية تجعل خطابك فريدًا.',
-            },
-            {
-                'q': 'ما نصيحة الدورة الأساسية للنجاح؟',
-                'a': 'الاستعداد المبكر والمنظم',
-                'b': 'التقديم بدون تجهيز',
-                'c': 'نسخ تجربة الآخرين حرفيًا',
-                'd': 'الاعتماد على الحظ',
-                'correct': 'a',
-                'explain': 'الاستعداد المبكر + التنظيم = نجاح.',
+                'explain': "Réfléchir d'abord.",
             },
         ],
     )
-    print(f"    ✍️  Quiz added (7 questions)")
+    print("    ✍️  Quiz added (6 questions)")
 
     # ---------- Lesson 13 ----------
     l13 = Lesson.objects.create(
         module=m5,
-        title='الدرس 13: الخاتمة — ماذا بعد إكمال الدورة؟',
+        title='الدرس 13: سلسلة تمارين 2 (+10 تمارين متقدمة)',
         description=(
-            'الدرس الأخير. في هذا الدرس نلخص الرحلة كاملة، ونرسم لك خطة '
-            'العمل بعد الدورة: كيف تتابع طلبك، كيف تتعامل مع حالات الرفض، '
-            'وكيف تستمر في التطور.'
+            'سلسلة التمارين الثانية: أكثر من 10 تمارين متقدمة تغطي الجداول، '
+            'الدوال، والحلقات المتداخلة.'
         ),
-        order=2,
-        video_url='https://drive.google.com/file/d/19ZFCtnBTqLLGwTvJw0Hwdt-dwMV_LYcc/view?usp=drive_link',
+        order=3,
+        video_url=LESSON_VIDEOS[13],
         content_html=(
-            '<h2>الخطوات النهائية</h2>'
-            '<ol>'
-            '<li><strong>راجع ملفك كاملًا:</strong> تأكد أن كل وثيقة جاهزة.</li>'
-            '<li><strong>قدّم طلبك مبكرًا:</strong> لا تنتظر لحظة الإغلاق.</li>'
-            '<li><strong>تابع بريدك:</strong> قد يصل تحديث في أي وقت.</li>'
-            '<li><strong>إذا رُفض طلبك:</strong> لا تستسلم — كل رفض درس.</li>'
-            '<li><strong>طوّر نفسك:</strong> اللغة، الخبرات، المهارات.</li>'
-            '<li><strong>استمر بالمحاولة:</strong> المحاولة المتكررة تنجح في النهاية.</li>'
-            '</ol>'
-            '<h2>كلمة أخيرة</h2>'
-            '<p>الطريق ليس سهلًا، لكنه ليس مستحيلًا. آلاف الطلاب نجحوا قبلك، '
-            'وأنت قادر على أن تكون من الناجحين. ابدأ الآن، وثق في نفسك.</p>'
+            '<h2>تمارين متقدمة</h2>'
+            '<ul>'
+            '<li>البحث الثنائي (Recherche dichotomique).</li>'
+            '<li>الترتيب بالفقاعات (Tri à bulles).</li>'
+            '<li>حساب Fibonacci.</li>'
+            '<li>تحويل من عشري إلى ثنائي.</li>'
+            '<li>عدّ الكلمات في جملة.</li>'
+            '<li>قلب سلسلة نصية.</li>'
+            '<li>إيجاد القاسم المشترك الأكبر (PGCD).</li>'
+            '<li>إيجاد المضاعف المشترك الأصغر (PPCM).</li>'
+            '<li>التحقق من متناظر (Palindrome).</li>'
+            '<li>حساب القوة (Puissance).</li>'
+            '</ul>'
         ),
-        duration_minutes=12,
+        duration_minutes=22,
         is_open=True,
-        is_preview=False,
+        thumbnail_url=LESSON_THUMBNAIL,
     )
-    print(f"  📘 Lesson 13 created")
+    print("  📘 Lesson 13 created")
 
     _create_quiz(
         lesson=l13,
-        quiz_title='اختبار الدرس 13: الخاتمة والخطوات التالية',
+        quiz_title='Quiz 13: Série 2',
         pass_percentage=70,
         questions=[
             {
-                'q': 'ما الخطوة الأولى بعد إكمال الدورة؟',
-                'a': 'راجع ملفك كاملًا',
-                'b': 'انتظر سنة',
-                'c': 'أرسل طلبك بدون مراجعة',
-                'd': 'انسَ الموضوع',
-                'correct': 'a',
-                'explain': 'مراجعة الملف قبل التقديم ضرورية.',
-            },
-            {
-                'q': 'لماذا يجب أن تقدّم طلبك مبكرًا؟',
-                'a': 'لأن الموعد النهائي قد يُغلق بدون تنبيه',
-                'b': 'لأنه أسهل',
-                'c': 'لأنه مطلوب',
-                'd': 'لا فرق',
-                'correct': 'a',
-                'explain': 'التقديم المبكر يمنع ضياع الفرصة.',
-            },
-            {
-                'q': 'ماذا تفعل إذا رُفض طلبك؟',
-                'a': 'الاستسلام',
-                'b': 'التعلم من الرفض والمحاولة مجددًا',
-                'c': 'الانسحاب',
-                'd': 'الاعتراض',
+                'q': "Qu'est-ce que la recherche dichotomique ?",
+                'a': 'Une recherche linéaire',
+                'b': 'Une recherche divisant le tableau en deux',
+                'c': 'Un tri',
+                'd': 'Une boucle',
                 'correct': 'b',
-                'explain': 'الرفض ليس نهاية، بل درسًا جديدًا.',
+                'explain': "Recherche par division.",
             },
             {
-                'q': 'كيف يمكنك تطوير نفسك بعد الدورة؟',
-                'a': 'تعلم اللغة وتحسين الخبرات',
-                'b': 'مشاهدة فيديوهات ترفيهية',
-                'c': 'الانتظار',
-                'd': 'لا شيء',
+                'q': "Quel algorithme trie par comparaisons successives ?",
+                'a': 'Tri à bulles',
+                'b': 'Recherche',
+                'c': 'Somme',
+                'd': 'Moyenne',
                 'correct': 'a',
-                'explain': 'التطوير المستمر هو ما يصنع الفرق.',
+                'explain': "Tri à bulles.",
             },
             {
-                'q': 'ما الرسالة الأساسية للدورة في الخاتمة؟',
-                'a': 'الطريق سهل',
-                'b': 'الطريق صعب لكنه ليس مستحيلًا',
-                'c': 'لا فائدة',
-                'd': 'من المستحيل النجاح',
+                'q': "Que calcule la suite de Fibonacci ?",
+                'a': 'Une somme',
+                'b': 'Chaque terme = somme des deux précédents',
+                'c': 'Une moyenne',
+                'd': 'Un tri',
                 'correct': 'b',
-                'explain': 'الرسالة: النجاح يحتاج مجهودًا لكنه ممكن.',
+                'explain': "F(n) = F(n-1) + F(n-2).",
+            },
+            {
+                'q': "Quel algorithme calcule le PGCD ?",
+                'a': 'Algorithme d\'Euclide',
+                'b': 'Tri à bulles',
+                'c': 'Recherche',
+                'd': 'Moyenne',
+                'correct': 'a',
+                'explain': "Euclide pour PGCD.",
+            },
+            {
+                'q': "Qu'est-ce qu'un palindrome ?",
+                'a': 'Un mot qui se lit dans les deux sens',
+                'b': 'Un nombre pair',
+                'c': 'Un tri',
+                'd': 'Une boucle',
+                'correct': 'a',
+                'explain': "Se lit dans les deux sens.",
+            },
+            {
+                'q': "Comment convertir un décimal en binaire ?",
+                'a': 'Divisions successives par 2',
+                'b': 'Multiplications par 2',
+                'c': 'Additions',
+                'd': 'Soustractions',
+                'correct': 'a',
+                'explain': "Divisions par 2 successives.",
             },
         ],
     )
-    print(f"    ✍️  Quiz added (5 questions)")
+    print("    ✍️  Quiz added (6 questions)")
+
+    # ---------- Lesson 14 ----------
+    l14 = Lesson.objects.create(
+        module=m5,
+        title='الدرس 14: المشروع النهائي — مقدمة (Student Management System)',
+        description=(
+            'نبدأ المشروع النهائي: نظام إدارة الطلاب. في هذا الدرس نعرض فكرة '
+            'المشروع، المتطلبات، والهيكل العام. سنحلّه بالكامل في الدرس التالي.'
+        ),
+        order=4,
+        video_url=LESSON_VIDEOS[14],
+        content_html=(
+            '<h2>مشروع: نظام إدارة الطلاب</h2>'
+            '<h3>المتطلبات:</h3>'
+            '<ul>'
+            '<li>إضافة طالب.</li>'
+            '<li>تعديل بيانات طالب.</li>'
+            '<li>حذف طالب.</li>'
+            '<li>عرض قائمة الطلاب.</li>'
+            '<li>البحث عن طالب.</li>'
+            '</ul>'
+            '<h3>الهيكل:</h3>'
+            '<ul>'
+            '<li>قائمة (Menu) رئيسية.</li>'
+            '<li>جدول الطلاب.</li>'
+            '<li>دوال لكل عملية.</li>'
+            '</ul>'
+            '<p>سنجمع كل ما تعلمناه في مشروع واحد.</p>'
+        ),
+        duration_minutes=15,
+        is_open=True,
+        thumbnail_url=LESSON_THUMBNAIL,
+    )
+    print("  📘 Lesson 14 created")
+
+    _create_quiz(
+        lesson=l14,
+        quiz_title='Quiz 14: Projet - Introduction',
+        pass_percentage=70,
+        questions=[
+            {
+                'q': "Quel est le projet final ?",
+                'a': 'Un site web',
+                'b': 'Un système de gestion des étudiants',
+                'c': 'Un jeu vidéo',
+                'd': 'Une calculatrice',
+                'correct': 'b',
+                'explain': "Système de gestion des étudiants.",
+            },
+            {
+                'q': "Que peut faire l'administrateur ?",
+                'a': 'Ajouter, modifier, supprimer, afficher',
+                'b': 'Seulement ajouter',
+                'c': 'Seulement supprimer',
+                'd': 'Rien',
+                'correct': 'a',
+                'explain': "CRUD complet.",
+            },
+            {
+                'q': "Quelle structure stocke les étudiants ?",
+                'a': 'Un tableau',
+                'b': 'Une variable simple',
+                'c': 'Une condition',
+                'd': 'Une boucle',
+                'correct': 'a',
+                'explain': "Un tableau.",
+            },
+            {
+                'q': "Comment organiser le projet ?",
+                'a': 'Un menu + des fonctions',
+                'b': 'Une seule fonction',
+                'c': 'Sans organisation',
+                'd': 'Un seul Écrire',
+                'correct': 'a',
+                'explain': "Menu + fonctions.",
+            },
+            {
+                'q': "Combien d'opérations principales ?",
+                'a': '5',
+                'b': '1',
+                'c': '2',
+                'd': '10',
+                'correct': 'a',
+                'explain': "Ajouter, modifier, supprimer, afficher, rechercher.",
+            },
+        ],
+    )
+    print("    ✍️  Quiz added (5 questions)")
+
+    # ---------- Lesson 15 ----------
+    l15 = Lesson.objects.create(
+        module=m5,
+        title='الدرس 15: حل المشروع خطوة بخطوة',
+        description=(
+            'في هذا الدرس نحل المشروع النهائي بالكامل خطوة بخطوة: من القائمة '
+            'الرئيسية إلى كل دالة، مع كتابة الكود كاملًا.'
+        ),
+        order=5,
+        video_url=LESSON_VIDEOS[15],
+        content_html=(
+            '<h2>حل المشروع</h2>'
+            '<p>سنبني الكود كاملًا:</p>'
+            '<ol>'
+            '<li>تعريف الجدول والدوال.</li>'
+            '<li>القائمة الرئيسية (Menu).</li>'
+            '<li>دالة الإضافة.</li>'
+            '<li>دالة التعديل.</li>'
+            '<li>دالة الحذف.</li>'
+            '<li>دالة العرض.</li>'
+            '<li>دالة البحث.</li>'
+            '<li>اختبار المشروع.</li>'
+            '</ol>'
+            '<p>كل خطوة مشروحة بالتفصيل.</p>'
+        ),
+        duration_minutes=25,
+        is_open=True,
+        thumbnail_url=LESSON_THUMBNAIL,
+    )
+    print("  📘 Lesson 15 created")
+
+    _create_quiz(
+        lesson=l15,
+        quiz_title='Quiz 15: Solution du projet',
+        pass_percentage=70,
+        questions=[
+            {
+                'q': "Par quoi commence-t-on dans la solution ?",
+                'a': 'La définition des données et fonctions',
+                'b': 'L\'affichage',
+                'c': 'La suppression',
+                'd': 'La recherche',
+                'correct': 'a',
+                'explain': "On commence par les données/fonctions.",
+            },
+            {
+                'q': "Quelle fonction affiche le menu ?",
+                'a': 'Une fonction dédiée au menu',
+                'b': 'La fonction de suppression',
+                'c': 'La fonction d\'ajout',
+                'd': 'Rien',
+                'correct': 'a',
+                'explain': "Une fonction dédiée au menu.",
+            },
+            {
+                'q': "Comment ajouter un étudiant ?",
+                'a': 'Lire les données et les stocker dans le tableau',
+                'b': 'Écrire seulement',
+                'c': 'Supprimer',
+                'd': 'Rien',
+                'correct': 'a',
+                'explain': "Lire puis stocker.",
+            },
+            {
+                'q': "Comment supprimer un étudiant ?",
+                'a': 'Trouver l\'indice et décaler les éléments',
+                'b': 'Écrire',
+                'c': 'Lire',
+                'd': 'Rien',
+                'correct': 'a',
+                'explain': "Trouver l'indice et décaler.",
+            },
+            {
+                'q': "Pourquoi tester le projet ?",
+                'a': 'Pour vérifier le bon fonctionnement',
+                'b': 'Pour rien',
+                'c': 'Pour faire joli',
+                'd': 'Pour ralentir',
+                'correct': 'a',
+                'explain': "Tester vérifie le fonctionnement.",
+            },
+            {
+                'q': "Que fait la fonction de recherche ?",
+                'a': 'Parcourt le tableau et retourne l\'indice',
+                'b': 'Supprime',
+                'c': 'Ajoute',
+                'd': 'Rien',
+                'correct': 'a',
+                'explain': "Parcourt et retourne l'indice.",
+            },
+        ],
+    )
+    print("    ✍️  Quiz added (6 questions)")
+
+    # ---------- Lesson 16 ----------
+    l16 = Lesson.objects.create(
+        module=m5,
+        title='الدرس 16: نصائح وخاتمة',
+        description=(
+            'نصائح عملية لتحسين مستواك في الخوارزميات، أخطاء شائعة يجب تجنبها، '
+            'وخاتمة الدورة.'
+        ),
+        order=6,
+        video_url=LESSON_VIDEOS[16],
+        content_html=(
+            '<h2>نصائح ذهبية</h2>'
+            '<ul>'
+            '<li>تدرّب يوميًا ولو 30 دقيقة.</li>'
+            '<li>لا تنتقل لدرس جديد قبل حل تمارين السابق.</li>'
+            '<li>اكتب الكود بيدك، لا تنسخ.</li>'
+            '<li>راجع الأخطاء وحلّلها.</li>'
+            '<li>ابنِ مشاريع صغيرة باستمرار.</li>'
+            '</ul>'
+            '<h2>أخطاء شائعة</h2>'
+            '<ul>'
+            '<li>الاستعجال بدون فهم.</li>'
+            '<li>نسخ الحلول بدون تحليل.</li>'
+            '<li>إهمال التمارين.</li>'
+            '<li>عدم المراجعة.</li>'
+            '</ul>'
+        ),
+        duration_minutes=12,
+        is_open=True,
+        thumbnail_url=LESSON_THUMBNAIL,
+    )
+    print("  📘 Lesson 16 created")
+
+    _create_quiz(
+        lesson=l16,
+        quiz_title='Quiz 16: Conseils et conclusion',
+        pass_percentage=70,
+        questions=[
+            {
+                'q': "Combien de temps faut-il pratiquer par jour ?",
+                'a': '30 minutes minimum',
+                'b': '0 minutes',
+                'c': '5 minutes',
+                'd': 'Une fois par mois',
+                'correct': 'a',
+                'explain': "Au moins 30 minutes par jour.",
+            },
+            {
+                'q': "Faut-il copier les solutions ?",
+                'a': 'Non, il faut comprendre',
+                'b': 'Oui, toujours',
+                'c': 'Parfois',
+                'd': 'Toujours',
+                'correct': 'a',
+                'explain': "Comprendre plutôt que copier.",
+            },
+            {
+                'q': "Que faut-il faire avant de passer au cours suivant ?",
+                'a': 'Faire les exercices du cours actuel',
+                'b': 'Rien',
+                'c': 'Attendre',
+                'd': 'Sauter',
+                'correct': 'a',
+                'explain': "Faire les exercices avant.",
+            },
+            {
+                'q': "Pourquoi construire des petits projets ?",
+                'a': 'Pour pratiquer et progresser',
+                'b': 'Pour rien',
+                'c': 'Pour perdre du temps',
+                'd': 'Pour éviter les exercices',
+                'correct': 'a',
+                'explain': "Les projets font progresser.",
+            },
+            {
+                'q': "Quel est un bon réflexe après une erreur ?",
+                'a': 'Analyser l\'erreur et comprendre',
+                'b': 'Abandonner',
+                'c': 'Ignorer',
+                'd': 'Copier',
+                'correct': 'a',
+                'explain': "Analyser l'erreur.",
+            },
+        ],
+    )
+    print("    ✍️  Quiz added (5 questions)")
+
+    # ---------- Lesson 17 ----------
+    l17 = Lesson.objects.create(
+        module=m5,
+        title='الدرس 17: خطة التعلم في عصر الذكاء الاصطناعي',
+        description=(
+            'الدرس الأخير: كيف تتعلم البرمجة بشكل احترافي في عصر الذكاء الاصطناعي، '
+            'وما الخطوات التالية بعد الدورة.'
+        ),
+        order=7,
+        video_url=LESSON_VIDEOS[17],
+        content_html=(
+            '<h2>خطة التعلم في عصر الذكاء الاصطناعي</h2>'
+            '<ol>'
+            '<li>أتقن الأساسيات (خوارزميات، هياكل بيانات).</li>'
+            '<li>تعلّم لغة برمجة حقيقية (Python, JS...).</li>'
+            '<li>استخدم AI كمساعد، لا كبديل.</li>'
+            '<li>ابنِ مشاريع حقيقية.</li>'
+            '<li>شارك في مجتمعات المطورين.</li>'
+            '<li>تعلّم Git ومهارات العمل الجماعي.</li>'
+            '<li>طوّر مهارات حل المشكلات (LeetCode).</li>'
+            '</ol>'
+            '<p><strong>الرسالة الأخيرة:</strong> البرمجة مهارة تُبنى بالوقت، '
+            'والذكاء الاصطناعي أداة تضاعف قدرتك إذا أحسنت استخدامها.</p>'
+        ),
+        duration_minutes=14,
+        is_open=True,
+        thumbnail_url=LESSON_THUMBNAIL,
+    )
+    print("  📘 Lesson 17 created")
+
+    _create_quiz(
+        lesson=l17,
+        quiz_title='Quiz 17: Plan d\'apprentissage',
+        pass_percentage=70,
+        questions=[
+            {
+                'q': "Que faut-il maîtriser en premier ?",
+                'a': 'Les bases (algorithmes, structures)',
+                'b': 'Les frameworks avancés',
+                'c': 'Les jeux vidéo',
+                'd': 'Le design',
+                'correct': 'a',
+                'explain': "Les bases avant tout.",
+            },
+            {
+                'q': "Comment utiliser l'IA ?",
+                'a': 'Comme un assistant, pas un remplaçant',
+                'b': 'Comme un remplaçant total',
+                'c': 'Ne pas l\'utiliser',
+                'd': 'Comme un jeu',
+                'correct': 'a',
+                'explain': "L'IA est un assistant.",
+            },
+            {
+                'q': "Que faut-il construire pour progresser ?",
+                'a': 'Des projets réels',
+                'b': 'Rien',
+                'c': 'Des théories',
+                'd': 'Des jeux',
+                'correct': 'a',
+                'explain': "Des projets réels.",
+            },
+            {
+                'q': "Quel outil aide au travail collaboratif ?",
+                'a': 'Git',
+                'b': 'Word',
+                'c': 'Paint',
+                'd': 'Excel',
+                'correct': 'a',
+                'explain': "Git.",
+            },
+            {
+                'q': "Où pratiquer le problème-solving ?",
+                'a': 'LeetCode',
+                'b': 'Facebook',
+                'c': 'YouTube',
+                'd': 'Netflix',
+                'correct': 'a',
+                'explain': "LeetCode.",
+            },
+            {
+                'q': "La programmation est une compétence qui se construit :",
+                'a': 'Avec le temps',
+                'b': 'En un jour',
+                'c': 'Sans pratique',
+                'd': 'Par hasard',
+                'correct': 'a',
+                'explain': "Avec le temps.",
+            },
+        ],
+    )
+    print("    ✍️  Quiz added (6 questions)")
 
     # =========================================================
     # SUMMARY
@@ -1462,7 +1859,7 @@ def build_course():
     print(f"  ✍️  Quizzes: {total_quizzes}")
     print(f"  ❓ Questions: {total_questions}")
     print("=" * 60)
-    print("🎉 Saudi Scholarship Masterclass course seeded successfully!")
+    print("🎉 French Pseudocode Algorithms course seeded successfully!")
     print("")
 
 
