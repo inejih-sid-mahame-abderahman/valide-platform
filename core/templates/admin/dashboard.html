@@ -1,9 +1,9 @@
 {% extends "admin/admin_base.html" %}
 {% load static %}
 
-{% block title %}Dashboard — MouriScholar Admin{% endblock %}
+{% block title %}Dashboard — Valide Admin{% endblock %}
 {% block page_title %}Dashboard{% endblock %}
-{% block page_sub %}Welcome back, {{ admin_user.full_name|default:admin_user.username }} — here's how MouriScholar is doing today.{% endblock %}
+{% block page_sub %}Welcome back, {{ admin_user.full_name|default:admin_user.username }} — here's how Valide is doing today.{% endblock %}
 
 {% block content %}
 
@@ -14,8 +14,8 @@
 
     <div class="stat-card">
       <div class="stat-top">
-        <div class="stat-ic" style="background:rgba(249,115,22,0.12); color:var(--orange)">
-          <svg class="icon" viewBox="0 0 24 24" style="width:19px;height:19px"><path d="M12 3 2 8l10 5 10-5-10-5Z"/><path d="M6 10.5V16c0 1.5 2.7 3 6 3s6-1.5 6-3v-5.5"/></svg>
+        <div class="stat-ic" style="background:rgba(22,163,74,0.12); color:#16A34A">
+          <span class="material-symbols-outlined">inventory_2</span>
         </div>
         <div class="stat-delta neutral">All</div>
       </div>
@@ -25,8 +25,8 @@
 
     <div class="stat-card">
       <div class="stat-top">
-        <div class="stat-ic" style="background:rgba(37,99,235,0.1); color:var(--blue)">
-          <svg class="icon" viewBox="0 0 24 24" style="width:19px;height:19px"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/></svg>
+        <div class="stat-ic" style="background:rgba(15,23,42,0.08); color:#0f172a">
+          <span class="material-symbols-outlined">receipt_long</span>
         </div>
         <div class="stat-delta neutral">All</div>
       </div>
@@ -36,8 +36,8 @@
 
     <div class="stat-card">
       <div class="stat-top">
-        <div class="stat-ic" style="background:rgba(212,175,55,0.15); color:var(--gold)">
-          <svg class="icon" viewBox="0 0 24 24" style="width:19px;height:19px"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg>
+        <div class="stat-ic" style="background:rgba(251,146,60,0.15); color:#C2410C">
+          <span class="material-symbols-outlined">schedule</span>
         </div>
         {% if pending_payments > 0 %}
           <div class="stat-delta down">Pending</div>
@@ -51,8 +51,8 @@
 
     <div class="stat-card">
       <div class="stat-top">
-        <div class="stat-ic" style="background:rgba(34,197,94,0.12); color:var(--success)">
-          <svg class="icon" viewBox="0 0 24 24" style="width:19px;height:19px"><path d="M20 6 9 17l-5-5"/></svg>
+        <div class="stat-ic" style="background:rgba(34,197,94,0.12); color:#16A34A">
+          <span class="material-symbols-outlined">check_circle</span>
         </div>
         <div class="stat-delta up">Done</div>
       </div>
@@ -67,8 +67,8 @@
   ============================================================ -->
   <div class="stats-grid-sm">
     <div class="mini-card">
-      <div class="mini-ic" style="background:rgba(37,99,235,0.1); color:var(--blue)">
-        <svg class="icon" viewBox="0 0 24 24" style="width:19px;height:19px"><path d="M9.5 4C6 4 3 7 3 11.2c0 3.4 2 5.6 4.7 5.6 1.9 0 3.3-1.4 3.3-3.2 0-1.7-1.2-3-2.9-3-.3 0-.6 0-.8.1.2-2.4 2.2-4.3 4.7-4.6L11.5 4H9.5z"/></svg>
+      <div class="mini-ic" style="background:rgba(22,163,74,0.12); color:#16A34A">
+        <span class="material-symbols-outlined">reviews</span>
       </div>
       <div>
         <div class="mini-val">{{ total_reviews }}</div>
@@ -77,8 +77,8 @@
     </div>
 
     <div class="mini-card">
-      <div class="mini-ic" style="background:rgba(249,115,22,0.12); color:var(--orange)">
-        <svg class="icon" viewBox="0 0 24 24" style="width:19px;height:19px"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
+      <div class="mini-ic" style="background:rgba(15,23,42,0.08); color:#0f172a">
+        <span class="material-symbols-outlined">category</span>
       </div>
       <div>
         <div class="mini-val">{{ total_categories }}</div>
@@ -87,8 +87,8 @@
     </div>
 
     <div class="mini-card">
-      <div class="mini-ic" style="background:rgba(212,175,55,0.15); color:var(--gold)">
-        <svg class="icon" viewBox="0 0 24 24" style="width:19px;height:19px"><circle cx="12" cy="12" r="9"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg>
+      <div class="mini-ic" style="background:rgba(251,146,60,0.15); color:#C2410C">
+        <span class="material-symbols-outlined">help</span>
       </div>
       <div>
         <div class="mini-val">{{ total_faqs }}</div>
@@ -98,12 +98,12 @@
   </div>
 
   <!-- ============================================================
-       COURSE STATS — NEW
+       COURSE STATS
   ============================================================ -->
   <div class="stats-grid-sm">
     <div class="mini-card">
-      <div class="mini-ic" style="background:rgba(249,115,22,0.12); color:var(--orange)">
-        <svg class="icon" viewBox="0 0 24 24" style="width:19px;height:19px"><path d="M4 4h11a3 3 0 0 1 3 3v13H7a3 3 0 0 1-3-3V4Z"/><path d="M18 7h2v13H7"/></svg>
+      <div class="mini-ic" style="background:rgba(22,163,74,0.12); color:#16A34A">
+        <span class="material-symbols-outlined">menu_book</span>
       </div>
       <div>
         <div class="mini-val">{{ total_courses }}</div>
@@ -112,8 +112,8 @@
     </div>
 
     <div class="mini-card">
-      <div class="mini-ic" style="background:rgba(37,99,235,0.1); color:var(--blue)">
-        <svg class="icon" viewBox="0 0 24 24" style="width:19px;height:19px"><path d="M4 5h13a3 3 0 0 1 3 3v11H7a3 3 0 0 1-3-3V5Z"/><path d="M8 9h8"/><path d="M8 13h6"/></svg>
+      <div class="mini-ic" style="background:rgba(15,23,42,0.08); color:#0f172a">
+        <span class="material-symbols-outlined">library_books</span>
       </div>
       <div>
         <div class="mini-val">{{ total_lessons }}</div>
@@ -122,8 +122,8 @@
     </div>
 
     <div class="mini-card">
-      <div class="mini-ic" style="background:rgba(34,197,94,0.12); color:var(--success)">
-        <svg class="icon" viewBox="0 0 24 24" style="width:19px;height:19px"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-8 8-8s8 3.6 8 8"/></svg>
+      <div class="mini-ic" style="background:rgba(34,197,94,0.12); color:#16A34A">
+        <span class="material-symbols-outlined">group</span>
       </div>
       <div>
         <div class="mini-val">{{ total_course_students }}</div>
@@ -153,7 +153,7 @@
                 <tr>
                   <td>
                     <div class="cell-user">
-                      <div class="row-avatar" style="background:linear-gradient(135deg,#F97316,#FB923C)">
+                      <div class="row-avatar" style="background:linear-gradient(135deg,#16A34A,#15803d)">
                         {{ p.customer_name|slice:":2"|upper }}
                       </div>
                       {{ p.customer_name }}
@@ -214,7 +214,7 @@
   </div>
 
   <!-- ============================================================
-       RECENT COURSE PAYMENTS + TOP COURSES — NEW
+       RECENT COURSE PAYMENTS + TOP COURSES
   ============================================================ -->
   <div class="row-flex" style="margin-bottom:28px;">
 
@@ -234,7 +234,7 @@
                 <tr>
                   <td>
                     <div class="cell-user">
-                      <div class="row-avatar" style="background:linear-gradient(135deg,#2563EB,#60A5FA)">
+                      <div class="row-avatar" style="background:linear-gradient(135deg,#0f172a,#334155)">
                         {{ cp.customer_name|slice:":2"|upper }}
                       </div>
                       {{ cp.customer_name }}
@@ -305,7 +305,7 @@
     {% if recent_reviews %}
       {% for r in recent_reviews %}
         <div class="review-item">
-          <div class="row-avatar" style="background:linear-gradient(135deg,#F97316,#FB923C); flex-shrink:0;">
+          <div class="row-avatar" style="background:linear-gradient(135deg,#16A34A,#15803d); flex-shrink:0;">
             {{ r.user_initials|default:r.user_name|slice:":2"|upper }}
           </div>
           <div class="review-body">
@@ -313,7 +313,7 @@
               <span class="review-name">{{ r.user_name }}</span>
               <span class="stars-mini">
                 {% for i in "12345" %}
-                  <span style="opacity:{% if forloop.counter <= r.rating %}1{% else %}0.25{% endif %}">★</span>
+                  <span class="material-symbols-outlined" style="opacity:{% if forloop.counter <= r.rating %}1{% else %}0.25{% endif %}">star</span>
                 {% endfor %}
               </span>
             </div>
