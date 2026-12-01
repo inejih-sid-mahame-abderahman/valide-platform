@@ -105,20 +105,16 @@ tailwind.config = {
 
   /* ------------------------------------------------------------------
      Responsive lesson video.
-     `.lesson-video` is the ONLY element responsible for the 16:9 box.
-     `.lesson-video-media` is the ONLY element responsible for filling
-     that box.  No Tailwind utility and no HTML attribute participates
-     in the sizing decision.
   ------------------------------------------------------------------ */
   .lesson-video {
-    position: relative;          /* REQUIRED so absolute children anchor here */
+    position: relative;
     display: block;
     width: 100%;
     max-width: 100%;
     aspect-ratio: 16 / 9;
     height: auto;
     min-width: 0;
-    overflow: hidden;            /* clips embedded player to the box */
+    overflow: hidden;
     box-sizing: border-box;
     background: #000;
     isolation: isolate;
@@ -326,7 +322,7 @@ tailwind.config = {
       </nav>
 
       <!-- ============================================================ -->
-      <!-- 🎬 VIDEO PLAYER — the ONLY sizing element is .lesson-video   -->
+      <!-- 🎬 VIDEO PLAYER                                              -->
       <!-- ============================================================ -->
       <div class="lesson-video mb-8 rounded-2xl shadow-xl">
         {% if video_embed_url %}
@@ -342,13 +338,25 @@ tailwind.config = {
             </iframe>
 
           {% elif video_source == 'gdrive' %}
+            <!-- Added z-10 to keep iframe clickable, but fallback link sits underneath -->
             <iframe
               src="{{ video_embed_url }}"
-              class="lesson-video-media gdrive-embed"
+              class="lesson-video-media gdrive-embed z-10"
               frameborder="0"
               allow="autoplay; encrypted-media"
               allowfullscreen>
             </iframe>
+            
+            <!-- Fallback Overlay for Google Drive -->
+            <!-- If the Drive embed fails due to ERR_ABORTED/403, this overlay provides an escape hatch. -->
+            <!-- On mobile, the user might see the Drive UI squished, so we provide an "Open in Drive" button. -->
+            <div class="absolute inset-0 flex flex-col items-center justify-center bg-black/80 z-0 p-4 text-center">
+              <span class="material-symbols-outlined text-white text-[48px] mb-2 opacity-50">play_circle</span>
+              <p class="text-white text-sm mb-3">إذا لم يعمل الفيديو هنا، يمكنك مشاهدته مباشرة على Google Drive.</p>
+              <a href="{{ video_embed_url }}" target="_blank" rel="noopener" class="px-4 py-2 bg-secondary-container text-white rounded-lg font-bold text-sm hover:bg-secondary transition-colors">
+                فتح الفيديو في نافذة جديدة
+              </a>
+            </div>
 
           {% elif video_source == 'direct' %}
             <video
@@ -525,11 +533,6 @@ tailwind.config = {
   };
 
   // ============ GOOGLE DRIVE URL SANITISER ============
-  // Google Drive's /preview player honours ?width= and ?height= from the
-  // URL BEFORE applying CSS. On phones those parameters force the player
-  // into a fixed 640x480 canvas inside our 16:9 box — the classic "tiny
-  // video, huge black gutters" bug. Strip those params so the iframe
-  // can obey the CSS size.
   document.addEventListener('DOMContentLoaded', function () {
     document.querySelectorAll('iframe.gdrive-embed').forEach(function (iframe) {
       try {
@@ -543,7 +546,7 @@ tailwind.config = {
           iframe.setAttribute('src', url.toString());
         }
       } catch (e) {
-        /* malformed URL — leave the iframe untouched */
+        /* malformed URL */
       }
     });
   });
