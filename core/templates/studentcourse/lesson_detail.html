@@ -104,27 +104,6 @@ tailwind.config = {
     text-align: left;
     font-size: .9rem;
   }
-
-  /* ✅ FIX: Video responsiveness for mobile */
-  .video-responsive {
-    position: relative;
-    width: 100%;
-    padding-bottom: 56.25%; /* 16:9 Aspect Ratio */
-    background: #000;
-    border-radius: 1rem;
-    overflow: hidden;
-    margin-bottom: 2rem;
-    box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
-  }
-  .video-responsive iframe,
-  .video-responsive video {
-    position: absolute;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
-    object-fit: contain;
-  }
 </style>
 </head>
 <body class="min-h-screen">
@@ -333,14 +312,16 @@ tailwind.config = {
       </nav>
 
       <!-- ============================================================ -->
-      <!-- 🎬 VIDEO PLAYER — Responsive Fix Applied                     -->
+      <!-- 🎬 VIDEO PLAYER — Mobile Fixed with Tailwind aspect-video     -->
       <!-- ============================================================ -->
-      <div class="video-responsive">
+      <div class="w-full relative aspect-video bg-black rounded-2xl overflow-hidden mb-8 shadow-xl">
         {% if video_embed_url %}
 
           {% if video_source == 'youtube' %}
+            {# YouTube Embed #}
             <iframe
               src="{{ video_embed_url }}"
+              class="absolute top-0 left-0 w-full h-full border-0"
               frameborder="0"
               allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
               referrerpolicy="strict-origin-when-cross-origin"
@@ -348,26 +329,33 @@ tailwind.config = {
             </iframe>
 
           {% elif video_source == 'gdrive' %}
+            {# Google Drive Embed #}
             <iframe
               src="{{ video_embed_url }}"
+              class="absolute top-0 left-0 w-full h-full border-0"
               frameborder="0"
               allow="autoplay; encrypted-media"
               allowfullscreen>
             </iframe>
 
           {% elif video_source == 'direct' %}
+            {# Direct video file (Cloudinary / mp4 / webm / ...) #}
             <video
               src="{{ video_embed_url }}"
               controls
+              playsinline
               controlsList="nodownload"
               preload="metadata"
+              class="absolute top-0 left-0 w-full h-full object-contain"
               {% if course.thumbnail_url %}poster="{{ course.thumbnail_url }}"{% endif %}>
               متصفحك لا يدعم تشغيل الفيديو.
             </video>
 
           {% else %}
+            {# فيديو مضمّن عام #}
             <iframe
               src="{{ video_embed_url }}"
+              class="absolute top-0 left-0 w-full h-full border-0"
               frameborder="0"
               allow="autoplay; encrypted-media"
               allowfullscreen>
@@ -376,6 +364,7 @@ tailwind.config = {
           {% endif %}
 
         {% else %}
+          {# لا يوجد فيديو #}
           <div class="absolute inset-0 flex items-center justify-center bg-gradient-to-br from-primary-container to-primary">
             <div class="text-center">
               <span class="material-symbols-outlined text-white text-[64px] opacity-60">play_circle</span>
