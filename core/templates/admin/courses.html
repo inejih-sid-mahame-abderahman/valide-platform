@@ -1,28 +1,26 @@
 {% extends "admin/admin_base.html" %}
 {% load static %}
 
-{% block title %}Course Management — MouriScholar Admin{% endblock %}
+{% block title %}Course Management — Valide Admin{% endblock %}
 {% block page_title %}Course Management{% endblock %}
-{% block page_sub %}Create, organize and manage MouriScholar courses.{% endblock %}
+{% block page_sub %}Create, organize and manage Valide courses.{% endblock %}
 
 {% block extra_head %}
 <style>
   /* ============================================================
-     Course Management — page-scoped styles
-     (Fills gaps missing from admin_base.html's inline CSS.
-      Everything is prefixed with #coursesPage so it can't leak.)
+     Course Management — page-scoped styles (Valide Brand)
   ============================================================ */
 
   #coursesPage {
-    --ink:#111827; --ink-soft:#4B5563;
-    --surface:#F9FAFB; --border:#E5E7EB;
-    --orange:#F97316; --amber:#FB923C; --gold:#D4AF37;
-    --blue:#2563EB; --success:#22C55E; --danger:#DC2626;
+    --ink:#0f172a; --ink-soft:#475569;
+    --surface:#f8fafc; --border:#e2e8f0;
+    --green:#16A34A; --green-dark:#15803d; --green-light:#86efac;
+    --slate:#0f172a; --amber:#C2410C; --success:#16A34A; --danger:#DC2626;
   }
 
   /* ---------- Page head ---------- */
   #coursesPage .page-head{ display:flex; align-items:flex-end; justify-content:space-between; gap:16px; margin-bottom:22px; flex-wrap:wrap; }
-  #coursesPage .page-head h2{ font-size:1.2rem; font-weight:800; margin:0; font-family:'Manrope',sans-serif; }
+  #coursesPage .page-head h2{ font-size:1.2rem; font-weight:800; margin:0; font-family:'Plus Jakarta Sans','Cairo',sans-serif; color:var(--ink); }
   #coursesPage .muted{ color:var(--ink-soft); font-size:.85rem; margin-top:3px; }
 
   /* ---------- Toolbar ---------- */
@@ -31,19 +29,19 @@
   #coursesPage .toolbar .grow{ flex:1; min-width:220px; }
   #coursesPage .top-search{ display:flex; align-items:center; gap:9px; background:var(--surface); border:1px solid var(--border); border-radius:10px; padding:9px 14px; width:260px; }
   #coursesPage .top-search svg{ width:17px; height:17px; color:var(--ink-soft); flex-shrink:0; }
-  #coursesPage .top-search input{ border:none; background:none; outline:none; font-size:.87rem; width:100%; font-family:inherit; }
+  #coursesPage .top-search input{ border:none; background:none; outline:none; font-size:.87rem; width:100%; font-family:inherit; color:var(--ink); }
 
   /* ---------- Inputs ---------- */
   #coursesPage .inp{ width:100%; padding:11px 13px; border:1.5px solid var(--border); border-radius:10px; font-size:.88rem; background:#fff; color:var(--ink); outline:none; transition:border-color .15s; font-family:inherit; }
-  #coursesPage .inp:focus{ border-color:var(--orange); }
+  #coursesPage .inp:focus{ border-color:var(--green); }
   #coursesPage textarea.inp{ resize:vertical; min-height:88px; line-height:1.5; }
   #coursesPage .inp.err{ border-color:var(--danger); }
 
-  /* ---------- Buttons (added so .btn-danger etc work here) ---------- */
-  #coursesPage .btn{ display:inline-flex; align-items:center; justify-content:center; gap:8px; padding:11px 18px; border-radius:10px; font-weight:700; font-size:.87rem; border:1.5px solid transparent; cursor:pointer; white-space:nowrap; transition:transform .15s, box-shadow .15s, background .15s; font-family:inherit; }
+  /* ---------- Buttons ---------- */
+  #coursesPage .btn{ display:inline-flex; align-items:center; justify-content:center; gap:8px; padding:11px 18px; border-radius:10px; font-weight:700; font-size:.87rem; border:1.5px solid transparent; cursor:pointer; white-space:nowrap; transition:transform .15s, box-shadow .15s, background .15s; font-family:inherit; text-decoration:none; }
   #coursesPage .btn:active{ transform:scale(.97); }
-  #coursesPage .btn-primary{ background:var(--orange); color:#fff; box-shadow:0 8px 18px -8px rgba(249,115,22,.55); }
-  #coursesPage .btn-primary:hover{ background:#EA6A0E; }
+  #coursesPage .btn-primary{ background:var(--green); color:#fff; box-shadow:0 8px 18px -8px rgba(22,163,74,.55); }
+  #coursesPage .btn-primary:hover{ background:var(--green-dark); }
   #coursesPage .btn-outline{ background:#fff; border-color:var(--border); color:var(--ink); }
   #coursesPage .btn-outline:hover{ border-color:var(--ink); }
   #coursesPage .btn-sm{ padding:9px 14px; font-size:.84rem; }
@@ -54,7 +52,7 @@
   /* ---------- Panels ---------- */
   #coursesPage .panel{ background:#fff; border:1px solid var(--border); border-radius:16px; padding:24px; }
   #coursesPage .sections{ display:flex; flex-direction:column; gap:18px; }
-  #coursesPage .sec-title{ font-size:.95rem; font-weight:700; margin-bottom:3px; font-family:'Manrope',sans-serif; }
+  #coursesPage .sec-title{ font-size:.95rem; font-weight:700; margin-bottom:3px; font-family:'Plus Jakarta Sans','Cairo',sans-serif; color:var(--ink); }
   #coursesPage .sec-sub{ font-size:.8rem; color:var(--ink-soft); margin-bottom:18px; }
 
   /* ---------- Grids ---------- */
@@ -63,12 +61,12 @@
   @media (max-width:780px){ #coursesPage .grid2{ grid-template-columns:1fr; } }
 
   /* ---------- Labels & hints ---------- */
-  #coursesPage .lbl{ display:block; font-size:.8rem; font-weight:700; margin-bottom:6px; }
+  #coursesPage .lbl{ display:block; font-size:.8rem; font-weight:700; margin-bottom:6px; color:var(--ink); }
   #coursesPage .hint{ font-size:.76rem; color:var(--ink-soft); margin-top:5px; }
 
   /* ---------- Toggle ---------- */
-  #coursesPage .toggle{ display:flex; align-items:flex-start; gap:10px; font-size:.87rem; font-weight:600; cursor:pointer; }
-  #coursesPage .toggle input{ width:17px; height:17px; accent-color:var(--orange); margin-top:2px; flex-shrink:0; }
+  #coursesPage .toggle{ display:flex; align-items:flex-start; gap:10px; font-size:.87rem; font-weight:600; cursor:pointer; color:var(--ink); }
+  #coursesPage .toggle input{ width:17px; height:17px; accent-color:var(--green); margin-top:2px; flex-shrink:0; }
   #coursesPage .toggle small{ display:block; font-weight:500; color:var(--ink-soft); font-size:.78rem; margin-top:2px; }
 
   /* ---------- Table ---------- */
@@ -77,10 +75,10 @@
   #coursesPage thead th{ text-align:start; font-size:.74rem; letter-spacing:.04em; color:var(--ink-soft); font-weight:700; padding:0 14px 12px; border-bottom:1px solid var(--border); white-space:nowrap; text-transform:uppercase; }
   #coursesPage tbody td{ padding:14px; border-bottom:1px solid var(--border); font-size:.87rem; vertical-align:middle; white-space:nowrap; }
   #coursesPage tbody tr:last-child td{ border-bottom:none; }
-  #coursesPage tbody tr:hover td{ background:#FCFCFD; }
+  #coursesPage tbody tr:hover td{ background:#f8fafc; }
 
   #coursesPage .cell-course{ display:flex; align-items:center; gap:12px; max-width:340px; }
-  #coursesPage .cell-course b{ display:block; font-size:.88rem; }
+  #coursesPage .cell-course b{ display:block; font-size:.88rem; color:var(--ink); }
   #coursesPage .cell-course span{ display:block; font-size:.78rem; color:var(--ink-soft); overflow:hidden; text-overflow:ellipsis; white-space:nowrap; max-width:260px; }
 
   #coursesPage .thumb{ width:48px; height:36px; border-radius:8px; flex-shrink:0; display:flex; align-items:center; justify-content:center; color:#fff; overflow:hidden; background-size:cover; background-position:center; }
@@ -88,17 +86,17 @@
 
   /* ---------- Badges ---------- */
   #coursesPage .badge{ font-size:.74rem; font-weight:700; padding:4px 10px; border-radius:999px; display:inline-block; background:var(--surface); color:var(--ink-soft); }
-  #coursesPage .badge.success{ background:rgba(34,197,94,.12); color:#16A34A; }
-  #coursesPage .badge.pending{ background:rgba(251,146,60,.15); color:#C2410C; }
-  #coursesPage .badge.draft{ background:#F3F4F6; color:#4B5563; }
-  #coursesPage .badge.archived{ background:#F3F4F6; color:#9CA3AF; }
+  #coursesPage .badge.success{ background:rgba(22,163,74,.12); color:var(--green); }
+  #coursesPage .badge.pending{ background:rgba(251,146,60,.15); color:var(--amber); }
+  #coursesPage .badge.draft{ background:#f1f5f9; color:#475569; }
+  #coursesPage .badge.archived{ background:#f1f5f9; color:#94a3b8; }
 
   /* ---------- Actions cell ---------- */
   #coursesPage .acts{ display:flex; align-items:center; gap:6px; }
 
   /* ---------- Dropdown menu ---------- */
   #coursesPage .menu{ position:relative; display:inline-block; }
-  #coursesPage .menu-list{ position:absolute; right:0; top:calc(100% + 4px); background:#fff; border:1px solid var(--border); border-radius:10px; box-shadow:0 14px 28px -14px rgba(17,24,39,.3); min-width:170px; padding:6px; z-index:30; display:none; }
+  #coursesPage .menu-list{ position:absolute; right:0; top:calc(100% + 4px); background:#fff; border:1px solid var(--border); border-radius:10px; box-shadow:0 14px 28px -14px rgba(15,23,42,.3); min-width:170px; padding:6px; z-index:30; display:none; }
   #coursesPage .menu.open .menu-list{ display:block; }
   #coursesPage .menu-list button{ display:flex; align-items:center; gap:9px; width:100%; padding:9px 10px; border:none; background:none; border-radius:7px; font-size:.84rem; font-weight:600; cursor:pointer; text-align:left; color:var(--ink); font-family:inherit; }
   #coursesPage .menu-list button:hover{ background:var(--surface); }
@@ -106,20 +104,20 @@
   #coursesPage .menu-list svg{ width:15px; height:15px; }
 
   /* ---------- Sticky bar ---------- */
-  #coursesPage .stickybar{ position:sticky; bottom:0; background:#fff; border:1px solid var(--border); border-radius:16px; padding:14px 20px; display:flex; gap:10px; align-items:center; justify-content:flex-end; margin-top:18px; z-index:10; flex-wrap:wrap; box-shadow:0 -10px 24px -18px rgba(17,24,39,.25); }
-  #coursesPage .stickybar .spacer{ margin-right:auto; display:flex; align-items:center; gap:10px; font-size:.84rem; font-weight:600; }
+  #coursesPage .stickybar{ position:sticky; bottom:0; background:#fff; border:1px solid var(--border); border-radius:16px; padding:14px 20px; display:flex; gap:10px; align-items:center; justify-content:flex-end; margin-top:18px; z-index:10; flex-wrap:wrap; box-shadow:0 -10px 24px -18px rgba(15,23,42,.25); }
+  #coursesPage .stickybar .spacer{ margin-right:auto; display:flex; align-items:center; gap:10px; font-size:.84rem; font-weight:600; color:var(--ink); }
 
   /* ---------- Empty state ---------- */
   #coursesPage .empty-state{ text-align:center; padding:40px 20px; color:var(--ink-soft); font-size:.88rem; }
 
   /* ---------- Toast ---------- */
-  #coursesPage ~ .toast, body > .toast{ position:fixed; bottom:24px; left:50%; transform:translateX(-50%) translateY(20px); background:var(--ink); color:#fff; padding:12px 18px; border-radius:10px; font-size:.86rem; font-weight:600; opacity:0; pointer-events:none; transition:all .25s; z-index:60; font-family:'Inter',sans-serif; }
+  body > .toast{ position:fixed; bottom:24px; left:50%; transform:translateX(-50%) translateY(20px); background:var(--ink); color:#fff; padding:12px 18px; border-radius:10px; font-size:.86rem; font-weight:600; opacity:0; pointer-events:none; transition:all .25s; z-index:60; font-family:'Plus Jakarta Sans','Cairo',sans-serif; }
   body > .toast.show{ opacity:1; transform:translateX(-50%); }
 
   /* ---------- Utility ---------- */
   #coursesPage .hidden{ display:none !important; }
 
-  /* ---------- Stats (make sure they look right here too) ---------- */
+  /* ---------- Stats ---------- */
   #coursesPage .stats-grid{ display:grid; grid-template-columns:repeat(4,1fr); gap:18px; margin-bottom:24px; }
   @media (max-width:1180px){ #coursesPage .stats-grid{ grid-template-columns:repeat(2,1fr); } }
   @media (max-width:780px){ #coursesPage .stats-grid{ grid-template-columns:1fr; } }
@@ -127,10 +125,10 @@
   #coursesPage .stat-card{ background:#fff; border:1px solid var(--border); border-radius:16px; padding:22px; }
   #coursesPage .stat-top{ display:flex; align-items:center; justify-content:space-between; margin-bottom:16px; }
   #coursesPage .stat-ic{ width:38px; height:38px; border-radius:10px; display:flex; align-items:center; justify-content:center; }
-  #coursesPage .stat-val{ font-family:'Manrope',sans-serif; font-size:1.62rem; font-weight:800; margin-bottom:4px; color:#111827; }
+  #coursesPage .stat-val{ font-family:'Plus Jakarta Sans','Cairo',sans-serif; font-size:1.62rem; font-weight:800; margin-bottom:4px; color:var(--ink); }
   #coursesPage .stat-lbl{ font-size:.83rem; color:var(--ink-soft); font-weight:500; }
 
-  /* ---------- Icon defaults inside page ---------- */
+  /* ---------- Icon defaults ---------- */
   #coursesPage .icon{ width:19px; height:19px; stroke:currentColor; fill:none; stroke-width:1.8; stroke-linecap:round; stroke-linejoin:round; flex-shrink:0; }
 </style>
 {% endblock %}
@@ -156,8 +154,8 @@
   <div class="stats-grid">
     <div class="stat-card">
       <div class="stat-top">
-        <div class="stat-ic" style="background:rgba(249,115,22,.12); color:var(--orange)">
-          <svg class="icon" viewBox="0 0 24 24" style="width:19px;height:19px"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5Z"/><path d="M4 19.5V22h16"/></svg>
+        <div class="stat-ic" style="background:rgba(22,163,74,.12); color:var(--green)">
+          <span class="material-symbols-outlined" style="font-size:20px;">menu_book</span>
         </div>
       </div>
       <div class="stat-val">{{ total_courses }}</div>
@@ -166,7 +164,7 @@
     <div class="stat-card">
       <div class="stat-top">
         <div class="stat-ic" style="background:rgba(34,197,94,.12); color:var(--success)">
-          <svg class="icon" viewBox="0 0 24 24" style="width:19px;height:19px"><path d="M20 6 9 17l-5-5"/></svg>
+          <span class="material-symbols-outlined" style="font-size:20px;">check_circle</span>
         </div>
       </div>
       <div class="stat-val">{{ published_count }}</div>
@@ -174,8 +172,8 @@
     </div>
     <div class="stat-card">
       <div class="stat-top">
-        <div class="stat-ic" style="background:rgba(212,175,55,.15); color:var(--gold)">
-          <svg class="icon" viewBox="0 0 24 24" style="width:19px;height:19px"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>
+        <div class="stat-ic" style="background:rgba(251,146,60,.15); color:var(--amber)">
+          <span class="material-symbols-outlined" style="font-size:20px;">edit_note</span>
         </div>
       </div>
       <div class="stat-val">{{ draft_count }}</div>
@@ -183,8 +181,8 @@
     </div>
     <div class="stat-card">
       <div class="stat-top">
-        <div class="stat-ic" style="background:rgba(37,99,235,.1); color:var(--blue)">
-          <svg class="icon" viewBox="0 0 24 24" style="width:19px;height:19px"><circle cx="9" cy="8" r="4"/><path d="M2 21c0-4 3-7 7-7s7 3 7 7"/><path d="M16 4a4 4 0 0 1 0 7"/><path d="M22 21c0-3-1.7-5.4-4-6.5"/></svg>
+        <div class="stat-ic" style="background:rgba(15,23,42,.08); color:var(--slate)">
+          <span class="material-symbols-outlined" style="font-size:20px;">group</span>
         </div>
       </div>
       <div class="stat-val">{{ total_students }}</div>
@@ -230,8 +228,8 @@
                   {% if c.thumbnail_url %}
                     <div class="thumb" style="background-image:url('{{ c.thumbnail_url }}');"></div>
                   {% else %}
-                    <div class="thumb" style="background:linear-gradient(135deg,#F97316,#FB923C);">
-                      <svg class="icon" viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5Z"/><path d="M4 19.5V22h16"/></svg>
+                    <div class="thumb" style="background:linear-gradient(135deg,#16A34A,#15803d);">
+                      <span class="material-symbols-outlined" style="font-size:18px;">menu_book</span>
                     </div>
                   {% endif %}
                   <div>
@@ -270,7 +268,7 @@
                           data-thumbnail="{{ c.thumbnail_url|escapejs }}"
                           data-slug="{{ c.slug }}">Edit</button>
 
-                                <a class="btn btn-outline btn-sm"
+                  <a class="btn btn-outline btn-sm"
                      href="{% url 'core:admin_lessons' c.id %}">
                      Manage Lessons
                   </a>

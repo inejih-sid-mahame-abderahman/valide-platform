@@ -1,34 +1,33 @@
 {% extends "admin/admin_base.html" %}
 {% load static %}
 
-{% block title %}Lessons — {{ course.title }} — MouriScholar Admin{% endblock %}
+{% block title %}Lessons — {{ course.title }} — Valide Admin{% endblock %}
 {% block page_title %}Lesson Management{% endblock %}
 {% block page_sub %}Manage the lessons and learning sequence for "{{ course.title }}".{% endblock %}
 
 {% block extra_head %}
 <style>
   /* ============================================================
-     Lesson Management — page-scoped styles
-     (Same pattern as courses.html — no dependency on admin.css)
+     Lesson Management — page-scoped styles (Valide Brand)
   ============================================================ */
   #lessonsPage {
-    --ink:#111827; --ink-soft:#4B5563;
-    --surface:#F9FAFB; --border:#E5E7EB;
-    --orange:#F97316; --amber:#FB923C; --gold:#D4AF37;
-    --blue:#2563EB; --success:#22C55E; --danger:#DC2626;
+    --ink:#0f172a; --ink-soft:#475569;
+    --surface:#f8fafc; --border:#e2e8f0;
+    --green:#16A34A; --green-dark:#15803d; --green-light:#86efac;
+    --slate:#0f172a; --amber:#C2410C; --success:#16A34A; --danger:#DC2626;
   }
 
   /* ---------- Breadcrumbs ---------- */
   #lessonsPage .crumbs{ font-size:.82rem; color:var(--ink-soft); margin-bottom:16px; display:flex; gap:7px; flex-wrap:wrap; align-items:center; }
   #lessonsPage .crumbs a{ color:inherit; text-decoration:none; }
-  #lessonsPage .crumbs a:hover{ color:var(--orange); }
+  #lessonsPage .crumbs a:hover{ color:var(--green); }
   #lessonsPage .crumbs b{ color:var(--ink); font-weight:600; }
 
   /* ---------- Course head ---------- */
   #lessonsPage .course-head{ display:flex; align-items:center; gap:18px; margin-bottom:20px; flex-wrap:wrap; }
   #lessonsPage .course-head .thumb{ width:96px; height:64px; border-radius:12px; flex-shrink:0; }
   #lessonsPage .course-head .info{ flex:1; min-width:200px; }
-  #lessonsPage .course-head h2{ font-size:1.15rem; font-weight:800; margin:0 0 8px; font-family:'Manrope',sans-serif; }
+  #lessonsPage .course-head h2{ font-size:1.15rem; font-weight:800; margin:0 0 8px; font-family:'Plus Jakarta Sans','Cairo',sans-serif; color:var(--ink); }
   #lessonsPage .meta{ display:flex; gap:16px; align-items:center; flex-wrap:wrap; font-size:.84rem; color:var(--ink-soft); }
   #lessonsPage .meta span{ display:inline-flex; align-items:center; gap:6px; }
   #lessonsPage .meta svg{ width:15px; height:15px; }
@@ -36,8 +35,8 @@
   /* ---------- Buttons ---------- */
   #lessonsPage .btn{ display:inline-flex; align-items:center; justify-content:center; gap:8px; padding:11px 18px; border-radius:10px; font-weight:700; font-size:.87rem; border:1.5px solid transparent; cursor:pointer; white-space:nowrap; transition:transform .15s, box-shadow .15s, background .15s; font-family:inherit; text-decoration:none; }
   #lessonsPage .btn:active{ transform:scale(.97); }
-  #lessonsPage .btn-primary{ background:var(--orange); color:#fff; box-shadow:0 8px 18px -8px rgba(249,115,22,.55); }
-  #lessonsPage .btn-primary:hover{ background:#EA6A0E; }
+  #lessonsPage .btn-primary{ background:var(--green); color:#fff; box-shadow:0 8px 18px -8px rgba(22,163,74,.55); }
+  #lessonsPage .btn-primary:hover{ background:var(--green-dark); }
   #lessonsPage .btn-outline{ background:#fff; border-color:var(--border); color:var(--ink); }
   #lessonsPage .btn-outline:hover{ border-color:var(--ink); }
   #lessonsPage .btn-sm{ padding:9px 14px; font-size:.84rem; }
@@ -48,14 +47,14 @@
   /* ---------- Panels ---------- */
   #lessonsPage .panel{ background:#fff; border:1px solid var(--border); border-radius:16px; padding:24px; margin-bottom:18px; }
   #lessonsPage .panel-head{ display:flex; align-items:center; justify-content:space-between; margin-bottom:20px; gap:12px; }
-  #lessonsPage .panel-head h3{ font-size:1rem; font-weight:700; margin:0; font-family:'Manrope',sans-serif; }
+  #lessonsPage .panel-head h3{ font-size:1rem; font-weight:700; margin:0; font-family:'Plus Jakarta Sans','Cairo',sans-serif; color:var(--ink); }
   #lessonsPage .sections{ display:flex; flex-direction:column; gap:18px; }
-  #lessonsPage .sec-title{ font-size:.95rem; font-weight:700; margin-bottom:3px; font-family:'Manrope',sans-serif; }
+  #lessonsPage .sec-title{ font-size:.95rem; font-weight:700; margin-bottom:3px; font-family:'Plus Jakarta Sans','Cairo',sans-serif; color:var(--ink); }
   #lessonsPage .sec-sub{ font-size:.8rem; color:var(--ink-soft); margin-bottom:18px; }
 
   /* ---------- Inputs ---------- */
   #lessonsPage .inp{ width:100%; padding:11px 13px; border:1.5px solid var(--border); border-radius:10px; font-size:.88rem; background:#fff; color:var(--ink); outline:none; transition:border-color .15s; font-family:inherit; }
-  #lessonsPage .inp:focus{ border-color:var(--orange); }
+  #lessonsPage .inp:focus{ border-color:var(--green); }
   #lessonsPage textarea.inp{ resize:vertical; min-height:88px; line-height:1.5; }
   #lessonsPage .inp.err{ border-color:var(--danger); }
 
@@ -64,12 +63,12 @@
   #lessonsPage .grid2 .full{ grid-column:1/-1; }
   @media (max-width:780px){ #lessonsPage .grid2{ grid-template-columns:1fr; } }
 
-  #lessonsPage .lbl{ display:block; font-size:.8rem; font-weight:700; margin-bottom:6px; }
+  #lessonsPage .lbl{ display:block; font-size:.8rem; font-weight:700; margin-bottom:6px; color:var(--ink); }
   #lessonsPage .hint{ font-size:.76rem; color:var(--ink-soft); margin-top:5px; }
 
   /* ---------- Toggle ---------- */
-  #lessonsPage .toggle{ display:flex; align-items:flex-start; gap:10px; font-size:.87rem; font-weight:600; cursor:pointer; }
-  #lessonsPage .toggle input{ width:17px; height:17px; accent-color:var(--orange); margin-top:2px; flex-shrink:0; }
+  #lessonsPage .toggle{ display:flex; align-items:flex-start; gap:10px; font-size:.87rem; font-weight:600; cursor:pointer; color:var(--ink); }
+  #lessonsPage .toggle input{ width:17px; height:17px; accent-color:var(--green); margin-top:2px; flex-shrink:0; }
   #lessonsPage .toggle small{ display:block; font-weight:500; color:var(--ink-soft); font-size:.78rem; margin-top:2px; }
 
   /* ---------- Lesson list ---------- */
@@ -84,27 +83,27 @@
   #lessonsPage .lrow{ padding:13px 12px; border-bottom:1px solid var(--border); font-size:.87rem; background:#fff; }
   #lessonsPage .lrow:last-child{ border-bottom:none; }
   #lessonsPage .lrow.drag{ opacity:.4; }
-  #lessonsPage .lrow.over{ box-shadow:inset 0 2px 0 var(--orange); }
-  #lessonsPage .grip{ cursor:grab; color:#9CA3AF; display:flex; }
+  #lessonsPage .lrow.over{ box-shadow:inset 0 2px 0 var(--green); }
+  #lessonsPage .grip{ cursor:grab; color:#94a3b8; display:flex; }
   #lessonsPage .grip svg{ width:17px; height:17px; }
-  #lessonsPage .num{ font-family:'Manrope',sans-serif; font-weight:800; color:var(--ink-soft); }
-  #lessonsPage .ltitle b{ display:block; font-weight:700; }
+  #lessonsPage .num{ font-family:'Plus Jakarta Sans','Cairo',sans-serif; font-weight:800; color:var(--ink-soft); }
+  #lessonsPage .ltitle b{ display:block; font-weight:700; color:var(--ink); }
   #lessonsPage .ltitle span{ font-size:.78rem; color:var(--ink-soft); }
   #lessonsPage .req{ font-size:.78rem; font-weight:600; display:inline-flex; align-items:center; gap:6px; }
-  #lessonsPage .req i{ width:7px; height:7px; border-radius:50%; background:var(--orange); }
-  #lessonsPage .req.opt i{ background:#D1D5DB; }
+  #lessonsPage .req i{ width:7px; height:7px; border-radius:50%; background:var(--green); }
+  #lessonsPage .req.opt i{ background:#cbd5e1; }
   #lessonsPage .acts{ display:flex; align-items:center; gap:6px; }
 
   /* ---------- Badges ---------- */
   #lessonsPage .badge{ font-size:.74rem; font-weight:700; padding:4px 10px; border-radius:999px; display:inline-block; background:var(--surface); color:var(--ink-soft); }
-  #lessonsPage .badge.success{ background:rgba(34,197,94,.12); color:#16A34A; }
-  #lessonsPage .badge.pending{ background:rgba(251,146,60,.15); color:#C2410C; }
-  #lessonsPage .badge.draft{ background:#F3F4F6; color:#4B5563; }
-  #lessonsPage .badge.archived{ background:#F3F4F6; color:#9CA3AF; }
+  #lessonsPage .badge.success{ background:rgba(22,163,74,.12); color:var(--green); }
+  #lessonsPage .badge.pending{ background:rgba(251,146,60,.15); color:var(--amber); }
+  #lessonsPage .badge.draft{ background:#f1f5f9; color:#475569; }
+  #lessonsPage .badge.archived{ background:#f1f5f9; color:#94a3b8; }
 
   /* ---------- Dropdown menu ---------- */
   #lessonsPage .menu{ position:relative; display:inline-block; }
-  #lessonsPage .menu-list{ position:absolute; right:0; top:calc(100% + 4px); background:#fff; border:1px solid var(--border); border-radius:10px; box-shadow:0 14px 28px -14px rgba(17,24,39,.3); min-width:160px; padding:6px; z-index:30; display:none; }
+  #lessonsPage .menu-list{ position:absolute; right:0; top:calc(100% + 4px); background:#fff; border:1px solid var(--border); border-radius:10px; box-shadow:0 14px 28px -14px rgba(15,23,42,.3); min-width:160px; padding:6px; z-index:30; display:none; }
   #lessonsPage .menu.open .menu-list{ display:block; }
   #lessonsPage .menu-list button{ display:flex; align-items:center; gap:9px; width:100%; padding:9px 10px; border:none; background:none; border-radius:7px; font-size:.84rem; font-weight:600; cursor:pointer; text-align:left; color:var(--ink); font-family:inherit; }
   #lessonsPage .menu-list button:hover{ background:var(--surface); }
@@ -112,22 +111,22 @@
   #lessonsPage .menu-list svg{ width:15px; height:15px; }
 
   /* ---------- Sticky bar ---------- */
-  #lessonsPage .stickybar{ position:sticky; bottom:0; background:#fff; border:1px solid var(--border); border-radius:16px; padding:14px 20px; display:flex; gap:10px; align-items:center; justify-content:flex-end; margin-top:18px; z-index:10; flex-wrap:wrap; box-shadow:0 -10px 24px -18px rgba(17,24,39,.25); }
+  #lessonsPage .stickybar{ position:sticky; bottom:0; background:#fff; border:1px solid var(--border); border-radius:16px; padding:14px 20px; display:flex; gap:10px; align-items:center; justify-content:flex-end; margin-top:18px; z-index:10; flex-wrap:wrap; box-shadow:0 -10px 24px -18px rgba(15,23,42,.25); }
 
   /* ---------- Empty state ---------- */
   #lessonsPage .empty-state{ text-align:center; padding:40px 20px; color:var(--ink-soft); font-size:.88rem; }
 
-  /* ---------- Resource rows (in editor) ---------- */
+  /* ---------- Resource rows ---------- */
   #lessonsPage .res-row{ display:flex; align-items:center; gap:12px; padding:11px 0; border-bottom:1px solid var(--border); font-size:.86rem; }
   #lessonsPage .res-row:last-child{ border-bottom:none; }
-  #lessonsPage .res-row .n{ flex:1; font-weight:600; min-width:0; overflow:hidden; text-overflow:ellipsis; }
+  #lessonsPage .res-row .n{ flex:1; font-weight:600; min-width:0; overflow:hidden; text-overflow:ellipsis; color:var(--ink); }
   #lessonsPage .res-row .ri{ width:34px; height:34px; border-radius:9px; background:var(--surface); display:flex; align-items:center; justify-content:center; color:var(--ink-soft); flex-shrink:0; }
   #lessonsPage .res-add{ display:grid; grid-template-columns:1fr 130px 130px auto; gap:10px; margin-top:14px; }
   @media (max-width:780px){ #lessonsPage .res-add{ grid-template-columns:1fr; } }
 
   /* ---------- Info box ---------- */
-  #lessonsPage .info-box{ display:flex; gap:11px; background:rgba(37,99,235,.06); border:1px solid rgba(37,99,235,.18); border-radius:12px; padding:13px 15px; font-size:.82rem; color:var(--ink-soft); line-height:1.5; }
-  #lessonsPage .info-box svg{ color:var(--blue); width:17px; height:17px; margin-top:1px; flex-shrink:0; }
+  #lessonsPage .info-box{ display:flex; gap:11px; background:rgba(22,163,74,.06); border:1px solid rgba(22,163,74,.2); border-radius:12px; padding:13px 15px; font-size:.82rem; color:var(--ink-soft); line-height:1.5; }
+  #lessonsPage .info-box svg{ color:var(--green); width:17px; height:17px; margin-top:1px; flex-shrink:0; }
   #lessonsPage .info-box b{ color:var(--ink); display:block; font-size:.85rem; }
 
   /* ---------- Utility ---------- */
@@ -136,7 +135,7 @@
 
   /* ---------- Page head ---------- */
   #lessonsPage .page-head{ display:flex; align-items:flex-end; justify-content:space-between; gap:16px; margin-bottom:22px; flex-wrap:wrap; }
-  #lessonsPage .page-head h2{ font-size:1.2rem; font-weight:800; margin:0; font-family:'Manrope',sans-serif; }
+  #lessonsPage .page-head h2{ font-size:1.2rem; font-weight:800; margin:0; font-family:'Plus Jakarta Sans','Cairo',sans-serif; color:var(--ink); }
   #lessonsPage .muted{ color:var(--ink-soft); font-size:.85rem; margin-top:3px; }
 </style>
 {% endblock %}
@@ -158,8 +157,8 @@
     {% if course.thumbnail_url %}
       <div class="thumb" style="background-image:url('{{ course.thumbnail_url }}'); background-size:cover; background-position:center;"></div>
     {% else %}
-      <div class="thumb" style="background:linear-gradient(135deg,#F97316,#FB923C); display:flex; align-items:center; justify-content:center; color:#fff;">
-        <svg class="icon" viewBox="0 0 24 24" style="width:32px;height:32px;"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5Z"/><path d="M4 19.5V22h16"/></svg>
+      <div class="thumb" style="background:linear-gradient(135deg,#16A34A,#15803d); display:flex; align-items:center; justify-content:center; color:#fff;">
+        <span class="material-symbols-outlined" style="font-size:32px;">menu_book</span>
       </div>
     {% endif %}
     <div class="info">
@@ -469,12 +468,10 @@
   });
 
   /* ============== Submit behaviour ============== */
-  // Save Draft → force is_open = false
   $('saveBtn').addEventListener('click', () => {
     $('fIsOpen').checked = false;
   });
 
-  // Save & Publish → force is_open = true
   $('pubBtn').addEventListener('click', () => {
     $('fIsOpen').checked = true;
   });
@@ -514,7 +511,6 @@
       const draggedEl = list.querySelector('.lrow[data-id="' + draggedId + '"]');
       if (!draggedEl) { draggedId = null; return; }
 
-      // Move element in DOM
       const rect = row.getBoundingClientRect();
       const dropAbove = (e.clientY - rect.top) < (rect.height / 2);
       if (dropAbove) {
@@ -523,13 +519,11 @@
         row.parentNode.insertBefore(draggedEl, row.nextSibling);
       }
 
-      // Renumber the visible "#" cells
       list.querySelectorAll('.lrow').forEach((r, i) => {
         const num = r.querySelector('.num');
         if (num) num.textContent = String(i + 1).padStart(2, '0');
       });
 
-      // Collect new order and submit
       const orderedIds = [...list.querySelectorAll('.lrow')].map(r => r.dataset.id);
       submitReorder(orderedIds);
 
@@ -548,7 +542,6 @@
       f.style.display = 'none';
       f.action = window.location.pathname;
 
-      // CSRF
       const csrf = document.createElement('input');
       csrf.type = 'hidden';
       csrf.name = 'csrfmiddlewaretoken';
