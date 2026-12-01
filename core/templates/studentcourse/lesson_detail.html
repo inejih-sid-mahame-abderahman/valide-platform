@@ -56,7 +56,7 @@ tailwind.config = {
     font-family: 'Cairo', 'Plus Jakarta Sans', sans-serif;
     background: #f8fafc;
     color: #0f172a;
-    overflow-x: hidden; /* Fix horizontal scroll on mobile */
+    overflow-x: hidden;
   }
   ::-webkit-scrollbar { width: 6px; height: 6px; }
   ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 3px; }
@@ -103,6 +103,41 @@ tailwind.config = {
     direction: ltr;
     text-align: left;
     font-size: .9rem;
+  }
+
+  /* 🎬 THE FIX: 100% Bulletproof Video Container */
+  .video-wrapper {
+    position: relative;
+    width: 100%;
+    padding-bottom: 56.25%; /* 16:9 Aspect Ratio */
+    background: #000;
+    overflow: hidden;
+    margin-bottom: 2rem;
+  }
+  /* On mobile, break out of the container padding (edge-to-edge) */
+  @media (max-width: 640px) {
+    .video-wrapper {
+      margin-left: -1rem; /* matches px-4 */
+      margin-right: -1rem;
+      border-radius: 0; /* Remove rounded corners on full screen */
+      box-shadow: none;
+    }
+  }
+  @media (min-width: 641px) {
+    .video-wrapper {
+      border-radius: 1rem;
+      box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+    }
+  }
+  .video-wrapper iframe,
+  .video-wrapper video {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    border: none;
+    object-fit: contain;
   }
 </style>
 </head>
@@ -312,51 +347,40 @@ tailwind.config = {
       </nav>
 
       <!-- ============================================================ -->
-      <!-- 🎬 VIDEO PLAYER — Mobile Fixed with Tailwind aspect-video     -->
+      <!-- 🎬 VIDEO PLAYER — 100% Bulletproof Wrapper                   -->
       <!-- ============================================================ -->
-      <div class="w-full relative aspect-video bg-black rounded-2xl overflow-hidden mb-8 shadow-xl">
+      <div class="video-wrapper">
         {% if video_embed_url %}
 
           {% if video_source == 'youtube' %}
-            {# YouTube Embed #}
             <iframe
               src="{{ video_embed_url }}"
-              class="absolute top-0 left-0 w-full h-full border-0"
-              frameborder="0"
               allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
               referrerpolicy="strict-origin-when-cross-origin"
               allowfullscreen>
             </iframe>
 
           {% elif video_source == 'gdrive' %}
-            {# Google Drive Embed #}
             <iframe
               src="{{ video_embed_url }}"
-              class="absolute top-0 left-0 w-full h-full border-0"
-              frameborder="0"
               allow="autoplay; encrypted-media"
               allowfullscreen>
             </iframe>
 
           {% elif video_source == 'direct' %}
-            {# Direct video file (Cloudinary / mp4 / webm / ...) #}
             <video
               src="{{ video_embed_url }}"
               controls
               playsinline
               controlsList="nodownload"
               preload="metadata"
-              class="absolute top-0 left-0 w-full h-full object-contain"
               {% if course.thumbnail_url %}poster="{{ course.thumbnail_url }}"{% endif %}>
               متصفحك لا يدعم تشغيل الفيديو.
             </video>
 
           {% else %}
-            {# فيديو مضمّن عام #}
             <iframe
               src="{{ video_embed_url }}"
-              class="absolute top-0 left-0 w-full h-full border-0"
-              frameborder="0"
               allow="autoplay; encrypted-media"
               allowfullscreen>
             </iframe>
@@ -364,7 +388,6 @@ tailwind.config = {
           {% endif %}
 
         {% else %}
-          {# لا يوجد فيديو #}
           <div class="absolute inset-0 flex items-center justify-center bg-gradient-to-br from-primary-container to-primary">
             <div class="text-center">
               <span class="material-symbols-outlined text-white text-[64px] opacity-60">play_circle</span>
