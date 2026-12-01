@@ -298,9 +298,9 @@ def student_dashboard(request):
     context = {
         'user': user,
         'courses_data': courses_data,
-        'available_courses': available_courses,   # ← جديد
+        'available_courses': available_courses,
         'total_courses': total_courses,
-        'available_count': len(available_courses),  # ← جديد
+        'available_count': len(available_courses),
         'completed_courses': total_completed_courses,
         'total_completed_lessons': total_completed_lessons,
         'overall_progress': overall_progress,
@@ -309,18 +309,17 @@ def student_dashboard(request):
         'today': today,
     }
     return render(request, 'studentcourse/dashboard.html', context)
+
+
 @login_required(login_url='core:student_login')
 def student_courses(request):
     """
     صفحة قائمة الكورسات — كل شيء ديناميكي من الـ DB.
-    - تعرض كل الكورسات الـ is_active=True
-    - تُظهر حالة "مشترك / غير مشترك" لكل كورس
     """
     from .models import Course, CourseAccess
 
     user = request.user
 
-    # 1) جلب كل الكورسات النشطة
     all_courses = (
         Course.objects
         .filter(is_active=True)
@@ -328,23 +327,18 @@ def student_courses(request):
         .order_by('-is_open', '-created_at')
     )
 
-    # 2) جلب معرفات الكورسات اللي عنده وصول لها
     owned_course_ids = set(
         CourseAccess.objects
         .filter(user=user, is_active=True)
         .values_list('course_id', flat=True)
     )
 
-    # 3) بناء بيانات كل كورس
     courses_data = []
     for course in all_courses:
         total_lessons = course.total_lessons
         total_modules = course.total_modules
-
-        # هل عنده وصول؟
         has_access = course.id in owned_course_ids
 
-        # نسبة الإنجاز (لو عنده وصول)
         percentage = 0
         if has_access and total_lessons > 0:
             from .models import LessonProgress
@@ -371,6 +365,8 @@ def student_courses(request):
         'owned_count': len(owned_course_ids),
     }
     return render(request, 'studentcourse/courses.html', context)
+
+
 @login_required(login_url='core:student_login')
 def student_course_detail(request, slug):
     """
@@ -382,16 +378,12 @@ def student_course_detail(request, slug):
     )
 
     user = request.user
-
-    # 1) الكورس
     course = get_object_or_404(Course, slug=slug, is_active=True)
 
-    # 2) هل عنده وصول؟
     has_access = CourseAccess.objects.filter(
         user=user, course=course, is_active=True,
     ).exists()
 
-    # 3) الوحدات (منشورة فقط)
     modules_qs = (
         Module.objects
         .filter(course=course, is_published=True)
@@ -399,7 +391,6 @@ def student_course_detail(request, slug):
         .order_by('order', 'id')
     )
 
-    # 4) بناء هيكل المنهاج (Module + Lessons)
     curriculum = []
     total_lessons = 0
 
@@ -409,7 +400,6 @@ def student_course_detail(request, slug):
             total_lessons += 1
             lessons_list.append({
                 'lesson': lesson,
-                # درس مجاني للمعاينة؟ أو الوحدة مفتوحة + الطالب عنده وصول؟
                 'is_accessible': lesson.is_preview or (has_access and lesson.is_open),
                 'is_preview': lesson.is_preview,
                 'is_open': lesson.is_open,
@@ -420,7 +410,6 @@ def student_course_detail(request, slug):
             'total_lessons': len(lessons_list),
         })
 
-    # 5) نسبة الإنجاز (لو عنده وصول)
     percentage = 0
     completed_lessons = 0
     next_lesson = None
@@ -433,7 +422,6 @@ def student_course_detail(request, slug):
         ).count()
         percentage = int((completed_lessons / total_lessons) * 100)
 
-        # أول درس مفتوح لم يُكمل
         next_lesson = (
             Lesson.objects
             .filter(module__course=course, is_open=True)
@@ -459,13 +447,12 @@ def student_course_detail(request, slug):
         'whatsapp_number': '22231708835',
     }
     return render(request, 'studentcourse/course_details.html', context)
+
+
 @login_required(login_url='core:student_login')
 def student_course_payment(request, slug):
     """
     صفحة الدفع للكورسات — يفتحها الطالب من صفحة تفاصيل الكورس.
-    - تعرض نفس طرق الدفع الأربع (بنكيلي، مصرفي، BIM، سداد)
-    - تُظهر مبلغ الكورس الفعلي
-    - CTA أخضر → WhatsApp مع رسالة جاهزة
     """
     from django.shortcuts import get_object_or_404
     from .models import Course, CourseAccess
@@ -473,7 +460,6 @@ def student_course_payment(request, slug):
     user = request.user
     course = get_object_or_404(Course, slug=slug, is_active=True)
 
-    # لو الطالب عنده وصول بالفعل → رجعه للتفاصيل
     if CourseAccess.objects.filter(
         user=user, course=course, is_active=True,
     ).exists():
@@ -481,13 +467,11 @@ def student_course_payment(request, slug):
         messages.info(request, 'أنت مشترك في هذه الدورة بالفعل.')
         return redirect('core:student_course_detail', slug=course.slug)
 
-    # لو التسجيل مغلق → رجعه
     if not course.is_open:
         from django.contrib import messages
         messages.error(request, 'التسجيل في هذه الدورة مغلق حاليًا.')
         return redirect('core:student_course_detail', slug=course.slug)
 
-    # طرق الدفع — الأربع المعتمدة مع روابط Cloudinary الحقيقية
     payment_methods = [
         {
             'key': 'bankily',
@@ -523,14 +507,10 @@ def student_course_payment(request, slug):
         },
     ]
 
-    # بيانات الطالب للرسالة الجاهزة
     student_name = user.first_name or user.phone_number or user.username
     student_phone = user.phone_number or ''
-
-    # المبلغ
     amount = int(course.price or 0)
 
-    # بناء رسالة WhatsApp الأساسية
     whatsapp_base = (
         f"السلام عليكم،\n\n"
         f"أرغب في الاشتراك في: {course.title}\n"
@@ -551,14 +531,12 @@ def student_course_payment(request, slug):
         'whatsapp_base_message': whatsapp_base,
     }
     return render(request, 'studentcourse/course_payment.html', context)
+
+
 @login_required(login_url='core:student_login')
 def student_course_learn(request, slug):
     """
     صفحة المنهاج الكامل (كل الدروس) — بعد ما يفتح الطالب الكورس.
-    - تعرض كل الوحدات والدروس
-    - تحدد الدرس الحالي (أول درس مفتوح ولم يُكمل)
-    - تقفل الدروس اللي مش مسموحة
-    - كل شيء ديناميكي من DB
     """
     from django.shortcuts import get_object_or_404
     from .models import (
@@ -568,7 +546,6 @@ def student_course_learn(request, slug):
     user = request.user
     course = get_object_or_404(Course, slug=slug, is_active=True)
 
-    # 1) فحص الوصول
     has_access = CourseAccess.objects.filter(
         user=user, course=course, is_active=True,
     ).exists()
@@ -578,7 +555,6 @@ def student_course_learn(request, slug):
         messages.error(request, 'يجب الاشتراك في الدورة للوصول إلى الدروس.')
         return redirect('core:student_course_detail', slug=course.slug)
 
-    # 2) كل الوحدات (منشورة) + دروسها
     modules_qs = (
         Module.objects
         .filter(course=course, is_published=True)
@@ -586,7 +562,6 @@ def student_course_learn(request, slug):
         .order_by('order', 'id')
     )
 
-    # 3) جلب كل تقدم الطالب في هذا الكورس (مرة واحدة)
     progress_map = {
         p.lesson_id: p
         for p in LessonProgress.objects.filter(
@@ -595,30 +570,23 @@ def student_course_learn(request, slug):
         )
     }
 
-    # 4) بناء قائمة الدروس مرتبة (على مستوى الكورس كله) لتحديد "الدرس التالي المفتوح"
-    #    قواعد الفتح:
-    #    - أول درس (بترتيب الكورس) مفتوح دائمًا (لو is_open)
-    #    - أي درس آخر: يُفتح فقط إذا كان is_open والدرس السابق له مُكتمَل (quiz_passed)
     all_lessons_ordered = []
     for module in modules_qs:
         for lesson in module.lessons.all().order_by('order', 'id'):
             all_lessons_ordered.append(lesson)
 
-    # حساب أي درس مسموح
-    lesson_allowed = {}   # {lesson_id: bool}
-    previous_completed = True  # أول درس دائمًا "مسموح" لو is_open
+    lesson_allowed = {}
+    previous_completed = True
 
     for lesson in all_lessons_ordered:
         is_open = bool(lesson.is_open)
         allowed = is_open and previous_completed
         lesson_allowed[lesson.id] = allowed
 
-        # هل الطالب أكمل هذا الدرس؟ (يحدد إذا كان التالي مسموحًا)
         prog = progress_map.get(lesson.id)
         this_completed = bool(prog and prog.is_completed and prog.quiz_passed)
         previous_completed = this_completed
 
-    # 5) تحديد "الدرس الحالي" = أول درس مسموح ولم يُكتمل
     current_lesson_id = None
     for lesson in all_lessons_ordered:
         if not lesson_allowed.get(lesson.id):
@@ -629,11 +597,9 @@ def student_course_learn(request, slug):
             current_lesson_id = lesson.id
             break
 
-    # لو ما فيه درس حالي (يعني خلّص كل شيء) → خذ آخر درس
     if current_lesson_id is None and all_lessons_ordered:
         current_lesson_id = all_lessons_ordered[-1].id
 
-    # 6) بناء قائمة المنهاج للعرض
     curriculum = []
     for module in modules_qs:
         lessons_view = []
@@ -657,7 +623,6 @@ def student_course_learn(request, slug):
                 'duration': lesson.duration_minutes or 0,
             })
 
-        # نسبة إنجاز الوحدة
         module_pct = int((completed_in_module / total_in_module) * 100) if total_in_module else 0
 
         curriculum.append({
@@ -670,14 +635,12 @@ def student_course_learn(request, slug):
             'is_current_module': any(l['is_current'] for l in lessons_view),
         })
 
-    # 7) إحصائيات عامة
     total_lessons = len(all_lessons_ordered)
     completed_lessons = sum(
         1 for p in progress_map.values() if p.is_completed and p.quiz_passed
     )
     overall_pct = int((completed_lessons / total_lessons) * 100) if total_lessons else 0
 
-    # 8) الدرس الحالي (كمرجع)
     current_lesson = None
     if current_lesson_id:
         for lesson in all_lessons_ordered:
@@ -695,10 +658,12 @@ def student_course_learn(request, slug):
         'current_lesson': current_lesson,
     }
     return render(request, 'studentcourse/lessons.html', context)
+
+
 @login_required(login_url='core:student_login')
 def student_lesson_detail(request, slug, lesson_id):
     """
-    صفحة الدرس الفردي — تجربة تعلم غامرة بدون sidebar رئيسي.
+    صفحة الدرس الفردي — تجربة تعلم غامرة.
     """
     from django.shortcuts import get_object_or_404
     from .models import (
@@ -709,7 +674,6 @@ def student_lesson_detail(request, slug, lesson_id):
     user = request.user
     course = get_object_or_404(Course, slug=slug, is_active=True)
 
-    # 1) فحص الوصول
     has_access = CourseAccess.objects.filter(
         user=user, course=course, is_active=True,
     ).exists()
@@ -719,14 +683,12 @@ def student_lesson_detail(request, slug, lesson_id):
         messages.error(request, 'يجب الاشتراك في الدورة للوصول إلى الدروس.')
         return redirect('core:student_course_detail', slug=course.slug)
 
-    # 2) جلب الدرس
     lesson = get_object_or_404(
         Lesson.objects.select_related('module', 'module__course'),
         id=lesson_id,
         module__course=course,
     )
 
-    # 3) بناء قائمة كل الدروس مرتبة + خريطة التقدم
     modules_qs = (
         Module.objects
         .filter(course=course, is_published=True)
@@ -746,7 +708,6 @@ def student_lesson_detail(request, slug, lesson_id):
         for lsn in module.lessons.all().order_by('order', 'id'):
             all_lessons_ordered.append(lsn)
 
-    # 4) حساب الصلاحية (نفس منطق lessons view)
     lesson_allowed = {}
     previous_completed = True
     for lsn in all_lessons_ordered:
@@ -758,18 +719,15 @@ def student_lesson_detail(request, slug, lesson_id):
         this_completed = bool(prog and prog.is_completed and prog.quiz_passed)
         previous_completed = this_completed
 
-    # 5) فحص صلاحية الدرس المطلوب
     if not lesson_allowed.get(lesson.id, False):
         from django.contrib import messages
         messages.error(request, '🔒 يجب إكمال الدرس السابق أولاً للوصول إلى هذا الدرس.')
         return redirect('core:student_course_learn', slug=course.slug)
 
-    # 6) تسجيل آخر مشاهدة (إنشاء LessonProgress إن لم يكن موجودًا)
     prog, _ = LessonProgress.objects.get_or_create(
         user=user, lesson=lesson,
     )
 
-    # 7) الدرس السابق والتالي
     current_idx = None
     for i, lsn in enumerate(all_lessons_ordered):
         if lsn.id == lesson.id:
@@ -779,21 +737,17 @@ def student_lesson_detail(request, slug, lesson_id):
     prev_lesson = all_lessons_ordered[current_idx - 1] if current_idx and current_idx > 0 else None
     next_lesson = all_lessons_ordered[current_idx + 1] if current_idx is not None and current_idx < len(all_lessons_ordered) - 1 else None
 
-    # 8) هل الدرس الحالي مكتمل؟ وهل التالي مسموح؟
     is_current_completed = bool(prog.is_completed and prog.quiz_passed)
     next_is_allowed = bool(next_lesson and lesson_allowed.get(next_lesson.id, False))
 
-    # 9) هل يوجد اختبار لهذا الدرس؟
     has_quiz = LessonQuiz.objects.filter(lesson=lesson, is_active=True).exists()
 
-    # 10) إحصائيات عامة
     total_lessons = len(all_lessons_ordered)
     completed_lessons = sum(
         1 for p in progress_map.values() if p.is_completed and p.quiz_passed
     )
     overall_pct = int((completed_lessons / total_lessons) * 100) if total_lessons else 0
 
-    # 11) بناء الشريط الجانبي
     curriculum = []
     for module in modules_qs:
         lessons_view = []
@@ -825,7 +779,6 @@ def student_lesson_detail(request, slug, lesson_id):
             'is_current_module': any(x['is_current'] for x in lessons_view),
         })
 
-    # 12) موضع الدرس في الوحدة
     lesson_position = 1
     for i, lsn in enumerate(lesson.module.lessons.all().order_by('order', 'id')):
         if lsn.id == lesson.id:
@@ -833,16 +786,12 @@ def student_lesson_detail(request, slug, lesson_id):
             break
     module_lessons_count = lesson.module.lessons.count()
 
-    # ============================================================
-    # 13) 🎬 تحويل رابط الفيديو — Google Drive / YouTube / Direct
-    # ============================================================
     video_embed_url = ''
-    video_source = 'none'   # 'youtube' | 'gdrive' | 'direct' | 'none'
+    video_source = 'none'
 
     if lesson.video_url:
         raw = (lesson.video_url or '').strip()
 
-        # ----- YouTube (watch / youtu.be / embed) -----
         yt_match = re.search(
             r'(?:youtube\.com/watch\?v=|youtu\.be/|youtube\.com/embed/)([A-Za-z0-9_-]{11})',
             raw,
@@ -851,7 +800,6 @@ def student_lesson_detail(request, slug, lesson_id):
             video_embed_url = f'https://www.youtube.com/embed/{yt_match.group(1)}?rel=0'
             video_source = 'youtube'
         else:
-            # ----- Google Drive -----
             gd_match = re.search(
                 r'drive\.google\.com/(?:file/d/|open\?id=|uc\?id=)([A-Za-z0-9_-]+)',
                 raw,
@@ -859,18 +807,13 @@ def student_lesson_detail(request, slug, lesson_id):
             if gd_match:
                 video_embed_url = f'https://drive.google.com/file/d/{gd_match.group(1)}/preview'
                 video_source = 'gdrive'
-            # ----- Direct video file (Cloudinary, mp4, webm, ...) -----
             elif raw.lower().endswith(('.mp4', '.webm', '.ogg', '.mov', '.m4v')):
                 video_embed_url = raw
                 video_source = 'direct'
             else:
-                # أي رابط آخر — نحاول تشغيله مباشرة
                 video_embed_url = raw
                 video_source = 'direct'
 
-    # ============================================================
-    # Context
-    # ============================================================
     context = {
         'user': user,
         'course': course,
@@ -890,6 +833,8 @@ def student_lesson_detail(request, slug, lesson_id):
         'video_source': video_source,
     }
     return render(request, 'studentcourse/lesson_detail.html', context)
+
+
 from django.http import JsonResponse
 from django.views.decorators.http import require_POST
 
@@ -908,13 +853,11 @@ def student_mark_lesson_complete(request, slug, lesson_id):
     user = request.user
     course = get_object_or_404(Course, slug=slug, is_active=True)
 
-    # فحص الوصول
     if not CourseAccess.objects.filter(user=user, course=course, is_active=True).exists():
         return JsonResponse({'success': False, 'error': 'لا تملك وصولاً لهذه الدورة.'}, status=403)
 
     lesson = get_object_or_404(Lesson, id=lesson_id, module__course=course)
 
-    # فحص صلاحية الفتح (نفس منطق الـ view)
     modules_qs = (
         Module.objects
         .filter(course=course, is_published=True)
@@ -941,16 +884,13 @@ def student_mark_lesson_complete(request, slug, lesson_id):
     if not lesson_allowed.get(lesson.id, False):
         return JsonResponse({'success': False, 'error': 'هذا الدرس مقفل.'}, status=403)
 
-    # لو فيه اختبار → لا يسمح إلا بعد النجاح فيه
     quiz_exists = LessonQuiz.objects.filter(lesson=lesson, is_active=True).exists()
 
     prog, _ = LessonProgress.objects.get_or_create(user=user, lesson=lesson)
 
-    # toggle
     new_state = not bool(prog.is_completed and prog.quiz_passed)
 
     if new_state:
-        # لو فيه اختبار ولم ينجح، لا يمكن الإكمال
         if quiz_exists and not prog.quiz_passed:
             return JsonResponse({
                 'success': False,
@@ -967,7 +907,6 @@ def student_mark_lesson_complete(request, slug, lesson_id):
         prog.completed_at = None
         prog.save(update_fields=['is_completed', 'completed_at'])
 
-    # أعِد حساب النسبة
     total_lessons = len(all_lessons)
     completed_lessons = LessonProgress.objects.filter(
         user=user, lesson__module__course=course,
@@ -975,7 +914,6 @@ def student_mark_lesson_complete(request, slug, lesson_id):
     ).count()
     pct = int((completed_lessons / total_lessons) * 100) if total_lessons else 0
 
-    # هل التالي أصبح مسموحًا؟
     next_l = None
     for i, l in enumerate(all_lessons):
         if l.id == lesson.id and i < len(all_lessons) - 1:
@@ -988,8 +926,10 @@ def student_mark_lesson_complete(request, slug, lesson_id):
         'percentage': pct,
         'next_lesson_id': next_l.id if next_l else None,
     })
+
+
 # =========================================================
-# QUIZ VIEWS — أضف هذا في نهاية views_courses.py
+# QUIZ VIEWS — ✅ FIXED: allow GET + POST
 # =========================================================
 from django.http import JsonResponse
 from django.shortcuts import get_object_or_404, redirect, render
@@ -999,7 +939,7 @@ from django.views.decorators.http import require_POST, require_http_methods
 
 
 @login_required(login_url='core:student_login')
-@require_http_methods(["GET"])
+@require_http_methods(["GET", "POST"])   # ✅ FIX: allow POST
 def student_quiz_take(request, slug, lesson_id):
     """
     صفحة أداء اختبار الدرس.
@@ -1014,7 +954,6 @@ def student_quiz_take(request, slug, lesson_id):
     user = request.user
     course = get_object_or_404(Course, slug=slug, is_active=True)
 
-    # 1) فحص الوصول للكورس
     if not CourseAccess.objects.filter(
         user=user, course=course, is_active=True
     ).exists():
@@ -1026,7 +965,6 @@ def student_quiz_take(request, slug, lesson_id):
         id=lesson_id, module__course=course,
     )
 
-    # 2) هل فيه اختبار مفعّل؟
     quiz = LessonQuiz.objects.filter(lesson=lesson, is_active=True).first()
     if not quiz:
         messages.error(request, 'لا يوجد اختبار لهذا الدرس.')
@@ -1038,14 +976,13 @@ def student_quiz_take(request, slug, lesson_id):
         messages.error(request, 'الاختبار لا يحتوي على أسئلة بعد.')
         return redirect('core:student_lesson_detail', slug=course.slug, lesson_id=lesson.id)
 
-    # 3) فحص عدد المحاولات
     attempts_count = QuizAttempt.objects.filter(user=user, quiz=quiz).count()
     if quiz.max_attempts > 0 and attempts_count >= quiz.max_attempts:
         messages.error(request, f'لقد استنفدت عدد المحاولات المسموح بها ({quiz.max_attempts}).')
         return redirect('core:student_lesson_detail', slug=course.slug, lesson_id=lesson.id)
 
     # ============================================================
-    # 4) معالجة الإرسال (POST) — التصحيح
+    # POST — تصحيح الإجابات
     # ============================================================
     if request.method == 'POST':
         total_q = questions.count()
@@ -1074,7 +1011,6 @@ def student_quiz_take(request, slug, lesson_id):
                 is_correct=is_correct,
             )
 
-        # حساب النسبة
         score_pct = int((correct_count / total_q) * 100) if total_q else 0
         passed = score_pct >= quiz.pass_percentage
 
@@ -1084,7 +1020,6 @@ def student_quiz_take(request, slug, lesson_id):
         attempt.completed_at = timezone.now()
         attempt.save()
 
-        # تحديث LessonProgress
         prog, _ = LessonProgress.objects.get_or_create(user=user, lesson=lesson)
         prog.quiz_attempts_count = (prog.quiz_attempts_count or 0) + 1
         prog.quiz_best_score = max(prog.quiz_best_score or 0, score_pct)
@@ -1097,7 +1032,7 @@ def student_quiz_take(request, slug, lesson_id):
                         lesson_id=lesson.id, attempt_id=attempt.id)
 
     # ============================================================
-    # 5) عرض الاختبار (GET)
+    # GET — عرض الاختبار
     # ============================================================
     context = {
         'user': user,
@@ -1137,13 +1072,11 @@ def student_quiz_result(request, slug, lesson_id, attempt_id):
 
     quiz = get_object_or_404(LessonQuiz, lesson=lesson, is_active=True)
 
-    # لازم تكون المحاولة تبع هذا الطالب وهذا الاختبار
     attempt = get_object_or_404(
         QuizAttempt,
         id=attempt_id, user=user, quiz=quiz,
     )
 
-    # جلب كل الإجابات مع السؤال
     answers = (
         QuizAnswer.objects
         .filter(attempt=attempt)
@@ -1151,7 +1084,9 @@ def student_quiz_result(request, slug, lesson_id, attempt_id):
         .order_by('question__order', 'question__id')
     )
 
-    # الدرس السابق والتالي (للتنقل)
+    # wrong_count (needed by template)
+    wrong_count = sum(1 for a in answers if not a.is_correct)
+
     all_lessons = list(
         Lesson.objects
         .filter(module__course=course)
@@ -1174,10 +1109,13 @@ def student_quiz_result(request, slug, lesson_id, attempt_id):
         'quiz': quiz,
         'attempt': attempt,
         'answers': answers,
+        'wrong_count': wrong_count,   # ← added
         'prev_lesson': prev_lesson,
         'next_lesson': next_lesson,
     }
     return render(request, 'studentcourse/quiz_result.html', context)
+
+
 # =========================================================
 # STUDENT — Accomplishments / Certificates
 # =========================================================
@@ -1185,7 +1123,6 @@ def student_quiz_result(request, slug, lesson_id, attempt_id):
 def student_accomplishments(request):
     """
     صفحة إنجازاتي — كل الكورسات اللي خلّصها الطالب 100%
-    + الشهادات القابلة للتحميل كصورة.
     """
     from .models import (
         CourseAccess, Course, Lesson, LessonProgress,
@@ -1193,7 +1130,6 @@ def student_accomplishments(request):
 
     user = request.user
 
-    # 1) كل الكورسات اللي عنده وصول لها
     access_qs = (
         CourseAccess.objects
         .filter(user=user, is_active=True, course__is_active=True)
@@ -1208,12 +1144,10 @@ def student_accomplishments(request):
     for access in access_qs:
         course = access.course
 
-        # كل دروس الكورس
         total_lessons = Lesson.objects.filter(module__course=course).count()
         if total_lessons == 0:
             continue
 
-        # الدروس المكتملة
         completed_qs = LessonProgress.objects.filter(
             user=user,
             lesson__module__course=course,
@@ -1224,19 +1158,15 @@ def student_accomplishments(request):
         completed_count = completed_qs.count()
         pct = int((completed_count / total_lessons) * 100)
 
-        # إجمالي الوقت
         for p in completed_qs.select_related('lesson'):
             total_time_minutes += (p.lesson.duration_minutes or 0)
 
         total_completed_lessons += completed_count
 
-        # بس الكورسات المكتملة 100%
         if pct >= 100:
-            # آخر تاريخ إكمال
             last_completed = completed_qs.order_by('-completed_at').first()
             completed_at = last_completed.completed_at if last_completed else access.granted_at
 
-            # رقم شهادة ثابت ومميز
             cert_number = f"MS-{course.id:04d}-{user.id:04d}"
 
             completed_courses.append({
@@ -1248,17 +1178,12 @@ def student_accomplishments(request):
                 'total_modules': course.total_modules,
             })
 
-    # 2) إحصائيات عامة
     total_completed = len(completed_courses)
-    total_certificates = total_completed  # واحدة لكل كورس مكتمل
-
-    # ساعات التعلم
+    total_certificates = total_completed
     total_hours = round(total_time_minutes / 60, 1) if total_time_minutes else 0
 
-    # 3) شريط المحطات (Milestones) — آخر 4 أحداث
     milestones = []
 
-    # آخر 4 دروس مكتملة
     recent_lessons = (
         LessonProgress.objects
         .filter(user=user, is_completed=True, quiz_passed=True)
@@ -1275,7 +1200,6 @@ def student_accomplishments(request):
                 'highlight': False,
             })
 
-    # آخر شهادة
     if completed_courses:
         latest_cert = completed_courses[0]
         milestones.insert(0, {
@@ -1286,7 +1210,6 @@ def student_accomplishments(request):
             'highlight': True,
         })
 
-    # ترتيب حسب التاريخ (الأحدث أولاً)
     milestones.sort(key=lambda m: m['date'], reverse=True)
 
     context = {
@@ -1300,6 +1223,8 @@ def student_accomplishments(request):
         'has_accomplishments': total_completed > 0,
     }
     return render(request, 'studentcourse/accomplishments.html', context)
+
+
 # =========================================================
 # STUDENT — Profile
 # =========================================================
@@ -1307,8 +1232,6 @@ def student_accomplishments(request):
 def student_profile(request):
     """
     صفحة الملف الشخصي للطالب.
-    - GET  → عرض الملف + إحصائيات التعلم
-    - POST → تحديث البيانات أو تغيير كلمة المرور
     """
     from django.contrib import messages
     from django.contrib.auth import update_session_auth_hash
@@ -1318,13 +1241,9 @@ def student_profile(request):
 
     user = request.user
 
-    # ============================================================
-    # POST — update profile or change password
-    # ============================================================
     if request.method == 'POST':
         action = (request.POST.get('action') or '').strip().lower()
 
-        # ---------- Update profile ----------
         if action == 'update_profile':
             full_name = (request.POST.get('full_name') or '').strip()
             email     = (request.POST.get('email') or '').strip()
@@ -1338,7 +1257,6 @@ def student_profile(request):
                     messages.error(request, e)
                 return redirect('core:student_profile')
 
-            # Split full name into first / last
             parts = full_name.split(' ', 1)
             user.first_name = parts[0]
             user.last_name = parts[1] if len(parts) > 1 else ''
@@ -1348,7 +1266,6 @@ def student_profile(request):
             messages.success(request, '✅ تم تحديث بياناتك بنجاح.')
             return redirect('core:student_profile')
 
-        # ---------- Change password ----------
         if action == 'change_password':
             current_pass = request.POST.get('current_password') or ''
             new_pass     = request.POST.get('new_password') or ''
@@ -1375,26 +1292,19 @@ def student_profile(request):
 
             user.set_password(new_pass)
             user.save()
-            update_session_auth_hash(request, user)  # keep the user logged in
+            update_session_auth_hash(request, user)
 
             messages.success(request, '🔐 تم تغيير كلمة المرور بنجاح.')
             return redirect('core:student_profile')
 
-        # Unknown action → go back
         return redirect('core:student_profile')
 
-    # ============================================================
-    # GET — build stats + render
-    # ============================================================
-
-    # Courses owned
     owned_qs = CourseAccess.objects.filter(
         user=user, is_active=True, course__is_active=True,
     ).select_related('course')
 
     total_courses = owned_qs.count()
 
-    # Completed courses (100%)
     completed_courses = 0
     total_lessons_all = 0
     total_completed_lessons = 0
@@ -1424,36 +1334,29 @@ def student_profile(request):
         if course_total > 0 and completed >= course_total:
             completed_courses += 1
 
-    # Quiz stats
     total_quiz_attempts = QuizAttempt.objects.filter(user=user).count()
     passed_quiz_attempts = QuizAttempt.objects.filter(user=user, passed=True).count()
 
-    # Certificates = completed courses
     total_certificates = completed_courses
 
-    # Hours
     total_hours = round(total_time_minutes / 60, 1) if total_time_minutes else 0
 
-    # Progress %
     if total_lessons_all > 0:
         overall_pct = int((total_completed_lessons / total_lessons_all) * 100)
     else:
         overall_pct = 0
 
-    # Inititals for avatar
     initials = (
         (user.first_name[:1] if user.first_name else '') +
         (user.last_name[:1] if user.last_name else '')
     ).upper() or (user.phone_number[:2].upper() if user.phone_number else 'ST')
 
-    # Full name for display / editing
     full_name = f"{user.first_name} {user.last_name}".strip() or user.phone_number
 
     context = {
         'user': user,
         'full_name': full_name,
         'initials': initials,
-        # Stats
         'total_courses': total_courses,
         'completed_courses': completed_courses,
         'total_completed_lessons': total_completed_lessons,
@@ -1465,35 +1368,32 @@ def student_profile(request):
         'passed_quiz_attempts': passed_quiz_attempts,
     }
     return render(request, 'studentcourse/profile.html', context)
+
+
 # =========================================================
 # STUDENT — Course Payment Picker (standalone page)
 # =========================================================
 @login_required(login_url='core:student_login')
 def student_payment_picker(request):
     """
-    صفحة الدفع المبسّطة — يختار الطالب الدورة من قائمة،
-    ثم تظهر له طرق الدفع الأربع مع رسالة WhatsApp جاهزة.
-    لا حاجة للذهاب لصفحة الدورة أولاً.
+    صفحة الدفع المبسّطة.
     """
     from .models import Course, CourseAccess
 
     user = request.user
 
-    # كل الكورسات النشطة والمفتوحة للتسجيل
     courses = (
         Course.objects
         .filter(is_active=True, is_open=True)
         .order_by('-created_at')
     )
 
-    # الكورسات اللي عنده وصول لها بالفعل
     owned_course_ids = set(
         CourseAccess.objects
         .filter(user=user, is_active=True)
         .values_list('course_id', flat=True)
     )
 
-    # 4 طرق الدفع المعتمدة
     payment_methods = [
         {
             'key': 'bankily',
