@@ -69,7 +69,7 @@ tailwind.config = {
   .chev-icon { transition: transform .25s ease; }
 
   /* Prose (content) */
-  .prose { line-height: 2; font-size: 1.05rem; color: #1e293b; word-break: break-word; }
+  .prose { line-height: 2; font-size: 1.05rem; color: #1e293b; }
   .prose p { margin: 0 0 18px; }
   .prose h2 { font-size: 1.4rem; font-weight: 800; margin: 32px 0 12px; color: #0f172a; }
   .prose h3 { font-size: 1.15rem; font-weight: 700; margin: 24px 0 10px; color: #0f172a; }
@@ -79,7 +79,7 @@ tailwind.config = {
   .prose blockquote {
     margin: 20px 0;
     padding: 14px 20px;
-    border-inline-start: 4px solid #16A34A;
+    border-inline-start: 4px solid #16A34A; /* Valide Green */
     background: rgba(22, 163, 74, 0.08);
     border-radius: 0 12px 12px 0;
     color: #475569;
@@ -105,39 +105,28 @@ tailwind.config = {
     font-size: .9rem;
   }
 
-  /* 🎬 THE FIX: 100% Bulletproof Video Container */
+  /* ============================================================
+     THE BULLETPROOF RESPONSIVE VIDEO CONTAINER
+     ============================================================ */
   .video-wrapper {
     position: relative;
     width: 100%;
-    padding-bottom: 56.25%; /* 16:9 Aspect Ratio */
+    padding-bottom: 56.25%; /* Forces 16:9 Aspect Ratio */
     background: #000;
     overflow: hidden;
     margin-bottom: 2rem;
+    border-radius: 1rem;
+    box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
   }
-  /* On mobile, break out of the container padding (edge-to-edge) */
-  @media (max-width: 640px) {
-    .video-wrapper {
-      margin-left: -1rem; /* matches px-4 */
-      margin-right: -1rem;
-      border-radius: 0; /* Remove rounded corners on full screen */
-      box-shadow: none;
-    }
-  }
-  @media (min-width: 641px) {
-    .video-wrapper {
-      border-radius: 1rem;
-      box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
-    }
-  }
+
   .video-wrapper iframe,
   .video-wrapper video {
     position: absolute;
     top: 0;
     left: 0;
-    width: 100%;
-    height: 100%;
+    width: 100% !important; /* Force width */
+    height: 100% !important; /* Force height */
     border: none;
-    object-fit: contain;
   }
 </style>
 </head>
@@ -353,34 +342,48 @@ tailwind.config = {
         {% if video_embed_url %}
 
           {% if video_source == 'youtube' %}
+            {# YouTube Embed #}
             <iframe
               src="{{ video_embed_url }}"
+              width="100%"
+              height="100%"
+              frameborder="0"
               allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
               referrerpolicy="strict-origin-when-cross-origin"
               allowfullscreen>
             </iframe>
 
           {% elif video_source == 'gdrive' %}
+            {# Google Drive Embed #}
             <iframe
               src="{{ video_embed_url }}"
+              width="100%"
+              height="100%"
+              frameborder="0"
               allow="autoplay; encrypted-media"
               allowfullscreen>
             </iframe>
 
           {% elif video_source == 'direct' %}
+            {# Direct video file (Cloudinary / mp4 / webm / ...) #}
             <video
               src="{{ video_embed_url }}"
               controls
               playsinline
               controlsList="nodownload"
               preload="metadata"
+              style="width: 100%; height: 100%; object-fit: contain;"
               {% if course.thumbnail_url %}poster="{{ course.thumbnail_url }}"{% endif %}>
               متصفحك لا يدعم تشغيل الفيديو.
             </video>
 
           {% else %}
+            {# فيديو مضمّن عام #}
             <iframe
               src="{{ video_embed_url }}"
+              width="100%"
+              height="100%"
+              frameborder="0"
               allow="autoplay; encrypted-media"
               allowfullscreen>
             </iframe>
@@ -388,6 +391,7 @@ tailwind.config = {
           {% endif %}
 
         {% else %}
+          {# لا يوجد فيديو #}
           <div class="absolute inset-0 flex items-center justify-center bg-gradient-to-br from-primary-container to-primary">
             <div class="text-center">
               <span class="material-symbols-outlined text-white text-[64px] opacity-60">play_circle</span>
