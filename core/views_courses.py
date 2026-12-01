@@ -1,4 +1,13 @@
 # core/views_courses.py
+from django.shortcuts import render, get_object_or_404, redirect
+from django.contrib.auth.decorators import login_required
+from django.contrib import messages
+from django.utils import timezone
+from django.http import JsonResponse
+from .models import (
+    Course, Module, Lesson, CourseAccess, LessonProgress, 
+    LessonQuiz, QuizQuestion, QuizAttempt, QuizAnswer
+)
 """
 Views خاصة بالكورسات والطلاب — ملف منفصل عن views.py
 """
