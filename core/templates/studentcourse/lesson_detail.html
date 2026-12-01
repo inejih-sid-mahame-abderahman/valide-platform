@@ -18,7 +18,6 @@ tailwind.config = {
   theme: {
     extend: {
       colors: {
-        // ✅ Valide Brand Colors
         'primary': '#0f172a',
         'primary-container': '#1e293b',
         'on-primary': '#ffffff',
@@ -56,19 +55,16 @@ tailwind.config = {
     font-family: 'Cairo', 'Plus Jakarta Sans', sans-serif;
     background: #f8fafc;
     color: #0f172a;
-    overflow-x: hidden;
   }
   ::-webkit-scrollbar { width: 6px; height: 6px; }
   ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 3px; }
   .material-symbols-outlined { font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24; }
 
-  /* Sidebar accordion animation */
   .curriculum-module .lessons-list { max-height: 0; overflow: hidden; transition: max-height .3s ease; }
   .curriculum-module.open .lessons-list { max-height: 2000px; }
   .curriculum-module.open .chev-icon { transform: rotate(180deg); }
   .chev-icon { transition: transform .25s ease; }
 
-  /* Prose (content) */
   .prose { line-height: 2; font-size: 1.05rem; color: #1e293b; }
   .prose p { margin: 0 0 18px; }
   .prose h2 { font-size: 1.4rem; font-weight: 800; margin: 32px 0 12px; color: #0f172a; }
@@ -79,7 +75,7 @@ tailwind.config = {
   .prose blockquote {
     margin: 20px 0;
     padding: 14px 20px;
-    border-inline-start: 4px solid #16A34A; /* Valide Green */
+    border-inline-start: 4px solid #16A34A;
     background: rgba(22, 163, 74, 0.08);
     border-radius: 0 12px 12px 0;
     color: #475569;
@@ -105,47 +101,37 @@ tailwind.config = {
     font-size: .9rem;
   }
 
-  /* ============================================================
-     THE BULLETPROOF RESPONSIVE VIDEO CONTAINER
-     ============================================================ */
+  /* Hard guarantee that the video wrapper never exceeds its parent and always
+     has a 16:9 height, even if a legacy Tailwind aspect plugin interferes. */
   .video-wrapper {
     position: relative;
     width: 100%;
-    padding-bottom: 56.25%; /* Forces 16:9 Aspect Ratio */
-    background: #000;
+    max-width: 100%;
+    aspect-ratio: 16 / 9;
     overflow: hidden;
-    margin-bottom: 2rem;
-    border-radius: 1rem;
-    box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+    background: #000;
   }
-
-  .video-wrapper iframe,
-  .video-wrapper video {
+  .video-wrapper > iframe,
+  .video-wrapper > video {
     position: absolute;
-    top: 0;
-    left: 0;
-    width: 100% !important; /* Force width */
-    height: 100% !important; /* Force height */
-    border: none;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    border: 0;
   }
 </style>
 </head>
 <body class="min-h-screen">
 
-<!-- ============================================================ -->
-<!-- TOPBAR                                                        -->
-<!-- ============================================================ -->
+<!-- TOPBAR -->
 <header class="sticky top-0 z-40 bg-white border-b border-surface-container-high">
   <div class="h-16 flex items-center gap-3 px-4 lg:px-6">
-
-    <!-- Back to curriculum -->
     <a href="{% url 'core:student_course_learn' course.slug %}"
        class="w-9 h-9 rounded-lg flex items-center justify-center text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface transition-all shrink-0"
        title="عرض المنهاج الكامل">
       <span class="material-symbols-outlined text-[22px]">menu_open</span>
     </a>
 
-    <!-- Logo with Image -->
     <a href="{% url 'core:student_dashboard' %}" class="flex items-center gap-2 shrink-0">
       <div class="w-9 h-9 rounded-lg overflow-hidden bg-white border border-surface-container-high flex items-center justify-center shrink-0">
         <img
@@ -160,7 +146,6 @@ tailwind.config = {
 
     <span class="w-px h-6 bg-surface-container-high hidden md:block"></span>
 
-    <!-- Course Title -->
     <div class="flex-1 min-w-0">
       <p class="text-[13px] text-on-surface-variant truncate hidden md:block">
         {{ course.title }}
@@ -170,7 +155,6 @@ tailwind.config = {
       </p>
     </div>
 
-    <!-- Progress (desktop) -->
     <div class="hidden md:flex items-center gap-3 shrink-0">
       <div class="w-32 h-1.5 rounded-full bg-surface-container-high overflow-hidden">
         <div id="topProgressBar" class="h-full rounded-full bg-secondary-container transition-all"
@@ -179,37 +163,29 @@ tailwind.config = {
       <span id="topProgressText" class="text-[13px] font-bold text-on-surface-variant" dir="ltr">{{ overall_pct }}%</span>
     </div>
 
-    <!-- Mobile: curriculum toggle -->
     <button type="button"
             onclick="toggleMobileCurriculum()"
             class="lg:hidden w-9 h-9 rounded-lg flex items-center justify-center text-on-surface-variant hover:bg-surface-container-low transition-all shrink-0">
       <span class="material-symbols-outlined text-[22px]">list</span>
     </button>
 
-    <!-- User -->
     <div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center shrink-0">
       <span class="material-symbols-outlined text-white text-[16px]">person</span>
     </div>
-
   </div>
 </header>
 
-<!-- ============================================================ -->
-<!-- MAIN LAYOUT: Sidebar + Content                                -->
-<!-- ============================================================ -->
+<!-- MAIN LAYOUT -->
 <div class="flex min-h-screen">
 
-  <!-- ======================================================== -->
-  <!-- SIDEBAR — Curriculum                                     -->
-  <!-- ======================================================== -->
+  <!-- SIDEBAR -->
   <aside id="curriculumSidebar"
          class="fixed lg:sticky top-16 right-0 lg:top-16 lg:h-[calc(100vh-4rem)] z-30
                 w-[85vw] max-w-[340px] lg:w-[340px]
                 bg-white border-l border-surface-container-high
                 transform translate-x-full lg:translate-x-0 transition-transform duration-300
-                flex flex-col h-[calc(100vh-4rem)]">
+                flex flex-col">
 
-    <!-- Sidebar Header -->
     <div class="px-5 py-4 border-b border-surface-container-high shrink-0">
       <div class="flex items-center justify-between mb-2">
         <h2 class="text-[15px] font-bold text-on-surface">محتوى الدورة</h2>
@@ -225,13 +201,11 @@ tailwind.config = {
       </p>
     </div>
 
-    <!-- Sidebar Body -->
     <div class="flex-1 overflow-y-auto py-2">
 
       {% for item in curriculum %}
         <div class="curriculum-module {% if item.is_current_module %}open{% endif %}">
 
-          <!-- Module Button -->
           <button type="button"
                   onclick="this.closest('.curriculum-module').classList.toggle('open')"
                   class="w-full flex items-center gap-3 px-4 py-3 text-right hover:bg-surface-container-low transition-colors">
@@ -252,7 +226,6 @@ tailwind.config = {
             <span class="material-symbols-outlined text-on-surface-variant chev-icon text-[18px] shrink-0">expand_more</span>
           </button>
 
-          <!-- Lessons -->
           <div class="lessons-list">
             {% for entry in item.lessons %}
               <div class="border-t border-surface-container-high/50">
@@ -312,19 +285,15 @@ tailwind.config = {
     </div>
   </aside>
 
-  <!-- Backdrop (mobile) -->
   <div id="sidebarBackdrop"
        onclick="toggleMobileCurriculum()"
        class="fixed inset-0 bg-black/40 z-20 hidden lg:hidden"></div>
 
-  <!-- ======================================================== -->
-  <!-- MAIN CONTENT                                             -->
-  <!-- ======================================================== -->
+  <!-- MAIN CONTENT -->
   <main class="flex-1 min-w-0 px-4 lg:px-12 py-6 lg:py-10">
 
     <div class="max-w-[820px] mx-auto">
 
-      <!-- Breadcrumbs -->
       <nav class="flex items-center gap-2 mb-5 text-[12px] text-on-surface-variant flex-wrap">
         <span>{{ lesson.module.title }}</span>
         <span class="text-outline-variant">•</span>
@@ -336,17 +305,14 @@ tailwind.config = {
       </nav>
 
       <!-- ============================================================ -->
-      <!-- 🎬 VIDEO PLAYER — 100% Bulletproof Wrapper                   -->
+      <!-- 🎬 VIDEO PLAYER — corrected responsive wrapper                -->
       <!-- ============================================================ -->
-      <div class="video-wrapper">
+      <div class="video-wrapper rounded-2xl overflow-hidden bg-black mb-8 shadow-xl">
         {% if video_embed_url %}
 
           {% if video_source == 'youtube' %}
-            {# YouTube Embed #}
             <iframe
               src="{{ video_embed_url }}"
-              width="100%"
-              height="100%"
               frameborder="0"
               allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
               referrerpolicy="strict-origin-when-cross-origin"
@@ -354,35 +320,28 @@ tailwind.config = {
             </iframe>
 
           {% elif video_source == 'gdrive' %}
-            {# Google Drive Embed #}
             <iframe
               src="{{ video_embed_url }}"
-              width="100%"
-              height="100%"
+              class="gdrive-embed"
               frameborder="0"
               allow="autoplay; encrypted-media"
               allowfullscreen>
             </iframe>
 
           {% elif video_source == 'direct' %}
-            {# Direct video file (Cloudinary / mp4 / webm / ...) #}
             <video
               src="{{ video_embed_url }}"
               controls
-              playsinline
               controlsList="nodownload"
               preload="metadata"
-              style="width: 100%; height: 100%; object-fit: contain;"
+              class="object-contain"
               {% if course.thumbnail_url %}poster="{{ course.thumbnail_url }}"{% endif %}>
               متصفحك لا يدعم تشغيل الفيديو.
             </video>
 
           {% else %}
-            {# فيديو مضمّن عام #}
             <iframe
               src="{{ video_embed_url }}"
-              width="100%"
-              height="100%"
               frameborder="0"
               allow="autoplay; encrypted-media"
               allowfullscreen>
@@ -391,7 +350,6 @@ tailwind.config = {
           {% endif %}
 
         {% else %}
-          {# لا يوجد فيديو #}
           <div class="absolute inset-0 flex items-center justify-center bg-gradient-to-br from-primary-container to-primary">
             <div class="text-center">
               <span class="material-symbols-outlined text-white text-[64px] opacity-60">play_circle</span>
@@ -412,14 +370,12 @@ tailwind.config = {
         </p>
       {% endif %}
 
-      <!-- Content HTML -->
       {% if lesson.content_html %}
         <div class="prose mb-10">
           {{ lesson.content_html|safe }}
         </div>
       {% endif %}
 
-      <!-- Attachments -->
       {% if lesson.attachment_urls %}
         <div class="bg-surface-container-lowest rounded-2xl border border-surface-container-high p-6 mb-8">
           <h3 class="text-[16px] font-bold text-on-surface flex items-center gap-2 mb-4">
@@ -441,7 +397,6 @@ tailwind.config = {
         </div>
       {% endif %}
 
-      <!-- Complete Section -->
       <section class="rounded-2xl bg-surface-container-lowest border border-surface-container-high p-5 lg:p-6 mb-6 flex items-center justify-between gap-4 flex-wrap">
         <div class="flex-1 min-w-0">
           <p class="text-[14px] text-on-surface-variant">
@@ -485,7 +440,6 @@ tailwind.config = {
         {% endif %}
       </section>
 
-      <!-- Prev/Next -->
       <nav class="grid grid-cols-1 md:grid-cols-2 gap-3 mt-4">
         {% if prev_lesson %}
           <a href="{% url 'core:student_lesson_detail' course.slug prev_lesson.id %}"
@@ -531,7 +485,6 @@ tailwind.config = {
 (function() {
   'use strict';
 
-  // ============ MOBILE CURRICULUM ============
   window.toggleMobileCurriculum = function() {
     const sidebar = document.getElementById('curriculumSidebar');
     const backdrop = document.getElementById('sidebarBackdrop');
@@ -547,7 +500,28 @@ tailwind.config = {
     }
   };
 
-  // ============ COMPLETE LESSON (AJAX) ============
+  /* ------------------------------------------------------------------
+     Google‑Drive URL sanitiser
+     Google Drive “preview” links frequently include ?width=…&height=…
+     Those parameters force the Drive player to render at a desktop
+     canvas size even on a phone.  We remove them so the iframe can
+     obey the 100 % × 100 % CSS provided by the wrapper.
+  ------------------------------------------------------------------ */
+  document.addEventListener('DOMContentLoaded', function () {
+    document.querySelectorAll('iframe.gdrive-embed').forEach(function (iframe) {
+      try {
+        const url = new URL(iframe.src);
+        if (url.hostname.includes('drive.google.com') || url.hostname.includes('docs.google.com')) {
+          url.searchParams.delete('width');
+          url.searchParams.delete('height');
+          iframe.src = url.toString();
+        }
+      } catch (e) {
+        /* ignore malformed URLs – the iframe will keep its original src */
+      }
+    });
+  });
+
   const btn = document.getElementById('btnComplete');
   if (btn) {
     btn.addEventListener('click', function() {
