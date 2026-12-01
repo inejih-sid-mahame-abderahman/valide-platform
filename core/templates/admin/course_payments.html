@@ -1,53 +1,53 @@
 {% extends "admin/admin_base.html" %}
 {% load static %}
 
-{% block title %}Course Payment Approval — MouriScholar Admin{% endblock %}
+{% block title %}Course Payment Approval — Valide Admin{% endblock %}
 {% block page_title %}Course Payment Approval{% endblock %}
 {% block page_sub %}Verify manual payments and grant course access to students.{% endblock %}
 
 {% block extra_head %}
 <style>
   /* ============================================================
-     Course Payments — page-scoped styles
+     Course Payments — page-scoped styles (Valide Brand)
   ============================================================ */
   #cpPage{
-    --ink:#111827; --ink-soft:#4B5563;
-    --surface:#F9FAFB; --border:#E5E7EB;
-    --orange:#F97316; --amber:#FB923C; --gold:#D4AF37;
-    --blue:#2563EB; --success:#22C55E; --danger:#DC2626;
+    --ink:#0f172a; --ink-soft:#475569;
+    --surface:#f8fafc; --border:#e2e8f0;
+    --green:#16A34A; --green-dark:#15803d; --green-light:#86efac;
+    --slate:#0f172a; --amber:#C2410C; --success:#16A34A; --danger:#DC2626;
   }
 
   /* Two-column layout */
   #cpPage .two{ display:grid; grid-template-columns:minmax(0,1.45fr) minmax(0,1fr); gap:18px; align-items:start; margin-bottom:28px; }
-  #cpPage .col-title{ font-size:1.05rem; font-weight:800; margin:0 0 14px; font-family:'Manrope',sans-serif; }
+  #cpPage .col-title{ font-size:1.05rem; font-weight:800; margin:0 0 14px; font-family:'Plus Jakarta Sans','Cairo',sans-serif; color:var(--ink); }
   @media (max-width:1180px){ #cpPage .two{ grid-template-columns:1fr; } }
 
   /* Panels */
   #cpPage .panel{ background:#fff; border:1px solid var(--border); border-radius:16px; padding:24px; }
   #cpPage .panel-head{ display:flex; align-items:center; justify-content:space-between; margin-bottom:20px; gap:12px; }
-  #cpPage .panel-head h3{ font-size:1rem; font-weight:700; margin:0; font-family:'Manrope',sans-serif; }
+  #cpPage .panel-head h3{ font-size:1rem; font-weight:700; margin:0; font-family:'Plus Jakarta Sans','Cairo',sans-serif; color:var(--ink); }
 
   /* Steps */
   #cpPage .steps{ display:flex; flex-direction:column; gap:16px; }
   #cpPage .step-h{ display:flex; align-items:center; gap:12px; margin-bottom:16px; }
-  #cpPage .step-n{ width:28px; height:28px; border-radius:50%; background:var(--ink); color:#fff; font-family:'Manrope',sans-serif; font-weight:800; font-size:.8rem; display:flex; align-items:center; justify-content:center; flex-shrink:0; }
-  #cpPage .step.done .step-n{ background:var(--success); }
-  #cpPage .step-h h3{ font-size:1rem; font-weight:700; margin:0; }
+  #cpPage .step-n{ width:28px; height:28px; border-radius:50%; background:var(--slate); color:#fff; font-family:'Plus Jakarta Sans','Cairo',sans-serif; font-weight:800; font-size:.8rem; display:flex; align-items:center; justify-content:center; flex-shrink:0; }
+  #cpPage .step.done .step-n{ background:var(--green); }
+  #cpPage .step-h h3{ font-size:1rem; font-weight:700; margin:0; color:var(--ink); }
   #cpPage .step.locked{ opacity:.5; pointer-events:none; }
 
   /* Inputs */
   #cpPage .inp{ width:100%; padding:11px 13px; border:1.5px solid var(--border); border-radius:10px; font-size:.88rem; background:#fff; color:var(--ink); outline:none; transition:border-color .15s; font-family:inherit; }
-  #cpPage .inp:focus{ border-color:var(--orange); }
+  #cpPage .inp:focus{ border-color:var(--green); }
   #cpPage .inp.err{ border-color:var(--danger); }
-  #cpPage .lbl{ display:block; font-size:.83rem; font-weight:700; margin-bottom:8px; }
+  #cpPage .lbl{ display:block; font-size:.83rem; font-weight:700; margin-bottom:8px; color:var(--ink); }
   #cpPage .hint{ font-size:.78rem; color:var(--ink-soft); margin-top:6px; }
 
   /* Buttons */
   #cpPage .btn{ display:inline-flex; align-items:center; justify-content:center; gap:8px; padding:11px 18px; border-radius:10px; font-weight:700; font-size:.87rem; border:1.5px solid transparent; cursor:pointer; white-space:nowrap; transition:transform .15s, box-shadow .15s, background .15s; font-family:inherit; text-decoration:none; }
   #cpPage .btn:active{ transform:scale(.97); }
   #cpPage .btn:disabled{ opacity:.45; cursor:not-allowed; box-shadow:none; }
-  #cpPage .btn-primary{ background:var(--orange); color:#fff; box-shadow:0 8px 18px -8px rgba(249,115,22,.55); }
-  #cpPage .btn-primary:hover:not(:disabled){ background:#EA6A0E; }
+  #cpPage .btn-primary{ background:var(--green); color:#fff; box-shadow:0 8px 18px -8px rgba(22,163,74,.55); }
+  #cpPage .btn-primary:hover:not(:disabled){ background:var(--green-dark); }
   #cpPage .btn-outline{ background:#fff; border-color:var(--border); color:var(--ink); }
   #cpPage .btn-outline:hover{ border-color:var(--ink); }
   #cpPage .btn-danger{ background:#fff; border-color:rgba(220,38,38,.35); color:var(--danger); }
@@ -61,37 +61,37 @@
   @media (max-width:560px){ #cpPage .find{ flex-direction:column; } }
 
   /* Student card */
-  #cpPage .stu{ display:flex; gap:14px; align-items:center; margin-top:16px; padding:16px; border:1.5px solid var(--success); background:rgba(34,197,94,.05); border-radius:12px; }
-  #cpPage .stu b{ font-size:1rem; display:block; }
+  #cpPage .stu{ display:flex; gap:14px; align-items:center; margin-top:16px; padding:16px; border:1.5px solid var(--green); background:rgba(22,163,74,.05); border-radius:12px; }
+  #cpPage .stu b{ font-size:1rem; display:block; color:var(--ink); }
   #cpPage .stu span{ display:block; font-size:.84rem; color:var(--ink-soft); }
-  #cpPage .row-avatar{ width:48px; height:48px; border-radius:50%; background:linear-gradient(135deg,#F97316,#FB923C); color:#fff; display:flex; align-items:center; justify-content:center; font-family:'Manrope',sans-serif; font-weight:800; font-size:.95rem; flex-shrink:0; }
+  #cpPage .row-avatar{ width:48px; height:48px; border-radius:50%; background:linear-gradient(135deg,#16A34A,#15803d); color:#fff; display:flex; align-items:center; justify-content:center; font-family:'Plus Jakarta Sans','Cairo',sans-serif; font-weight:800; font-size:.95rem; flex-shrink:0; }
   #cpPage .chips{ display:flex; gap:6px; flex-wrap:wrap; margin-top:6px; }
 
   /* Badges */
   #cpPage .badge{ font-size:.74rem; font-weight:700; padding:4px 10px; border-radius:999px; display:inline-block; background:var(--surface); color:var(--ink-soft); }
-  #cpPage .badge.success{ background:rgba(34,197,94,.12); color:#16A34A; }
-  #cpPage .badge.pending{ background:rgba(251,146,60,.15); color:#C2410C; }
+  #cpPage .badge.success{ background:rgba(22,163,74,.12); color:var(--green); }
+  #cpPage .badge.pending{ background:rgba(251,146,60,.15); color:var(--amber); }
   #cpPage .badge.failed{ background:rgba(220,38,38,.1); color:var(--danger); }
-  #cpPage .badge.draft{ background:#F3F4F6; color:#4B5563; }
+  #cpPage .badge.draft{ background:#f1f5f9; color:#475569; }
 
   /* Course selector */
   #cpPage .csel{ display:flex; gap:14px; align-items:center; margin-top:14px; padding:14px; border:1px solid var(--border); border-radius:12px; }
-  #cpPage .csel .thumb{ width:84px; height:56px; border-radius:10px; flex-shrink:0; background:linear-gradient(135deg,#F97316,#FB923C); display:flex; align-items:center; justify-content:center; color:#fff; background-size:cover; background-position:center; }
-  #cpPage .csel b{ display:block; }
+  #cpPage .csel .thumb{ width:84px; height:56px; border-radius:10px; flex-shrink:0; background:linear-gradient(135deg,#16A34A,#15803d); display:flex; align-items:center; justify-content:center; color:#fff; background-size:cover; background-position:center; }
+  #cpPage .csel b{ display:block; color:var(--ink); }
   #cpPage .csel span{ font-size:.84rem; color:var(--ink-soft); }
 
   /* Amount */
   #cpPage .amt{ display:grid; grid-template-columns:1fr 100px; gap:10px; }
   #cpPage .cmp{ display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-top:14px; font-size:.86rem; }
   #cpPage .cmp div{ background:var(--surface); border:1px solid var(--border); border-radius:10px; padding:11px 13px; display:flex; justify-content:space-between; gap:8px; }
-  #cpPage .cmp b{ font-family:'Manrope',sans-serif; }
+  #cpPage .cmp b{ font-family:'Plus Jakarta Sans','Cairo',sans-serif; color:var(--ink); }
   @media (max-width:560px){ #cpPage .amt{ grid-template-columns:1fr; } #cpPage .cmp{ grid-template-columns:1fr; } }
 
   /* Drop zone */
   #cpPage .drop{ border:2px dashed var(--border); border-radius:14px; padding:34px 20px; text-align:center; cursor:pointer; transition:border-color .15s, background .15s; display:block; }
-  #cpPage .drop:hover, #cpPage .drop.over{ border-color:var(--orange); background:rgba(249,115,22,.04); }
-  #cpPage .drop .ui{ width:46px; height:46px; border-radius:12px; background:rgba(249,115,22,.12); color:var(--orange); display:flex; align-items:center; justify-content:center; margin:0 auto 12px; }
-  #cpPage .drop b{ display:block; margin-bottom:4px; }
+  #cpPage .drop:hover, #cpPage .drop.over{ border-color:var(--green); background:rgba(22,163,74,.04); }
+  #cpPage .drop .ui{ width:46px; height:46px; border-radius:12px; background:rgba(22,163,74,.12); color:var(--green); display:flex; align-items:center; justify-content:center; margin:0 auto 12px; }
+  #cpPage .drop b{ display:block; margin-bottom:4px; color:var(--ink); }
   #cpPage .drop span{ font-size:.82rem; color:var(--ink-soft); }
 
   /* Screenshot preview */
@@ -104,21 +104,21 @@
   @media (max-width:1180px){ #cpPage .sticky{ position:static; } }
 
   /* Receipt */
-  #cpPage .rcpt{ border:1px dashed #D1D5DB; border-radius:12px; padding:6px 16px; margin-bottom:14px; }
+  #cpPage .rcpt{ border:1px dashed #cbd5e1; border-radius:12px; padding:6px 16px; margin-bottom:14px; }
   #cpPage .rcpt div{ display:flex; justify-content:space-between; gap:12px; padding:11px 0; border-bottom:1px dashed var(--border); font-size:.86rem; }
   #cpPage .rcpt div:last-child{ border-bottom:none; }
   #cpPage .rcpt span{ color:var(--ink-soft); }
-  #cpPage .rcpt b{ text-align:right; }
-  #cpPage .rcpt .miss{ color:#9CA3AF; font-weight:500; }
+  #cpPage .rcpt b{ text-align:right; color:var(--ink); }
+  #cpPage .rcpt .miss{ color:#94a3b8; font-weight:500; }
   #cpPage .rcpt .tot{ font-size:1rem; }
-  #cpPage .rcpt .tot b{ font-family:'Manrope',sans-serif; font-size:1.15rem; }
+  #cpPage .rcpt .tot b{ font-family:'Plus Jakarta Sans','Cairo',sans-serif; font-size:1.15rem; }
 
   /* Checks list */
   #cpPage .checks{ list-style:none; padding:0; margin:0 0 14px; display:flex; flex-direction:column; gap:6px; font-size:.8rem; color:var(--ink-soft); }
   #cpPage .checks li{ display:flex; gap:8px; align-items:center; }
-  #cpPage .checks li i{ width:15px; height:15px; border-radius:50%; border:1.5px solid #D1D5DB; display:flex; align-items:center; justify-content:center; flex-shrink:0; font-style:normal; }
+  #cpPage .checks li i{ width:15px; height:15px; border-radius:50%; border:1.5px solid #cbd5e1; display:flex; align-items:center; justify-content:center; flex-shrink:0; font-style:normal; }
   #cpPage .checks li.ok{ color:var(--ink); }
-  #cpPage .checks li.ok i{ background:var(--success); border-color:var(--success); color:#fff; font-size:10px; }
+  #cpPage .checks li.ok i{ background:var(--green); border-color:var(--green); color:#fff; font-size:10px; }
 
   /* Alerts */
   #cpPage .alert{ display:flex; gap:10px; border-radius:12px; padding:12px 14px; font-size:.84rem; line-height:1.5; margin-top:12px; }
@@ -127,12 +127,12 @@
   #cpPage .alert.error{ background:rgba(220,38,38,.07); border:1px solid rgba(220,38,38,.3); color:var(--danger); }
   #cpPage .alert b{ display:block; margin-bottom:2px; }
   #cpPage .mismatch{ display:flex; gap:9px; align-items:flex-start; margin-top:10px; font-size:.84rem; font-weight:600; cursor:pointer; }
-  #cpPage .mismatch input{ margin-top:3px; accent-color:var(--orange); }
+  #cpPage .mismatch input{ margin-top:3px; accent-color:var(--green); }
 
   /* Success block */
   #cpPage .success{ text-align:center; padding:48px 24px; max-width:560px; margin:0 auto 28px; }
-  #cpPage .success .big{ width:76px; height:76px; border-radius:50%; background:rgba(34,197,94,.14); color:var(--success); display:flex; align-items:center; justify-content:center; margin:0 auto 18px; }
-  #cpPage .success h2{ font-size:1.5rem; margin:0 0 6px; font-family:'Manrope',sans-serif; }
+  #cpPage .success .big{ width:76px; height:76px; border-radius:50%; background:rgba(22,163,74,.14); color:var(--green); display:flex; align-items:center; justify-content:center; margin:0 auto 18px; }
+  #cpPage .success h2{ font-size:1.5rem; margin:0 0 6px; font-family:'Plus Jakarta Sans','Cairo',sans-serif; color:var(--ink); }
   #cpPage .success .rcpt{ text-align:left; margin:22px 0; }
   #cpPage .success .btns{ display:flex; gap:10px; justify-content:center; flex-wrap:wrap; }
 
@@ -142,14 +142,14 @@
   #cpPage thead th{ text-align:start; font-size:.74rem; letter-spacing:.04em; color:var(--ink-soft); font-weight:700; padding:0 14px 12px; border-bottom:1px solid var(--border); white-space:nowrap; text-transform:uppercase; }
   #cpPage tbody td{ padding:14px; border-bottom:1px solid var(--border); font-size:.87rem; vertical-align:middle; white-space:nowrap; }
   #cpPage tbody tr:last-child td{ border-bottom:none; }
-  #cpPage .cell-user{ display:flex; align-items:center; gap:10px; }
+  #cpPage .cell-user{ display:flex; align-items:center; gap:10px; color:var(--ink); }
   #cpPage .cell-user .row-avatar{ width:32px; height:32px; font-size:.72rem; }
 
   /* Modal */
-  #cpPage .overlay{ position:fixed; inset:0; background:rgba(17,24,39,.5); display:none; align-items:center; justify-content:center; z-index:50; }
+  #cpPage .overlay{ position:fixed; inset:0; background:rgba(15,23,42,.5); display:none; align-items:center; justify-content:center; z-index:50; }
   #cpPage .overlay.open{ display:flex; }
   #cpPage .modal{ background:#fff; border-radius:16px; padding:28px; max-width:460px; width:calc(100% - 32px); }
-  #cpPage .modal h3{ font-size:1.15rem; margin:0 0 8px; font-family:'Manrope',sans-serif; }
+  #cpPage .modal h3{ font-size:1.15rem; margin:0 0 8px; font-family:'Plus Jakarta Sans','Cairo',sans-serif; color:var(--ink); }
   #cpPage .modal p{ color:var(--ink-soft); font-size:.9rem; line-height:1.55; margin:0; }
   #cpPage .modal .btns{ display:flex; gap:10px; margin-top:22px; justify-content:flex-end; flex-wrap:wrap; }
 
@@ -159,7 +159,7 @@
   #cpPage .muted{ color:var(--ink-soft); font-size:.85rem; }
 
   /* Toast */
-  body > .toast{ position:fixed; bottom:24px; left:50%; transform:translateX(-50%) translateY(20px); background:#111827; color:#fff; padding:12px 18px; border-radius:10px; font-size:.86rem; font-weight:600; opacity:0; pointer-events:none; transition:all .25s; z-index:60; font-family:'Inter',sans-serif; }
+  body > .toast{ position:fixed; bottom:24px; left:50%; transform:translateX(-50%) translateY(20px); background:#0f172a; color:#fff; padding:12px 18px; border-radius:10px; font-size:.86rem; font-weight:600; opacity:0; pointer-events:none; transition:all .25s; z-index:60; font-family:'Plus Jakarta Sans','Cairo',sans-serif; }
   body > .toast.show{ opacity:1; transform:translateX(-50%); }
 </style>
 {% endblock %}
@@ -243,7 +243,7 @@
             </label>
             <div id="uploadProgress" style="display:none;width:100%;margin-top:10px;">
               <div style="width:100%;height:6px;background:var(--surface);border-radius:999px;overflow:hidden;">
-                <div id="uploadProgressFill" style="height:100%;background:var(--orange);width:0%;transition:width .2s ease;"></div>
+                <div id="uploadProgressFill" style="height:100%;background:var(--green);width:0%;transition:width .2s ease;"></div>
               </div>
               <div id="uploadStatus" style="font-size:.82rem;margin-top:6px;font-weight:600;"></div>
             </div>
@@ -382,14 +382,14 @@ var CLOUDINARY_UPLOAD_URL    = 'https://api.cloudinary.com/v1_1/' + CLOUDINARY_C
 
   /* ============== State ============== */
   let S = {
-    stu: null,          // {id, name, phone, email, initials, owned_courses}
-    course: null,       // {id, title, price, slug, thumbnail}
+    stu: null,
+    course: null,
     amt: '',
-    img: null,          // data URL for preview
-    imgUrl: '',         // Cloudinary secure_url
+    img: null,
+    imgUrl: '',
     imgName: '',
     ack: false,
-    mode: 'approve',    // or 'reject'
+    mode: 'approve',
   };
 
   /* ============== Toast ============== */
@@ -508,7 +508,6 @@ var CLOUDINARY_UPLOAD_URL    = 'https://api.cloudinary.com/v1_1/' + CLOUDINARY_C
       return;
     }
 
-    // Local preview immediately
     const reader = new FileReader();
     reader.onload = () => {
       S.img = reader.result;
@@ -517,7 +516,6 @@ var CLOUDINARY_UPLOAD_URL    = 'https://api.cloudinary.com/v1_1/' + CLOUDINARY_C
     };
     reader.readAsDataURL(file);
 
-    // Show progress
     $('uploadProgress').style.display = 'block';
     $('uploadProgressFill').style.width = '0%';
     $('uploadStatus').textContent = 'Uploading…';
@@ -526,7 +524,7 @@ var CLOUDINARY_UPLOAD_URL    = 'https://api.cloudinary.com/v1_1/' + CLOUDINARY_C
     const formData = new FormData();
     formData.append('file', file);
     formData.append('upload_preset', CLOUDINARY_UPLOAD_PRESET);
-    formData.append('folder', 'mourischolar/course_payments');
+    formData.append('folder', 'valide/course_payments');
 
     const xhr = new XMLHttpRequest();
     xhr.open('POST', CLOUDINARY_UPLOAD_URL, true);
@@ -601,7 +599,6 @@ var CLOUDINARY_UPLOAD_URL    = 'https://api.cloudinary.com/v1_1/' + CLOUDINARY_C
   }
 
   function update(){
-    // Step done/locked
     $('s1').classList.toggle('done', !!S.stu);
     $('s2').classList.toggle('locked', !S.stu);
     $('s2').classList.toggle('done', !!S.course);
@@ -609,7 +606,6 @@ var CLOUDINARY_UPLOAD_URL    = 'https://api.cloudinary.com/v1_1/' + CLOUDINARY_C
     $('s3').classList.toggle('done', match() || (okAmt() && S.ack));
     $('s4').classList.toggle('done', !!S.imgUrl);
 
-    // Course preview
     $('courseOut').innerHTML = S.course
       ? `<div class="csel">
            <div class="thumb" ${S.course.thumbnail ? `style="background-image:url('${S.course.thumbnail}');"` : ''}></div>
@@ -617,11 +613,9 @@ var CLOUDINARY_UPLOAD_URL    = 'https://api.cloudinary.com/v1_1/' + CLOUDINARY_C
          </div>`
       : '';
 
-    // Amount comparison
     $('cPrice').textContent = S.course ? S.course.price + ' MRU' : '—';
     $('cRecv').textContent  = okAmt() ? S.amt + ' MRU' : '—';
 
-    // Mismatch warning
     $('mmOut').innerHTML = (okAmt() && !match())
       ? `<div class="alert warn">
            <svg class="icon" viewBox="0 0 24 24"><path d="M12 9v4M12 17h.01"/><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0Z"/></svg>
@@ -639,7 +633,6 @@ var CLOUDINARY_UPLOAD_URL    = 'https://api.cloudinary.com/v1_1/' + CLOUDINARY_C
     const ackBox = document.getElementById('ack');
     if (ackBox) ackBox.onchange = () => { S.ack = ackBox.checked; update(); };
 
-    // Screenshot preview
     $('drop').classList.toggle('hidden', !!S.img);
     $('shot').classList.toggle('hidden', !S.img);
     if (S.img) {
@@ -649,7 +642,6 @@ var CLOUDINARY_UPLOAD_URL    = 'https://api.cloudinary.com/v1_1/' + CLOUDINARY_C
 
     renderReceipt($('rcpt'));
 
-    // Checks
     const checks = [
       [!!S.stu, 'Student verified by phone number'],
       [!!S.course, 'Course selected'],
@@ -660,13 +652,11 @@ var CLOUDINARY_UPLOAD_URL    = 'https://api.cloudinary.com/v1_1/' + CLOUDINARY_C
       `<li class="${x[0] ? 'ok' : ''}"><i>${x[0] ? '✓' : ''}</i>${x[1]}</li>`
     ).join('');
 
-    // Enable/disable buttons
     const ready = checks.every(x => x[0]);
     $('approveBtn').disabled = !ready;
     $('rejectBtn').disabled  = !(S.stu && S.course);
   }
 
-  /* ============== Modal ============== */
   function openDialog(mode){
     S.mode = mode;
     const isApprove = mode === 'approve';
@@ -686,14 +676,12 @@ var CLOUDINARY_UPLOAD_URL    = 'https://api.cloudinary.com/v1_1/' + CLOUDINARY_C
   $('dCancel').addEventListener('click', () => $('dlg').classList.remove('open'));
   document.addEventListener('keydown', e => { if (e.key === 'Escape') $('dlg').classList.remove('open'); });
 
-  /* ============== Confirm → POST ============== */
   $('dOk').addEventListener('click', () => {
     $('dlg').classList.remove('open');
 
     if (!S.stu || !S.course) { toast('Missing student or course'); return; }
     if (!S.imgUrl) { toast('Wait for screenshot upload to finish'); return; }
 
-    // If approving, fill the hidden form and submit
     if (S.mode === 'approve') {
       $('pAction').value        = 'approve';
       $('pStudentId').value     = S.stu.id;
@@ -702,11 +690,9 @@ var CLOUDINARY_UPLOAD_URL    = 'https://api.cloudinary.com/v1_1/' + CLOUDINARY_C
       $('pMethodType').value    = 'mauritania';
       $('pScreenshotUrl').value = S.imgUrl;
 
-      // Fill success receipt before submit (so user sees it after redirect)
       renderReceipt($('doneRcpt'));
       $('postForm').submit();
     } else {
-      // Reject — quick submit
       if (!confirm('Reject this payment? No access will be granted.')) return;
       $('pAction').value        = 'reject';
       $('pStudentId').value     = S.stu.id;
@@ -718,7 +704,6 @@ var CLOUDINARY_UPLOAD_URL    = 'https://api.cloudinary.com/v1_1/' + CLOUDINARY_C
     }
   });
 
-  /* ============== Init ============== */
   update();
 })();
 </script>
