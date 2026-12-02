@@ -293,8 +293,8 @@ const t0=Date.now(),p2=n=>String(n).padStart(2,'0');
 function tick(){const e=Math.floor((Date.now()-t0)/1000)%86400,r=86400-e,h=p2(r/3600|0),m=p2(r%3600/60|0),s=p2(r%60);
 $$('.tm3').forEach(el=>el.innerHTML=`<span class="cd" style="display:inline-flex"><b>${s}<small>ثانية</small></b>:<b>${m}<small>دقيقة</small></b>:<b>${h}<small>ساعة</small></b></span>`)}
 tick();setInterval(tick,1000);
-// video - YouTube unlisted
-$('#vid').onclick=()=>$('#vid').innerHTML='<iframe src="https://www.youtube.com/embed/4XmCgrS5mu0" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>';
+// video - YouTube unlisted (Fixed with youtube-nocookie and rel=0)
+$('#vid').onclick=()=>$('#vid').innerHTML='<iframe src="https://www.youtube-nocookie.com/embed/4XmCgrS5mu0?rel=0&autoplay=1" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>';
 // testimonials 1
 const U='https://res.cloudinary.com/dobbzalqp/image/upload/';
 $('#t1').innerHTML=[
