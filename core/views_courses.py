@@ -27,7 +27,6 @@ def student_signup(request):
     - username = phone_number
     - role = 'student'
     """
-    # لو مسجل دخول بالفعل → روح للوحة كورساته
     if request.user.is_authenticated:
         return redirect('core:student_dashboard')
 
@@ -46,13 +45,11 @@ def student_signup(request):
         form_data['full_name']    = full_name
         form_data['phone_number'] = phone_number
 
-        # ------- التحقق -------
         errors = []
 
         if len(full_name) < 2:
             errors.append('الرجاء إدخال اسمك الكامل (حرفين على الأقل).')
 
-        # التحقق من الهاتف: أرقام فقط، طول معقول
         phone_clean = ''.join(c for c in phone_number if c.isdigit())
         if len(phone_clean) < 8 or len(phone_clean) > 15:
             errors.append('الرجاء إدخال رقم هاتف صحيح.')
@@ -67,9 +64,8 @@ def student_signup(request):
         if password != confirm_pass:
             errors.append('كلمتا المرور غير متطابقتين.')
 
-        # ------- الحفظ -------
         if errors:
-            error_message = errors[0]   # اعرض أول خطأ
+            error_message = errors[0]
         else:
             try:
                 user = User.objects.create_user(
@@ -79,7 +75,6 @@ def student_signup(request):
                     first_name    = full_name,
                     role          = 'student',
                 )
-                # تسجيل دخول تلقائي
                 login(request, user)
                 messages.success(request, '✅ تم إنشاء حسابك بنجاح. أهلاً بك!')
                 return redirect('core:student_dashboard')
@@ -98,7 +93,6 @@ def student_login(request):
     """
     تسجيل دخول الطالب — بالهاتف فقط.
     """
-    # لو مسجل دخول بالفعل → روح للوحة كورساته
     if request.user.is_authenticated:
         return redirect('core:student_dashboard')
 
@@ -114,10 +108,8 @@ def student_login(request):
         if not phone_number or not password:
             error_message = 'الرجاء إدخال رقم الهاتف وكلمة المرور.'
         else:
-            # نحاول الدخول بالهاتف كـ username
             user = authenticate(request, username=phone_number, password=password)
 
-            # لو فشل، نحاول البحث بالـ phone_number
             if user is None:
                 try:
                     u = User.objects.get(phone_number=phone_number)
@@ -146,8 +138,7 @@ def student_logout(request):
     """تسجيل خروج الطالب."""
     auth_logout(request)
     return redirect('core:student_login')
-# core/views_courses.py
-# أضف هذا في نهاية الملف (استبدل my_courses القديمة)
+
 
 from django.utils import timezone
 
@@ -156,8 +147,6 @@ from django.utils import timezone
 def student_dashboard(request):
     """
     لوحة الطالب الرئيسية — كل شيء ديناميكي من الـ DB.
-    - الكورسات المسجلة (عنده وصول)
-    - الكورسات المتاحة (ما عنده وصول + is_active + is_open)
     """
     from .models import (
         CourseAccess, Lesson, LessonProgress, Course,
@@ -165,9 +154,6 @@ def student_dashboard(request):
 
     user = request.user
 
-    # ============================================================
-    # 1) كل الكورسات اللي عنده وصول
-    # ============================================================
     access_qs = CourseAccess.objects.filter(
         user=user, is_active=True,
         course__is_active=True,
@@ -184,37 +170,37 @@ def student_dashboard(request):
         course = access.course
         owned_course_ids.append(course.id)
 
-        # دروس الكورس
         total_lessons = Lesson.objects.filter(
             module__course=course,
         ).count()
 
-        # الدروس المُكتملة
+        # ✅ FIX: is_completed OR quiz_passed (بدل AND)
         completed_count = LessonProgress.objects.filter(
             user=user, lesson__module__course=course,
-            is_completed=True, quiz_passed=True,
+        ).filter(
+            models_Q_completed_or_passed()
         ).count()
 
-        # نسبة الإنجاز
         if total_lessons > 0:
             percentage = int((completed_count / total_lessons) * 100)
         else:
             percentage = 0
 
-        # الدرس التالي (أول درس مفتوح لم يُكتمل)
+        # ✅ FIX: next_lesson — نستثني فقط المكتمل فعلياً (OR)
         next_lesson = (
             Lesson.objects
             .filter(module__course=course, is_open=True)
             .exclude(
                 progress_records__user=user,
+            )
+            .exclude(
+                progress_records__user=user,
                 progress_records__is_completed=True,
-                progress_records__quiz_passed=True,
             )
             .order_by('module__order', 'order')
             .first()
         )
 
-        # حالة الكورس
         if percentage >= 100:
             status = 'completed'
             status_label = 'مكتملة'
@@ -240,9 +226,6 @@ def student_dashboard(request):
         if percentage >= 100:
             total_completed_courses += 1
 
-    # ============================================================
-    # 2) الإحصائيات العامة
-    # ============================================================
     total_courses = len(courses_data)
 
     if total_lessons_all > 0:
@@ -250,9 +233,6 @@ def student_dashboard(request):
     else:
         overall_progress = 0
 
-    # ============================================================
-    # 3) الدرس الحالي (Hero)
-    # ============================================================
     current_course_data = None
     for c in courses_data:
         if c['status'] == 'in_progress':
@@ -262,9 +242,6 @@ def student_dashboard(request):
     if not current_course_data and courses_data:
         current_course_data = courses_data[0]
 
-    # ============================================================
-    # 4) النشاط الأخير — آخر 4 دروس
-    # ============================================================
     recent_activity = (
         LessonProgress.objects
         .filter(user=user)
@@ -272,9 +249,6 @@ def student_dashboard(request):
         .order_by('-last_viewed_at')[:4]
     )
 
-    # ============================================================
-    # 5) الكورسات المتاحة (ما عنده وصول + is_active + is_open)
-    # ============================================================
     available_qs = (
         Course.objects
         .filter(is_active=True, is_open=True)
@@ -290,9 +264,6 @@ def student_dashboard(request):
             'total_modules': course.total_modules,
         })
 
-    # ============================================================
-    # 6) التاريخ الحالي
-    # ============================================================
     today = timezone.now()
 
     context = {
@@ -342,11 +313,12 @@ def student_courses(request):
         percentage = 0
         if has_access and total_lessons > 0:
             from .models import LessonProgress
+            # ✅ FIX: is_completed OR quiz_passed
             completed = LessonProgress.objects.filter(
                 user=user,
                 lesson__module__course=course,
-                is_completed=True,
-                quiz_passed=True,
+            ).filter(
+                models_Q_completed_or_passed()
             ).count()
             percentage = int((completed / total_lessons) * 100)
 
@@ -414,11 +386,12 @@ def student_course_detail(request, slug):
     completed_lessons = 0
     next_lesson = None
     if has_access and total_lessons > 0:
+        # ✅ FIX: is_completed OR quiz_passed
         completed_lessons = LessonProgress.objects.filter(
             user=user,
             lesson__module__course=course,
-            is_completed=True,
-            quiz_passed=True,
+        ).filter(
+            models_Q_completed_or_passed()
         ).count()
         percentage = int((completed_lessons / total_lessons) * 100)
 
@@ -427,8 +400,10 @@ def student_course_detail(request, slug):
             .filter(module__course=course, is_open=True)
             .exclude(
                 progress_records__user=user,
+            )
+            .exclude(
+                progress_records__user=user,
                 progress_records__is_completed=True,
-                progress_records__quiz_passed=True,
             )
             .order_by('module__order', 'order')
             .first()
@@ -463,12 +438,10 @@ def student_course_payment(request, slug):
     if CourseAccess.objects.filter(
         user=user, course=course, is_active=True,
     ).exists():
-        from django.contrib import messages
         messages.info(request, 'أنت مشترك في هذه الدورة بالفعل.')
         return redirect('core:student_course_detail', slug=course.slug)
 
     if not course.is_open:
-        from django.contrib import messages
         messages.error(request, 'التسجيل في هذه الدورة مغلق حاليًا.')
         return redirect('core:student_course_detail', slug=course.slug)
 
@@ -533,6 +506,12 @@ def student_course_payment(request, slug):
     return render(request, 'studentcourse/course_payment.html', context)
 
 
+# ✅ FIX HELPER: شرط موحد لـ "الدرس مكتمل" = is_completed OR quiz_passed
+def models_Q_completed_or_passed():
+    from django.db.models import Q
+    return Q(is_completed=True) | Q(quiz_passed=True)
+
+
 @login_required(login_url='core:student_login')
 def student_course_learn(request, slug):
     """
@@ -551,7 +530,6 @@ def student_course_learn(request, slug):
     ).exists()
 
     if not has_access:
-        from django.contrib import messages
         messages.error(request, 'يجب الاشتراك في الدورة للوصول إلى الدروس.')
         return redirect('core:student_course_detail', slug=course.slug)
 
@@ -584,7 +562,8 @@ def student_course_learn(request, slug):
         lesson_allowed[lesson.id] = allowed
 
         prog = progress_map.get(lesson.id)
-        this_completed = bool(prog and prog.is_completed and prog.quiz_passed)
+        # ✅ FIX: is_completed OR quiz_passed
+        this_completed = bool(prog and (prog.is_completed or prog.quiz_passed))
         previous_completed = this_completed
 
     current_lesson_id = None
@@ -592,7 +571,8 @@ def student_course_learn(request, slug):
         if not lesson_allowed.get(lesson.id):
             continue
         prog = progress_map.get(lesson.id)
-        completed = bool(prog and prog.is_completed and prog.quiz_passed)
+        # ✅ FIX: is_completed OR quiz_passed
+        completed = bool(prog and (prog.is_completed or prog.quiz_passed))
         if not completed:
             current_lesson_id = lesson.id
             break
@@ -609,7 +589,8 @@ def student_course_learn(request, slug):
         for lesson in module.lessons.all().order_by('order', 'id'):
             total_in_module += 1
             prog = progress_map.get(lesson.id)
-            is_completed = bool(prog and prog.is_completed and prog.quiz_passed)
+            # ✅ FIX: is_completed OR quiz_passed
+            is_completed = bool(prog and (prog.is_completed or prog.quiz_passed))
             is_current = (lesson.id == current_lesson_id)
 
             if is_completed:
@@ -636,8 +617,9 @@ def student_course_learn(request, slug):
         })
 
     total_lessons = len(all_lessons_ordered)
+    # ✅ FIX: is_completed OR quiz_passed
     completed_lessons = sum(
-        1 for p in progress_map.values() if p.is_completed and p.quiz_passed
+        1 for p in progress_map.values() if (p.is_completed or p.quiz_passed)
     )
     overall_pct = int((completed_lessons / total_lessons) * 100) if total_lessons else 0
 
@@ -679,7 +661,6 @@ def student_lesson_detail(request, slug, lesson_id):
     ).exists()
 
     if not has_access:
-        from django.contrib import messages
         messages.error(request, 'يجب الاشتراك في الدورة للوصول إلى الدروس.')
         return redirect('core:student_course_detail', slug=course.slug)
 
@@ -716,11 +697,11 @@ def student_lesson_detail(request, slug, lesson_id):
         lesson_allowed[lsn.id] = allowed
 
         prog = progress_map.get(lsn.id)
-        this_completed = bool(prog and prog.is_completed and prog.quiz_passed)
+        # ✅ FIX: is_completed OR quiz_passed
+        this_completed = bool(prog and (prog.is_completed or prog.quiz_passed))
         previous_completed = this_completed
 
     if not lesson_allowed.get(lesson.id, False):
-        from django.contrib import messages
         messages.error(request, '🔒 يجب إكمال الدرس السابق أولاً للوصول إلى هذا الدرس.')
         return redirect('core:student_course_learn', slug=course.slug)
 
@@ -737,14 +718,16 @@ def student_lesson_detail(request, slug, lesson_id):
     prev_lesson = all_lessons_ordered[current_idx - 1] if current_idx and current_idx > 0 else None
     next_lesson = all_lessons_ordered[current_idx + 1] if current_idx is not None and current_idx < len(all_lessons_ordered) - 1 else None
 
-    is_current_completed = bool(prog.is_completed and prog.quiz_passed)
+    # ✅ FIX: is_completed OR quiz_passed
+    is_current_completed = bool(prog.is_completed or prog.quiz_passed)
     next_is_allowed = bool(next_lesson and lesson_allowed.get(next_lesson.id, False))
 
     has_quiz = LessonQuiz.objects.filter(lesson=lesson, is_active=True).exists()
 
     total_lessons = len(all_lessons_ordered)
+    # ✅ FIX: is_completed OR quiz_passed
     completed_lessons = sum(
-        1 for p in progress_map.values() if p.is_completed and p.quiz_passed
+        1 for p in progress_map.values() if (p.is_completed or p.quiz_passed)
     )
     overall_pct = int((completed_lessons / total_lessons) * 100) if total_lessons else 0
 
@@ -754,7 +737,8 @@ def student_lesson_detail(request, slug, lesson_id):
         completed_in_module = 0
         for lsn in module.lessons.all().order_by('order', 'id'):
             p = progress_map.get(lsn.id)
-            lsn_completed = bool(p and p.is_completed and p.quiz_passed)
+            # ✅ FIX: is_completed OR quiz_passed
+            lsn_completed = bool(p and (p.is_completed or p.quiz_passed))
             if lsn_completed:
                 completed_in_module += 1
 
@@ -879,7 +863,8 @@ def student_mark_lesson_complete(request, slug, lesson_id):
     for l in all_lessons:
         lesson_allowed[l.id] = bool(l.is_open) and prev_done
         p = progress_map.get(l.id)
-        prev_done = bool(p and p.is_completed and p.quiz_passed)
+        # ✅ FIX: is_completed OR quiz_passed
+        prev_done = bool(p and (p.is_completed or p.quiz_passed))
 
     if not lesson_allowed.get(lesson.id, False):
         return JsonResponse({'success': False, 'error': 'هذا الدرس مقفل.'}, status=403)
@@ -888,7 +873,14 @@ def student_mark_lesson_complete(request, slug, lesson_id):
 
     prog, _ = LessonProgress.objects.get_or_create(user=user, lesson=lesson)
 
-    new_state = not bool(prog.is_completed and prog.quiz_passed)
+    # ✅ FIX: لو الاختبار مجتاز مسبقاً، الدرس مكتمل تلقائياً
+    if prog.quiz_passed and not prog.is_completed:
+        prog.is_completed = True
+        prog.completed_at = timezone.now()
+        prog.save(update_fields=['is_completed', 'completed_at'])
+
+    # ✅ FIX: حالة "مكتمل" = is_completed OR quiz_passed
+    new_state = not bool(prog.is_completed or prog.quiz_passed)
 
     if new_state:
         if quiz_exists and not prog.quiz_passed:
@@ -898,7 +890,6 @@ def student_mark_lesson_complete(request, slug, lesson_id):
                 'requires_quiz': True,
             }, status=400)
 
-        from django.utils import timezone
         prog.is_completed = True
         prog.completed_at = timezone.now()
         prog.save(update_fields=['is_completed', 'completed_at'])
@@ -908,9 +899,11 @@ def student_mark_lesson_complete(request, slug, lesson_id):
         prog.save(update_fields=['is_completed', 'completed_at'])
 
     total_lessons = len(all_lessons)
+    # ✅ FIX: is_completed OR quiz_passed
     completed_lessons = LessonProgress.objects.filter(
         user=user, lesson__module__course=course,
-        is_completed=True, quiz_passed=True,
+    ).filter(
+        models_Q_completed_or_passed()
     ).count()
     pct = int((completed_lessons / total_lessons) * 100) if total_lessons else 0
 
@@ -922,14 +915,14 @@ def student_mark_lesson_complete(request, slug, lesson_id):
 
     return JsonResponse({
         'success': True,
-        'is_completed': prog.is_completed,
+        'is_completed': bool(prog.is_completed or prog.quiz_passed),
         'percentage': pct,
         'next_lesson_id': next_l.id if next_l else None,
     })
 
 
 # =========================================================
-# QUIZ VIEWS — ✅ FIXED: allow GET + POST
+# QUIZ VIEWS
 # =========================================================
 from django.http import JsonResponse
 from django.shortcuts import get_object_or_404, redirect, render
@@ -939,7 +932,7 @@ from django.views.decorators.http import require_POST, require_http_methods
 
 
 @login_required(login_url='core:student_login')
-@require_http_methods(["GET", "POST"])   # ✅ FIX: allow POST
+@require_http_methods(["GET", "POST"])
 def student_quiz_take(request, slug, lesson_id):
     """
     صفحة أداء اختبار الدرس.
@@ -1026,6 +1019,10 @@ def student_quiz_take(request, slug, lesson_id):
         if passed:
             prog.quiz_passed = True
             prog.quiz_passed_at = timezone.now()
+            # ✅ FIX: اجتياز الاختبار = إكمال الدرس تلقائياً (يفتح الدرس التالي)
+            if not prog.is_completed:
+                prog.is_completed = True
+                prog.completed_at = timezone.now()
         prog.save()
 
         return redirect('core:student_quiz_result', slug=course.slug,
@@ -1084,7 +1081,6 @@ def student_quiz_result(request, slug, lesson_id, attempt_id):
         .order_by('question__order', 'question__id')
     )
 
-    # wrong_count (needed by template)
     wrong_count = sum(1 for a in answers if not a.is_correct)
 
     all_lessons = list(
@@ -1109,7 +1105,7 @@ def student_quiz_result(request, slug, lesson_id, attempt_id):
         'quiz': quiz,
         'attempt': attempt,
         'answers': answers,
-        'wrong_count': wrong_count,   # ← added
+        'wrong_count': wrong_count,
         'prev_lesson': prev_lesson,
         'next_lesson': next_lesson,
     }
@@ -1148,11 +1144,12 @@ def student_accomplishments(request):
         if total_lessons == 0:
             continue
 
+        # ✅ FIX: is_completed OR quiz_passed
         completed_qs = LessonProgress.objects.filter(
             user=user,
             lesson__module__course=course,
-            is_completed=True,
-            quiz_passed=True,
+        ).filter(
+            models_Q_completed_or_passed()
         )
 
         completed_count = completed_qs.count()
@@ -1165,7 +1162,7 @@ def student_accomplishments(request):
 
         if pct >= 100:
             last_completed = completed_qs.order_by('-completed_at').first()
-            completed_at = last_completed.completed_at if last_completed else access.granted_at
+            completed_at = last_completed.completed_at if last_completed and last_completed.completed_at else access.granted_at
 
             cert_number = f"MS-{course.id:04d}-{user.id:04d}"
 
@@ -1184,9 +1181,11 @@ def student_accomplishments(request):
 
     milestones = []
 
+    # ✅ FIX: is_completed OR quiz_passed
     recent_lessons = (
         LessonProgress.objects
-        .filter(user=user, is_completed=True, quiz_passed=True)
+        .filter(user=user)
+        .filter(models_Q_completed_or_passed())
         .select_related('lesson', 'lesson__module', 'lesson__module__course')
         .order_by('-completed_at')[:4]
     )
@@ -1317,11 +1316,12 @@ def student_profile(request):
         if course_total == 0:
             continue
 
+        # ✅ FIX: is_completed OR quiz_passed
         completed_qs = LessonProgress.objects.filter(
             user=user,
             lesson__module__course=course,
-            is_completed=True,
-            quiz_passed=True,
+        ).filter(
+            models_Q_completed_or_passed()
         )
         completed = completed_qs.count()
 
