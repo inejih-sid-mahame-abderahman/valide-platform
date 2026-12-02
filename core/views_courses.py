@@ -175,7 +175,6 @@ def student_dashboard(request):
             module__course=course,
         ).count()
 
-        # ✅ FIX: is_completed OR quiz_passed (بدل AND)
         completed_count = LessonProgress.objects.filter(
             user=user, lesson__module__course=course,
         ).filter(
@@ -187,7 +186,6 @@ def student_dashboard(request):
         else:
             percentage = 0
 
-        # ✅ FIX: next_lesson — نستثني فقط المكتمل فعلياً (OR)
         next_lesson = (
             Lesson.objects
             .filter(module__course=course, is_open=True)
@@ -266,7 +264,7 @@ def student_dashboard(request):
         })
 
     # ============================================================
-    # ✅ NEW: student_resources — من Lesson.attachment_urls (روابط DB)
+    # student_resources — من Lesson.attachment_urls (روابط DB)
     # ============================================================
     student_resources = []
     lessons_with_attachments = (
@@ -294,77 +292,66 @@ def student_dashboard(request):
             else:
                 ext, icon, icon_bg = 'FILE', 'insert_drive_file', 'bg-[#475569]'
 
-            file_name = att_url.split('/')[-1] or f"{lesson.title}.{ext.lower()}"
             student_resources.append({
                 'title': lesson.title,
                 'subtitle': f"{ext} · {lesson.module.course.title}",
                 'url': att_url,
-                'file_name': file_name,
                 'ext': ext,
                 'icon': icon,
                 'icon_bg': icon_bg,
             })
 
+    total_resources_count = len(student_resources)
     student_resources = student_resources[:5]
 
     # ============================================================
-    # ✅ NEW: student_quizzes — من LessonQuiz المرتبطة بدروس الطالب
+    # student_quizzes — فقط الاختبارات التي أداها الطالب فعلاً
     # ============================================================
     student_quizzes = []
-    quizzes_qs = (
+    attempted_quizzes_qs = (
         LessonQuiz.objects
         .filter(
             lesson__module__course_id__in=owned_course_ids,
             is_active=True,
+            attempts__user=user,
         )
         .select_related('lesson', 'lesson__module', 'lesson__module__course')
+        .distinct()
         .order_by('-created_at')
     )
 
-    for quiz in quizzes_qs:
-        # آخر محاولة لهذا الطالب على هذا الاختبار
+    total_quizzes_attempted = 0
+    total_quizzes_passed = 0
+
+    for quiz in attempted_quizzes_qs:
         latest_attempt = (
             QuizAttempt.objects
             .filter(user=user, quiz=quiz)
             .order_by('-started_at')
             .first()
         )
-
         if latest_attempt is None:
-            quiz_status = 'not_attempted'
-            quiz_status_label = 'لم يُؤدَّ بعد'
-            quiz_status_class = 'text-on-surface-variant'
-            quiz_score = None
-            quiz_btn_label = 'ابدأ'
-            quiz_btn_class = 'bg-[#0f172a] text-white hover:bg-[#1e293b]'
-        elif latest_attempt.passed:
-            quiz_status = 'passed'
-            quiz_status_label = f"✓ نجحت — {latest_attempt.score_percentage}%"
-            quiz_status_class = 'text-[#16A34A] font-semibold'
-            quiz_score = latest_attempt.score_percentage
-            quiz_btn_label = 'عرض'
-            quiz_btn_class = 'bg-surface-container-high text-on-surface hover:bg-surface-container-highest'
+            continue
+
+        total_quizzes_attempted += 1
+
+        if latest_attempt.passed:
+            total_quizzes_passed += 1
+            status_class = 'text-[#16A34A] font-semibold'
+            status_label = f"✓ نجحت — {latest_attempt.score_percentage}%"
         else:
-            quiz_status = 'failed'
-            quiz_status_label = f"✗ لم تنجح — {latest_attempt.score_percentage}%"
-            quiz_status_class = 'text-red-600 font-semibold'
-            quiz_score = latest_attempt.score_percentage
-            quiz_btn_label = 'أعد المحاولة'
-            quiz_btn_class = 'bg-[#0f172a] text-white hover:bg-[#1e293b]'
+            status_class = 'text-red-600 font-semibold'
+            status_label = f"✗ لم تنجح — {latest_attempt.score_percentage}%"
 
         student_quizzes.append({
             'quiz': quiz,
             'lesson': quiz.lesson,
             'course': quiz.lesson.module.course,
-            'status': quiz_status,
-            'status_label': quiz_status_label,
-            'status_class': quiz_status_class,
-            'score': quiz_score,
-            'btn_label': quiz_btn_label,
-            'btn_class': quiz_btn_class,
-            'take_url_name': 'core:student_quiz_take',
-            'result_url_name': 'core:student_quiz_result',
-            'latest_attempt_id': latest_attempt.id if latest_attempt else None,
+            'status_label': status_label,
+            'status_class': status_class,
+            'score': latest_attempt.score_percentage,
+            'passed': latest_attempt.passed,
+            'attempt_id': latest_attempt.id,
         })
 
     student_quizzes = student_quizzes[:5]
@@ -379,11 +366,15 @@ def student_dashboard(request):
         'available_count': len(available_courses),
         'completed_courses': total_completed_courses,
         'total_completed_lessons': total_completed_lessons,
+        'total_lessons_all': total_lessons_all,
         'overall_progress': overall_progress,
         'current_course_data': current_course_data,
         'recent_activity': recent_activity,
         'student_resources': student_resources,
+        'total_resources_count': total_resources_count,
         'student_quizzes': student_quizzes,
+        'total_quizzes_attempted': total_quizzes_attempted,
+        'total_quizzes_passed': total_quizzes_passed,
         'today': today,
     }
     return render(request, 'studentcourse/dashboard.html', context)
