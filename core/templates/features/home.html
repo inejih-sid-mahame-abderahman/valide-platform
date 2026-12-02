@@ -134,7 +134,78 @@ footer{background:#24408f;color:#fff;text-align:center;padding:18px;font-size:14
 .tot{display:flex;justify-content:space-between;font-weight:800;font-size:20px;border-top:1px solid var(--line);margin-top:16px;padding-top:12px}
 #err{color:#d6336c;font-size:14px;min-height:22px;margin-top:8px}
 .back{background:none;border:0;color:var(--blue);font:700 15px Cairo;cursor:pointer;margin-bottom:10px}
-@media(max-width:760px){.mods:before,.num{display:none}.mod{grid-template-columns:1fr;gap:14px}.mod>div,.mod img,.mod:nth-child(even)>div,.mod:nth-child(even) img{grid-column:1!important;grid-row:auto!important;justify-self:center!important}.mod img{order:-1}#nav{justify-content:center}}
+
+/* =========================================================
+   FLASH SALE POPUP (FOMO)
+========================================================= */
+#flash-overlay {
+  position: fixed; inset: 0; background: rgba(15, 23, 71, 0.7); 
+  backdrop-filter: blur(4px); z-index: 9999;
+  display: none; align-items: center; justify-content: center;
+  opacity: 0; transition: opacity 0.3s ease;
+}
+#flash-overlay.show { display: flex; opacity: 1; }
+.flash-modal {
+  background: #fff; border-radius: 20px; width: 100%; max-width: 480px;
+  padding: 30px; position: relative; text-align: center;
+  box-shadow: 0 20px 50px rgba(0,0,0,0.3);
+  transform: translateY(20px); transition: transform 0.3s ease;
+}
+#flash-overlay.show .flash-modal { transform: translateY(0); }
+.flash-close {
+  position: absolute; top: 15px; right: 15px; background: #f0f6ff;
+  border: none; width: 34px; height: 34px; border-radius: 50%;
+  font-size: 18px; color: #0f1747; cursor: pointer; transition: 0.2s;
+  display: grid; place-items: center; font-weight: bold;
+}
+.flash-close:hover { background: #e3e9f6; transform: rotate(90deg); }
+.flash-badge {
+  display: inline-flex; align-items: center; gap: 6px;
+  background: #fff9d6; color: #b58a0d; border: 1px solid #f7c948;
+  padding: 6px 16px; border-radius: 30px; font-weight: 700; font-size: 14px;
+  margin-bottom: 15px;
+}
+.flash-title { font-size: 38px; font-weight: 800; color: var(--navy); margin-bottom: 5px; line-height: 1.2;}
+.flash-subtitle { font-size: 18px; color: var(--ink); margin-bottom: 20px; font-weight: 600;}
+.flash-timer-label { font-size: 13px; color: var(--mut); margin-bottom: 8px; }
+.flash-timer {
+  display: flex; justify-content: center; gap: 10px; margin-bottom: 25px; direction: ltr;
+}
+.flash-timer div {
+  background: var(--navy); color: #fff; border-radius: 12px;
+  padding: 8px 12px; min-width: 70px; box-shadow: 0 4px 10px rgba(27,47,122,0.2);
+}
+.flash-timer b { display: block; font-size: 28px; line-height: 1; margin-bottom: 4px; }
+.flash-timer small { font-size: 11px; opacity: 0.8; }
+.flash-prices {
+  display: flex; gap: 12px; margin-bottom: 20px; justify-content: center;
+}
+.flash-price-box {
+  flex: 1; border-radius: 14px; padding: 15px; border: 1.5px solid var(--line);
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+}
+.flash-price-box.old { background: #fafbfc; }
+.flash-price-box.new { background: #fff9d6; border-color: #f7c948; }
+.flash-price-box span { font-size: 12px; color: var(--mut); margin-bottom: 4px; }
+.flash-price-box s { color: #888; font-size: 20px; font-weight: 700; }
+.flash-price-box b { color: var(--navy); font-size: 32px; font-weight: 800; }
+.flash-save { 
+  background: #f7c948; color: var(--ink); font-weight: 800; font-size: 12px;
+  padding: 4px 12px; border-radius: 20px; margin-top: 8px; display: inline-block;
+}
+.flash-desc { font-size: 14px; color: var(--mut); margin-bottom: 20px; line-height: 1.6; }
+.flash-btn { width: 100%; border-radius: 12px; padding: 14px; font-size: 18px; }
+.flash-guarantee { font-size: 12px; color: var(--mut); margin-top: 15px; display: flex; align-items: center; justify-content: center; gap: 6px; }
+
+@media(max-width:760px){
+  .mods:before,.num{display:none}
+  .mod{grid-template-columns:1fr;gap:14px}
+  .mod>div,.mod img,.mod:nth-child(even)>div,.mod:nth-child(even) img{grid-column:1!important;grid-row:auto!important;justify-self:center!important}
+  .mod img{order:-1}
+  #nav{justify-content:center}
+  .flash-title { font-size: 30px; }
+  .flash-prices { flex-direction: column; }
+}
 </style>
 </head>
 <body>
@@ -143,7 +214,7 @@ footer{background:#24408f;color:#fff;text-align:center;padding:18px;font-size:14
  <img src="https://res.cloudinary.com/dobbzalqp/image/upload/v1795866215/y5b17ct10gwge8vavgup.jpg" alt="Valide">
  <span class="auth"><a class="nb ln" href="/login/">تسجيل الدخول</a><a class="nb sg" href="/signup/">إنشاء حساب</a></span>
  <span class="pill">👥 انضم إلى +500 طالب في <bdi>FST</bdi> · <bdi>SUPNUM</bdi> · <bdi>LISCAE</bdi></span>
- <span class="off">70% خصم <s>1,500</s> 500 أوقية جديدة</span>
+ <span class="off">90% خصم <s>1,500</s> 300 أوقية جديدة</span>
  <span class="cd">ينتهي الخصم خلال: <span class="tm3"></span></span>
 </div>
 
@@ -164,7 +235,7 @@ footer{background:#24408f;color:#fff;text-align:center;padding:18px;font-size:14
    <span class="tag">دورة عملية صُمّمت لطلاب التخصصات التقنية في موريتانيا</span>
    <h2 style="text-align:right;font-size:26px;margin:8px 0">Algorithms Masterclass — دورة إتقان الخوارزميات</h2>
    <p style="color:var(--mut)">ابدأ من الصفر، وافهم أساسيات الخوارزميات، وتدرّب على حل التمارين خطوة بخطوة، مع تطبيقات عملية ومشروع تطبيقي يساعدك على تحويل ما تتعلّمه إلى مهارة حقيقية.</p>
-   <div class="price"><span class="off" style="font-size:14px">70% خصم</span><s>1,500 أوقية جديدة</s>500 أوقية جديدة</div>
+   <div class="price"><span class="off" style="font-size:14px">90% خصم</span><s>1,500 أوقية جديدة</s>300 أوقية جديدة</div>
    <small style="color:var(--mut)">مناسبة للمبتدئين — لا تحتاج إلى خبرة مسبقة · دفعة واحدة · أربع هدايا مجانية مع الدورة · دون اشتراك شهري</small>
   </div>
  </div></div>
@@ -237,14 +308,14 @@ footer{background:#24408f;color:#fff;text-align:center;padding:18px;font-size:14
 
 <section class="sec w"><h2>هدايا مجانية بقيمة <span class="hl">400 أوقية جديدة</span> ستحصل عليها مجانًا مع الكورس</h2><br>
  <div class="g" id="gf"></div>
- <div class="cta"><button class="btn go">اشترك الآن مقابل 500 أوقية جديدة</button><p>تعلّم بالوتيرة التي تناسبك، وراجع الدروس والتمارين كلما احتجت إلى ذلك.</p></div>
+ <div class="cta"><button class="btn go">اشترك الآن مقابل 300 أوقية جديدة</button><p>تعلّم بالوتيرة التي تناسبك، وراجع الدروس والتمارين كلما احتجت إلى ذلك.</p></div>
 </section>
 
 <section class="sec alt"><div class="w"><div class="all">
  <img src="https://res.cloudinary.com/dobbzalqp/image/upload/v1796211326/ct4qar2ksokjqdwkafrp.png" alt="">
  <h2>كل ما ستحصل عليه عند الاشتراك في Valide</h2><div id="al"></div>
  <p style="margin-top:14px;font-size:14px;color:var(--mut)">إجمالي القيمة المعلنة للدورة والهدايا: <s>1,900 أوقية جديدة</s></p>
- <div class="big">السعر الآن: <span>500 أوقية جديدة</span> فقط</div>
+ <div class="big">السعر الآن: <span>300 أوقية جديدة</span> فقط</div>
  <small style="color:var(--mut)">دفعة واحدة · دون اشتراك شهري</small><br><br>
  <button class="btn go" style="width:100%">اشترك الآن</button>
  <p style="font-size:13px;color:var(--mut);margin-top:8px">اشترك الآن وابدأ رحلتك في فهم الخوارزميات مع Valide.</p>
@@ -265,8 +336,8 @@ footer{background:#24408f;color:#fff;text-align:center;padding:18px;font-size:14
    <label>الاسم الكامل</label><input type="text" id="nm" placeholder="الاسم الكامل...">
    <label>رقم الهاتف</label><input type="tel" id="ph" placeholder="+222 ..." dir="ltr" style="text-align:right">
    <label>اختر وسيلة الدفع المحلية</label><div id="pms"></div>
-   <label class="up"><input type="checkbox" id="fc"><span><b>أضف شرحًا مباشرًا وجهًا لوجه مع إنيجيه مقابل 200 أوقية جديدة فقط.</b><br>جلسة شرح كاملة معي شخصيًا لمراجعة الدورة والإجابة عن أسئلتك — يصبح السعر 700 أوقية جديدة بدل 500.</span></label>
-   <div class="tot"><span>المجموع</span><span id="tt">500 أوقية جديدة</span></div>
+   <label class="up"><input type="checkbox" id="fc"><span><b>أضف شرحًا مباشرًا وجهًا لوجه مع إنيجيه مقابل 200 أوقية جديدة فقط.</b><br>جلسة شرح كاملة معي شخصيًا لمراجعة الدورة والإجابة عن أسئلتك — يصبح السعر 500 أوقية جديدة بدل 300.</span></label>
+   <div class="tot"><span>المجموع</span><span id="tt">300 أوقية جديدة</span></div>
    <div id="err"></div>
    <button class="btn" id="pay" style="width:100%">أكمل الطلب عبر واتساب</button>
    <p style="font-size:13px;color:var(--mut);margin-top:8px">حوّل المبلغ ثم أرسل صورة التحويل واسمك ورقمك ووسيلة الدفع عبر واتساب. بعد التحقق نؤكد طلبك ونرشدك للوصول إلى الدورة. لا حاجة لبطاقة بنكية.</p>
@@ -274,7 +345,7 @@ footer{background:#24408f;color:#fff;text-align:center;padding:18px;font-size:14
   <div class="c" style="text-align:center">
    <img src="https://res.cloudinary.com/dobbzalqp/image/upload/v1796211326/ct4qar2ksokjqdwkafrp.png" alt="" style="max-width:100%">
    <h3 style="font-size:26px">القيمة الكلية: <s style="color:#e03131">1,900</s></h3>
-   <div class="big">ولكن الآن بـ <span style="color:var(--green)">500 أوقية جديدة</span></div>
+   <div class="big">ولكن الآن بـ <span style="color:var(--green)">300 أوقية جديدة</span></div>
    <div id="al2" style="text-align:right;margin-top:14px"></div>
    <p style="margin-top:12px"><b>للدفع أو الاستفسار: +222 31 70 88 35</b></p>
    <a class="btn" style="margin-top:10px;text-decoration:none" href="https://wa.me/22231708835" target="_blank">تواصل عبر واتساب</a>
@@ -282,6 +353,42 @@ footer{background:#24408f;color:#fff;text-align:center;padding:18px;font-size:14
  </div>
  <div class="c" style="margin-top:22px"><h3>لماذا صُمّمت هذه الدورة؟</h3><p>مررت بتجربة الحصول على 5/20 في الخوارزميات، فأعدت بناء فهمي للمادة بدلًا من الاستسلام. ومن هذه التجربة جاءت الدورة: مساعدة الطلاب الموريتانيين على فهم الخوارزميات من الأساس، بالحسانية والمصطلحات الفرنسية، مع التركيز على التطبيق — لطلاب FST وLISCAE وSUPNUM ولكل طالب يريد تقوية أساسياته. <b>هدفنا أن تفهم طريقة الحل، لا أن تحفظ الإجابة فقط.</b></p></div>
 </div></div>
+
+<!-- FLASH SALE POPUP -->
+<div id="flash-overlay">
+  <div class="flash-modal">
+    <button class="flash-close" id="flash-close">✕</button>
+    <div class="flash-badge">● عرض خاص لك · لمدة 3 ساعات فقط</div>
+    <h2 class="flash-title">Flash Sale</h2>
+    <div class="flash-subtitle">كورس English Shortcut بعرض خاص لك فقط</div> <!-- Updated context text dynamically in JS -->
+    
+    <div class="flash-timer-label">ينتهي العرض خلال</div>
+    <div class="flash-timer">
+      <div><b id="ft-h">02</b><small>ساعات</small></div>
+      <div><b id="ft-m">59</b><small>دقيقة</small></div>
+      <div><b id="ft-s">40</b><small>ثانية</small></div>
+    </div>
+
+    <div class="flash-prices">
+      <div class="flash-price-box old">
+        <span>السعر الأساسي</span>
+        <s>1,500 MRU</s>
+      </div>
+      <div class="flash-price-box new">
+        <span>العرض الخاص بك</span>
+        <b>300 MRU</b>
+        <span class="flash-save">وفر 90%</span>
+      </div>
+    </div>
+
+    <p class="flash-desc">
+      السعر الأساسي للكورس <b>1,500 MRU</b>، لكن عرضك الخاص <b>300 MRU</b> فقط إذا اشتركت قبل انتهاء العدّاد.
+    </p>
+
+    <button class="btn flash-btn go" id="flash-buy">اشترك الآن بـ 300 MRU</button>
+    <div class="flash-guarantee">✔ ضمان استرداد الأموال لمدة 14 يومًا</div>
+  </div>
+</div>
 
 <div id="toast"></div>
 <a id="wa" href="https://wa.me/22231708835" target="_blank">💬 المساعدة</a>
@@ -294,13 +401,38 @@ const t0=Date.now(),p2=n=>String(n).padStart(2,'0');
 function tick(){const e=Math.floor((Date.now()-t0)/1000)%86400,r=86400-e,h=p2(r/3600|0),m=p2(r%3600/60|0),s=p2(r%60);
 $$('.tm3').forEach(el=>el.innerHTML=`<span class="cd" style="display:inline-flex"><b>${s}<small>ثانية</small></b>:<b>${m}<small>دقيقة</small></b>:<b>${h}<small>ساعة</small></b></span>`)}
 tick();setInterval(tick,1000);
+
+// Flash Sale Timer Logic
+let flashTime = 3 * 60 * 60; // 3 hours in seconds
+setInterval(() => {
+  if(flashTime > 0) flashTime--;
+  let h = p2(Math.floor(flashTime / 3600));
+  let m = p2(Math.floor((flashTime % 3600) / 60));
+  let s = p2(flashTime % 60);
+  if($('#ft-h')) {
+    $('#ft-h').textContent = h;
+    $('#ft-m').textContent = m;
+    $('#ft-s').textContent = s;
+  }
+}, 1000);
+
+// Show Flash Sale after 3 seconds
+setTimeout(() => {
+  $('#flash-overlay').classList.add('show');
+}, 3000);
+
+// Close popup
+$('#flash-close').onclick = () => {
+  $('#flash-overlay').classList.remove('show');
+};
+
 // testimonials 1
 const U='https://res.cloudinary.com/dobbzalqp/image/upload/';
 $('#t1').innerHTML=[
-['«كنت نجيب 5/20 في الخوارزميات، وقررت ما نستسلمش ونعاود نفهم المادة من الأساس. مع الوقت، بديت نطوّر مستواي ونفهم كيفاش نحلّ التمارين بطريقة صحيحة.»','إنيجيه سيد محمد عبد الرحمن','طالب ماستر في هندسة البيانات وتعلّم الآلة (Data Engineering & Machine Learning)','https://img.magnific.com/premium-vector/male-face-avatar-icon-set-flat-design-social-media-profiles_1281173-3806.jpg?w=2000'],
-['«أكثر شيء نحتاجه في الخوارزميات هو أن نفهم طريقة التفكير في التمرين، ماشي غير نحفظ الحل ونعاود نكتبه في الامتحان.»','طالب في تخصص تقني','طالب جامعي في مجال المعلوماتية (Informatique)','https://img.magnific.com/premium-vector/male-face-avatar-icon-set-flat-design-social-media-profiles_1281173-3806.jpg?w=2000'],
-['«الشرح بالحسانية مع المصطلحات الفرنسية يخلّي المفاهيم أقرب للفهم، خاصةً للطلاب اللي يواجهوا صعوبة في متابعة الشرح النظري وحده.»','طالبة في تخصص تقني','طالبة جامعية في مجال التكنولوجيا','https://img.magnific.com/vecteurs-premium/image-profil-avatar-homme-isolee-arriere-plan-image-profil-avatar-pour-homme_1293239-4841.jpg'],
-['«التطبيق وحلّ التمارين هما اللي يساعدوك تعرف واش فهمت الدرس فعلًا، وواش ما زلت تحتاج تتدرّب عليه.»','طالب جامعي','طالب في تخصص علمي أو تقني','https://img.magnific.com/vecteurs-premium/image-profil-avatar-homme-isolee-arriere-plan-image-profil-avatar-pour-homme_1293239-4841.jpg']
+['«هذ مشالله يستحق أكثر من سعرو»','Ahmedou Bamba','طالب ماستر في هندسة البيانات وتعلّم الآلة (Data Engineering & Machine Learning)','https://img.magnific.com/premium-vector/male-face-avatar-icon-set-flat-design-social-media-profiles_1281173-3806.jpg?w=2000'],
+['«ازين منتج هون»','طالب في تخصص تقني','Fatimetou Mint Ahmed','https://img.magnific.com/premium-vector/male-face-avatar-icon-set-flat-design-social-media-profiles_1281173-3806.jpg?w=2000'],
+['«مادكد تتخيل كم ساعدني هذ le course »','طالبة في تخصص تقني','Mohamed Lemine','https://img.magnific.com/vecteurs-premium/image-profil-avatar-homme-isolee-arriere-plan-image-profil-avatar-pour-homme_1293239-4841.jpg'],
+['«يستحق أكثر من ذ السعر»','طالب جامعي','mohamed','https://img.magnific.com/vecteurs-premium/image-profil-avatar-homme-isolee-arriere-plan-image-profil-avatar-pour-homme_1293239-4841.jpg']
 ].map(a=>`<div class="c tm"><div class="st">★★★★★</div><p>${a[0]}</p><div class="who"><img src="${a[3]}" alt=""><div><b>${a[1]}</b><span>${a[2]}</span></div></div></div>`).join('');
 $('#pb').innerHTML=[['📝','الاعتماد على حفظ الحلول الجاهزة','حفظ خوارزمية أو تمرين دون فهم خطوات الحل يجعلك تواجه صعوبة عندما يتغيّر السؤال أو يأتيك تمرين جديد في الامتحان.'],
 ['🧩','فهم الدرس دون القدرة على التطبيق','قد تفهم شرح الأستاذ أثناء المحاضرة، لكن عندما تمسك ورقة التمرين وحدك، تجد صعوبة في تحديد نقطة البداية وكيفية بناء الحل.'],
@@ -370,15 +502,22 @@ let pm=0;
 function rp(){$('#pms').innerHTML=PM.map((p,i)=>`<div class="pm ${i==pm?'on':''}" data-i="${i}"><img src="${U+p[2]}" alt=""><div><b>${p[1]}</b><br><small>رقم الحساب:</small> <code>${p[3]}</code></div><button type="button" data-c="${p[3]}">نسخ</button></div>`).join('');
 $$('.pm').forEach(e=>e.onclick=ev=>{pm=+e.dataset.i;if(ev.target.dataset.c)navigator.clipboard&&navigator.clipboard.writeText(ev.target.dataset.c);rp()})}
 rp();
-const tot=()=>$('#fc').checked?700:500;
+const tot=()=>$('#fc').checked?500:300; // Updated to 300 MRU base
 $('#fc').onchange=()=>$('#tt').textContent=tot()+' أوقية جديدة';
-const open=()=>{$('#lp').style.display='none';$('#co').style.display='block';$('#wa').style.display=$('#toast').style.display='none';scrollTo(0,0)};
+const open=()=>{
+  $('#flash-overlay').classList.remove('show'); // Close popup if open
+  $('#lp').style.display='none';
+  $('#co').style.display='block';
+  $('#wa').style.display=$('#toast').style.display='none';
+  scrollTo(0,0);
+};
 $$('.go').forEach(b=>b.onclick=open);
 $('#bk').onclick=()=>{$('#co').style.display='none';$('#lp').style.display='block';$('#wa').style.display=$('#toast').style.display='';scrollTo(0,0)};
 $('#pay').onclick=()=>{const n=$('#nm').value.trim(),p=$('#ph').value.trim();
 if(n.length<2||p.replace(/\D/g,'').length<8){$('#err').textContent='يرجى إدخال اسمك الكامل ورقم هاتفك الصحيح.';return}
 $('#err').textContent='';
-const m=`مرحبا، أريد الدفع لدورة إتقان الخوارزميات (Algorithms Masterclass) على Valide.\nالاسم: ${n}\nالهاتف: ${p}\nوسيلة الدفع: ${PM[pm][1]}\nالمبلغ: ${tot()} أوقية جديدة${$('#fc').checked?' (مع الشرح المباشر وجهًا لوجه)':''}\nسأرسل صورة التحويل الآن.`;
+// Updated WhatsApp message to include 90% discount note
+const m=`مرحبا، أريد الدفع لدورة إتقان الخوارزميات (Algorithms Masterclass) على Valide.\nالاسم: ${n}\nالهاتف: ${p}\nوسيلة الدفع: ${PM[pm][1]}\nالمبلغ: ${tot()} أوقية جديدة${$('#fc').checked?' (مع الشرح المباشر وجهًا لوجه)':''}\n\nأريد الاستفادة من عرض الخصم الخاص 90% للطلاب بسعر 300 أوقية جديدة.\nسأرسل صورة التحويل الآن.`;
 location.href='https://wa.me/22231708835?text='+encodeURIComponent(m)};
 </script>
 </body>
