@@ -3,35 +3,35 @@
 
 {% block title %}Dashboard — Valide Admin{% endblock %}
 {% block page_title %}Dashboard{% endblock %}
-{% block page_sub %}Welcome back, {{ admin_user.full_name|default:admin_user.username }} — here's how Valide is doing today.{% endblock %}
+{% block page_sub %}Welcome back, {{ admin_user.full_name|default:admin_user.username }} — course performance at a glance.{% endblock %}
 
 {% block content %}
 
   <!-- ============================================================
-       TOP STATS
+       PRIMARY KPIs — COURSES
   ============================================================ -->
   <div class="stats-grid">
 
     <div class="stat-card">
       <div class="stat-top">
         <div class="stat-ic" style="background:rgba(22,163,74,0.12); color:#16A34A">
-          <span class="material-symbols-outlined">inventory_2</span>
+          <span class="material-symbols-outlined">menu_book</span>
         </div>
-        <div class="stat-delta neutral">All</div>
+        <div class="stat-delta up">{{ open_courses }} open</div>
       </div>
-      <div class="stat-val">{{ total_products }}</div>
-      <div class="stat-lbl">Active products</div>
+      <div class="stat-val">{{ active_courses }}</div>
+      <div class="stat-lbl">Active courses <span style="opacity:.6">/ {{ total_courses }} total</span></div>
     </div>
 
     <div class="stat-card">
       <div class="stat-top">
         <div class="stat-ic" style="background:rgba(15,23,42,0.08); color:#0f172a">
-          <span class="material-symbols-outlined">receipt_long</span>
+          <span class="material-symbols-outlined">group</span>
         </div>
-        <div class="stat-delta neutral">All</div>
+        <div class="stat-delta {% if new_enrollments_7d > 0 %}up{% else %}neutral{% endif %}">+{{ new_enrollments_7d }} / 7d</div>
       </div>
-      <div class="stat-val">{{ total_payments }}</div>
-      <div class="stat-lbl">Total orders</div>
+      <div class="stat-val">{{ unique_enrolled_students }}</div>
+      <div class="stat-lbl">Enrolled students <span style="opacity:.6">· {{ active_enrollments }} enrollments</span></div>
     </div>
 
     <div class="stat-card">
@@ -39,75 +39,40 @@
         <div class="stat-ic" style="background:rgba(251,146,60,0.15); color:#C2410C">
           <span class="material-symbols-outlined">schedule</span>
         </div>
-        {% if pending_payments > 0 %}
-          <div class="stat-delta down">Pending</div>
+        {% if pending_course_payments > 0 %}
+          <div class="stat-delta down">{{ pending_course_payments }} pending</div>
         {% else %}
           <div class="stat-delta up">Clear</div>
         {% endif %}
       </div>
-      <div class="stat-val">{{ pending_payments }}</div>
-      <div class="stat-lbl">Pending payments</div>
+      <div class="stat-val">{{ total_course_payments }}</div>
+      <div class="stat-lbl">Course payments</div>
     </div>
 
     <div class="stat-card">
       <div class="stat-top">
         <div class="stat-ic" style="background:rgba(34,197,94,0.12); color:#16A34A">
-          <span class="material-symbols-outlined">check_circle</span>
+          <span class="material-symbols-outlined">payments</span>
         </div>
-        <div class="stat-delta up">Done</div>
+        <div class="stat-delta up">{{ revenue_7d|floatformat:0 }} / 7d</div>
       </div>
-      <div class="stat-val">{{ completed_payments }}</div>
-      <div class="stat-lbl">Completed payments</div>
+      <div class="stat-val">{{ revenue_total|floatformat:0 }} <span style="font-size:14px;opacity:.6">MRU</span></div>
+      <div class="stat-lbl">Confirmed revenue <span style="opacity:.6">· {{ revenue_pending|floatformat:0 }} pending</span></div>
     </div>
 
   </div>
 
   <!-- ============================================================
-       SMALLER STATS
+       COURSE STRUCTURE — modules / lessons / quizzes
   ============================================================ -->
   <div class="stats-grid-sm">
     <div class="mini-card">
       <div class="mini-ic" style="background:rgba(22,163,74,0.12); color:#16A34A">
-        <span class="material-symbols-outlined">reviews</span>
+        <span class="material-symbols-outlined">view_module</span>
       </div>
       <div>
-        <div class="mini-val">{{ total_reviews }}</div>
-        <div class="mini-lbl">Approved reviews</div>
-      </div>
-    </div>
-
-    <div class="mini-card">
-      <div class="mini-ic" style="background:rgba(15,23,42,0.08); color:#0f172a">
-        <span class="material-symbols-outlined">category</span>
-      </div>
-      <div>
-        <div class="mini-val">{{ total_categories }}</div>
-        <div class="mini-lbl">Categories</div>
-      </div>
-    </div>
-
-    <div class="mini-card">
-      <div class="mini-ic" style="background:rgba(251,146,60,0.15); color:#C2410C">
-        <span class="material-symbols-outlined">help</span>
-      </div>
-      <div>
-        <div class="mini-val">{{ total_faqs }}</div>
-        <div class="mini-lbl">Active FAQs</div>
-      </div>
-    </div>
-  </div>
-
-  <!-- ============================================================
-       COURSE STATS
-  ============================================================ -->
-  <div class="stats-grid-sm">
-    <div class="mini-card">
-      <div class="mini-ic" style="background:rgba(22,163,74,0.12); color:#16A34A">
-        <span class="material-symbols-outlined">menu_book</span>
-      </div>
-      <div>
-        <div class="mini-val">{{ total_courses }}</div>
-        <div class="mini-lbl">Active courses · {{ total_open_courses }} open</div>
+        <div class="mini-val">{{ published_modules }} <span style="font-size:13px;opacity:.6">/ {{ total_modules }}</span></div>
+        <div class="mini-lbl">Published modules</div>
       </div>
     </div>
 
@@ -116,105 +81,52 @@
         <span class="material-symbols-outlined">library_books</span>
       </div>
       <div>
-        <div class="mini-val">{{ total_lessons }}</div>
-        <div class="mini-lbl">Total lessons</div>
+        <div class="mini-val">{{ open_lessons }} <span style="font-size:13px;opacity:.6">/ {{ total_lessons }}</span></div>
+        <div class="mini-lbl">Open lessons · {{ preview_lessons }} previews</div>
+      </div>
+    </div>
+
+    <div class="mini-card">
+      <div class="mini-ic" style="background:rgba(251,146,60,0.15); color:#C2410C">
+        <span class="material-symbols-outlined">quiz</span>
+      </div>
+      <div>
+        <div class="mini-val">{{ total_quizzes }}</div>
+        <div class="mini-lbl">Active quizzes · {{ total_quiz_questions }} questions</div>
       </div>
     </div>
 
     <div class="mini-card">
       <div class="mini-ic" style="background:rgba(34,197,94,0.12); color:#16A34A">
-        <span class="material-symbols-outlined">group</span>
+        <span class="material-symbols-outlined">task_alt</span>
       </div>
       <div>
-        <div class="mini-val">{{ total_course_students }}</div>
-        <div class="mini-lbl">Enrolled students</div>
+        <div class="mini-val">{{ completed_lessons_total }}</div>
+        <div class="mini-lbl">Lessons completed · {{ quiz_passed_progress }} quizzes passed</div>
       </div>
     </div>
   </div>
 
   <!-- ============================================================
-       RECENT ORDERS + TOP PRODUCTS
+       ALERTS — expiring / expired access
   ============================================================ -->
-  <div class="row-flex" style="margin-bottom:28px;">
-
-    <div class="panel">
-      <div class="panel-head">
-        <h3>Recent orders</h3>
-        <a href="{% url 'core:admin_payments' %}" class="view-all">View all</a>
-      </div>
-      <div class="table-wrap">
-        {% if recent_payments %}
-          <table>
-            <thead>
-              <tr><th>Customer</th><th>Product</th><th>Amount</th><th>Status</th><th>Date</th></tr>
-            </thead>
-            <tbody>
-              {% for p in recent_payments %}
-                <tr>
-                  <td>
-                    <div class="cell-user">
-                      <div class="row-avatar" style="background:linear-gradient(135deg,#16A34A,#15803d)">
-                        {{ p.customer_name|slice:":2"|upper }}
-                      </div>
-                      {{ p.customer_name }}
-                    </div>
-                  </td>
-                  <td>{{ p.product.name|truncatechars:28 }}</td>
-                  <td>${{ p.amount|floatformat:0 }}</td>
-                  <td>
-                    {% if p.status == 'completed' %}
-                      <span class="badge success">Completed</span>
-                    {% elif p.status == 'confirmed' %}
-                      <span class="badge success">Confirmed</span>
-                    {% elif p.status == 'pending' %}
-                      <span class="badge pending">Pending</span>
-                    {% elif p.status == 'failed' %}
-                      <span class="badge failed">Failed</span>
-                    {% else %}
-                      <span class="badge">{{ p.status|title }}</span>
-                    {% endif %}
-                  </td>
-                  <td>{{ p.order_date|date:"M j" }}</td>
-                </tr>
-              {% endfor %}
-            </tbody>
-          </table>
-        {% else %}
-          <div class="empty-state">No orders yet. Once customers start buying, they'll appear here.</div>
-        {% endif %}
-      </div>
+  {% if expiring_soon > 0 or expired_access > 0 %}
+  <div class="panel" style="margin-bottom:20px; border-left:4px solid #C2410C;">
+    <div style="padding:16px 20px; display:flex; gap:24px; align-items:center; flex-wrap:wrap;">
+      <span class="material-symbols-outlined" style="color:#C2410C">warning</span>
+      {% if expiring_soon > 0 %}
+        <span><strong>{{ expiring_soon }}</strong> enrollment{{ expiring_soon|pluralize }} expiring within 14 days</span>
+      {% endif %}
+      {% if expired_access > 0 %}
+        <span><strong>{{ expired_access }}</strong> expired access record{{ expired_access|pluralize }} still flagged active</span>
+      {% endif %}
+      <a href="{% url 'core:admin_course_payments' %}" class="view-all" style="margin-left:auto;">Review</a>
     </div>
-
-    <div class="panel">
-      <div class="panel-head">
-        <h3>Top products</h3>
-      </div>
-      <div class="table-wrap">
-        {% if top_products %}
-          <table>
-            <thead>
-              <tr><th>Product</th><th>Category</th><th>Orders</th></tr>
-            </thead>
-            <tbody>
-              {% for prod in top_products %}
-                <tr>
-                  <td>{{ prod.name|truncatechars:26 }}</td>
-                  <td>{{ prod.category.name }}</td>
-                  <td><span class="badge success">{{ prod.payment_count }}</span></td>
-                </tr>
-              {% endfor %}
-            </tbody>
-          </table>
-        {% else %}
-          <div class="empty-state">No products yet.</div>
-        {% endif %}
-      </div>
-    </div>
-
   </div>
+  {% endif %}
 
   <!-- ============================================================
-       RECENT COURSE PAYMENTS + TOP COURSES
+       RECENT COURSE PAYMENTS + RECENT ENROLLMENTS
   ============================================================ -->
   <div class="row-flex" style="margin-bottom:28px;">
 
@@ -240,13 +152,11 @@
                       {{ cp.customer_name }}
                     </div>
                   </td>
-                  <td>{{ cp.course.title|truncatechars:28 }}</td>
+                  <td>{{ cp.course.title|truncatechars:26 }}</td>
                   <td>{{ cp.amount|floatformat:0 }} MRU</td>
                   <td>
-                    {% if cp.status == 'completed' %}
-                      <span class="badge success">Completed</span>
-                    {% elif cp.status == 'confirmed' %}
-                      <span class="badge success">Confirmed</span>
+                    {% if cp.status == 'completed' or cp.status == 'confirmed' %}
+                      <span class="badge success">{{ cp.status|title }}</span>
                     {% elif cp.status == 'pending' %}
                       <span class="badge pending">Pending</span>
                     {% elif cp.status == 'failed' %}
@@ -268,20 +178,78 @@
 
     <div class="panel">
       <div class="panel-head">
+        <h3>Recent enrollments</h3>
+      </div>
+      <div class="table-wrap">
+        {% if recent_enrollments %}
+          <table>
+            <thead>
+              <tr><th>Student</th><th>Course</th><th>Granted</th><th>Expires</th></tr>
+            </thead>
+            <tbody>
+              {% for e in recent_enrollments %}
+                <tr>
+                  <td>
+                    <div class="cell-user">
+                      <div class="row-avatar" style="background:linear-gradient(135deg,#16A34A,#15803d)">
+                        {{ e.user.username|slice:":2"|upper }}
+                      </div>
+                      {{ e.user.full_name|default:e.user.username }}
+                    </div>
+                  </td>
+                  <td>{{ e.course.title|truncatechars:22 }}</td>
+                  <td>{{ e.granted_at|date:"M j" }}</td>
+                  <td>
+                    {% if e.expires_at %}
+                      {% if e.expires_at < now %}
+                        <span class="badge failed">Expired</span>
+                      {% else %}
+                        {{ e.expires_at|date:"M j" }}
+                      {% endif %}
+                    {% else %}
+                      <span class="badge success">Lifetime</span>
+                    {% endif %}
+                  </td>
+                </tr>
+              {% endfor %}
+            </tbody>
+          </table>
+        {% else %}
+          <div class="empty-state">No enrollments yet.</div>
+        {% endif %}
+      </div>
+    </div>
+
+  </div>
+
+  <!-- ============================================================
+       TOP COURSES + TOP STUDENTS
+  ============================================================ -->
+  <div class="row-flex" style="margin-bottom:28px;">
+
+    <div class="panel">
+      <div class="panel-head">
         <h3>Top courses</h3>
+        <span style="font-size:12px;opacity:.55;">by students &amp; revenue</span>
       </div>
       <div class="table-wrap">
         {% if top_courses %}
           <table>
             <thead>
-              <tr><th>Course</th><th>Price</th><th>Students</th></tr>
+              <tr><th>Course</th><th>Students</th><th>Lessons</th><th>Revenue</th></tr>
             </thead>
             <tbody>
               {% for c in top_courses %}
                 <tr>
-                  <td>{{ c.title|truncatechars:26 }}</td>
-                  <td>{{ c.price|floatformat:0 }} MRU</td>
+                  <td>
+                    <div style="display:flex;align-items:center;gap:8px;">
+                      <span style="font-weight:600;">{{ c.title|truncatechars:24 }}</span>
+                      {% if c.is_open %}<span class="badge success" style="font-size:10px;">Open</span>{% endif %}
+                    </div>
+                  </td>
                   <td><span class="badge success">{{ c.student_count }}</span></td>
+                  <td>{{ c.lesson_count }}</td>
+                  <td>{{ c.revenue|default:0|floatformat:0 }} MRU</td>
                 </tr>
               {% endfor %}
             </tbody>
@@ -292,39 +260,144 @@
       </div>
     </div>
 
+    <div class="panel">
+      <div class="panel-head">
+        <h3>Top students</h3>
+        <span style="font-size:12px;opacity:.55;">by lessons completed</span>
+      </div>
+      <div class="table-wrap">
+        {% if top_students %}
+          <table>
+            <thead>
+              <tr><th>Student</th><th>Lessons done</th><th>Quizzes passed</th></tr>
+            </thead>
+            <tbody>
+              {% for s in top_students %}
+                <tr>
+                  <td>
+                    <div class="cell-user">
+                      <div class="row-avatar" style="background:linear-gradient(135deg,#0f172a,#334155)">
+                        {{ s.username|slice:":2"|upper }}
+                      </div>
+                      {{ s.full_name|default:s.username }}
+                    </div>
+                  </td>
+                  <td><span class="badge success">{{ s.completed }}</span></td>
+                  <td><span class="badge success">{{ s.quizzes_passed }}</span></td>
+                </tr>
+              {% endfor %}
+            </tbody>
+          </table>
+        {% else %}
+          <div class="empty-state">No student progress yet.</div>
+        {% endif %}
+      </div>
+    </div>
+
   </div>
 
   <!-- ============================================================
-       RECENT REVIEWS
+       COURSE COMPLETION PROGRESS
   ============================================================ -->
   <div class="panel" style="margin-bottom:28px;">
     <div class="panel-head">
-      <h3>Recent reviews</h3>
-      <a href="#" class="view-all">View all</a>
+      <h3>Course completion progress</h3>
+      <span style="font-size:12px;opacity:.55;">completed lessons ÷ (students × lessons)</span>
     </div>
-    {% if recent_reviews %}
-      {% for r in recent_reviews %}
-        <div class="review-item">
-          <div class="row-avatar" style="background:linear-gradient(135deg,#16A34A,#15803d); flex-shrink:0;">
-            {{ r.user_initials|default:r.user_name|slice:":2"|upper }}
-          </div>
-          <div class="review-body">
-            <div class="review-top">
-              <span class="review-name">{{ r.user_name }}</span>
-              <span class="stars-mini">
-                {% for i in "12345" %}
-                  <span class="material-symbols-outlined" style="opacity:{% if forloop.counter <= r.rating %}1{% else %}0.25{% endif %}">star</span>
-                {% endfor %}
+    {% if course_progress %}
+      <div style="padding:8px 20px 20px;">
+        {% for cp in course_progress %}
+          <div style="padding:12px 0; border-bottom:1px solid rgba(0,0,0,.05);">
+            <div style="display:flex; justify-content:space-between; margin-bottom:8px;">
+              <span style="font-weight:600;">{{ cp.course.title|truncatechars:40 }}</span>
+              <span style="font-size:13px; opacity:.65;">
+                {{ cp.completed }} / {{ cp.possible }} · <strong>{{ cp.pct }}%</strong>
               </span>
             </div>
-            <div class="review-country">{{ r.user_country|default:"—" }} · {{ r.product.name }}</div>
-            <div class="review-text">{{ r.comment|truncatechars:120 }}</div>
+            <div style="height:8px; background:rgba(0,0,0,.06); border-radius:4px; overflow:hidden;">
+              <div style="height:100%; width:{{ cp.pct }}%; background:linear-gradient(90deg,#16A34A,#22C55E); border-radius:4px; transition:width .4s;"></div>
+            </div>
           </div>
-        </div>
-      {% endfor %}
+        {% endfor %}
+      </div>
     {% else %}
-      <div class="empty-state">No reviews yet. Approved reviews will appear here.</div>
+      <div class="empty-state">No progress data yet.</div>
     {% endif %}
+  </div>
+
+  <!-- ============================================================
+       QUIZ ANALYTICS + RECENT QUIZ ATTEMPTS
+  ============================================================ -->
+  <div class="row-flex" style="margin-bottom:28px;">
+
+    <div class="panel">
+      <div class="panel-head">
+        <h3>Quiz analytics</h3>
+      </div>
+      <div style="padding:20px; display:grid; grid-template-columns:1fr 1fr; gap:16px;">
+        <div>
+          <div style="font-size:11px; text-transform:uppercase; letter-spacing:.05em; opacity:.55;">Total attempts</div>
+          <div style="font-size:28px; font-weight:700;">{{ total_quiz_attempts }}</div>
+        </div>
+        <div>
+          <div style="font-size:11px; text-transform:uppercase; letter-spacing:.05em; opacity:.55;">Passed</div>
+          <div style="font-size:28px; font-weight:700; color:#16A34A;">{{ passed_attempts }}</div>
+        </div>
+        <div>
+          <div style="font-size:11px; text-transform:uppercase; letter-spacing:.05em; opacity:.55;">Pass rate</div>
+          <div style="font-size:28px; font-weight:700;">{{ quiz_pass_rate }}%</div>
+        </div>
+        <div>
+          <div style="font-size:11px; text-transform:uppercase; letter-spacing:.05em; opacity:.55;">Avg score</div>
+          <div style="font-size:28px; font-weight:700;">{{ avg_quiz_score }}%</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="panel">
+      <div class="panel-head">
+        <h3>Recent quiz attempts</h3>
+      </div>
+      <div class="table-wrap">
+        {% if recent_quiz_attempts %}
+          <table>
+            <thead>
+              <tr><th>Student</th><th>Lesson</th><th>Score</th><th>Result</th></tr>
+            </thead>
+            <tbody>
+              {% for qa in recent_quiz_attempts %}
+                <tr>
+                  <td>{{ qa.user.username }}</td>
+                  <td>{{ qa.quiz.lesson.title|truncatechars:22 }}</td>
+                  <td>{{ qa.score_percentage }}%</td>
+                  <td>
+                    {% if qa.passed %}
+                      <span class="badge success">Passed</span>
+                    {% else %}
+                      <span class="badge failed">Failed</span>
+                    {% endif %}
+                  </td>
+                </tr>
+              {% endfor %}
+            </tbody>
+          </table>
+        {% else %}
+          <div class="empty-state">No quiz attempts yet.</div>
+        {% endif %}
+      </div>
+    </div>
+
+  </div>
+
+  <!-- ============================================================
+       REVENUE CHART — last 6 months
+  ============================================================ -->
+  <div class="panel" style="margin-bottom:28px;">
+    <div class="panel-head">
+      <h3>Course revenue — last 6 months</h3>
+      <span style="font-size:12px;opacity:.55;">confirmed + completed payments</span>
+    </div>
+    <div id="revenueChart" style="padding:20px; display:flex; align-items:flex-end; gap:12px; height:220px;"></div>
   </div>
 
 {% endblock %}
@@ -332,23 +405,23 @@
 {% block extra_scripts %}
 <script>
 /* =========================================================
-   Revenue bar chart — uses real order totals if available
+   Revenue bar chart — real data from view
 ========================================================= */
-const revenueData = {{ recent_payments|length }} > 0
-  ? [3.2, 3.8, 4.1, 4.6, 5.0, 5.4, 5.9, 6.4]   // static sample for now
-  : [0, 0, 0, 0, 0, 0, 0, 0];
-
-const months = ['Feb','Mar','Apr','May','Jun','Jul','Aug','Sep'];
-const max = Math.max(1, ...revenueData);
-const barsEl = document.getElementById('revenueBars');
-if(barsEl){
-  barsEl.innerHTML = '';
-  revenueData.forEach((v, i) => {
-    const h = Math.round((v / max) * 100);
+const revenueData = {{ revenue_by_month|safe }};
+const maxRev = Math.max(1, ...revenueData.map(d => d.value));
+const chartEl = document.getElementById('revenueChart');
+if (chartEl && revenueData.length) {
+  chartEl.innerHTML = '';
+  revenueData.forEach(d => {
+    const h = Math.round((d.value / maxRev) * 100);
     const col = document.createElement('div');
-    col.className = 'bar-col';
-    col.innerHTML = `<div class="bar" style="height:${h}%; opacity:${v === 0 ? 0.25 : 1}" title="$${v}k"></div><div class="m">${months[i]}</div>`;
-    barsEl.appendChild(col);
+    col.style.cssText = 'flex:1; display:flex; flex-direction:column; align-items:center; justify-content:flex-end; height:100%;';
+    col.innerHTML = `
+      <div style="font-size:11px; opacity:.7; margin-bottom:4px;">${d.value ? d.value.toFixed(0) : ''}</div>
+      <div style="width:100%; max-width:60px; height:${h}%; min-height:2px; background:linear-gradient(180deg,#22C55E,#16A34A); border-radius:6px 6px 0 0; opacity:${d.value === 0 ? 0.25 : 1}; transition:height .4s;"></div>
+      <div style="font-size:12px; opacity:.6; margin-top:8px;">${d.label}</div>
+    `;
+    chartEl.appendChild(col);
   });
 }
 </script>
