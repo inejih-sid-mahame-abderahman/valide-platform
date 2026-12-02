@@ -494,94 +494,312 @@ def admin_login(request):
         'error_message': error_message,
     })
 
-
 @login_required(login_url='core:admin_login')
 def admin_dashboard(request):
-    """Admin dashboard — all data from DB."""
+    """Admin dashboard — fully course-focused."""
     from .models import (
-        DigitalProduct, Review, Payment, Category, FAQ,
-        Course, Lesson, CoursePayment, CourseAccess,
+        Course, Module, Lesson, CoursePayment, CourseAccess,
+        LessonProgress, LessonQuiz, QuizAttempt, QuizQuestion,
+        PaymentMethod, User, Review, FAQ,
+    )
+    from django.db.models import Count, Sum, Q, Avg, F
+    from django.utils import timezone
+    from datetime import timedelta
+
+    now = timezone.now()
+    last_30 = now - timedelta(days=30)
+    last_7 = now - timedelta(days=7)
+
+    # ============================================================
+    # CORE COURSE COUNTS
+    # ============================================================
+    total_courses = Course.objects.count()
+    active_courses = Course.objects.filter(is_active=True).count()
+    open_courses = Course.objects.filter(is_active=True, is_open=True).count()
+
+    total_modules = Module.objects.count()
+    published_modules = Module.objects.filter(is_published=True).count()
+
+    total_lessons = Lesson.objects.count()
+    open_lessons = Lesson.objects.filter(is_open=True).count()
+    preview_lessons = Lesson.objects.filter(is_preview=True).count()
+
+    total_quizzes = LessonQuiz.objects.filter(is_active=True).count()
+    total_quiz_questions = QuizQuestion.objects.count()
+
+    # ============================================================
+    # STUDENTS & ENROLLMENTS
+    # ============================================================
+    total_students = User.objects.filter(role='student').count()
+    active_enrollments = CourseAccess.objects.filter(is_active=True).count()
+    unique_enrolled_students = (
+        CourseAccess.objects.filter(is_active=True)
+        .values('user').distinct().count()
+    )
+    new_enrollments_7d = CourseAccess.objects.filter(
+        granted_at__gte=last_7, is_active=True
+    ).count()
+    new_enrollments_30d = CourseAccess.objects.filter(
+        granted_at__gte=last_30, is_active=True
+    ).count()
+
+    # Expiring access (within next 14 days)
+    expiring_soon = CourseAccess.objects.filter(
+        is_active=True,
+        expires_at__isnull=False,
+        expires_at__lte=now + timedelta(days=14),
+        expires_at__gte=now,
+    ).count()
+
+    expired_access = CourseAccess.objects.filter(
+        is_active=True,
+        expires_at__isnull=False,
+        expires_at__lt=now,
+    ).count()
+
+    # ============================================================
+    # COURSE PAYMENTS & REVENUE
+    # ============================================================
+    course_payments = CoursePayment.objects.all()
+    total_course_payments = course_payments.count()
+    pending_course_payments = course_payments.filter(status='pending').count()
+    confirmed_course_payments = course_payments.filter(status='confirmed').count()
+    completed_course_payments = course_payments.filter(status='completed').count()
+    failed_course_payments = course_payments.filter(status='failed').count()
+
+    # Revenue (only completed/confirmed count as real revenue)
+    revenue_total = (
+        course_payments.filter(status__in=['completed', 'confirmed'])
+        .aggregate(total=Sum('amount'))['total'] or 0
+    )
+    revenue_pending = (
+        course_payments.filter(status='pending')
+        .aggregate(total=Sum('amount'))['total'] or 0
+    )
+    revenue_30d = (
+        course_payments.filter(
+            status__in=['completed', 'confirmed'],
+            order_date__gte=last_30
+        ).aggregate(total=Sum('amount'))['total'] or 0
+    )
+    revenue_7d = (
+        course_payments.filter(
+            status__in=['completed', 'confirmed'],
+            order_date__gte=last_7
+        ).aggregate(total=Sum('amount'))['total'] or 0
+    )
+    avg_order_value = (
+        revenue_total / completed_course_payments
+        if completed_course_payments else 0
     )
 
-    # Core counts
-    total_products = DigitalProduct.objects.filter(is_active=True).count()
-    total_categories = Category.objects.count()
+    # Payment method split
+    method_split = (
+        course_payments.filter(status__in=['completed', 'confirmed'])
+        .values('method_type')
+        .annotate(count=Count('id'), total=Sum('amount'))
+        .order_by('-count')
+    )
+
+    # ============================================================
+    # RECENT LISTS
+    # ============================================================
+    recent_course_payments = (
+        course_payments
+        .select_related('course', 'method', 'user')
+        .order_by('-order_date')[:8]
+    )
+
+    recent_enrollments = (
+        CourseAccess.objects
+        .filter(is_active=True)
+        .select_related('user', 'course')
+        .order_by('-granted_at')[:8]
+    )
+
+    recent_quiz_attempts = (
+        QuizAttempt.objects
+        .select_related('user', 'quiz', 'quiz__lesson')
+        .order_by('-started_at')[:8]
+    )
+
+    # ============================================================
+    # TOP COURSES (by enrollments + revenue)
+    # ============================================================
+    top_courses = (
+        Course.objects
+        .filter(is_active=True)
+        .annotate(
+            student_count=Count('user_access', filter=Q(user_access__is_active=True)),
+            lesson_count=Count('modules__lessons', distinct=True),
+            revenue=Sum(
+                'payments__amount',
+                filter=Q(payments__status__in=['completed', 'confirmed'])
+            ),
+        )
+        .order_by('-student_count', '-revenue')[:6]
+    )
+
+    # ============================================================
+    # COURSE-LEVEL PROGRESS (aggregate per course)
+    # ============================================================
+    # Completion rate = completed lessons / (total lessons × enrolled students)
+    course_progress = []
+    for c in Course.objects.filter(is_active=True).annotate(
+        student_count=Count('user_access', filter=Q(user_access__is_active=True)),
+        lesson_count=Count('modules__lessons', distinct=True),
+    ).order_by('-student_count')[:6]:
+        completed = LessonProgress.objects.filter(
+            lesson__module__course=c, is_completed=True
+        ).count()
+        possible = c.student_count * c.lesson_count
+        pct = round((completed / possible) * 100, 1) if possible else 0
+        course_progress.append({
+            'course': c,
+            'completed': completed,
+            'possible': possible,
+            'pct': pct,
+        })
+
+    # ============================================================
+    # QUIZ ANALYTICS
+    # ============================================================
+    total_quiz_attempts = QuizAttempt.objects.count()
+    passed_attempts = QuizAttempt.objects.filter(passed=True).count()
+    quiz_pass_rate = (
+        round((passed_attempts / total_quiz_attempts) * 100, 1)
+        if total_quiz_attempts else 0
+    )
+    avg_quiz_score = (
+        QuizAttempt.objects.aggregate(avg=Avg('score_percentage'))['avg'] or 0
+    )
+    avg_quiz_score = round(avg_quiz_score, 1)
+
+    # ============================================================
+    # STUDENT PROGRESS OVERVIEW
+    # ============================================================
+    total_lesson_progress = LessonProgress.objects.count()
+    completed_lessons_total = LessonProgress.objects.filter(
+        is_completed=True
+    ).count()
+    quiz_passed_progress = LessonProgress.objects.filter(
+        quiz_passed=True
+    ).count()
+
+    # Top students (by completed lessons)
+    top_students = (
+        User.objects
+        .filter(role='student')
+        .annotate(
+            completed=Count(
+                'lesson_progress',
+                filter=Q(lesson_progress__is_completed=True)
+            ),
+            quizzes_passed=Count(
+                'lesson_progress',
+                filter=Q(lesson_progress__quiz_passed=True)
+            ),
+        )
+        .filter(completed__gt=0)
+        .order_by('-completed', '-quizzes_passed')[:6]
+    )
+
+    # ============================================================
+    # REVENUE CHART — last 6 months
+    # ============================================================
+    revenue_by_month = []
+    for i in range(5, -1, -1):
+        month_start = (now.replace(day=1) - timedelta(days=i * 30)).replace(day=1)
+        month_end = (month_start + timedelta(days=32)).replace(day=1)
+        total = (
+            course_payments.filter(
+                status__in=['completed', 'confirmed'],
+                order_date__gte=month_start,
+                order_date__lt=month_end,
+            ).aggregate(s=Sum('amount'))['s'] or 0
+        )
+        revenue_by_month.append({
+            'label': month_start.strftime('%b'),
+            'value': float(total),
+        })
+
+    # ============================================================
+    # MISC (kept minimal — reviews & FAQs only)
+    # ============================================================
     total_reviews = Review.objects.filter(is_approved=True).count()
     total_faqs = FAQ.objects.filter(is_active=True).count()
 
-    # Payments
-    payments_qs = Payment.objects.all()
-    total_payments = payments_qs.count()
-    pending_payments = payments_qs.filter(status='pending').count()
-    completed_payments = payments_qs.filter(status='completed').count()
-
-    # Recent orders (latest 5) with product info
-    recent_payments = payments_qs.select_related('product', 'method').order_by('-order_date')[:5]
-
-    # Recent reviews (latest 3) with product info
     recent_reviews = (
         Review.objects.filter(is_approved=True)
         .select_related('product')
         .order_by('-created_at')[:3]
     )
 
-    # Top selling products (by number of payments)
-    top_products = (
-        DigitalProduct.objects
-        .filter(is_active=True)
-        .annotate(payment_count=Count('payments'))
-        .order_by('-payment_count')[:5]
-    )
-
-    # ============================================================
-    # COURSE STATS — NEW
-    # ============================================================
-    total_courses = Course.objects.filter(is_active=True).count()
-    total_open_courses = Course.objects.filter(is_active=True, is_open=True).count()
-    total_lessons = Lesson.objects.count()
-    total_course_students = CourseAccess.objects.filter(is_active=True).values('user').distinct().count()
-
-    # Recent course payments (latest 5)
-    recent_course_payments = (
-        CoursePayment.objects
-        .select_related('course', 'method')
-        .order_by('-order_date')[:5]
-    )
-
-    total_course_payments = CoursePayment.objects.count()
-    pending_course_payments = CoursePayment.objects.filter(status='pending').count()
-
-    # Top courses (by student count)
-    top_courses = (
-        Course.objects
-        .filter(is_active=True)
-        .annotate(student_count=Count('user_access'))
-        .order_by('-student_count')[:5]
-    )
-
     context = {
-        # Stats
-        'total_products': total_products,
-        'total_categories': total_categories,
-        'total_reviews': total_reviews,
-        'total_faqs': total_faqs,
-        'total_payments': total_payments,
-        'pending_payments': pending_payments,
-        'completed_payments': completed_payments,
-        # Lists
-        'recent_payments': recent_payments,
-        'recent_reviews': recent_reviews,
-        'top_products': top_products,
-        # Course stats — NEW
+        # Course structure
         'total_courses': total_courses,
-        'total_open_courses': total_open_courses,
+        'active_courses': active_courses,
+        'open_courses': open_courses,
+        'total_modules': total_modules,
+        'published_modules': published_modules,
         'total_lessons': total_lessons,
-        'total_course_students': total_course_students,
+        'open_lessons': open_lessons,
+        'preview_lessons': preview_lessons,
+        'total_quizzes': total_quizzes,
+        'total_quiz_questions': total_quiz_questions,
+
+        # Students & enrollments
+        'total_students': total_students,
+        'active_enrollments': active_enrollments,
+        'unique_enrolled_students': unique_enrolled_students,
+        'new_enrollments_7d': new_enrollments_7d,
+        'new_enrollments_30d': new_enrollments_30d,
+        'expiring_soon': expiring_soon,
+        'expired_access': expired_access,
+
+        # Payments & revenue
         'total_course_payments': total_course_payments,
         'pending_course_payments': pending_course_payments,
+        'confirmed_course_payments': confirmed_course_payments,
+        'completed_course_payments': completed_course_payments,
+        'failed_course_payments': failed_course_payments,
+        'revenue_total': revenue_total,
+        'revenue_pending': revenue_pending,
+        'revenue_30d': revenue_30d,
+        'revenue_7d': revenue_7d,
+        'avg_order_value': avg_order_value,
+        'method_split': method_split,
+
+        # Recent lists
         'recent_course_payments': recent_course_payments,
+        'recent_enrollments': recent_enrollments,
+        'recent_quiz_attempts': recent_quiz_attempts,
+
+        # Top / progress
         'top_courses': top_courses,
-        # Logged-in admin
+        'course_progress': course_progress,
+        'top_students': top_students,
+
+        # Quiz analytics
+        'total_quiz_attempts': total_quiz_attempts,
+        'passed_attempts': passed_attempts,
+        'quiz_pass_rate': quiz_pass_rate,
+        'avg_quiz_score': avg_quiz_score,
+
+        # Progress overview
+        'total_lesson_progress': total_lesson_progress,
+        'completed_lessons_total': completed_lessons_total,
+        'quiz_passed_progress': quiz_passed_progress,
+
+        # Chart
+        'revenue_by_month': revenue_by_month,
+
+        # Misc
+        'total_reviews': total_reviews,
+        'total_faqs': total_faqs,
+        'recent_reviews': recent_reviews,
+
+        # Admin
         'admin_user': request.user,
     }
     return render(request, 'admin/dashboard.html', context)
