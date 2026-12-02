@@ -43,9 +43,8 @@ a.nb.sg:hover{background:#ffd966!important}
 .badge{background:#eaf2ff;border:1px solid #cfe0fb;color:var(--navy);border-radius:30px;padding:8px 20px;text-align:center;font-size:15px;max-width:900px;margin:30px auto 20px}
 .hero h1{font-size:clamp(26px,5vw,48px);text-align:center}
 .hero p.sub{margin-top:14px}
-.vid{position:relative;max-width:860px;margin:0 auto;aspect-ratio:16/9;border-radius:14px;overflow:hidden;background:#000 center/cover;box-shadow:0 14px 40px #1b2f7a30;cursor:pointer}
+.vid{position:relative;max-width:860px;margin:0 auto;aspect-ratio:16/9;border-radius:14px;overflow:hidden;background:#000 center/cover;box-shadow:0 14px 40px #1b2f7a30}
 .vid iframe{width:100%;height:100%;border:0}
-.play{position:absolute;inset:0;margin:auto;width:78px;height:78px;border-radius:50%;background:#fffffff0;display:grid;place-items:center;font-size:30px;color:var(--navy)}
 /* offer */
 .offer{max-width:900px;margin:auto;background:#fff;border:1px solid var(--line);border-radius:18px;box-shadow:0 8px 30px #1b2f7a14;overflow:hidden}
 .offer>header{background:linear-gradient(90deg,#172a6e,#24408f);color:#fff;padding:12px 22px;font-weight:700;display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
@@ -152,7 +151,9 @@ footer{background:#24408f;color:#fff;text-align:center;padding:18px;font-size:14
  <div class="badge">للطلاب الذين يريدون فهم الخوارزميات بعمق، وتحسين مستواهم في الدراسة، والاستعداد للامتحانات بثقة أكبر،</div>
  <h1>تعلّم <span class="hl">الخوارزميات</span> من الصفر، وافهمها كما ينبغي<br>من أول تعليمة إلى حلّ التمارين <span class="hl">والمشاريع بنفسك</span></h1>
  <p class="sub"><b>دورة عملية في الخوارزميات، صُمّمت خصيصًا لطلاب التخصصات التقنية في موريتانيا، تجمع بين الشرح بالحسانية والمصطلحات الفرنسية المستخدمة في الجامعة، والتطبيق خطوة بخطوة، حتى لا تبقى الخوارزميات مجرد دروس تحفظها، بل تصبح مهارة تفهمها وتستخدمها بنفسك.</b></p>
- <div class="vid" id="vid"><img src="https://res.cloudinary.com/dobbzalqp/image/upload/v1796053124/qlx7xtj8cnltlgx4bcu4.png" alt="صورة مصغرة للفيديو" style="width:100%;height:100%;object-fit:cover;display:block"><div class="play">▶</div></div>
+ <div class="vid" id="vid">
+   <iframe src="https://www.youtube.com/embed/4XmCgrS5mu0?si=9TTELCS-8T9q-iUs" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+ </div>
 </section>
 
 <section class="sec alt"><div class="offer">
@@ -293,8 +294,6 @@ const t0=Date.now(),p2=n=>String(n).padStart(2,'0');
 function tick(){const e=Math.floor((Date.now()-t0)/1000)%86400,r=86400-e,h=p2(r/3600|0),m=p2(r%3600/60|0),s=p2(r%60);
 $$('.tm3').forEach(el=>el.innerHTML=`<span class="cd" style="display:inline-flex"><b>${s}<small>ثانية</small></b>:<b>${m}<small>دقيقة</small></b>:<b>${h}<small>ساعة</small></b></span>`)}
 tick();setInterval(tick,1000);
-// video - YouTube unlisted (Fixed with youtube-nocookie and rel=0)
-$('#vid').onclick=()=>$('#vid').innerHTML='<iframe src="https://www.youtube-nocookie.com/embed/4XmCgrS5mu0?rel=0&autoplay=1" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>';
 // testimonials 1
 const U='https://res.cloudinary.com/dobbzalqp/image/upload/';
 $('#t1').innerHTML=[
