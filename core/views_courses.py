@@ -150,6 +150,7 @@ def student_dashboard(request):
     """
     from .models import (
         CourseAccess, Lesson, LessonProgress, Course,
+        LessonQuiz, QuizAttempt,
     )
 
     user = request.user
@@ -264,6 +265,110 @@ def student_dashboard(request):
             'total_modules': course.total_modules,
         })
 
+    # ============================================================
+    # ✅ NEW: student_resources — من Lesson.attachment_urls (روابط DB)
+    # ============================================================
+    student_resources = []
+    lessons_with_attachments = (
+        Lesson.objects
+        .filter(module__course_id__in=owned_course_ids)
+        .exclude(attachment_urls=[])
+        .exclude(attachment_urls__isnull=True)
+        .select_related('module', 'module__course')
+        .order_by('-created_at')
+    )
+
+    for lesson in lessons_with_attachments:
+        for att_url in (lesson.attachment_urls or []):
+            if not att_url:
+                continue
+            url_lower = att_url.lower().split('?')[0]
+            if url_lower.endswith('.pdf'):
+                ext, icon, icon_bg = 'PDF', 'description', 'bg-[#0f172a]'
+            elif url_lower.endswith(('.doc', '.docx')):
+                ext, icon, icon_bg = 'DOCX', 'article', 'bg-[#16A34A]'
+            elif url_lower.endswith(('.xls', '.xlsx')):
+                ext, icon, icon_bg = 'XLSX', 'table_chart', 'bg-[#15803d]'
+            elif url_lower.endswith(('.ppt', '.pptx')):
+                ext, icon, icon_bg = 'PPTX', 'slideshow', 'bg-[#F97316]'
+            else:
+                ext, icon, icon_bg = 'FILE', 'insert_drive_file', 'bg-[#475569]'
+
+            file_name = att_url.split('/')[-1] or f"{lesson.title}.{ext.lower()}"
+            student_resources.append({
+                'title': lesson.title,
+                'subtitle': f"{ext} · {lesson.module.course.title}",
+                'url': att_url,
+                'file_name': file_name,
+                'ext': ext,
+                'icon': icon,
+                'icon_bg': icon_bg,
+            })
+
+    student_resources = student_resources[:5]
+
+    # ============================================================
+    # ✅ NEW: student_quizzes — من LessonQuiz المرتبطة بدروس الطالب
+    # ============================================================
+    student_quizzes = []
+    quizzes_qs = (
+        LessonQuiz.objects
+        .filter(
+            lesson__module__course_id__in=owned_course_ids,
+            is_active=True,
+        )
+        .select_related('lesson', 'lesson__module', 'lesson__module__course')
+        .order_by('-created_at')
+    )
+
+    for quiz in quizzes_qs:
+        # آخر محاولة لهذا الطالب على هذا الاختبار
+        latest_attempt = (
+            QuizAttempt.objects
+            .filter(user=user, quiz=quiz)
+            .order_by('-started_at')
+            .first()
+        )
+
+        if latest_attempt is None:
+            quiz_status = 'not_attempted'
+            quiz_status_label = 'لم يُؤدَّ بعد'
+            quiz_status_class = 'text-on-surface-variant'
+            quiz_score = None
+            quiz_btn_label = 'ابدأ'
+            quiz_btn_class = 'bg-[#0f172a] text-white hover:bg-[#1e293b]'
+        elif latest_attempt.passed:
+            quiz_status = 'passed'
+            quiz_status_label = f"✓ نجحت — {latest_attempt.score_percentage}%"
+            quiz_status_class = 'text-[#16A34A] font-semibold'
+            quiz_score = latest_attempt.score_percentage
+            quiz_btn_label = 'عرض'
+            quiz_btn_class = 'bg-surface-container-high text-on-surface hover:bg-surface-container-highest'
+        else:
+            quiz_status = 'failed'
+            quiz_status_label = f"✗ لم تنجح — {latest_attempt.score_percentage}%"
+            quiz_status_class = 'text-red-600 font-semibold'
+            quiz_score = latest_attempt.score_percentage
+            quiz_btn_label = 'أعد المحاولة'
+            quiz_btn_class = 'bg-[#0f172a] text-white hover:bg-[#1e293b]'
+
+        student_quizzes.append({
+            'quiz': quiz,
+            'lesson': quiz.lesson,
+            'course': quiz.lesson.module.course,
+            'status': quiz_status,
+            'status_label': quiz_status_label,
+            'status_class': quiz_status_class,
+            'score': quiz_score,
+            'btn_label': quiz_btn_label,
+            'btn_class': quiz_btn_class,
+            'take_url_name': 'core:student_quiz_take',
+            'result_url_name': 'core:student_quiz_result',
+            'latest_attempt_id': latest_attempt.id if latest_attempt else None,
+        })
+
+    student_quizzes = student_quizzes[:5]
+
     today = timezone.now()
 
     context = {
@@ -277,10 +382,11 @@ def student_dashboard(request):
         'overall_progress': overall_progress,
         'current_course_data': current_course_data,
         'recent_activity': recent_activity,
+        'student_resources': student_resources,
+        'student_quizzes': student_quizzes,
         'today': today,
     }
     return render(request, 'studentcourse/dashboard.html', context)
-
 
 @login_required(login_url='core:student_login')
 def student_courses(request):
