@@ -436,7 +436,7 @@
             <span class="material-symbols-outlined text-[#16A34A] text-[22px]">folder_open</span>
             <h2 class="text-[18px] font-bold text-on-surface">ملفاتي ومواردي</h2>
           </div>
-          <span class="text-[12px] text-on-surface-variant">{{ student_resources|length }}</span>
+          <span class="text-[12px] text-on-surface-variant">{{ total_resources_count }}</span>
         </div>
 
         {% if student_resources %}
@@ -461,16 +461,22 @@
             <p class="text-[13px]">لا توجد ملفات مرفقة بدروسك بعد.</p>
           </div>
         {% endif %}
+
+        <!-- Mini stat -->
+        <div class="flex items-center justify-between pt-3 border-t border-surface-container-high text-[12px]">
+          <span class="text-on-surface-variant">إجمالي الملفات المتاحة</span>
+          <span class="font-bold text-on-surface">{{ total_resources_count }} ملف</span>
+        </div>
       </div>
 
-      <!-- Tests / Quizzes Card — from LessonQuiz + QuizAttempt -->
+      <!-- Tests / Quizzes Card — فقط ما أدّاه الطالب فعلاً -->
       <div class="bg-surface-container-lowest rounded-2xl p-6 shadow-sm flex flex-col gap-4">
         <div class="flex items-center justify-between border-b border-surface-container-high pb-3">
           <div class="flex items-center gap-2.5">
             <span class="material-symbols-outlined text-[#0f172a] text-[22px]">quiz</span>
             <h2 class="text-[18px] font-bold text-on-surface">اختباراتي</h2>
           </div>
-          <span class="text-[12px] text-on-surface-variant">{{ student_quizzes|length }}</span>
+          <span class="text-[12px] text-on-surface-variant">{{ total_quizzes_attempted }}</span>
         </div>
 
         {% if student_quizzes %}
@@ -486,26 +492,31 @@
                   </span>
                 </div>
 
-                {% if q.status == 'passed' and q.latest_attempt_id %}
-                  <a href="{% url 'core:student_quiz_result' q.course.slug q.lesson.id q.latest_attempt_id %}"
-                     class="px-3 py-1.5 rounded-lg {{ q.btn_class }} text-[12px] font-semibold transition-colors shrink-0">
-                    {{ q.btn_label }}
-                  </a>
-                {% else %}
-                  <a href="{% url 'core:student_quiz_take' q.course.slug q.lesson.id %}"
-                     class="px-3 py-1.5 rounded-lg {{ q.btn_class }} text-[12px] font-semibold transition-colors shrink-0">
-                    {{ q.btn_label }}
-                  </a>
-                {% endif %}
+                <a href="{% url 'core:student_quiz_result' q.course.slug q.lesson.id q.attempt_id %}"
+                   class="px-3 py-1.5 rounded-lg bg-surface-container-high text-on-surface hover:bg-surface-container-highest text-[12px] font-semibold transition-colors shrink-0">
+                  عرض
+                </a>
               </div>
             {% endfor %}
           </div>
         {% else %}
           <div class="text-center py-6 text-on-surface-variant">
             <span class="material-symbols-outlined text-[40px] text-outline-variant mb-2">quiz</span>
-            <p class="text-[13px]">لا توجد اختبارات متاحة في دوراتك بعد.</p>
+            <p class="text-[13px]">لم تؤدِّ أي اختبار بعد. الاختبارات متاحة داخل الدروس.</p>
           </div>
         {% endif %}
+
+        <!-- Mini stats -->
+        <div class="pt-3 border-t border-surface-container-high flex flex-col gap-2">
+          <div class="flex items-center justify-between text-[12px]">
+            <span class="text-on-surface-variant">اختبارات أُدِّيت</span>
+            <span class="font-bold text-on-surface">{{ total_quizzes_attempted }}</span>
+          </div>
+          <div class="flex items-center justify-between text-[12px]">
+            <span class="text-on-surface-variant">اختبارات مجتازة</span>
+            <span class="font-bold text-[#16A34A]">{{ total_quizzes_passed }}</span>
+          </div>
+        </div>
       </div>
 
     </div>
