@@ -144,11 +144,13 @@
   #cpPage tbody tr:last-child td{ border-bottom:none; }
   #cpPage .cell-user{ display:flex; align-items:center; gap:10px; color:var(--ink); }
   #cpPage .cell-user .row-avatar{ width:32px; height:32px; font-size:.72rem; }
+  #cpPage .actions{ display:flex; gap:6px; flex-wrap:wrap; }
 
   /* Modal */
   #cpPage .overlay{ position:fixed; inset:0; background:rgba(15,23,42,.5); display:none; align-items:center; justify-content:center; z-index:50; }
   #cpPage .overlay.open{ display:flex; }
   #cpPage .modal{ background:#fff; border-radius:16px; padding:28px; max-width:460px; width:calc(100% - 32px); }
+  #cpPage .modal.modal-wide{ max-width:560px; }
   #cpPage .modal h3{ font-size:1.15rem; margin:0 0 8px; font-family:'Plus Jakarta Sans','Cairo',sans-serif; color:var(--ink); }
   #cpPage .modal p{ color:var(--ink-soft); font-size:.9rem; line-height:1.55; margin:0; }
   #cpPage .modal .btns{ display:flex; gap:10px; margin-top:22px; justify-content:flex-end; flex-wrap:wrap; }
@@ -323,11 +325,32 @@
               </td>
               <td>{{ p.get_method_type_display }}</td>
               <td>
-                {% if p.screenshot_url %}
-                  <a class="btn btn-outline btn-sm" href="{{ p.screenshot_url }}" target="_blank" rel="noopener">View screenshot</a>
-                {% else %}
-                  <span class="muted">—</span>
-                {% endif %}
+                <div class="actions">
+                  {% if p.screenshot_url %}
+                    <a class="btn btn-outline btn-sm" href="{{ p.screenshot_url }}" target="_blank" rel="noopener" title="View screenshot">View</a>
+                  {% endif %}
+                  <button
+                    class="btn btn-outline btn-sm js-edit"
+                    type="button"
+                    data-id="{{ p.id }}"
+                    data-student-id="{{ item.student_id }}"
+                    data-student-name="{{ item.student_name|escapejs }}"
+                    data-student-phone="{{ item.student_phone|escapejs }}"
+                    data-course-id="{{ item.course_id }}"
+                    data-course-title="{{ item.course_title|escapejs }}"
+                    data-amount="{{ p.amount }}"
+                    data-method="{{ p.method_type }}"
+                    data-status="{{ p.status }}"
+                    data-screenshot="{{ p.screenshot_url|escapejs }}"
+                  >Edit</button>
+                  <button
+                    class="btn btn-danger btn-sm js-delete"
+                    type="button"
+                    data-id="{{ p.id }}"
+                    data-name="{{ item.student_name|escapejs }}"
+                    data-course="{{ item.course_title|escapejs }}"
+                  >Delete</button>
+                </div>
               </td>
             </tr>
             {% endwith %}
@@ -341,7 +364,7 @@
 
 </div>
 
-<!-- CONFIRM MODAL -->
+<!-- CONFIRM MODAL (existing) -->
 <div class="overlay" id="dlg" role="dialog" aria-modal="true" aria-labelledby="dTitle">
   <div class="modal">
     <h3 id="dTitle">Grant course access?</h3>
@@ -354,7 +377,72 @@
   </div>
 </div>
 
-<!-- Hidden POST form used by JS -->
+<!-- EDIT MODAL -->
+<div class="overlay" id="editDlg" role="dialog" aria-modal="true" aria-labelledby="eTitle">
+  <div class="modal modal-wide">
+    <h3 id="eTitle">Edit Payment Record</h3>
+    <p style="margin-bottom:18px;">Update the payment details. Access will be synced automatically.</p>
+
+    <form method="POST" id="editForm">
+      {% csrf_token %}
+      <input type="hidden" name="action" value="edit">
+      <input type="hidden" name="payment_id" id="eId">
+      <input type="hidden" name="screenshot_url" id="eScreenshotUrl">
+
+      <label class="lbl" for="eStudent">Student</label>
+      <select class="inp" id="eStudent" name="student_id" required></select>
+
+      <label class="lbl" for="eCourse" style="margin-top:14px;">Course</label>
+      <select class="inp" id="eCourse" name="course_id" required>
+        {% for c in courses %}
+          <option value="{{ c.id }}">{{ c.title }} — {{ c.price|floatformat:0 }} MRU</option>
+        {% endfor %}
+      </select>
+
+      <label class="lbl" for="eAmount" style="margin-top:14px;">Amount (MRU)</label>
+      <input class="inp" id="eAmount" name="amount" type="number" min="0" step="0.01" required>
+
+      <label class="lbl" for="eMethod" style="margin-top:14px;">Payment Method</label>
+      <select class="inp" id="eMethod" name="method_type">
+        <option value="mauritania">Mauritania</option>
+        <option value="international">International</option>
+      </select>
+
+      <label class="lbl" for="eStatus" style="margin-top:14px;">Status</label>
+      <select class="inp" id="eStatus" name="status">
+        <option value="pending">Pending</option>
+        <option value="confirmed">Confirmed</option>
+        <option value="completed">Completed</option>
+        <option value="failed">Failed / Rejected</option>
+        <option value="refunded">Refunded</option>
+      </select>
+
+      <div class="btns">
+        <button class="btn btn-outline" type="button" id="eCancel">Cancel</button>
+        <button class="btn btn-primary" type="submit">Save Changes</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- DELETE MODAL -->
+<div class="overlay" id="delDlg" role="dialog" aria-modal="true" aria-labelledby="delTitle">
+  <div class="modal">
+    <h3 id="delTitle">Delete this payment record?</h3>
+    <p id="delText">This will permanently delete the payment record and revoke course access if it was granted by this payment.</p>
+    <div class="btns">
+      <button class="btn btn-outline" type="button" id="delCancel">Cancel</button>
+      <form method="POST" id="delForm" style="display:inline;">
+        {% csrf_token %}
+        <input type="hidden" name="action" value="delete">
+        <input type="hidden" name="payment_id" id="delId">
+        <button class="btn btn-danger" type="submit">Delete Permanently</button>
+      </form>
+    </div>
+  </div>
+</div>
+
+<!-- Hidden POST form used by JS (approve / reject) -->
 <form method="POST" id="postForm" style="display:none;">
   {% csrf_token %}
   <input type="hidden" name="action" id="pAction" value="">
@@ -701,6 +789,73 @@ var CLOUDINARY_UPLOAD_URL    = 'https://api.cloudinary.com/v1_1/' + CLOUDINARY_C
       $('pMethodType').value    = 'mauritania';
       $('pScreenshotUrl').value = S.imgUrl;
       $('postForm').submit();
+    }
+  });
+
+  /* ============================================================
+     EDIT & DELETE — Payment records
+  ============================================================ */
+  const editDlg        = $('editDlg');
+  const delDlg         = $('delDlg');
+  const eStudent       = $('eStudent');
+  const eCourse        = $('eCourse');
+  const eAmount        = $('eAmount');
+  const eMethod        = $('eMethod');
+  const eStatus        = $('eStatus');
+  const eId            = $('eId');
+  const eScreenshotUrl = $('eScreenshotUrl');
+
+  function ensureStudentOption(id, name, phone){
+    if (!id) return;
+    const exists = Array.from(eStudent.options).some(o => o.value === String(id));
+    if (!exists) {
+      const opt = document.createElement('option');
+      opt.value = id;
+      opt.textContent = `${name} (${phone})`;
+      eStudent.appendChild(opt);
+    }
+  }
+
+  document.querySelectorAll('.js-edit').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const d = btn.dataset;
+
+      ensureStudentOption(d.studentId, d.studentName, d.studentPhone);
+      eStudent.value = d.studentId || '';
+      eCourse.value  = d.courseId || '';
+      eAmount.value  = d.amount || '';
+      eMethod.value  = d.method || 'mauritania';
+      eStatus.value  = d.status || 'pending';
+      eId.value      = d.id;
+      eScreenshotUrl.value = d.screenshot || '';
+
+      editDlg.classList.add('open');
+      eAmount.focus();
+    });
+  });
+
+  $('eCancel').addEventListener('click', () => editDlg.classList.remove('open'));
+
+  document.querySelectorAll('.js-delete').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const d = btn.dataset;
+      $('delId').value = d.id;
+      $('delText').textContent =
+        `This will permanently delete the payment record for "${d.name}" — "${d.course}". ` +
+        `Course access will be revoked if it was granted by this payment.`;
+      delDlg.classList.add('open');
+    });
+  });
+
+  $('delCancel').addEventListener('click', () => delDlg.classList.remove('open'));
+
+  [editDlg, delDlg].forEach(dlg => {
+    dlg.addEventListener('click', e => { if (e.target === dlg) dlg.classList.remove('open'); });
+  });
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Escape') {
+      editDlg.classList.remove('open');
+      delDlg.classList.remove('open');
     }
   });
 
