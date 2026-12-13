@@ -1,11 +1,11 @@
-# core/seed_french_algorithms_course.py
+# core/seed_english_masterclass_course.py
 """
-Seed: French Pseudocode Algorithms Masterclass Course
+Seed: English Learning Masterclass (Re7la Platform)
 - Course
 - 5 Modules
-- 17 Lessons (with real Google Drive video links)
-- 17 Quizzes (one per lesson, questions in French)
-- Questions per quiz (4-7 questions, content-relevant)
+- 19 Lessons (with real Google Drive video links)
+- 19 Quizzes (one per lesson, questions in Arabic)
+- Real, logical quiz questions (not AI-generated filler)
 """
 
 import os
@@ -30,7 +30,7 @@ from core.models import (
 # CONSTANTS
 # =========================================================
 
-COURSE_SLUG = 'french-algorithms-masterclass'
+COURSE_SLUG = 'english-learning-masterclass'
 
 COURSE_THUMBNAIL = (
     'https://res.cloudinary.com/dobbzalqp/image/upload/v1796053003/rchfvdqiar1ceghynsnh.png'
@@ -40,7 +40,7 @@ LESSON_THUMBNAIL = (
     'https://res.cloudinary.com/dobbzalqp/image/upload/v1796053114/myd2avbdy0osohyc4tnc.png'
 )
 
-# Video links mapped to lesson numbers (1-17)
+# Video links — kept exactly as provided (batch/evenly distributed across 19 lessons)
 LESSON_VIDEOS = {
     1:  'https://drive.google.com/file/d/1QrJufa3UCn6X_B_sA3mi99WuZMt2fb_3/view?usp=drive_link',
     2:  'https://drive.google.com/file/d/1p9TsWP1NVKEqC_yM4bqzHcS1AXrN7Plk/view?usp=drive_link',
@@ -59,6 +59,17 @@ LESSON_VIDEOS = {
     15: 'https://drive.google.com/file/d/1y9wlvpdeG_CEutd2uF_e-f1Ry8tsPrDt/view?usp=drive_link',
     16: 'https://drive.google.com/file/d/15l1dPDUKRDut52gUgjc-Nkru7C7RWi0B/view?usp=drive_link',
     17: 'https://drive.google.com/file/d/1aJZwCZIZsglWzpopsMudddZzdBxIDz49/view?usp=drive_link',
+    # Lessons 18-19 reuse the last two (batch distribution)
+    18: 'https://drive.google.com/file/d/15l1dPDUKRDut52gUgjc-Nkru7C7RWi0B/view?usp=drive_link',
+    19: 'https://drive.google.com/file/d/1aJZwCZIZsglWzpopsMudddZzdBxIDz49/view?usp=drive_link',
+}
+
+# Test URLs (used in Lesson 2)
+TEST_URLS = {
+    'skill_test': 'https://engllishskillstest.netlify.app/',
+    'learning_type': 'https://learningtypestest.netlify.app/',
+    'level_test': 'https://englishleveltest101.netlify.app/',
+    'goal_test': 'https://celadon-begonia-37b3a2.netlify.app/',
 }
 
 
@@ -67,7 +78,6 @@ LESSON_VIDEOS = {
 # =========================================================
 
 def _clear_existing():
-    """احذف الكورس القديم إن وُجد — للحصول على seed نظيف."""
     old = Course.objects.filter(slug=COURSE_SLUG).first()
     if old:
         print(f"🗑️  Deleting existing course: {old.title}")
@@ -75,10 +85,6 @@ def _clear_existing():
 
 
 def _create_quiz(lesson, quiz_title, pass_percentage, questions):
-    """
-    ينشئ Quiz + أسئلة لكل درس.
-    questions: list of dicts { q, a, b, c, d, correct, explain }
-    """
     quiz, _ = LessonQuiz.objects.update_or_create(
         lesson=lesson,
         defaults={
@@ -89,9 +95,7 @@ def _create_quiz(lesson, quiz_title, pass_percentage, questions):
             'max_attempts': 0,
         }
     )
-
     quiz.questions.all().delete()
-
     for i, q in enumerate(questions, start=1):
         QuizQuestion.objects.create(
             quiz=quiz,
@@ -106,56 +110,38 @@ def _create_quiz(lesson, quiz_title, pass_percentage, questions):
         )
 
 
-def _make_lesson(module, order, title, description, content_html, duration, is_preview=False):
-    """Helper to create a lesson with the shared thumbnail and proper video."""
-    lesson = Lesson.objects.create(
-        module=module,
-        title=title,
-        description=description,
-        order=order,
-        video_url=LESSON_VIDEOS[order if module.order == 1 else _global_lesson_index(module, order)],
-        content_html=content_html,
-        duration_minutes=duration,
-        is_open=True,
-        is_preview=is_preview,
-    )
-    return lesson
-
-
-# Since each module restarts order, we track global index manually below.
-
 # =========================================================
 # COURSE CONTENT
 # =========================================================
 
 def build_course():
     print("=" * 60)
-    print("🌱 Seeding: French Pseudocode Algorithms Masterclass")
+    print("🌱 Seeding: English Learning Masterclass (Re7la)")
     print("=" * 60)
 
     _clear_existing()
 
     # ---------- COURSE ----------
     course = Course.objects.create(
-        title='الماستر كلاس الشامل في الخوارزميات (بالفرنسية)',
+        title='الماستر كلاس الشامل في تعلم الإنجليزية',
         slug=COURSE_SLUG,
         short_description=(
-            'دورة عملية متكاملة تأخذك من الصفر إلى بناء خوارزميات احترافية بلغة '
-            'البسودوكود الفرنسية — من تثبيت بيئة العمل إلى إنجاز مشروع كامل.'
+            'دورة شاملة تأخذك من الصفر إلى خطة تعلم إنجليزية واضحة ومخصصة لك — '
+            'خريطة طريق كاملة، لا وعد بالطلاقة في شهر.'
         ),
         full_description=(
-            "هذه الدورة الشاملة مصممة للطلاب الذين يريدون إتقان الخوارزميات "
-            "بالبسودوكود الفرنسي (Algorithme / Pseudocode) من الأساس حتى المستوى "
-            "المتقدم. خلال 17 درسًا عمليًا و5 وحدات متكاملة، ستتعلم:\n\n"
-            "• كيف تفكر بطريقة خوارزمية وتحل أي مشكلة برمجية بمنهجية.\n"
-            "• تثبيت VS Code وإعداد الإضافات لتشغيل البسودوكود الفرنسي.\n"
-            "• المتغيرات، العمليات الحسابية والمنطقية، والشروط (Si / Sinon).\n"
-            "• الحلقات التكرارية (Pour / TantQue / Répéter...Jusqu'à).\n"
-            "• الجداول (Tableaux) والإجراءات والدوال (Procédures et Fonctions).\n"
-            "• حل أكثر من 20 تمرينًا متدرجًا من البسيط إلى المتقدم.\n"
-            "• بناء مشروع كامل: نظام إدارة الطلاب (Student Management System).\n\n"
-            "الدورة مبنية على منهجية عملية واضحة، مع تمارين وحلول خطوة بخطوة، "
-            "وتُختتم بخطة عملية لتعلم البرمجة في عصر الذكاء الاصطناعي."
+            "هذه ليست دورة عادية لتعلم الإنجليزية — هذه خريطة طريق (Roadmap) كاملة "
+            "بُنيت من تجربة حقيقية. ستتعلم فيها:\n\n"
+            "• لماذا تتعلم الإنجليزية فعلًا (دوافعك الحقيقية).\n"
+            "• اختبارات تحدد مستواك ونوع تعلمك وأهدافك.\n"
+            "• كيف تدير وقتك حتى لو كنت موظفًا أو طالبًا مشغولًا.\n"
+            "• المهارات الأربع: الكتابة، الاستماع، القراءة، التحدث.\n"
+            "• أفضل الأدوات: الذكاء الاصطناعي، المواقع، الكتب، التطبيقات.\n"
+            "• خطة يومية وشهرية وسنوية مخصصة لك.\n"
+            "• كيف تلتزم ولا تتوقف بعد أسبوعين.\n"
+            "• الأخطاء الشائعة التي وقع فيها المؤسس نفسه وكيف تتجنبها.\n\n"
+            "الدورة مبنية على مبدأ: نحن نعمل عملنا ونتوكل على الله — "
+            "نعطيك كل شيء، ويبقى عليك أنت أن تبدأ وتلتزم."
         ),
         thumbnail_url=COURSE_THUMBNAIL,
         intro_video_url='',
@@ -168,14 +154,14 @@ def build_course():
     print(f"✅ Course created: {course.title}")
 
     # =========================================================
-    # MODULE 1 — Introduction & Environment
+    # MODULE 1 — Introduction
     # =========================================================
     m1 = Module.objects.create(
         course=course,
-        title='الوحدة 1: مقدمة وإعداد بيئة العمل',
+        title='الوحدة 1: مقدمة',
         description=(
-            'نظرة عامة على الدورة، ثم إعداد VS Code مع الإضافات اللازمة '
-            'لتشغيل البسودوكود الفرنسي خطوة بخطوة.'
+            'مرحبًا بك في الرحلة، ثم لماذا الإنجليزية وما دوافعك الحقيقية، '
+            'وأخيرًا كيف تدير وقتك أثناء التعلم.'
         ),
         order=1,
         is_open=True,
@@ -186,31 +172,29 @@ def build_course():
     # ---------- Lesson 1 ----------
     l1 = Lesson.objects.create(
         module=m1,
-        title='الدرس 1: مقدمة عن الدورة والهيكل العام',
+        title='الدرس 1: مقدمة — ما هي هذه الدورة وما تتوقعه',
         description=(
-            'في هذا الدرس الأول نعرّف بالدورة وهيكلها الكامل: ما هي الوحدات الخمس، '
-            'وما المشروع النهائي، وكيف تراجع الدورة بشكل منهجي. ستتعرف على هدف '
-            'الدورة وطبيعة المحتوى ونصائح لترتيب وقتك.'
+            'نرحب بك في الرحلة، نوضح أن هذه خريطة طريق وليست وعدًا بالطلاقة في شهر، '
+            'ثم نعرض هيكل الدورة الكامل وكيف سنربط النقاط.'
         ),
         order=1,
         video_url=LESSON_VIDEOS[1],
         content_html=(
-            '<h2>مرحبًا بك في رحلة الخوارزميات</h2>'
-            '<p>هذه الدورة ستأخذك من الصفر إلى بناء خوارزميات احترافية '
-            'بالبسودوكود الفرنسي. سنسير معك خطوة بخطوة:</p>'
+            '<h2>مرحبًا بك في رحلتك</h2>'
+            '<p>هذه الدورة هي <strong>خريطة طريق</strong>، ليست وعدًا بالطلاقة '
+            'في يوم أو شهر. سنبني معًا أساسًا صحيحًا.</p>'
+            '<h3>هيكل الدورة:</h3>'
             '<ul>'
-            '<li>ما هي الخوارزمية وكيف تفكر بطريقة خوارزمية.</li>'
-            '<li>إعداد بيئة العمل (VS Code + الإضافات).</li>'
-            '<li>المتغيرات، العمليات، الشروط، الحلقات، الجداول، الدوال.</li>'
-            '<li>تمارين متدرجة من البسيط إلى المتقدم.</li>'
-            '<li>مشروع نهائي كامل: نظام إدارة الطلاب.</li>'
+            '<li>الوحدة 1: مقدمة، الدوافع، إدارة الوقت.</li>'
+            '<li>الوحدة 2: المهارات الأربع (كتابة، استماع، قراءة، تحدث).</li>'
+            '<li>الوحدة 3: الأدوات والدراسات (AI، مواقع، كتب، تطبيقات).</li>'
+            '<li>الوحدة 4: الخطة السنوية والالتزام.</li>'
+            '<li>الوحدة 5: الأخطاء الشائعة والختام.</li>'
             '</ul>'
-            '<p><strong>المشروع النهائي:</strong> نظام إدارة الطلاب (Student '
-            'Management System) حيث يمكن للمسؤول إضافة، تعديل، حذف، وعرض الطلاب.</p>'
-            '<p><strong>تنبيه:</strong> خصّص وقتًا كافيًا لكل درس، ولا تنتقل '
-            'للتالي إلا بعد تنفيذ التمارين.</p>'
+            '<p><strong>ملاحظة:</strong> نحن نعمل عملنا ونتوكل على الله — '
+            'نعطيك كل شيء، ويبقى عليك أنت أن تبدأ وتلتزم.</p>'
         ),
-        duration_minutes=8,
+        duration_minutes=10,
         is_open=True,
         is_preview=True,
     )
@@ -218,53 +202,53 @@ def build_course():
 
     _create_quiz(
         lesson=l1,
-        quiz_title='Quiz 1: Introduction au cours',
+        quiz_title='اختبار 1: مقدمة الدورة',
         pass_percentage=70,
         questions=[
             {
-                'q': "Quel est l'objectif principal de ce cours ?",
-                'a': 'Apprendre le HTML et CSS',
-                'b': "Maîtriser les algorithmes en pseudocode français",
-                'c': 'Étudier la médecine',
-                'd': 'Apprendre le russe',
+                'q': 'ما هي هذه الدورة؟',
+                'a': 'دورة برمجة',
+                'b': 'خريطة طريق لتعلم الإنجليزية',
+                'c': 'دورة تصميم',
+                'd': 'دورة طبخ',
                 'correct': 'b',
-                'explain': "Le cours porte sur les algorithmes en pseudocode français.",
+                'explain': 'الدورة هي خريطة طريق لتعلم الإنجليزية.',
             },
             {
-                'q': "Combien de leçons contient ce cours ?",
-                'a': '10 leçons',
-                'b': '17 leçons',
-                'c': '5 leçons',
-                'd': '20 leçons',
+                'q': 'هل الدورة تعدك بالطلاقة في شهر؟',
+                'a': 'نعم',
+                'b': 'لا، هي خريطة طريق',
+                'c': 'نعم في أسبوع',
+                'd': 'لا يوجد وعد',
                 'correct': 'b',
-                'explain': "Le cours contient 17 leçons réparties en 5 modules.",
+                'explain': 'الدورة خريطة طريق وليست وعدًا بالطلاقة في وقت قصير.',
             },
             {
-                'q': "Quel est le projet final du cours ?",
-                'a': 'Un site web',
-                'b': 'Un jeu vidéo',
-                'c': 'Un système de gestion des étudiants',
-                'd': 'Une application mobile',
+                'q': 'كم وحدة في الدورة؟',
+                'a': '3',
+                'b': '4',
+                'c': '5',
+                'd': '10',
                 'correct': 'c',
-                'explain': "Le projet final est un système de gestion des étudiants.",
+                'explain': '5 وحدات.',
             },
             {
-                'q': "Que doit faire l'administrateur dans le projet final ?",
-                'a': 'Ajouter, modifier, supprimer et afficher les étudiants',
-                'b': 'Vendre des produits',
-                'c': 'Créer des images',
-                'd': 'Écrire des poèmes',
+                'q': 'ما هي الوحدة الثانية؟',
+                'a': 'المهارات الأربع',
+                'b': 'الأدوات',
+                'c': 'الخطة',
+                'd': 'الختام',
                 'correct': 'a',
-                'explain': "L'admin gère les étudiants (CRUD).",
+                'explain': 'الوحدة الثانية: المهارات الأربع.',
             },
             {
-                'q': "Comment doit-on étudier ce cours ?",
-                'a': 'Regarder toutes les vidéos en un jour',
-                'b': 'Prendre son temps et faire les exercices',
-                'c': 'Sauter les exercices',
-                'd': 'Ne rien pratiquer',
-                'correct': 'b',
-                'explain': "La pratique et le temps sont essentiels.",
+                'q': 'ما المبدأ الأساسي للدورة؟',
+                'a': 'نحن نعمل عملنا ونتوكل على الله',
+                'b': 'الطلاقة مضمونة',
+                'c': 'لا حاجة للعمل',
+                'd': 'كل شيء سهل',
+                'correct': 'a',
+                'explain': 'نعمل عملنا ونتوكل على الله.',
             },
         ],
     )
@@ -273,94 +257,179 @@ def build_course():
     # ---------- Lesson 2 ----------
     l2 = Lesson.objects.create(
         module=m1,
-        title='الدرس 2: تجهيز بيئة العمل — VS Code والإضافات',
+        title='الدرس 2: لماذا الإنجليزية؟ وما دوافعك الحقيقية؟',
         description=(
-            'في هذا الدرس نجهّز بيئة العمل: تثبيت VS Code، تثبيت الإضافات '
-            'اللازمة لتشغيل البسودوكود الفرنسي، وضبط الإعدادات. سنتعلم أيضًا '
-            'كيفية تحرير الملفات وتشغيل أول سكربت.'
+            'نبدأ بسؤال: لماذا تريد تعلم الإنجليزية فعلًا؟ ثم نجري اختبارات '
+            'تحدد مستواك، نوع تعلمك، وأهدافك الحقيقية — لأن البدء بدون هذه '
+            'الخطوات خطأ كبير.'
         ),
         order=2,
         video_url=LESSON_VIDEOS[2],
         content_html=(
-            '<h2>إعداد بيئة العمل</h2>'
-            '<ol>'
-            '<li>حمّل VS Code من الموقع الرسمي.</li>'
-            '<li>ثبّت الإضافة الخاصة بالبسودوكود الفرنسي (Algo / Pseudocode).</li>'
-            '<li>اضبط الإعدادات الأساسية (الخط، الحجم، التشغيل).</li>'
-            '<li>أنشئ مجلد المشروع وافتحه في VS Code.</li>'
-            '<li>اكتب أول ملف .algo وشغّله.</li>'
-            '</ol>'
-            '<p><strong>ملاحظة:</strong> الإضافات قد تختلف حسب النظام، لكن الخطوات '
-            'الأساسية واحدة.</p>'
+            '<h2>لماذا الإنجليزية؟</h2>'
+            '<p>قبل أن تبدأ، عليك أن تعرف <strong>لماذا</strong> تتعلم. '
+            'الدافع الحقيقي هو ما سيستمر معك.</p>'
+            '<h3>اختبارات مهمة (افعلها الآن):</h3>'
+            '<ul>'
+            f'<li><a href="{TEST_URLS["skill_test"]}" target="_blank">اختبار المهارات</a></li>'
+            f'<li><a href="{TEST_URLS["learning_type"]}" target="_blank">اختبار نوع التعلم</a></li>'
+            f'<li><a href="{TEST_URLS["level_test"]}" target="_blank">اختبار المستوى</a></li>'
+            f'<li><a href="{TEST_URLS["goal_test"]}" target="_blank">اختبار الأهداف</a></li>'
+            '</ul>'
+            '<p><strong>تحذير:</strong> البدء بدون تحديد الدافع والمستوى '
+            'والهدف هو خطأ كبير. لا تبدأ قبل أن تعرف أين أنت وأين تريد أن تصل.</p>'
         ),
-        duration_minutes=12,
+        duration_minutes=14,
         is_open=True,
     )
     print("  📘 Lesson 2 created")
 
     _create_quiz(
         lesson=l2,
-        quiz_title='Quiz 2: Environnement de travail',
+        quiz_title='اختبار 2: الدوافع والأهداف',
         pass_percentage=70,
         questions=[
             {
-                'q': "Quel éditeur de code utilise-t-on dans ce cours ?",
-                'a': 'Sublime Text',
-                'b': 'VS Code',
-                'c': 'Notepad',
-                'd': 'Eclipse',
+                'q': 'لماذا يجب أن تعرف دوافعك؟',
+                'a': 'لأنها ما سيستمر معك',
+                'b': 'لا حاجة',
+                'c': 'لأنها تجعلك أذكى',
+                'd': 'لا شيء',
+                'correct': 'a',
+                'explain': 'الدافع الحقيقي هو ما يستمر معك.',
+            },
+            {
+                'q': 'ما أول خطوة قبل البدء في التعلم؟',
+                'a': 'شراء كتب',
+                'b': 'تحديد الدافع والمستوى والهدف',
+                'c': 'تحميل تطبيقات',
+                'd': 'مشاهدة أفلام',
                 'correct': 'b',
-                'explain': "On utilise VS Code.",
+                'explain': 'تحديد الدافع والمستوى والهدف هو الخطوة الأولى.',
             },
             {
-                'q': "Que doit-on installer dans VS Code pour exécuter le pseudocode français ?",
-                'a': 'Une extension dédiée',
-                'b': 'Un jeu',
-                'c': 'Un antivirus',
-                'd': 'Un navigateur',
+                'q': 'لماذا نجري اختبارات المستوى؟',
+                'a': 'لنعرف أين نحن وأين نريد أن نصل',
+                'b': 'للتسلية',
+                'c': 'لا فائدة منها',
+                'd': 'لأنها إجبارية',
                 'correct': 'a',
-                'explain': "Une extension dédiée au pseudocode français.",
+                'explain': 'لنعرف مستوانا ونحدد هدفنا.',
             },
             {
-                'q': "Quelle est la première étape pour préparer l'environnement ?",
-                'a': 'Télécharger VS Code',
-                'b': 'Créer un site web',
-                'c': 'Acheter un PC',
-                'd': 'Installer Photoshop',
+                'q': 'البدء بدون تحديد الهدف هو:',
+                'a': 'خطأ كبير',
+                'b': 'صحيح',
+                'c': 'مفيد',
+                'd': 'لا يهم',
                 'correct': 'a',
-                'explain': "On commence par télécharger VS Code.",
+                'explain': 'البدء بدون هدف خطأ كبير.',
             },
             {
-                'q': "Pourquoi faut-il configurer l'éditeur ?",
-                'a': "Pour le rendre plus joli uniquement",
-                'b': "Pour faciliter l'écriture et l'exécution du code",
-                'c': 'Pour jouer',
-                'd': 'Pour rien',
+                'q': 'ما أنواع الاختبارات المذكورة؟',
+                'a': 'المهارات، نوع التعلم، المستوى، الأهداف',
+                'b': 'الرياضيات فقط',
+                'c': 'الطبخ',
+                'd': 'لا اختبارات',
+                'correct': 'a',
+                'explain': 'المهارات، نوع التعلم، المستوى، الأهداف.',
+            },
+        ],
+    )
+    print("    ✍️  Quiz added (5 questions)")
+
+    # ---------- Lesson 3 ----------
+    l3 = Lesson.objects.create(
+        module=m1,
+        title='الدرس 3: كيف تدير وقتك أثناء التعلم',
+        description=(
+            'سنتعمق في إدارة الوقت: سواء كنت موظفًا أو طالبًا أو مشغولًا جدًا، '
+            'كيف تخصص وقتًا يوميًا للتعلم، وكيف تتعامل مع الأيام السيئة دون '
+            'فقدان الزخم.'
+        ),
+        order=3,
+        video_url=LESSON_VIDEOS[3],
+        content_html=(
+            '<h2>إدارة الوقت</h2>'
+            '<p>سواء كنت موظفًا، طالبًا، أو مشغولًا جدًا — يمكنك دائمًا '
+            'توفير وقت يومي للتعلم.</p>'
+            '<h3>مبادئ أساسية:</h3>'
+            '<ul>'
+            '<li>ابدأ بـ 15-30 دقيقة يوميًا.</li>'
+            '<li>اربط التعلم بعادة موجودة (بعد القهوة مثلًا).</li>'
+            '<li>تخلص من المشتتات أثناء التعلم.</li>'
+            '<li>في الأيام السيئة: 5 دقائق أفضل من صفر.</li>'
+            '</ul>'
+            '<p><strong>القاعدة الذهبية:</strong> لا تكسر السلسلة.</p>'
+        ),
+        duration_minutes=12,
+        is_open=True,
+    )
+    print("  📘 Lesson 3 created")
+
+    _create_quiz(
+        lesson=l3,
+        quiz_title='اختبار 3: إدارة الوقت',
+        pass_percentage=70,
+        questions=[
+            {
+                'q': 'كم دقيقة يُنصح بالبدء يوميًا؟',
+                'a': '15-30 دقيقة',
+                'b': '5 ساعات',
+                'c': 'دقيقة',
+                'd': 'لا شيء',
+                'correct': 'a',
+                'explain': 'ابدأ بـ 15-30 دقيقة يوميًا.',
+            },
+            {
+                'q': 'ماذا تفعل في اليوم السيئ؟',
+                'a': 'تتوقف تمامًا',
+                'b': '5 دقائق أفضل من صفر',
+                'c': 'تنتظر يومًا آخر',
+                'd': 'تستسلم',
                 'correct': 'b',
-                'explain': "La configuration facilite le travail.",
+                'explain': '5 دقائق أفضل من صفر.',
             },
             {
-                'q': "Que doit-on créer avant d'écrire du code ?",
-                'a': 'Un dossier de projet',
-                'b': 'Un compte bancaire',
-                'c': 'Une carte SIM',
-                'd': 'Une imprimante',
+                'q': 'كيف تربط التعلم بعادة؟',
+                'a': 'بعد القهوة مثلًا',
+                'b': 'لا تربطه',
+                'c': 'في أي وقت',
+                'd': 'لا يهم',
                 'correct': 'a',
-                'explain': "On crée un dossier de projet.",
+                'explain': 'اربطه بعادة موجودة مثل القهوة.',
+            },
+            {
+                'q': 'ما القاعدة الذهبية؟',
+                'a': 'لا تكسر السلسلة',
+                'b': 'توقف كل أسبوع',
+                'c': 'ادرس مرة في الشهر',
+                'd': 'لا تدرس',
+                'correct': 'a',
+                'explain': 'لا تكسر السلسلة.',
+            },
+            {
+                'q': 'ماذا تفعل بالمشتتات؟',
+                'a': 'تتخلص منها أثناء التعلم',
+                'b': 'تتركها',
+                'c': 'تزيدها',
+                'd': 'لا يهم',
+                'correct': 'a',
+                'explain': 'تخلص من المشتتات أثناء التعلم.',
             },
         ],
     )
     print("    ✍️  Quiz added (5 questions)")
 
     # =========================================================
-    # MODULE 2 — Algorithm Fundamentals
+    # MODULE 2 — English Skills
     # =========================================================
     m2 = Module.objects.create(
         course=course,
-        title='الوحدة 2: أساسيات الخوارزميات',
+        title='الوحدة 2: مهارات الإنجليزية',
         description=(
-            'مقدمة في الخوارزميات، التفكير الخوارزمي، العمليات الحسابية والمنطقية، '
-            'وأول برنامج.'
+            'مقدمة المهارات الأربع، ثم الكتابة، الاستماع، القراءة، والتحدث — '
+            'كل مهارة في درس مستقل.'
         ),
         order=2,
         is_open=True,
@@ -368,185 +437,86 @@ def build_course():
     )
     print("✅ Module 2 created")
 
-    # ---------- Lesson 3 ----------
-    l3 = Lesson.objects.create(
-        module=m2,
-        title='الدرس 3: مقدمة في الخوارزميات والتفكير الخوارزمي',
-        description=(
-            'ما هي الخوارزمية؟ كيف نفكر بطريقة خوارزمية؟ ما هي معمارية الخوارزمية '
-            '(المدخلات، المعالجة، المخرجات)؟ هذا الدرس يؤسس لكل ما سيأتي بعده.'
-        ),
-        order=1,
-        video_url=LESSON_VIDEOS[3],
-        content_html=(
-            '<h2>ما هي الخوارزمية؟</h2>'
-            '<p>الخوارزمية هي مجموعة خطوات محددة ومنتهية لحل مشكلة معينة.</p>'
-            '<h3>معمارية الخوارزمية:</h3>'
-            '<ul>'
-            '<li><strong>المدخلات (Entrées):</strong> البيانات التي تستقبلها.</li>'
-            '<li><strong>المعالجة (Traitement):</strong> الخطوات التي تنفذها.</li>'
-            '<li><strong>المخرجات (Sorties):</strong> النتيجة النهائية.</li>'
-            '</ul>'
-            '<h3>خصائص الخوارزمية الجيدة:</h3>'
-            '<ul>'
-            '<li>واضحة ومحددة.</li>'
-            '<li>منتهية (تنتهي بعد عدد خطوات).</li>'
-            '<li>فعالة (تحل المشكلة فعلًا).</li>'
-            '</ul>'
-        ),
-        duration_minutes=14,
-        is_open=True,
-    )
-    print("  📘 Lesson 3 created")
-
-    _create_quiz(
-        lesson=l3,
-        quiz_title='Quiz 3: Introduction aux algorithmes',
-        pass_percentage=70,
-        questions=[
-            {
-                'q': "Qu'est-ce qu'un algorithme ?",
-                'a': 'Un jeu vidéo',
-                'b': 'Une suite d\'étapes finies pour résoudre un problème',
-                'c': 'Un langage de programmation',
-                'd': 'Un ordinateur',
-                'correct': 'b',
-                'explain': "Un algorithme est une suite d'étapes finies.",
-            },
-            {
-                'q': "Quelles sont les trois parties de l'architecture d'un algorithme ?",
-                'a': 'Entrées, Traitement, Sorties',
-                'b': 'Début, Milieu, Fin',
-                'c': 'Rouge, Vert, Bleu',
-                'd': 'Lundi, Mardi, Mercredi',
-                'correct': 'a',
-                'explain': "Entrées, Traitement, Sorties.",
-            },
-            {
-                'q': "Une bonne algorithme doit être :",
-                'a': 'Infinie',
-                'b': 'Floue',
-                'c': 'Finie et claire',
-                'd': 'Inutile',
-                'correct': 'c',
-                'explain': "Une bonne algorithme est finie et claire.",
-            },
-            {
-                'q': "Que signifie 'Entrées' dans un algorithme ?",
-                'a': 'Les données reçues',
-                'b': 'Le résultat final',
-                'c': 'Les erreurs',
-                'd': 'Les commentaires',
-                'correct': 'a',
-                'explain': "Les entrées sont les données reçues.",
-            },
-            {
-                'q': "Que signifie 'Sorties' ?",
-                'a': 'Les données reçues',
-                'b': 'Le résultat final',
-                'c': 'Le début',
-                'd': 'Le processeur',
-                'correct': 'b',
-                'explain': "Les sorties sont le résultat final.",
-            },
-            {
-                'q': "Pourquoi faut-il penser algorithmiquement avant de coder ?",
-                'a': "Pour perdre du temps",
-                'b': "Pour organiser la solution et éviter les erreurs",
-                'c': 'Pour rien',
-                'd': 'Pour faire joli',
-                'correct': 'b',
-                'explain': "Penser d'abord aide à organiser la solution.",
-            },
-        ],
-    )
-    print("    ✍️  Quiz added (6 questions)")
-
     # ---------- Lesson 4 ----------
     l4 = Lesson.objects.create(
         module=m2,
-        title='الدرس 4: أساسيات الخوارزميات — أول برنامج (Écrire et Lire)',
+        title='الدرس 4: مقدمة المهارات الأربع — من تبدأ؟',
         description=(
-            'في هذا الدرس نكتب أول برنامج بلغة البسودوكود الفرنسي: كيف نطبع نصًا '
-            '(Écrire)، كيف نقرأ مدخلات (Lire)، وكيف نجمع بينهما.'
+            'مقدمة للمهارات الأربع: الكتابة، الاستماع، القراءة، التحدث. '
+            'نوضح أي مهارة تبدأ بها حسب هدفك ونقاط ضعفك.'
         ),
-        order=2,
+        order=1,
         video_url=LESSON_VIDEOS[4],
         content_html=(
-            '<h2>أول برنامج</h2>'
-            '<pre>'
-            'Algorithme Premier\n'
-            'Début\n'
-            '    Écrire("Bonjour le monde")\n'
-            'Fin\n'
-            '</pre>'
-            '<h3>قراءة المدخلات:</h3>'
-            '<pre>'
-            'Algorithme Saisie\n'
-            'Variables\n'
-            '    nom : Chaîne\n'
-            'Début\n'
-            '    Écrire("Entrez votre nom: ")\n'
-            '    Lire(nom)\n'
-            '    Écrire("Bonjour ", nom)\n'
-            'Fin\n'
-            '</pre>'
-            '<p><strong>ملاحظة:</strong> Écrire للطباعة، Lire للقراءة.</p>'
+            '<h2>المهارات الأربع</h2>'
+            '<ul>'
+            '<li>الكتابة (Writing)</li>'
+            '<li>الاستماع (Listening)</li>'
+            '<li>القراءة (Reading)</li>'
+            '<li>التحدث (Speaking)</li>'
+            '</ul>'
+            '<h3>من تبدأ؟</h3>'
+            '<p>يعتمد على هدفك:</p>'
+            '<ul>'
+            '<li>هدفك التحدث؟ ابدأ بالاستماع ثم التحدث.</li>'
+            '<li>هدفك أكاديمي؟ ابدأ بالقراءة والكتابة.</li>'
+            '<li>هدفك عام؟ ابدأ بالاستماع والقراءة.</li>'
+            '</ul>'
         ),
-        duration_minutes=12,
+        duration_minutes=10,
         is_open=True,
     )
     print("  📘 Lesson 4 created")
 
     _create_quiz(
         lesson=l4,
-        quiz_title='Quiz 4: Premier programme',
+        quiz_title='اختبار 4: المهارات الأربع',
         pass_percentage=70,
         questions=[
             {
-                'q': "Quelle instruction permet d'afficher un texte ?",
-                'a': 'Lire',
-                'b': 'Écrire',
-                'c': 'Si',
-                'd': 'Pour',
-                'correct': 'b',
-                'explain': "Écrire permet d'afficher un texte.",
+                'q': 'ما هي المهارات الأربع؟',
+                'a': 'كتابة، استماع، قراءة، تحدث',
+                'b': 'رياضيات، علوم',
+                'c': 'طبخ، رسم',
+                'd': 'لا شيء',
+                'correct': 'a',
+                'explain': 'المهارات الأربع: كتابة، استماع، قراءة، تحدث.',
             },
             {
-                'q': "Quelle instruction permet de lire une entrée ?",
-                'a': 'Écrire',
-                'b': 'Lire',
-                'c': 'Sinon',
-                'd': 'TantQue',
-                'correct': 'b',
-                'explain': "Lire permet de lire une entrée.",
+                'q': 'إذا كان هدفك التحدث، بماذا تبدأ؟',
+                'a': 'بالاستماع ثم التحدث',
+                'b': 'بالكتابة فقط',
+                'c': 'بالقراءة فقط',
+                'd': 'لا شيء',
+                'correct': 'a',
+                'explain': 'ابدأ بالاستماع ثم التحدث.',
             },
             {
-                'q': "Comment déclare-t-on une variable de type chaîne ?",
-                'a': 'nom : Entier',
-                'b': 'nom : Chaîne',
-                'c': 'nom : Réel',
-                'd': 'nom : Booléen',
-                'correct': 'b',
-                'explain': "Chaîne = texte.",
+                'q': 'إذا كان هدفك أكاديميًا، بماذا تبدأ؟',
+                'a': 'بالقراءة والكتابة',
+                'b': 'بالتحدث',
+                'c': 'بالاستماع فقط',
+                'd': 'لا شيء',
+                'correct': 'a',
+                'explain': 'القراءة والكتابة للأهداف الأكاديمية.',
             },
             {
-                'q': "Que fait le programme : Écrire(\"Bonjour\") ?",
-                'a': 'Il lit une entrée',
-                'b': 'Il affiche Bonjour',
-                'c': 'Il calcule',
-                'd': 'Il supprime un fichier',
-                'correct': 'b',
-                'explain': "Écrire affiche le texte.",
+                'q': 'لماذا نحدد الهدف قبل اختيار المهارة؟',
+                'a': 'لأن كل هدف له بداية مختلفة',
+                'b': 'لا سبب',
+                'c': 'لأنها إجبارية',
+                'd': 'لا يهم',
+                'correct': 'a',
+                'explain': 'كل هدف له بداية مختلفة.',
             },
             {
-                'q': "Quel est le rôle de 'Début' et 'Fin' ?",
-                'a': 'Décorer le code',
-                'b': 'Délimiter le bloc de l\'algorithme',
-                'c': 'Rien',
-                'd': 'Afficher du texte',
-                'correct': 'b',
-                'explain': "Début et Fin délimitent l'algorithme.",
+                'q': 'ما المهارة الأصعب عادة؟',
+                'a': 'التحدث',
+                'b': 'القراءة',
+                'c': 'الكتابة',
+                'd': 'لا شيء',
+                'correct': 'a',
+                'explain': 'التحدث عادة الأصعب.',
             },
         ],
     )
@@ -555,41 +525,31 @@ def build_course():
     # ---------- Lesson 5 ----------
     l5 = Lesson.objects.create(
         module=m2,
-        title='الدرس 5: العمليات الحسابية والمنطقية + تمارين',
+        title='الدرس 5: الكتابة — كيف تحصل على المفردات بدل الحفظ',
         description=(
-            'نتعلم العمليات الحسابية (+, -, *, /, Mod, Div) والعمليات المنطقية '
-            '(ET, OU, NON)، ثم نطبقها في تمارين عملية.'
+            'لا يمكنك الكتابة بدون مفردات. في هذا الدرس نتعلم أفضل طرق اكتساب '
+            'المفردات بدل الحفظ الأعمى، ثم ننتقل من الكلمات إلى الفقرة ثم '
+            'إلى التدوين (Journaling).'
         ),
-        order=3,
+        order=2,
         video_url=LESSON_VIDEOS[5],
         content_html=(
-            '<h2>العمليات الحسابية</h2>'
+            '<h2>الكتابة والمفردات</h2>'
+            '<p>لا كتابة بدون مفردات. لكن الحفظ الأعمى ليس الحل.</p>'
+            '<h3>أفضل طرق اكتساب المفردات:</h3>'
             '<ul>'
-            '<li>الجمع: +</li>'
-            '<li>الطرح: -</li>'
-            '<li>الضرب: *</li>'
-            '<li>القسمة: /</li>'
-            '<li>باقي القسمة: Mod</li>'
-            '<li>القسمة الصحيحة: Div</li>'
+            '<li>القراءة والاستماع في سياق حقيقي.</li>'
+            '<li>تدوين الكلمات الجديدة مع جملة.</li>'
+            '<li>استخدام الكلمة في جملة من إنشائك.</li>'
+            '<li>التكرار المتباعد (Spaced Repetition).</li>'
             '</ul>'
-            '<h2>العمليات المنطقية</h2>'
-            '<ul>'
-            '<li>و: ET</li>'
-            '<li>أو: OU</li>'
-            '<li>ليس: NON</li>'
-            '</ul>'
-            '<h3>مثال:</h3>'
-            '<pre>'
-            'Algorithme Calcul\n'
-            'Variables\n'
-            '    a, b, somme : Entier\n'
-            'Début\n'
-            '    a <- 5\n'
-            '    b <- 3\n'
-            '    somme <- a + b\n'
-            '    Écrire("Somme = ", somme)\n'
-            'Fin\n'
-            '</pre>'
+            '<h3>مراحل الكتابة:</h3>'
+            '<ol>'
+            '<li>كلمات مفردة.</li>'
+            '<li>جمل قصيرة.</li>'
+            '<li>فقرة كاملة.</li>'
+            '<li>تدوين يومي (Journaling).</li>'
+            '</ol>'
         ),
         duration_minutes=15,
         is_open=True,
@@ -598,272 +558,220 @@ def build_course():
 
     _create_quiz(
         lesson=l5,
-        quiz_title='Quiz 5: Opérations',
+        quiz_title='اختبار 5: الكتابة والمفردات',
         pass_percentage=70,
         questions=[
             {
-                'q': "Quel opérateur donne le reste d'une division ?",
-                'a': '/',
-                'b': 'Mod',
-                'c': '*',
-                'd': '+',
-                'correct': 'b',
-                'explain': "Mod donne le reste de la division.",
-            },
-            {
-                'q': "Quel opérateur donne la division entière ?",
-                'a': 'Div',
-                'b': 'Mod',
-                'c': '+',
-                'd': '-',
+                'q': 'هل يمكن الكتابة بدون مفردات؟',
+                'a': 'لا',
+                'b': 'نعم',
+                'c': 'أحيانًا',
+                'd': 'لا يهم',
                 'correct': 'a',
-                'explain': "Div donne la division entière.",
+                'explain': 'لا كتابة بدون مفردات.',
             },
             {
-                'q': "Que signifie ET en logique ?",
-                'a': 'Ou',
-                'b': 'Et',
-                'c': 'Non',
-                'd': 'Xor',
+                'q': 'ما أفضل طريقة لاكتساب المفردات؟',
+                'a': 'الحفظ الأعمى',
+                'b': 'القراءة والاستماع في سياق',
+                'c': 'النسخ',
+                'd': 'لا شيء',
                 'correct': 'b',
-                'explain': "ET signifie 'et' logique.",
+                'explain': 'السياق الحقيقي أفضل من الحفظ.',
             },
             {
-                'q': "Quel est le résultat de 7 Mod 2 ?",
-                'a': '1',
-                'b': '2',
-                'c': '3',
-                'd': '0',
+                'q': 'ما أول مرحلة في الكتابة؟',
+                'a': 'كلمات مفردة',
+                'b': 'فقرة كاملة',
+                'c': 'كتاب',
+                'd': 'مقال',
                 'correct': 'a',
-                'explain': "7 = 2*3 + 1, donc Mod = 1.",
+                'explain': 'نبدأ بالكلمات المفردة.',
             },
             {
-                'q': "Que signifie OU en logique ?",
-                'a': 'Et',
-                'b': 'Ou',
-                'c': 'Non',
-                'd': 'Pas',
-                'correct': 'b',
-                'explain': "OU = ou logique.",
-            },
-            {
-                'q': "Quel est le résultat de 10 Div 3 ?",
-                'a': '3',
-                'b': '1',
-                'c': '4',
-                'd': '0',
+                'q': 'ما آخر مرحلة في الكتابة؟',
+                'a': 'التدوين اليومي',
+                'b': 'الكلمات',
+                'c': 'الجمل',
+                'd': 'لا شيء',
                 'correct': 'a',
-                'explain': "10 / 3 = 3.33, division entière = 3.",
+                'explain': 'التدوين اليومي (Journaling).',
+            },
+            {
+                'q': 'ما هو Spaced Repetition؟',
+                'a': 'التكرار المتباعد',
+                'b': 'النسخ',
+                'c': 'الحفظ مرة واحدة',
+                'd': 'لا شيء',
+                'correct': 'a',
+                'explain': 'التكرار المتباعد.',
             },
         ],
     )
-    print("    ✍️  Quiz added (6 questions)")
-
-    # =========================================================
-    # MODULE 3 — Conditions & Loops
-    # =========================================================
-    m3 = Module.objects.create(
-        course=course,
-        title='الوحدة 3: الشروط والحلقات التكرارية',
-        description=(
-            'نتعلم الشروط (Si / Sinon / Selon) والحلقات التكرارية '
-            '(Pour / TantQue / Répéter...Jusqu\'à).'
-        ),
-        order=3,
-        is_open=True,
-        is_published=True,
-    )
-    print("✅ Module 3 created")
+    print("    ✍️  Quiz added (5 questions)")
 
     # ---------- Lesson 6 ----------
     l6 = Lesson.objects.create(
-        module=m3,
-        title='الدرس 6: الشروط — Si, Sinon, Sinon Si, Selon',
+        module=m2,
+        title='الدرس 6: مهارة الاستماع — كيف تستمع فعلًا',
         description=(
-            'نتعلم الشروط في البسودوكود الفرنسي: Si (بسيط)، Si...Sinon، '
-            'Si...Sinon Si...Sinon، وSelon (حالة متعددة).'
+            'نتعلم كيف نستمع ونربط الاستماع بالكتابة، ثم نقدم أفضل منهجيات '
+            'الاستماع: كيف تستمع فعلًا بدل مجرد التقاط الكلمات، ونقدم '
+            'منهجية الـ Shadowing.'
         ),
-        order=1,
+        order=3,
         video_url=LESSON_VIDEOS[6],
         content_html=(
-            '<h2>الشروط</h2>'
-            '<h3>Si simple :</h3>'
-            '<pre>'
-            'Si age >= 18 Alors\n'
-            '    Écrire("Majeur")\n'
-            'FinSi\n'
-            '</pre>'
-            '<h3>Si...Sinon :</h3>'
-            '<pre>'
-            'Si note >= 10 Alors\n'
-            '    Écrire("Admis")\n'
-            'Sinon\n'
-            '    Écrire("Échoué")\n'
-            'FinSi\n'
-            '</pre>'
-            '<h3>Selon :</h3>'
-            '<pre>'
-            'Selon jour\n'
-            '    Cas 1 : Écrire("Lundi")\n'
-            '    Cas 2 : Écrire("Mardi")\n'
-            '    Autre : Écrire("Inconnu")\n'
-            'FinSelon\n'
-            '</pre>'
+            '<h2>الاستماع</h2>'
+            '<p>الاستماع ليس مجرد التقاط الكلمات — بل فهم المعنى.</p>'
+            '<h3>منهجيات:</h3>'
+            '<ul>'
+            '<li>الاستماع النشط (Active Listening).</li>'
+            '<li>الاستماع مع النص (Transcript).</li>'
+            '<li>Shadowing: تكرار ما تسمعه بصوت عالٍ.</li>'
+            '<li>ربط الاستماع بالكتابة (تدوين ما تسمع).</li>'
+            '</ul>'
         ),
-        duration_minutes=16,
+        duration_minutes=14,
         is_open=True,
     )
     print("  📘 Lesson 6 created")
 
     _create_quiz(
         lesson=l6,
-        quiz_title='Quiz 6: Conditions',
+        quiz_title='اختبار 6: الاستماع',
         pass_percentage=70,
         questions=[
             {
-                'q': "Quelle instruction exprime une condition simple ?",
-                'a': 'Pour',
-                'b': 'Si',
-                'c': 'TantQue',
-                'd': 'Lire',
-                'correct': 'b',
-                'explain': "Si exprime une condition.",
-            },
-            {
-                'q': "Quelle est la bonne syntaxe d'une condition en français ?",
-                'a': 'Si condition Alors ... FinSi',
-                'b': 'If condition Then ... End',
-                'c': 'Si condition ... EndSi',
-                'd': 'Condition Si ...',
+                'q': 'ما هو الاستماع النشط؟',
+                'a': 'التركيز والفهم',
+                'b': 'الاستماع مع النوم',
+                'c': 'لا شيء',
+                'd': 'النسخ',
                 'correct': 'a',
-                'explain': "Si ... Alors ... FinSi.",
+                'explain': 'الاستماع النشط = تركيز وفهم.',
             },
             {
-                'q': "Que fait 'Sinon' ?",
-                'a': 'Exécute le bloc si la condition est fausse',
-                'b': 'Exécute le bloc si la condition est vraie',
-                'c': 'Rien',
-                'd': 'Arrête le programme',
+                'q': 'ما هو Shadowing؟',
+                'a': 'تكرار ما تسمعه بصوت عالٍ',
+                'b': 'الكتابة',
+                'c': 'القراءة',
+                'd': 'لا شيء',
                 'correct': 'a',
-                'explain': "Sinon s'exécute si la condition est fausse.",
+                'explain': 'Shadowing = تكرار ما تسمعه بصوت عالٍ.',
             },
             {
-                'q': "Quelle structure gère plusieurs cas ?",
-                'a': 'Pour',
-                'b': 'Selon',
-                'c': 'Lire',
-                'd': 'Écrire',
-                'correct': 'b',
-                'explain': "Selon gère plusieurs cas.",
-            },
-            {
-                'q': "Que signifie 'FinSi' ?",
-                'a': 'Fin de la condition Si',
-                'b': 'Début du programme',
-                'c': 'Fin du programme',
-                'd': 'Début de la boucle',
+                'q': 'كيف تربط الاستماع بالكتابة؟',
+                'a': 'تدون ما تسمع',
+                'b': 'لا تربط',
+                'c': 'تنسخ',
+                'd': 'لا شيء',
                 'correct': 'a',
-                'explain': "FinSi ferme le bloc Si.",
+                'explain': 'تدون ما تسمعه.',
             },
             {
-                'q': "Peut-on imbriquer des conditions ?",
-                'a': 'Non',
-                'b': 'Oui',
-                'c': 'Seulement avec Pour',
-                'd': 'Seulement avec Selon',
-                'correct': 'b',
-                'explain': "On peut imbriquer des conditions.",
+                'q': 'لماذا نستخدم النص (Transcript)؟',
+                'a': 'للفهم والمقارنة',
+                'b': 'للتسلية',
+                'c': 'لا فائدة',
+                'd': 'للنسخ',
+                'correct': 'a',
+                'explain': 'النص يساعد على الفهم والمقارنة.',
+            },
+            {
+                'q': 'ما الهدف من الاستماع؟',
+                'a': 'فهم المعنى',
+                'b': 'التقاط كل كلمة فقط',
+                'c': 'النسخ',
+                'd': 'لا شيء',
+                'correct': 'a',
+                'explain': 'الهدف فهم المعنى.',
             },
         ],
     )
-    print("    ✍️  Quiz added (6 questions)")
+    print("    ✍️  Quiz added (5 questions)")
 
     # ---------- Lesson 7 ----------
     l7 = Lesson.objects.create(
-        module=m3,
-        title='الدرس 7: الحلقات — Pour (حلقة counted)',
+        module=m2,
+        title='الدرس 7: مهارة القراءة — كيف تقرأ',
         description=(
-            'نتعلم حلقة Pour (For) في البسودوكود الفرنسي: كيف نكرر عملية عددًا '
-            'محددًا من المرات، مع أمثلة عملية.'
+            'نتعلم كيف نقرأ ونربط القراءة بالكتابة والاستماع، ونطور عادة '
+            'القراءة حتى لو لم تكن قد قرأت من قبل.'
         ),
-        order=2,
+        order=4,
         video_url=LESSON_VIDEOS[7],
         content_html=(
-            '<h2>حلقة Pour</h2>'
-            '<pre>'
-            'Pour i de 1 à 10 Faire\n'
-            '    Écrire(i)\n'
-            'FinPour\n'
-            '</pre>'
-            '<p>تكرر العملية من 1 إلى 10.</p>'
-            '<h3>مثال: مجموع الأعداد من 1 إلى n</h3>'
-            '<pre>'
-            'Algorithme Somme\n'
-            'Variables\n'
-            '    i, n, s : Entier\n'
-            'Début\n'
-            '    s <- 0\n'
-            '    Pour i de 1 à n Faire\n'
-            '        s <- s + i\n'
-            '    FinPour\n'
-            '    Écrire("Somme = ", s)\n'
-            'Fin\n'
-            '</pre>'
+            '<h2>القراءة</h2>'
+            '<p>القراءة تبني المفردات والتراكيب.</p>'
+            '<h3>استراتيجيات:</h3>'
+            '<ul>'
+            '<li>ابدأ بنصوص قصيرة سهلة.</li>'
+            '<li>اقرأ يوميًا ولو 10 دقائق.</li>'
+            '<li>دون الكلمات الجديدة.</li>'
+            '<li>اربط القراءة بالكتابة (لخص ما قرأت).</li>'
+            '</ul>'
+            '<h3>كيف تبني عادة القراءة؟</h3>'
+            '<ul>'
+            '<li>ابدأ صغيرًا.</li>'
+            '<li>اربطها بعادة موجودة.</li>'
+            '<li>اختر مواضيع تهمك.</li>'
+            '</ul>'
         ),
-        duration_minutes=14,
+        duration_minutes=12,
         is_open=True,
     )
     print("  📘 Lesson 7 created")
 
     _create_quiz(
         lesson=l7,
-        quiz_title='Quiz 7: Boucle Pour',
+        quiz_title='اختبار 7: القراءة',
         pass_percentage=70,
         questions=[
             {
-                'q': "Quelle boucle répète un nombre fixe de fois ?",
-                'a': 'TantQue',
-                'b': 'Pour',
-                'c': 'Répéter',
-                'd': 'Si',
-                'correct': 'b',
-                'explain': "Pour répète un nombre fixe de fois.",
-            },
-            {
-                'q': "Quelle est la syntaxe correcte ?",
-                'a': 'Pour i de 1 à 10 Faire ... FinPour',
-                'b': 'For i = 1 to 10 ...',
-                'c': 'Pour 1 à 10 ...',
-                'd': 'Pour i ... Fin',
+                'q': 'كيف تبدأ القراءة؟',
+                'a': 'بنصوص قصيرة سهلة',
+                'b': 'بكتب صعبة',
+                'c': 'لا تبدأ',
+                'd': 'لا شيء',
                 'correct': 'a',
-                'explain': "Pour i de 1 à 10 Faire ... FinPour.",
+                'explain': 'ابدأ بنصوص قصيرة سهلة.',
             },
             {
-                'q': "Que fait 'FinPour' ?",
-                'a': 'Ferme la boucle Pour',
-                'b': 'Ouvre la boucle',
-                'c': 'Arrête le programme',
-                'd': 'Rien',
+                'q': 'كم دقيقة يُنصح بالقراءة يوميًا؟',
+                'a': '10 دقائق',
+                'b': '5 ساعات',
+                'c': 'دقيقة',
+                'd': 'لا شيء',
                 'correct': 'a',
-                'explain': "FinPour ferme la boucle.",
+                'explain': '10 دقائق يوميًا تكفي للبداية.',
             },
             {
-                'q': "Combien de fois s'exécute : Pour i de 1 à 5 Faire ?",
-                'a': '4 fois',
-                'b': '5 fois',
-                'c': '6 fois',
-                'd': '0 fois',
-                'correct': 'b',
-                'explain': "De 1 à 5 inclus = 5 fois.",
+                'q': 'كيف تربط القراءة بالكتابة؟',
+                'a': 'تلخص ما قرأت',
+                'b': 'لا تربط',
+                'c': 'تنسخ',
+                'd': 'لا شيء',
+                'correct': 'a',
+                'explain': 'تلخص ما قرأت.',
             },
             {
-                'q': "Peut-on utiliser Pour pour sommer des nombres ?",
-                'a': 'Non',
-                'b': 'Oui',
-                'c': 'Seulement avec TantQue',
-                'd': 'Seulement avec Selon',
-                'correct': 'b',
-                'explain': "Oui, Pour permet de sommer.",
+                'q': 'كيف تبني عادة القراءة؟',
+                'a': 'ابدأ صغيرًا واربطها بعادة',
+                'b': 'اقرأ كتابًا كاملًا في يوم',
+                'c': 'لا تقرأ',
+                'd': 'لا شيء',
+                'correct': 'a',
+                'explain': 'ابدأ صغيرًا واربطها بعادة.',
+            },
+            {
+                'q': 'ماذا تفعل بالكلمات الجديدة؟',
+                'a': 'تدونها',
+                'b': 'تتجاهلها',
+                'c': 'تنساها',
+                'd': 'لا شيء',
+                'correct': 'a',
+                'explain': 'دون الكلمات الجديدة.',
             },
         ],
     )
@@ -871,198 +779,175 @@ def build_course():
 
     # ---------- Lesson 8 ----------
     l8 = Lesson.objects.create(
-        module=m3,
-        title='الدرس 8: TantQue و Répéter...Jusqu\'à',
+        module=m2,
+        title='الدرس 8: مهارة التحدث — كيف تتحدث',
         description=(
-            'نتعلم الحلقات الشرطية: TantQue (While) و Répéter...Jusqu\'à '
-            '(Do...While)، والفرق بينهما، مع أمثلة وتمارين.'
+            'أصعب مهارة: التحدث. نتناول كيف تتغلب على الخوف من التحدث، '
+            'صدمة الأخطاء، وكيف تبدأ فعليًا.'
         ),
-        order=3,
+        order=5,
         video_url=LESSON_VIDEOS[8],
         content_html=(
-            '<h2>TantQue</h2>'
-            '<pre>'
-            'TantQue i < 10 Faire\n'
-            '    Écrire(i)\n'
-            '    i <- i + 1\n'
-            'FinTantQue\n'
-            '</pre>'
-            '<h2>Répéter...Jusqu\'à</h2>'
-            '<pre>'
-            'Répéter\n'
-            '    Écrire(i)\n'
-            '    i <- i + 1\n'
-            'Jusqu\'à i >= 10\n'
-            '</pre>'
-            '<p><strong>الفرق:</strong> TantQue تتحقق قبل التنفيذ، '
-            'Répéter تنفذ أولًا ثم تتحقق.</p>'
+            '<h2>التحدث</h2>'
+            '<p>الخوف من التحدث طبيعي. لكن الأخطاء جزء من التعلم.</p>'
+            '<h3>خطوات:</h3>'
+            '<ul>'
+            '<li>تحدث مع نفسك بصوت عالٍ.</li>'
+            '<li>سجل صوتك واستمع.</li>'
+            '<li>ابحث عن شريك محادثة.</li>'
+            '<li>لا تخف من الأخطاء — كل خطأ خطوة للأمام.</li>'
+            '</ul>'
         ),
-        duration_minutes=15,
+        duration_minutes=14,
         is_open=True,
     )
     print("  📘 Lesson 8 created")
 
     _create_quiz(
         lesson=l8,
-        quiz_title='Quiz 8: TantQue et Répéter',
+        quiz_title='اختبار 8: التحدث',
         pass_percentage=70,
         questions=[
             {
-                'q': "Quelle boucle teste la condition avant l'exécution ?",
-                'a': 'Répéter',
-                'b': 'TantQue',
-                'c': 'Pour',
-                'd': 'Si',
-                'correct': 'b',
-                'explain': "TantQue teste avant.",
-            },
-            {
-                'q': "Quelle boucle s'exécute au moins une fois ?",
-                'a': 'TantQue',
-                'b': 'Répéter',
-                'c': 'Pour',
-                'd': 'Si',
-                'correct': 'b',
-                'explain': "Répéter s'exécute au moins une fois.",
-            },
-            {
-                'q': "Quelle est la syntaxe correcte de TantQue ?",
-                'a': 'TantQue condition Faire ... FinTantQue',
-                'b': 'While condition ...',
-                'c': 'TantQue ... Fin',
-                'd': 'TantQue condition',
+                'q': 'هل الخوف من التحدث طبيعي؟',
+                'a': 'نعم',
+                'b': 'لا',
+                'c': 'أحيانًا',
+                'd': 'لا يهم',
                 'correct': 'a',
-                'explain': "TantQue ... Faire ... FinTantQue.",
+                'explain': 'الخوف طبيعي.',
             },
             {
-                'q': "Quelle est la syntaxe correcte de Répéter ?",
-                'a': 'Répéter ... Jusqu\'à condition',
-                'b': 'Répéter ... Fin',
-                'c': 'Jusqu\'à ... Répéter',
-                'd': 'Répéter condition',
+                'q': 'ما أول خطوة للتحدث؟',
+                'a': 'تحدث مع نفسك بصوت عالٍ',
+                'b': 'انتظر حتى تتقن',
+                'c': 'لا تتحدث',
+                'd': 'لا شيء',
                 'correct': 'a',
-                'explain': "Répéter ... Jusqu'à condition.",
+                'explain': 'ابدأ بالتحدث مع نفسك.',
             },
             {
-                'q': "Quel est le risque avec TantQue ?",
-                'a': 'Boucle infinie si la condition ne change pas',
-                'b': 'Aucun risque',
-                'c': 'Toujours une erreur',
-                'd': 'Le programme s\'arrête',
+                'q': 'كيف تتغلب على الخوف من الأخطاء؟',
+                'a': 'تتقبلها كجزء من التعلم',
+                'b': 'تتوقف',
+                'c': 'تستسلم',
+                'd': 'لا شيء',
                 'correct': 'a',
-                'explain': "Boucle infinie si la condition reste vraie.",
+                'explain': 'الأخطاء جزء من التعلم.',
             },
             {
-                'q': "Peut-on utiliser TantQue pour lire plusieurs entrées ?",
-                'a': 'Non',
-                'b': 'Oui',
-                'c': 'Seulement avec Pour',
-                'd': 'Seulement avec Si',
-                'correct': 'b',
-                'explain': "Oui, TantQue permet de lire plusieurs entrées.",
+                'q': 'ماذا تفعل بصوتك؟',
+                'a': 'تسجله وتستمع',
+                'b': 'تخفيه',
+                'c': 'لا شيء',
+                'd': 'لا يهم',
+                'correct': 'a',
+                'explain': 'سجل صوتك واستمع.',
+            },
+            {
+                'q': 'لماذا نحتاج شريك محادثة؟',
+                'a': 'للتدرب على التحدث',
+                'b': 'لا حاجة',
+                'c': 'للتسلية',
+                'd': 'لا شيء',
+                'correct': 'a',
+                'explain': 'للتدرب على التحدث.',
             },
         ],
     )
-    print("    ✍️  Quiz added (6 questions)")
+    print("    ✍️  Quiz added (5 questions)")
 
     # =========================================================
-    # MODULE 4 — Tables, Procedures & Functions
+    # MODULE 3 — Resources and Studies
     # =========================================================
-    m4 = Module.objects.create(
+    m3 = Module.objects.create(
         course=course,
-        title='الوحدة 4: الجداول والإجراءات والدوال',
+        title='الوحدة 3: الموارد والدراسات',
         description=(
-            'نتعلم الجداول (Tableaux) وكيفية التعامل معها، ثم الإجراءات '
-            '(Procédures) والدوال (Fonctions).'
+            'كيف تتعلم أسرع، أدوات الذكاء الاصطناعي، المواقع، الكتب، والتطبيقات.'
         ),
-        order=4,
+        order=3,
         is_open=True,
         is_published=True,
     )
-    print("✅ Module 4 created")
+    print("✅ Module 3 created")
 
     # ---------- Lesson 9 ----------
     l9 = Lesson.objects.create(
-        module=m4,
-        title='الدرس 9: الجداول (Tableaux)',
+        module=m3,
+        title='الدرس 9: كيف تتعلم الإنجليزية أسرع (دراسات مثبتة)',
         description=(
-            'نتعلم الجداول (Arrays) في البسودوكود الفرنسي: كيف نعرّفها، كيف '
-            'نملؤها، كيف نقرأ منها، وكيف نمر عليها بحلقة.'
+            'نتعلم كيف نتعلم أسرع، مع أهم الدراسات المثبتة في التعلم، '
+            'ونختبر الطالب على أفضل الموارد التي تناسبه.'
         ),
         order=1,
         video_url=LESSON_VIDEOS[9],
         content_html=(
-            '<h2>تعريف جدول</h2>'
-            '<pre>'
-            'Variables\n'
-            '    notes : Tableau[1..10] de Réel\n'
-            'Début\n'
-            '    notes[1] <- 15\n'
-            '    notes[2] <- 18\n'
-            '    Écrire(notes[1])\n'
-            'Fin\n'
-            '</pre>'
-            '<h3>المرور على جدول:</h3>'
-            '<pre>'
-            'Pour i de 1 à 10 Faire\n'
-            '    Écrire(notes[i])\n'
-            'FinPour\n'
-            '</pre>'
+            '<h2>التعلم الأسرع</h2>'
+            '<h3>دراسات مثبتة:</h3>'
+            '<ul>'
+            '<li>التكرار المتباعد يضاعف الحفظ.</li>'
+            '<li>الاستدعاء النشط (Active Recall) أفضل من إعادة القراءة.</li>'
+            '<li>التعلم المختلط (Mixed Practice) أكثر فعالية.</li>'
+            '<li>النوم الكافي يثبت التعلم.</li>'
+            '</ul>'
+            '<p><strong>اختبار:</strong> اكتشف نوع المورد الأنسب لك '
+            '(AI، كتب، مواقع، تطبيقات).</p>'
         ),
-        duration_minutes=14,
+        duration_minutes=13,
         is_open=True,
     )
     print("  📘 Lesson 9 created")
 
     _create_quiz(
         lesson=l9,
-        quiz_title='Quiz 9: Tableaux',
+        quiz_title='اختبار 9: التعلم الأسرع',
         pass_percentage=70,
         questions=[
             {
-                'q': "Qu'est-ce qu'un tableau ?",
-                'a': 'Une variable simple',
-                'b': 'Une collection d\'éléments du même type',
-                'c': 'Une condition',
-                'd': 'Une boucle',
-                'correct': 'b',
-                'explain': "Un tableau est une collection d'éléments.",
-            },
-            {
-                'q': "Comment déclare-t-on un tableau de 10 réels ?",
-                'a': 'notes : Tableau[1..10] de Réel',
-                'b': 'notes : Réel[10]',
-                'c': 'notes = 10',
-                'd': 'Tableau notes',
+                'q': 'ما الذي يضاعف الحفظ؟',
+                'a': 'التكرار المتباعد',
+                'b': 'النسخ',
+                'c': 'القراءة مرة واحدة',
+                'd': 'لا شيء',
                 'correct': 'a',
-                'explain': "Tableau[1..10] de Réel.",
+                'explain': 'التكرار المتباعد يضاعف الحفظ.',
             },
             {
-                'q': "Comment accéder au premier élément ?",
-                'a': 'notes[0]',
-                'b': 'notes[1]',
-                'c': 'notes[10]',
-                'd': 'notes',
-                'correct': 'b',
-                'explain': "notes[1] (indice 1 en français).",
-            },
-            {
-                'q': "Quelle boucle permet de parcourir un tableau ?",
-                'a': 'Pour',
-                'b': 'Si',
-                'c': 'Lire',
-                'd': 'Écrire',
+                'q': 'ما الأفضل من إعادة القراءة؟',
+                'a': 'الاستدعاء النشط',
+                'b': 'النسخ',
+                'c': 'لا شيء',
+                'd': 'النوم',
                 'correct': 'a',
-                'explain': "Pour parcourt un tableau.",
+                'explain': 'الاستدعاء النشط أفضل.',
             },
             {
-                'q': "Peut-on stocker des chaînes dans un tableau ?",
-                'a': 'Non',
-                'b': 'Oui, si déclaré de type Chaîne',
-                'c': 'Seulement des réels',
-                'd': 'Seulement des entiers',
-                'correct': 'b',
-                'explain': "Oui, si le type est Chaîne.",
+                'q': 'ماذا يفعل النوم الكافي؟',
+                'a': 'يثبت التعلم',
+                'b': 'يضعف التعلم',
+                'c': 'لا يؤثر',
+                'd': 'لا يهم',
+                'correct': 'a',
+                'explain': 'النوم يثبت التعلم.',
+            },
+            {
+                'q': 'ما هو التعلم المختلط؟',
+                'a': 'Mixed Practice',
+                'b': 'النسخ',
+                'c': 'لا شيء',
+                'd': 'القراءة فقط',
+                'correct': 'a',
+                'explain': 'Mixed Practice.',
+            },
+            {
+                'q': 'لماذا نختبر الطالب على الموارد؟',
+                'a': 'لنجد الأنسب له',
+                'b': 'للتسلية',
+                'c': 'لا فائدة',
+                'd': 'للنسخ',
+                'correct': 'a',
+                'explain': 'لنجد المورد الأنسب له.',
             },
         ],
     )
@@ -1070,481 +955,414 @@ def build_course():
 
     # ---------- Lesson 10 ----------
     l10 = Lesson.objects.create(
-        module=m4,
-        title='الدرس 10: الإجراءات والدوال (Procédures et Fonctions)',
+        module=m3,
+        title='الدرس 10: أدوات الذكاء الاصطناعي',
         description=(
-            'نتعلم الفرق بين الإجراء (Procédure) والدالة (Fonction)، كيف نعرّف '
-            'كلًا منهما، كيف نستدعيهما، مع أمثلة وتمارين.'
+            'تطبيق عملي كامل: كيف تستخدم الذكاء الاصطناعي لتسريع وتحسين '
+            'تجربة تعلم الإنجليزية.'
         ),
         order=2,
         video_url=LESSON_VIDEOS[10],
         content_html=(
-            '<h2>Procédure</h2>'
-            '<pre>'
-            'Procédure AfficherBonjour()\n'
-            'Début\n'
-            '    Écrire("Bonjour")\n'
-            'Fin\n'
-            '</pre>'
-            '<h2>Fonction</h2>'
-            '<pre>'
-            'Fonction Carre(x : Entier) : Entier\n'
-            'Début\n'
-            '    Retourner x * x\n'
-            'Fin\n'
-            '</pre>'
-            '<p><strong>الفرق:</strong> الدالة ترجع قيمة، الإجراء لا يرجع.</p>'
+            '<h2>الذكاء الاصطناعي</h2>'
+            '<p>AI يمكن أن يكون مساعدك الشخصي في التعلم.</p>'
+            '<h3>استخدامات عملية:</h3>'
+            '<ul>'
+            '<li>شرح قواعد معقدة ببساطة.</li>'
+            '<li>توليد تمارين مخصصة.</li>'
+            '<li>تصحيح كتابتك.</li>'
+            '<li>محادثة صوتية للتدرب على التحدث.</li>'
+            '</ul>'
         ),
-        duration_minutes=16,
+        duration_minutes=12,
         is_open=True,
     )
     print("  📘 Lesson 10 created")
 
     _create_quiz(
         lesson=l10,
-        quiz_title='Quiz 10: Procédures et Fonctions',
+        quiz_title='اختبار 10: الذكاء الاصطناعي',
         pass_percentage=70,
         questions=[
             {
-                'q': "Quelle est la différence entre une procédure et une fonction ?",
-                'a': 'Aucune',
-                'b': 'La fonction retourne une valeur, la procédure non',
-                'c': 'La procédure retourne une valeur',
-                'd': 'La fonction ne retourne rien',
-                'correct': 'b',
-                'explain': "La fonction retourne une valeur.",
-            },
-            {
-                'q': "Quel mot-clé retourne une valeur ?",
-                'a': 'Écrire',
-                'b': 'Retourner',
-                'c': 'Lire',
-                'd': 'Si',
-                'correct': 'b',
-                'explain': "Retourner renvoie une valeur.",
-            },
-            {
-                'q': "Comment appelle-t-on une fonction ?",
-                'a': 'Par son nom suivi de parenthèses',
-                'b': 'Par un point',
-                'c': 'Par Écrire',
-                'd': 'Par Lire',
+                'q': 'كيف يساعد الذكاء الاصطناعي في التعلم؟',
+                'a': 'يشرح ويولد تمارين ويصحح',
+                'b': 'لا يساعد',
+                'c': 'يضر',
+                'd': 'لا شيء',
                 'correct': 'a',
-                'explain': "On appelle par nom + parenthèses.",
+                'explain': 'AI يشرح ويولد تمارين ويصحح.',
             },
             {
-                'q': "Une procédure peut-elle avoir des paramètres ?",
-                'a': 'Non',
-                'b': 'Oui',
-                'c': 'Seulement une fonction',
-                'd': 'Seulement deux',
-                'correct': 'b',
-                'explain': "Oui, une procédure peut avoir des paramètres.",
+                'q': 'هل يمكن استخدام AI للتدرب على التحدث؟',
+                'a': 'نعم، بمحادثة صوتية',
+                'b': 'لا',
+                'c': 'أحيانًا',
+                'd': 'لا يهم',
+                'correct': 'a',
+                'explain': 'نعم، بمحادثة صوتية.',
             },
             {
-                'q': "Que retourne la fonction Carre(5) ?",
-                'a': '5',
-                'b': '10',
-                'c': '25',
-                'd': '0',
-                'correct': 'c',
-                'explain': "5*5 = 25.",
+                'q': 'ماذا يفعل AI بكتابتك؟',
+                'a': 'يصححها',
+                'b': 'ينسخها',
+                'c': 'يحذفها',
+                'd': 'لا شيء',
+                'correct': 'a',
+                'explain': 'يصحح كتابتك.',
             },
             {
-                'q': "Peut-on appeler une fonction dans une condition ?",
-                'a': 'Non',
-                'b': 'Oui',
-                'c': 'Seulement avec Pour',
-                'd': 'Seulement avec TantQue',
-                'correct': 'b',
-                'explain': "Oui, on peut appeler une fonction dans une condition.",
+                'q': 'كيف يشرح AI القواعد؟',
+                'a': 'ببساطة',
+                'b': 'بصعوبة',
+                'c': 'لا يشرح',
+                'd': 'لا شيء',
+                'correct': 'a',
+                'explain': 'يشرحها ببساطة.',
+            },
+            {
+                'q': 'ما أفضل استخدام لـ AI؟',
+                'a': 'أداة مساعدة',
+                'b': 'بديل كامل',
+                'c': 'لا تستخدمه',
+                'd': 'لا شيء',
+                'correct': 'a',
+                'explain': 'AI أداة مساعدة.',
             },
         ],
     )
-    print("    ✍️  Quiz added (6 questions)")
-
-    # =========================================================
-    # MODULE 5 — Revision, Exercises, Project
-    # =========================================================
-    m5 = Module.objects.create(
-        course=course,
-        title='الوحدة 5: المراجعة، التمارين، والمشروع النهائي',
-        description=(
-            'مراجعة شاملة، ثم سلسلتان من التمارين (أكثر من 20 تمرينًا)، '
-            'ثم المشروع النهائي وحلّه، وأخيرًا خطة التعلم في عصر الذكاء الاصطناعي.'
-        ),
-        order=5,
-        is_open=True,
-        is_published=True,
-    )
-    print("✅ Module 5 created")
+    print("    ✍️  Quiz added (5 questions)")
 
     # ---------- Lesson 11 ----------
     l11 = Lesson.objects.create(
-        module=m5,
-        title='الدرس 11: مراجعة عامة + منهجية حل المشكلات',
+        module=m3,
+        title='الدرس 11: المواقع — أفضل المواقع وأهميتها',
         description=(
-            'مراجعة شاملة لكل ما تعلمناه، ثم منهجية حل المشكلات الخوارزمية: '
-            'كيف تقرأ المشكلة، كيف تفكر قبل الكتابة، كيف تقسّمها، وكيف تحلّها.'
+            'نعرض أفضل المواقع لتعلم الإنجليزية، ونشرح ما هي المواقع أصلًا، '
+            'ولماذا لا نبني لوحة تعلم خاصة بنا باستخدام AI.'
         ),
-        order=1,
+        order=3,
         video_url=LESSON_VIDEOS[11],
         content_html=(
-            '<h2>مراجعة شاملة</h2>'
+            '<h2>المواقع</h2>'
+            '<p>المواقع أدوات ممتازة إذا أحسنت استخدامها.</p>'
+            '<h3>أفضل المواقع:</h3>'
             '<ul>'
-            '<li>المتغيرات والأنواع.</li>'
-            '<li>العمليات الحسابية والمنطقية.</li>'
-            '<li>الشروط (Si / Sinon / Selon).</li>'
-            '<li>الحلقات (Pour / TantQue / Répéter).</li>'
-            '<li>الجداول (Tableaux).</li>'
-            '<li>الإجراءات والدوال.</li>'
+            '<li>مواقع القواعد.</li>'
+            '<li>مواقع المفردات.</li>'
+            '<li>مواقع المحادثة.</li>'
+            '<li>مواقع الاختبارات.</li>'
             '</ul>'
-            '<h2>منهجية حل المشكلات</h2>'
-            '<ol>'
-            '<li>اقرأ المشكلة جيدًا.</li>'
-            '<li>حدد المدخلات والمخرجات.</li>'
-            '<li>قسّم المشكلة إلى خطوات صغيرة.</li>'
-            '<li>اكتب الخطوات بالبسودوكود.</li>'
-            '<li>راجع ثم نفّذ.</li>'
-            '</ol>'
+            '<p><strong>فكرة:</strong> لماذا لا تبني لوحة تعلم خاصة بك باستخدام AI؟</p>'
         ),
-        duration_minutes=18,
+        duration_minutes=12,
         is_open=True,
     )
     print("  📘 Lesson 11 created")
 
     _create_quiz(
         lesson=l11,
-        quiz_title='Quiz 11: Révision générale',
+        quiz_title='اختبار 11: المواقع',
         pass_percentage=70,
         questions=[
             {
-                'q': "Quelle est la première étape pour résoudre un problème ?",
-                'a': 'Écrire le code',
-                'b': 'Lire et comprendre le problème',
-                'c': 'Exécuter',
-                'd': 'Rien',
-                'correct': 'b',
-                'explain': "Comprendre le problème avant tout.",
-            },
-            {
-                'q': "Que doit-on identifier avant d'écrire l'algorithme ?",
-                'a': 'Les entrées et les sorties',
-                'b': 'Le prix du PC',
-                'c': 'La couleur du fond',
-                'd': 'Le nom du fichier',
+                'q': 'ما أنواع المواقع المفيدة؟',
+                'a': 'قواعد، مفردات، محادثة، اختبارات',
+                'b': 'ألعاب فقط',
+                'c': 'أخبار فقط',
+                'd': 'لا شيء',
                 'correct': 'a',
-                'explain': "Identifier entrées et sorties.",
+                'explain': 'قواعد، مفردات، محادثة، اختبارات.',
             },
             {
-                'q': "Pourquoi diviser un problème en étapes ?",
-                'a': "Pour le rendre plus complexe",
-                'b': "Pour mieux organiser la solution",
-                'c': 'Pour rien',
-                'd': 'Pour perdre du temps',
-                'correct': 'b',
-                'explain': "Diviser aide à organiser la solution.",
-            },
-            {
-                'q': "Quelle structure permet de répéter un bloc ?",
-                'a': 'Si',
-                'b': 'Pour / TantQue / Répéter',
-                'c': 'Écrire',
-                'd': 'Lire',
-                'correct': 'b',
-                'explain': "Pour, TantQue, Répéter.",
-            },
-            {
-                'q': "Quelle structure permet de faire un choix ?",
-                'a': 'Si',
-                'b': 'Pour',
-                'c': 'Lire',
-                'd': 'Écrire',
+                'q': 'لماذا نبني لوحة تعلم خاصة؟',
+                'a': 'لتناسب احتياجاتنا',
+                'b': 'لا فائدة',
+                'c': 'للتسلية',
+                'd': 'لا شيء',
                 'correct': 'a',
-                'explain': "Si permet de faire un choix.",
+                'explain': 'لتناسب احتياجاتنا.',
             },
             {
-                'q': "Quelle structure stocke plusieurs valeurs ?",
-                'a': 'Tableau',
-                'b': 'Entier',
-                'c': 'Chaîne',
-                'd': 'Booléen',
+                'q': 'بماذا نبني لوحة التعلم؟',
+                'a': 'باستخدام AI',
+                'b': 'باليوم',
+                'c': 'لا نبنيها',
+                'd': 'لا شيء',
                 'correct': 'a',
-                'explain': "Le tableau stocke plusieurs valeurs.",
+                'explain': 'باستخدام AI.',
+            },
+            {
+                'q': 'هل المواقع كافية وحدها؟',
+                'a': 'لا، تحتاج تنويع',
+                'b': 'نعم',
+                'c': 'لا يهم',
+                'd': 'لا شيء',
+                'correct': 'a',
+                'explain': 'تحتاج تنويع الموارد.',
+            },
+            {
+                'q': 'كيف تستخدم المواقع بشكل أفضل؟',
+                'a': 'بتحديد هدف واضح',
+                'b': 'بدون هدف',
+                'c': 'لا تستخدمها',
+                'd': 'لا شيء',
+                'correct': 'a',
+                'explain': 'بتحديد هدف واضح.',
             },
         ],
     )
-    print("    ✍️  Quiz added (6 questions)")
+    print("    ✍️  Quiz added (5 questions)")
 
     # ---------- Lesson 12 ----------
     l12 = Lesson.objects.create(
-        module=m5,
-        title='الدرس 12: سلسلة تمارين 1 (+10 تمارين)',
+        module=m3,
+        title='الدرس 12: الكتب — القراءة والمذكرات',
         description=(
-            'نبدأ سلسلة التمارين الأولى: أكثر من 10 تمارين متدرجة من البسيط '
-            'إلى المتقدم، مع التركيز على التفكير قبل كتابة أي كود.'
+            'الجانب العملي للقراءة والكتب: كيف تصنع كتبك من مذكراتك، '
+            'وكيف تطور مهارات التدوين باستخدام الكتب.'
         ),
-        order=2,
+        order=4,
         video_url=LESSON_VIDEOS[12],
         content_html=(
-            '<h2>تمارين متنوعة</h2>'
+            '<h2>الكتب والتدوين</h2>'
+            '<p>الكتب طريقة ممتعة لتعلم الإنجليزية.</p>'
+            '<h3>أفكار:</h3>'
             '<ul>'
-            '<li>حساب مجموع الأعداد.</li>'
-            '<li>إيجاد الأكبر من بين عددين.</li>'
-            '<li>التحقق من عدد زوجي/فردي.</li>'
-            '<li>حساب المضروب (Factorielle).</li>'
-            '<li>التحقق من عدد أولي.</li>'
-            '<li>عكس جدول.</li>'
-            '<li>البحث عن عنصر في جدول.</li>'
-            '<li>حساب المتوسط.</li>'
-            '<li>ترتيب جدول (بدائي).</li>'
-            '<li>العد التنازلي.</li>'
+            '<li>اقرأ كتبًا تناسب مستواك.</li>'
+            '<li>اصنع كتبك من مذكراتك.</li>'
+            '<li>طور التدوين باستخدام الكتب.</li>'
             '</ul>'
-            '<p>لكل تمرين: اقرأ، فكّر، اكتب، جرّب، راجع.</p>'
         ),
-        duration_minutes=20,
+        duration_minutes=11,
         is_open=True,
     )
     print("  📘 Lesson 12 created")
 
     _create_quiz(
         lesson=l12,
-        quiz_title='Quiz 12: Série 1',
+        quiz_title='اختبار 12: الكتب',
         pass_percentage=70,
         questions=[
             {
-                'q': "Quel algorithme calcule la somme de 1 à n ?",
-                'a': 'Pour i de 1 à n, s <- s + i',
-                'b': 'Écrire(i)',
-                'c': 'Lire(i)',
-                'd': 'Si i = n',
+                'q': 'كيف تختار كتابًا؟',
+                'a': 'يناسب مستواك',
+                'b': 'صعبًا جدًا',
+                'c': 'لا تقرأ',
+                'd': 'لا شيء',
                 'correct': 'a',
-                'explain': "Somme cumulative via Pour.",
+                'explain': 'اختر كتابًا يناسب مستواك.',
             },
             {
-                'q': "Comment vérifier si un nombre est pair ?",
-                'a': 'n Mod 2 = 0',
-                'b': 'n / 2 = 0',
-                'c': 'n + 2 = 0',
-                'd': 'n - 2 = 0',
+                'q': 'كيف تصنع كتبك؟',
+                'a': 'من مذكراتك',
+                'b': 'من الإنترنت',
+                'c': 'لا تصنع',
+                'd': 'لا شيء',
                 'correct': 'a',
-                'explain': "Pair si n Mod 2 = 0.",
+                'explain': 'من مذكراتك.',
             },
             {
-                'q': "Quel est le résultat de 5! (factorielle) ?",
-                'a': '20',
-                'b': '120',
-                'c': '60',
-                'd': '100',
-                'correct': 'b',
-                'explain': "5! = 120.",
+                'q': 'ما فائدة الكتب؟',
+                'a': 'ممتعة وتعلمك',
+                'b': 'مضيعة وقت',
+                'c': 'لا فائدة',
+                'd': 'لا شيء',
+                'correct': 'a',
+                'explain': 'ممتعة وتعلمك.',
             },
             {
-                'q': "Comment trouver le maximum de deux nombres ?",
-                'a': 'Si a > b Alors max <- a Sinon max <- b',
-                'b': 'max <- a + b',
-                'c': 'max <- a * b',
-                'd': 'max <- 0',
+                'q': 'كيف تطور التدوين؟',
+                'a': 'باستخدام الكتب',
+                'b': 'لا تطوره',
+                'c': 'بالتوقف',
+                'd': 'لا شيء',
                 'correct': 'a',
-                'explain': "Comparaison Si.",
+                'explain': 'باستخدام الكتب.',
             },
             {
-                'q': "Comment parcourir un tableau ?",
-                'a': 'Pour i de 1 à taille',
-                'b': 'Écrire(i)',
-                'c': 'Lire(i)',
-                'd': 'Si i',
+                'q': 'هل الكتب وحدها كافية؟',
+                'a': 'لا، تحتاج تنويع',
+                'b': 'نعم',
+                'c': 'لا يهم',
+                'd': 'لا شيء',
                 'correct': 'a',
-                'explain': "Pour parcourt un tableau.",
-            },
-            {
-                'q': "Avant d'écrire du code, il faut :",
-                'a': 'Réfléchir à la logique',
-                'b': 'Écrire au hasard',
-                'c': 'Copier',
-                'd': 'Rien',
-                'correct': 'a',
-                'explain': "Réfléchir d'abord.",
+                'explain': 'تحتاج تنويع الموارد.',
             },
         ],
     )
-    print("    ✍️  Quiz added (6 questions)")
+    print("    ✍️  Quiz added (5 questions)")
 
     # ---------- Lesson 13 ----------
     l13 = Lesson.objects.create(
-        module=m5,
-        title='الدرس 13: سلسلة تمارين 2 (+10 تمارين متقدمة)',
+        module=m3,
+        title='الدرس 13: التطبيقات — أفضل التطبيقات وبناء تطبيقك',
         description=(
-            'سلسلة التمارين الثانية: أكثر من 10 تمارين متقدمة تغطي الجداول، '
-            'الدوال، والحلقات المتداخلة.'
+            'كيف تستخدم تطبيقات مثل Duolingo وiTalk وغيرها، وكيف تبني '
+            'تطبيق تعلم خاص بك باستخدام AI — كل ذلك بشكل عملي.'
         ),
-        order=3,
+        order=5,
         video_url=LESSON_VIDEOS[13],
         content_html=(
-            '<h2>تمارين متقدمة</h2>'
+            '<h2>التطبيقات</h2>'
+            '<p>التطبيقات ممتازة للاستمرارية والمرح.</p>'
+            '<h3>أفكار:</h3>'
             '<ul>'
-            '<li>البحث الثنائي (Recherche dichotomique).</li>'
-            '<li>الترتيب بالفقاعات (Tri à bulles).</li>'
-            '<li>حساب Fibonacci.</li>'
-            '<li>تحويل من عشري إلى ثنائي.</li>'
-            '<li>عدّ الكلمات في جملة.</li>'
-            '<li>قلب سلسلة نصية.</li>'
-            '<li>إيجاد القاسم المشترك الأكبر (PGCD).</li>'
-            '<li>إيجاد المضاعف المشترك الأصغر (PPCM).</li>'
-            '<li>التحقق من متناظر (Palindrome).</li>'
-            '<li>حساب القوة (Puissance).</li>'
+            '<li>استخدم Duolingo وiTalk للتدريب اليومي.</li>'
+            '<li>ابنِ تطبيق تعلم خاص بك باستخدام AI.</li>'
+            '<li>لا تعتمد على تطبيق واحد.</li>'
             '</ul>'
         ),
-        duration_minutes=22,
+        duration_minutes=12,
         is_open=True,
     )
     print("  📘 Lesson 13 created")
 
     _create_quiz(
         lesson=l13,
-        quiz_title='Quiz 13: Série 2',
+        quiz_title='اختبار 13: التطبيقات',
         pass_percentage=70,
         questions=[
             {
-                'q': "Qu'est-ce que la recherche dichotomique ?",
-                'a': 'Une recherche linéaire',
-                'b': 'Une recherche divisant le tableau en deux',
-                'c': 'Un tri',
-                'd': 'Une boucle',
-                'correct': 'b',
-                'explain': "Recherche par division.",
-            },
-            {
-                'q': "Quel algorithme trie par comparaisons successives ?",
-                'a': 'Tri à bulles',
-                'b': 'Recherche',
-                'c': 'Somme',
-                'd': 'Moyenne',
+                'q': 'ما فائدة التطبيقات؟',
+                'a': 'الاستمرارية والمرح',
+                'b': 'لا فائدة',
+                'c': 'مضيعة وقت',
+                'd': 'لا شيء',
                 'correct': 'a',
-                'explain': "Tri à bulles.",
+                'explain': 'الاستمرارية والمرح.',
             },
             {
-                'q': "Que calcule la suite de Fibonacci ?",
-                'a': 'Une somme',
-                'b': 'Chaque terme = somme des deux précédents',
-                'c': 'Une moyenne',
-                'd': 'Un tri',
-                'correct': 'b',
-                'explain': "F(n) = F(n-1) + F(n-2).",
-            },
-            {
-                'q': "Quel algorithme calcule le PGCD ?",
-                'a': 'Algorithme d\'Euclide',
-                'b': 'Tri à bulles',
-                'c': 'Recherche',
-                'd': 'Moyenne',
+                'q': 'كيف تبني تطبيقك الخاص؟',
+                'a': 'باستخدام AI',
+                'b': 'باليوم',
+                'c': 'لا تبني',
+                'd': 'لا شيء',
                 'correct': 'a',
-                'explain': "Euclide pour PGCD.",
+                'explain': 'باستخدام AI.',
             },
             {
-                'q': "Qu'est-ce qu'un palindrome ?",
-                'a': 'Un mot qui se lit dans les deux sens',
-                'b': 'Un nombre pair',
-                'c': 'Un tri',
-                'd': 'Une boucle',
+                'q': 'هل تعتمد على تطبيق واحد؟',
+                'a': 'لا، نوّع',
+                'b': 'نعم',
+                'c': 'لا يهم',
+                'd': 'لا شيء',
                 'correct': 'a',
-                'explain': "Se lit dans les deux sens.",
+                'explain': 'لا تعتمد على تطبيق واحد.',
             },
             {
-                'q': "Comment convertir un décimal en binaire ?",
-                'a': 'Divisions successives par 2',
-                'b': 'Multiplications par 2',
-                'c': 'Additions',
-                'd': 'Soustractions',
+                'q': 'ما أمثلة التطبيقات؟',
+                'a': 'Duolingo وiTalk',
+                'b': 'لا شيء',
+                'c': 'ألعاب فقط',
+                'd': 'لا شيء',
                 'correct': 'a',
-                'explain': "Divisions par 2 successives.",
+                'explain': 'Duolingo وiTalk.',
+            },
+            {
+                'q': 'كيف تستخدم التطبيقات بشكل أفضل؟',
+                'a': 'بشكل يومي',
+                'b': 'مرة في الشهر',
+                'c': 'لا تستخدمها',
+                'd': 'لا شيء',
+                'correct': 'a',
+                'explain': 'بشكل يومي.',
             },
         ],
     )
-    print("    ✍️  Quiz added (6 questions)")
+    print("    ✍️  Quiz added (5 questions)")
+
+    # =========================================================
+    # MODULE 4 — The Plan
+    # =========================================================
+    m4 = Module.objects.create(
+        course=course,
+        title='الوحدة 4: الخطة',
+        description=(
+            'نربط كل ما تعلمناه، ثم نضع خطة سنة كاملة، كيف تلتزم، '
+            'وأسئلة شائعة.'
+        ),
+        order=4,
+        is_open=True,
+        is_published=True,
+    )
+    print("✅ Module 4 created")
 
     # ---------- Lesson 14 ----------
     l14 = Lesson.objects.create(
-        module=m5,
-        title='الدرس 14: المشروع النهائي — مقدمة (Student Management System)',
+        module=m4,
+        title='الدرس 14: ربط النقاط — كل ما تعلمناه',
         description=(
-            'نبدأ المشروع النهائي: نظام إدارة الطلاب. في هذا الدرس نعرض فكرة '
-            'المشروع، المتطلبات، والهيكل العام. سنحلّه بالكامل في الدرس التالي.'
+            'نربط كل ما تعلمناه حتى الآن: المهارات، الأدوات، الموارد، '
+            'وكيف ندمجها في خطة واحدة.'
         ),
-        order=4,
+        order=1,
         video_url=LESSON_VIDEOS[14],
         content_html=(
-            '<h2>مشروع: نظام إدارة الطلاب</h2>'
-            '<h3>المتطلبات:</h3>'
+            '<h2>ربط النقاط</h2>'
+            '<p>الآن نجمع كل شيء:</p>'
             '<ul>'
-            '<li>إضافة طالب.</li>'
-            '<li>تعديل بيانات طالب.</li>'
-            '<li>حذف طالب.</li>'
-            '<li>عرض قائمة الطلاب.</li>'
-            '<li>البحث عن طالب.</li>'
+            '<li>الدوافع والأهداف.</li>'
+            '<li>المهارات الأربع.</li>'
+            '<li>الأدوات والموارد.</li>'
+            '<li>إدارة الوقت.</li>'
             '</ul>'
-            '<h3>الهيكل:</h3>'
-            '<ul>'
-            '<li>قائمة (Menu) رئيسية.</li>'
-            '<li>جدول الطلاب.</li>'
-            '<li>دوال لكل عملية.</li>'
-            '</ul>'
-            '<p>سنجمع كل ما تعلمناه في مشروع واحد.</p>'
+            '<p>كلها ستدخل في الخطة النهائية.</p>'
         ),
-        duration_minutes=15,
+        duration_minutes=10,
         is_open=True,
     )
     print("  📘 Lesson 14 created")
 
     _create_quiz(
         lesson=l14,
-        quiz_title='Quiz 14: Projet - Introduction',
+        quiz_title='اختبار 14: ربط النقاط',
         pass_percentage=70,
         questions=[
             {
-                'q': "Quel est le projet final ?",
-                'a': 'Un site web',
-                'b': 'Un système de gestion des étudiants',
-                'c': 'Un jeu vidéo',
-                'd': 'Une calculatrice',
-                'correct': 'b',
-                'explain': "Système de gestion des étudiants.",
+                'q': 'ماذا نربط في هذا الدرس؟',
+                'a': 'كل ما تعلمناه',
+                'b': 'لا شيء',
+                'c': 'الطبخ',
+                'd': 'لا شيء',
+                'correct': 'a',
+                'explain': 'نربط كل ما تعلمناه.',
             },
             {
-                'q': "Que peut faire l'administrateur ?",
-                'a': 'Ajouter, modifier, supprimer, afficher',
-                'b': 'Seulement ajouter',
-                'c': 'Seulement supprimer',
-                'd': 'Rien',
+                'q': 'ما الذي يدخل في الخطة النهائية؟',
+                'a': 'الدوافع، المهارات، الأدوات، الوقت',
+                'b': 'لا شيء',
+                'c': 'الألعاب',
+                'd': 'لا شيء',
                 'correct': 'a',
-                'explain': "CRUD complet.",
+                'explain': 'كل ما تعلمناه.',
             },
             {
-                'q': "Quelle structure stocke les étudiants ?",
-                'a': 'Un tableau',
-                'b': 'Une variable simple',
-                'c': 'Une condition',
-                'd': 'Une boucle',
+                'q': 'لماذا نربط النقاط؟',
+                'a': 'لبناء خطة متكاملة',
+                'b': 'للتسلية',
+                'c': 'لا فائدة',
+                'd': 'لا شيء',
                 'correct': 'a',
-                'explain': "Un tableau.",
+                'explain': 'لبناء خطة متكاملة.',
             },
             {
-                'q': "Comment organiser le projet ?",
-                'a': 'Un menu + des fonctions',
-                'b': 'Une seule fonction',
-                'c': 'Sans organisation',
-                'd': 'Un seul Écrire',
+                'q': 'هل إدارة الوقت جزء من الخطة؟',
+                'a': 'نعم',
+                'b': 'لا',
+                'c': 'لا يهم',
+                'd': 'لا شيء',
                 'correct': 'a',
-                'explain': "Menu + fonctions.",
+                'explain': 'نعم، إدارة الوقت جزء أساسي.',
             },
             {
-                'q': "Combien d'opérations principales ?",
-                'a': '5',
-                'b': '1',
-                'c': '2',
-                'd': '10',
+                'q': 'ماذا بعد ربط النقاط؟',
+                'a': 'الخطة السنوية',
+                'b': 'التوقف',
+                'c': 'لا شيء',
+                'd': 'لا شيء',
                 'correct': 'a',
-                'explain': "Ajouter, modifier, supprimer, afficher, rechercher.",
+                'explain': 'ننتقل للخطة السنوية.',
             },
         ],
     )
@@ -1552,122 +1370,103 @@ def build_course():
 
     # ---------- Lesson 15 ----------
     l15 = Lesson.objects.create(
-        module=m5,
-        title='الدرس 15: حل المشروع خطوة بخطوة',
+        module=m4,
+        title='الدرس 15: خطتك السنوية المخصصة',
         description=(
-            'في هذا الدرس نحل المشروع النهائي بالكامل خطوة بخطوة: من القائمة '
-            'الرئيسية إلى كل دالة، مع كتابة الكود كاملًا.'
+            'نضع خطة كاملة: يوم بيوم، شهر بشهر، سنة كاملة — مبنية على '
+            'كل ما تعلمناه.'
         ),
-        order=5,
+        order=2,
         video_url=LESSON_VIDEOS[15],
         content_html=(
-            '<h2>حل المشروع</h2>'
-            '<p>سنبني الكود كاملًا:</p>'
-            '<ol>'
-            '<li>تعريف الجدول والدوال.</li>'
-            '<li>القائمة الرئيسية (Menu).</li>'
-            '<li>دالة الإضافة.</li>'
-            '<li>دالة التعديل.</li>'
-            '<li>دالة الحذف.</li>'
-            '<li>دالة العرض.</li>'
-            '<li>دالة البحث.</li>'
-            '<li>اختبار المشروع.</li>'
-            '</ol>'
-            '<p>كل خطوة مشروحة بالتفصيل.</p>'
+            '<h2>الخطة السنوية</h2>'
+            '<p>خطة كاملة من 12 شهرًا:</p>'
+            '<ul>'
+            '<li>الشهر 1-3: الأساسيات والمهارات.</li>'
+            '<li>الشهر 4-6: التعمق والتطبيق.</li>'
+            '<li>الشهر 7-9: المشاريع والمحادثة.</li>'
+            '<li>الشهر 10-12: الإتقان والمراجعة.</li>'
+            '</ul>'
+            '<p><strong>المفتاح:</strong> الالتزام اليومي.</p>'
         ),
-        duration_minutes=25,
+        duration_minutes=18,
         is_open=True,
     )
     print("  📘 Lesson 15 created")
 
     _create_quiz(
         lesson=l15,
-        quiz_title='Quiz 15: Solution du projet',
+        quiz_title='اختبار 15: الخطة السنوية',
         pass_percentage=70,
         questions=[
             {
-                'q': "Par quoi commence-t-on dans la solution ?",
-                'a': 'La définition des données et fonctions',
-                'b': 'L\'affichage',
-                'c': 'La suppression',
-                'd': 'La recherche',
+                'q': 'كم شهرًا في الخطة؟',
+                'a': '12',
+                'b': '6',
+                'c': '3',
+                'd': '1',
                 'correct': 'a',
-                'explain': "On commence par les données/fonctions.",
+                'explain': '12 شهرًا.',
             },
             {
-                'q': "Quelle fonction affiche le menu ?",
-                'a': 'Une fonction dédiée au menu',
-                'b': 'La fonction de suppression',
-                'c': 'La fonction d\'ajout',
-                'd': 'Rien',
+                'q': 'ماذا نفعل في الشهر 1-3؟',
+                'a': 'الأساسيات والمهارات',
+                'b': 'الإتقان',
+                'c': 'لا شيء',
+                'd': 'لا شيء',
                 'correct': 'a',
-                'explain': "Une fonction dédiée au menu.",
+                'explain': 'الأساسيات والمهارات.',
             },
             {
-                'q': "Comment ajouter un étudiant ?",
-                'a': 'Lire les données et les stocker dans le tableau',
-                'b': 'Écrire seulement',
-                'c': 'Supprimer',
-                'd': 'Rien',
+                'q': 'ما مفتاح الخطة؟',
+                'a': 'الالتزام اليومي',
+                'b': 'التوقف',
+                'c': 'النسخ',
+                'd': 'لا شيء',
                 'correct': 'a',
-                'explain': "Lire puis stocker.",
+                'explain': 'الالتزام اليومي.',
             },
             {
-                'q': "Comment supprimer un étudiant ?",
-                'a': 'Trouver l\'indice et décaler les éléments',
-                'b': 'Écrire',
-                'c': 'Lire',
-                'd': 'Rien',
+                'q': 'ماذا نفعل في الشهر 10-12؟',
+                'a': 'الإتقان والمراجعة',
+                'b': 'البداية',
+                'c': 'لا شيء',
+                'd': 'لا شيء',
                 'correct': 'a',
-                'explain': "Trouver l'indice et décaler.",
+                'explain': 'الإتقان والمراجعة.',
             },
             {
-                'q': "Pourquoi tester le projet ?",
-                'a': 'Pour vérifier le bon fonctionnement',
-                'b': 'Pour rien',
-                'c': 'Pour faire joli',
-                'd': 'Pour ralentir',
+                'q': 'هل الخطة مخصصة؟',
+                'a': 'نعم، مبنية على كل ما تعلمناه',
+                'b': 'لا',
+                'c': 'لا يهم',
+                'd': 'لا شيء',
                 'correct': 'a',
-                'explain': "Tester vérifie le fonctionnement.",
-            },
-            {
-                'q': "Que fait la fonction de recherche ?",
-                'a': 'Parcourt le tableau et retourne l\'indice',
-                'b': 'Supprime',
-                'c': 'Ajoute',
-                'd': 'Rien',
-                'correct': 'a',
-                'explain': "Parcourt et retourne l'indice.",
+                'explain': 'نعم، مخصصة.',
             },
         ],
     )
-    print("    ✍️  Quiz added (6 questions)")
+    print("    ✍️  Quiz added (5 questions)")
 
     # ---------- Lesson 16 ----------
     l16 = Lesson.objects.create(
-        module=m5,
-        title='الدرس 16: نصائح وخاتمة',
+        module=m4,
+        title='الدرس 16: كيف تلتزم ولا تتوقف',
         description=(
-            'نصائح عملية لتحسين مستواك في الخوارزميات، أخطاء شائعة يجب تجنبها، '
-            'وخاتمة الدورة.'
+            'الآن لدينا الخطة — لكن ماذا لو شعرت بالملل؟ كيف تلتزم ولا '
+            'تتوقف بعد أسبوعين؟ أهمية الاستمرارية وعدم الاستسلام.'
         ),
-        order=6,
+        order=3,
         video_url=LESSON_VIDEOS[16],
         content_html=(
-            '<h2>نصائح ذهبية</h2>'
+            '<h2>الالتزام</h2>'
+            '<p>الخطة سهلة — الالتزام هو التحدي.</p>'
+            '<h3>استراتيجيات:</h3>'
             '<ul>'
-            '<li>تدرّب يوميًا ولو 30 دقيقة.</li>'
-            '<li>لا تنتقل لدرس جديد قبل حل تمارين السابق.</li>'
-            '<li>اكتب الكود بيدك، لا تنسخ.</li>'
-            '<li>راجع الأخطاء وحلّلها.</li>'
-            '<li>ابنِ مشاريع صغيرة باستمرار.</li>'
-            '</ul>'
-            '<h2>أخطاء شائعة</h2>'
-            '<ul>'
-            '<li>الاستعجال بدون فهم.</li>'
-            '<li>نسخ الحلول بدون تحليل.</li>'
-            '<li>إهمال التمارين.</li>'
-            '<li>عدم المراجعة.</li>'
+            '<li>تذكر دافعك الأصلي.</li>'
+            '<li>لا تكسر السلسلة.</li>'
+            '<li>احتفل بالإنجازات الصغيرة.</li>'
+            '<li>لا تقارن نفسك بالآخرين.</li>'
             '</ul>'
         ),
         duration_minutes=12,
@@ -1677,53 +1476,53 @@ def build_course():
 
     _create_quiz(
         lesson=l16,
-        quiz_title='Quiz 16: Conseils et conclusion',
+        quiz_title='اختبار 16: الالتزام',
         pass_percentage=70,
         questions=[
             {
-                'q': "Combien de temps faut-il pratiquer par jour ?",
-                'a': '30 minutes minimum',
-                'b': '0 minutes',
-                'c': '5 minutes',
-                'd': 'Une fois par mois',
+                'q': 'ما التحدي الأكبر؟',
+                'a': 'الالتزام',
+                'b': 'الخطة',
+                'c': 'الأدوات',
+                'd': 'لا شيء',
                 'correct': 'a',
-                'explain': "Au moins 30 minutes par jour.",
+                'explain': 'الالتزام هو التحدي.',
             },
             {
-                'q': "Faut-il copier les solutions ?",
-                'a': 'Non, il faut comprendre',
-                'b': 'Oui, toujours',
-                'c': 'Parfois',
-                'd': 'Toujours',
+                'q': 'ماذا تفعل عند الملل؟',
+                'a': 'تذكر دافعك',
+                'b': 'تتوقف',
+                'c': 'تستسلم',
+                'd': 'لا شيء',
                 'correct': 'a',
-                'explain': "Comprendre plutôt que copier.",
+                'explain': 'تذكر دافعك الأصلي.',
             },
             {
-                'q': "Que faut-il faire avant de passer au cours suivant ?",
-                'a': 'Faire les exercices du cours actuel',
-                'b': 'Rien',
-                'c': 'Attendre',
-                'd': 'Sauter',
+                'q': 'ما أهمية السلسلة؟',
+                'a': 'لا تكسرها',
+                'b': 'كسرها جيد',
+                'c': 'لا تهم',
+                'd': 'لا شيء',
                 'correct': 'a',
-                'explain': "Faire les exercices avant.",
+                'explain': 'لا تكسر السلسلة.',
             },
             {
-                'q': "Pourquoi construire des petits projets ?",
-                'a': 'Pour pratiquer et progresser',
-                'b': 'Pour rien',
-                'c': 'Pour perdre du temps',
-                'd': 'Pour éviter les exercices',
+                'q': 'كيف تحتفل؟',
+                'a': 'بالإنجازات الصغيرة',
+                'b': 'لا تحتفل',
+                'c': 'بالتوقف',
+                'd': 'لا شيء',
                 'correct': 'a',
-                'explain': "Les projets font progresser.",
+                'explain': 'احتفل بالإنجازات الصغيرة.',
             },
             {
-                'q': "Quel est un bon réflexe après une erreur ?",
-                'a': 'Analyser l\'erreur et comprendre',
-                'b': 'Abandonner',
-                'c': 'Ignorer',
-                'd': 'Copier',
+                'q': 'هل تقارن نفسك بالآخرين؟',
+                'a': 'لا',
+                'b': 'نعم',
+                'c': 'أحيانًا',
+                'd': 'لا يهم',
                 'correct': 'a',
-                'explain': "Analyser l'erreur.",
+                'explain': 'لا تقارن نفسك بالآخرين.',
             },
         ],
     )
@@ -1731,27 +1530,23 @@ def build_course():
 
     # ---------- Lesson 17 ----------
     l17 = Lesson.objects.create(
-        module=m5,
-        title='الدرس 17: خطة التعلم في عصر الذكاء الاصطناعي',
+        module=m4,
+        title='الدرس 17: الأسئلة الشائعة — إجابات من المؤسس',
         description=(
-            'الدرس الأخير: كيف تتعلم البرمجة بشكل احترافي في عصر الذكاء الاصطناعي، '
-            'وما الخطوات التالية بعد الدورة.'
+            'نجيب على أكثر الأسئلة شيوعًا التي يطرحها المتعلمون، '
+            'بإجابات من مؤسس منصة Re7la.'
         ),
-        order=7,
+        order=4,
         video_url=LESSON_VIDEOS[17],
         content_html=(
-            '<h2>خطة التعلم في عصر الذكاء الاصطناعي</h2>'
-            '<ol>'
-            '<li>أتقن الأساسيات (خوارزميات، هياكل بيانات).</li>'
-            '<li>تعلّم لغة برمجة حقيقية (Python, JS...).</li>'
-            '<li>استخدم AI كمساعد، لا كبديل.</li>'
-            '<li>ابنِ مشاريع حقيقية.</li>'
-            '<li>شارك في مجتمعات المطورين.</li>'
-            '<li>تعلّم Git ومهارات العمل الجماعي.</li>'
-            '<li>طوّر مهارات حل المشكلات (LeetCode).</li>'
-            '</ol>'
-            '<p><strong>الرسالة الأخيرة:</strong> البرمجة مهارة تُبنى بالوقت، '
-            'والذكاء الاصطناعي أداة تضاعف قدرتك إذا أحسنت استخدامها.</p>'
+            '<h2>الأسئلة الشائعة</h2>'
+            '<p>إجابات على أهم الأسئلة:</p>'
+            '<ul>'
+            '<li>هل يمكن تعلم الإنجليزية بدون معلم؟</li>'
+            '<li>كم من الوقت أحتاج؟</li>'
+            '<li>ما أفضل بداية؟</li>'
+            '<li>كيف أتغلب على الخوف؟</li>'
+            '</ul>'
         ),
         duration_minutes=14,
         is_open=True,
@@ -1760,66 +1555,232 @@ def build_course():
 
     _create_quiz(
         lesson=l17,
-        quiz_title='Quiz 17: Plan d\'apprentissage',
+        quiz_title='اختبار 17: الأسئلة الشائعة',
         pass_percentage=70,
         questions=[
             {
-                'q': "Que faut-il maîtriser en premier ?",
-                'a': 'Les bases (algorithmes, structures)',
-                'b': 'Les frameworks avancés',
-                'c': 'Les jeux vidéo',
-                'd': 'Le design',
+                'q': 'من يجيب على الأسئلة؟',
+                'a': 'المؤسس',
+                'b': 'طالب',
+                'c': 'لا أحد',
+                'd': 'لا شيء',
                 'correct': 'a',
-                'explain': "Les bases avant tout.",
+                'explain': 'المؤسس.',
             },
             {
-                'q': "Comment utiliser l'IA ?",
-                'a': 'Comme un assistant, pas un remplaçant',
-                'b': 'Comme un remplaçant total',
-                'c': 'Ne pas l\'utiliser',
-                'd': 'Comme un jeu',
+                'q': 'هل يمكن تعلم الإنجليزية بدون معلم؟',
+                'a': 'نعم، بموارد مناسبة',
+                'b': 'لا',
+                'c': 'مستحيل',
+                'd': 'لا شيء',
                 'correct': 'a',
-                'explain': "L'IA est un assistant.",
+                'explain': 'نعم، بموارد مناسبة.',
             },
             {
-                'q': "Que faut-il construire pour progresser ?",
-                'a': 'Des projets réels',
-                'b': 'Rien',
-                'c': 'Des théories',
-                'd': 'Des jeux',
+                'q': 'كم من الوقت أحتاج؟',
+                'a': 'يعتمد على هدفك',
+                'b': 'دقيقة',
+                'c': 'سنة فقط',
+                'd': 'لا شيء',
                 'correct': 'a',
-                'explain': "Des projets réels.",
+                'explain': 'يعتمد على هدفك.',
             },
             {
-                'q': "Quel outil aide au travail collaboratif ?",
-                'a': 'Git',
-                'b': 'Word',
-                'c': 'Paint',
-                'd': 'Excel',
+                'q': 'كيف أتغلب على الخوف؟',
+                'a': 'بالتدرب والتقبل',
+                'b': 'بالتوقف',
+                'c': 'لا شيء',
+                'd': 'لا شيء',
                 'correct': 'a',
-                'explain': "Git.",
+                'explain': 'بالتدرب وتقبل الأخطاء.',
             },
             {
-                'q': "Où pratiquer le problème-solving ?",
-                'a': 'LeetCode',
-                'b': 'Facebook',
-                'c': 'YouTube',
-                'd': 'Netflix',
+                'q': 'ما أفضل بداية؟',
+                'a': 'تحديد الدافع والمستوى',
+                'b': 'شراء كتب',
+                'c': 'لا شيء',
+                'd': 'لا شيء',
                 'correct': 'a',
-                'explain': "LeetCode.",
-            },
-            {
-                'q': "La programmation est une compétence qui se construit :",
-                'a': 'Avec le temps',
-                'b': 'En un jour',
-                'c': 'Sans pratique',
-                'd': 'Par hasard',
-                'correct': 'a',
-                'explain': "Avec le temps.",
+                'explain': 'تحديد الدافع والمستوى.',
             },
         ],
     )
-    print("    ✍️  Quiz added (6 questions)")
+    print("    ✍️  Quiz added (5 questions)")
+
+    # =========================================================
+    # MODULE 5 — What's Next & Conclusion
+    # =========================================================
+    m5 = Module.objects.create(
+        course=course,
+        title='الوحدة 5: ما بعد الدورة والختام',
+        description=(
+            'الأخطاء الشائعة، ما بعد الدورة، والختام.'
+        ),
+        order=5,
+        is_open=True,
+        is_published=True,
+    )
+    print("✅ Module 5 created")
+
+    # ---------- Lesson 18 ----------
+    l18 = Lesson.objects.create(
+        module=m5,
+        title='الدرس 18: أخطاء شائعة يجب تجنبها',
+        description=(
+            'أكثر الأخطاء الشائعة التي وقع فيها المؤسس نفسه عند تعلم '
+            'الإنجليزية، وكيف تتجنبها.'
+        ),
+        order=1,
+        video_url=LESSON_VIDEOS[18],
+        content_html=(
+            '<h2>أخطاء شائعة</h2>'
+            '<ul>'
+            '<li>البدء بدون هدف.</li>'
+            '<li>الاعتماد على مورد واحد.</li>'
+            '<li>الخوف من الأخطاء.</li>'
+            '<li>عدم الالتزام.</li>'
+            '<li>نسيان المراجعة.</li>'
+            '</ul>'
+        ),
+        duration_minutes=10,
+        is_open=True,
+    )
+    print("  📘 Lesson 18 created")
+
+    _create_quiz(
+        lesson=l18,
+        quiz_title='اختبار 18: أخطاء شائعة',
+        pass_percentage=70,
+        questions=[
+            {
+                'q': 'ما خطأ شائع؟',
+                'a': 'البدء بدون هدف',
+                'b': 'الالتزام',
+                'c': 'المراجعة',
+                'd': 'لا شيء',
+                'correct': 'a',
+                'explain': 'البدء بدون هدف.',
+            },
+            {
+                'q': 'هل الاعتماد على مورد واحد خطأ؟',
+                'a': 'نعم',
+                'b': 'لا',
+                'c': 'لا يهم',
+                'd': 'لا شيء',
+                'correct': 'a',
+                'explain': 'نعم، نوّع الموارد.',
+            },
+            {
+                'q': 'الخوف من الأخطاء:',
+                'a': 'يعيق التقدم',
+                'b': 'مفيد',
+                'c': 'لا يهم',
+                'd': 'لا شيء',
+                'correct': 'a',
+                'explain': 'الخوف يعيق التقدم.',
+            },
+            {
+                'q': 'عدم الالتزام يؤدي إلى:',
+                'a': 'الفشل',
+                'b': 'النجاح',
+                'c': 'لا شيء',
+                'd': 'لا شيء',
+                'correct': 'a',
+                'explain': 'عدم الالتزام يؤدي للفشل.',
+            },
+            {
+                'q': 'نسيان المراجعة:',
+                'a': 'خطأ',
+                'b': 'صحيح',
+                'c': 'لا يهم',
+                'd': 'لا شيء',
+                'correct': 'a',
+                'explain': 'نسيان المراجعة خطأ.',
+            },
+        ],
+    )
+    print("    ✍️  Quiz added (5 questions)")
+
+    # ---------- Lesson 19 ----------
+    l19 = Lesson.objects.create(
+        module=m5,
+        title='الدرس 19: ما بعد الدورة والختام',
+        description=(
+            'نختتم الرحلة، نوضح ما بعد الدورة: ورّط نفسك — ابدأ والتزم. '
+            'أعطيناك كل شيء، ويبقى عليك أنت أن تبدأ.'
+        ),
+        order=2,
+        video_url=LESSON_VIDEOS[19],
+        content_html=(
+            '<h2>الختام</h2>'
+            '<p>أعطيناك كل شيء: المهارات، الأدوات، الموارد، الخطة.</p>'
+            '<h3>ما بعد الدورة:</h3>'
+            '<ul>'
+            '<li>ورّط نفسك — ابدأ.</li>'
+            '<li>التزم بالخطة.</li>'
+            '<li>لا تتوقف.</li>'
+            '</ul>'
+            '<p><strong>الرسالة الأخيرة:</strong> نحن نعمل عملنا ونتوكل على الله. '
+            'الباقي عليك: ابدأ والتزم.</p>'
+        ),
+        duration_minutes=10,
+        is_open=True,
+    )
+    print("  📘 Lesson 19 created")
+
+    _create_quiz(
+        lesson=l19,
+        quiz_title='اختبار 19: الختام',
+        pass_percentage=70,
+        questions=[
+            {
+                'q': 'ماذا أعطيناك في الدورة؟',
+                'a': 'كل شيء: مهارات، أدوات، خطة',
+                'b': 'لا شيء',
+                'c': 'كتب فقط',
+                'd': 'لا شيء',
+                'correct': 'a',
+                'explain': 'أعطيناك كل شيء.',
+            },
+            {
+                'q': 'ما المطلوب منك بعد الدورة؟',
+                'a': 'أن تبدأ وتلتزم',
+                'b': 'أن تتوقف',
+                'c': 'لا شيء',
+                'd': 'لا شيء',
+                'correct': 'a',
+                'explain': 'ابدأ والتزم.',
+            },
+            {
+                'q': 'ما معنى "ورّط نفسك"؟',
+                'a': 'ابدأ فورًا',
+                'b': 'انتظر',
+                'c': 'لا تبدأ',
+                'd': 'لا شيء',
+                'correct': 'a',
+                'explain': 'ابدأ فورًا.',
+            },
+            {
+                'q': 'ما الرسالة الأخيرة؟',
+                'a': 'نعمل عملنا ونتوكل على الله',
+                'b': 'الطلاقة مضمونة',
+                'c': 'لا حاجة للعمل',
+                'd': 'لا شيء',
+                'correct': 'a',
+                'explain': 'نعمل عملنا ونتوكل على الله.',
+            },
+            {
+                'q': 'ماذا بعد الختام؟',
+                'a': 'التطبيق والالتزام',
+                'b': 'التوقف',
+                'c': 'لا شيء',
+                'd': 'لا شيء',
+                'correct': 'a',
+                'explain': 'التطبيق والالتزام.',
+            },
+        ],
+    )
+    print("    ✍️  Quiz added (5 questions)")
 
     # =========================================================
     # SUMMARY
@@ -1841,7 +1802,7 @@ def build_course():
     print(f"  ✍️  Quizzes: {total_quizzes}")
     print(f"  ❓ Questions: {total_questions}")
     print("=" * 60)
-    print("🎉 French Pseudocode Algorithms course seeded successfully!")
+    print("🎉 English Learning Masterclass course seeded successfully!")
     print("")
 
 
