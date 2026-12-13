@@ -1853,7 +1853,7 @@ def admin_lessons(request, course_id):
     }
     return render(request, 'admin/lessons.html', context)
 # =========================================================
-# ADMIN COURSE PAYMENTS — Verify + grant access
+# ADMIN COURSE PAYMENTS — Verify + grant access + edit/delete
 # =========================================================
 @login_required(login_url='core:admin_login')
 def admin_course_payments(request):
@@ -1861,7 +1861,9 @@ def admin_course_payments(request):
     Admin page: verify a student's course payment and grant access.
     - POST action=approve  → creates CoursePayment + CourseAccess
     - POST action=reject   → creates CoursePayment (status=failed)
-    - GET  ?student_phone=... → JSON lookup (used by JS "Find Student")
+    - POST action=edit     → updates an existing CoursePayment (+ sync access)
+    - POST action=delete   → deletes a CoursePayment (+ revoke access if needed)
+    - GET  ?lookup=student=... → JSON lookup (used by JS "Find Student")
     """
     from django.shortcuts import get_object_or_404
     from django.contrib import messages
@@ -1878,7 +1880,6 @@ def admin_course_payments(request):
     if request.method == 'GET' and request.GET.get('lookup') == 'student':
         phone_raw = (request.GET.get('phone') or '').strip()
         phone_clean = ''.join(c for c in phone_raw if c.isdigit())
-        # Strip leading country code 222 if present
         if phone_clean.startswith('222') and len(phone_clean) > 8:
             phone_clean = phone_clean[3:]
 
@@ -1891,7 +1892,6 @@ def admin_course_payments(request):
         if not student:
             return JsonResponse({'found': False})
 
-        # Courses already owned
         owned = list(
             CourseAccess.objects
             .filter(user=student, is_active=True)
@@ -1909,17 +1909,131 @@ def admin_course_payments(request):
         })
 
     # ============================================================
-    # POST — approve / reject
+    # POST — approve / reject / edit / delete
     # ============================================================
     if request.method == 'POST':
-        action         = (request.POST.get('action') or '').strip().lower()
+        action = (request.POST.get('action') or '').strip().lower()
+
+        # ---------- EDIT ----------
+        if action == 'edit':
+            payment_id     = request.POST.get('payment_id')
+            student_id     = request.POST.get('student_id')
+            course_id      = request.POST.get('course_id')
+            amount_raw     = (request.POST.get('amount') or '0').strip()
+            screenshot_url = (request.POST.get('screenshot_url') or '').strip()
+            method_type    = (request.POST.get('method_type') or 'mauritania').strip()
+            new_status     = (request.POST.get('status') or 'pending').strip().lower()
+
+            try:
+                amount = Decimal(amount_raw or '0')
+                if amount < 0:
+                    amount = Decimal('0')
+            except (InvalidOperation, ValueError):
+                amount = Decimal('0')
+
+            try:
+                payment = CoursePayment.objects.get(pk=payment_id)
+                student = User.objects.get(pk=student_id, role='student')
+                course  = Course.objects.get(pk=course_id)
+            except (CoursePayment.DoesNotExist, User.DoesNotExist, Course.DoesNotExist):
+                messages.error(request, 'Payment, student, or course not found.')
+                return redirect('core:admin_course_payments')
+
+            # Track old values for access sync
+            old_status = payment.status
+            old_user_id = payment.user_id
+            old_course_id = payment.course_id
+
+            # Update fields
+            payment.user           = student
+            payment.course         = course
+            payment.customer_name  = student.full_name
+            payment.customer_phone = student.phone_number
+            payment.amount         = amount
+            payment.method_type    = method_type
+            payment.status         = new_status
+            if screenshot_url:
+                payment.screenshot_url = screenshot_url
+
+            if new_status in ('confirmed', 'completed') and not payment.confirmation_date:
+                payment.confirmation_date = timezone.now()
+
+            payment.save()
+
+            # --- Sync CourseAccess ---
+            # If status became confirmed/completed → ensure access
+            if new_status in ('confirmed', 'completed'):
+                access, created = CourseAccess.objects.get_or_create(
+                    user=student, course=course,
+                    defaults={'granted_by': request.user, 'is_active': True}
+                )
+                if not created and not access.is_active:
+                    access.is_active = True
+                    access.granted_by = request.user
+                    access.save(update_fields=['is_active', 'granted_by'])
+
+            # If status moved AWAY from confirmed/completed → revoke access
+            elif old_status in ('confirmed', 'completed'):
+                CourseAccess.objects.filter(
+                    user=student, course=course
+                ).update(is_active=False)
+
+            # If user/course changed and old pairing had access, revoke old
+            if (old_user_id != student.id or old_course_id != course.id) and old_status in ('confirmed', 'completed'):
+                CourseAccess.objects.filter(
+                    user_id=old_user_id, course_id=old_course_id
+                ).update(is_active=False)
+
+            # Recalc course student counts (both old + new)
+            for cid in {old_course_id, course.id}:
+                try:
+                    c = Course.objects.get(pk=cid)
+                    c.total_students = CourseAccess.objects.filter(
+                        course=c, is_active=True
+                    ).count()
+                    c.save(update_fields=['total_students'])
+                except Course.DoesNotExist:
+                    pass
+
+            messages.success(request, '✅ Payment record updated.')
+            return redirect('core:admin_course_payments')
+
+        # ---------- DELETE ----------
+        if action == 'delete':
+            payment_id = request.POST.get('payment_id')
+            try:
+                payment = CoursePayment.objects.get(pk=payment_id)
+            except CoursePayment.DoesNotExist:
+                messages.error(request, 'Payment not found.')
+                return redirect('core:admin_course_payments')
+
+            # Revoke access if this payment granted it
+            if payment.status in ('confirmed', 'completed') and payment.user_id and payment.course_id:
+                CourseAccess.objects.filter(
+                    user_id=payment.user_id, course_id=payment.course_id
+                ).update(is_active=False)
+                # Recalc count
+                try:
+                    c = Course.objects.get(pk=payment.course_id)
+                    c.total_students = CourseAccess.objects.filter(
+                        course=c, is_active=True
+                    ).count()
+                    c.save(update_fields=['total_students'])
+                except Course.DoesNotExist:
+                    pass
+
+            name = payment.customer_name or 'student'
+            payment.delete()
+            messages.success(request, f'🗑️ Payment for {name} deleted.')
+            return redirect('core:admin_course_payments')
+
+        # ---------- APPROVE / REJECT (existing flow) ----------
         student_id     = request.POST.get('student_id')
         course_id      = request.POST.get('course_id')
         amount_raw     = (request.POST.get('amount') or '0').strip()
         screenshot_url = (request.POST.get('screenshot_url') or '').strip()
         method_type    = (request.POST.get('method_type') or 'mauritania').strip()
 
-        # Parse amount
         try:
             amount = Decimal(amount_raw or '0')
             if amount < 0:
@@ -1938,7 +2052,6 @@ def admin_course_payments(request):
             messages.error(request, 'Student or course not found.')
             return redirect('core:admin_course_payments')
 
-        # Create the CoursePayment record (same for both approve & reject)
         payment = CoursePayment.objects.create(
             course=course,
             user=student,
@@ -1957,20 +2070,15 @@ def admin_course_payments(request):
             payment.confirmation_date = timezone.now()
             payment.save(update_fields=['status', 'confirmation_date'])
 
-            # Grant access (or reactivate if existed)
             access, created = CourseAccess.objects.get_or_create(
                 user=student, course=course,
-                defaults={
-                    'granted_by': request.user,
-                    'is_active': True,
-                }
+                defaults={'granted_by': request.user, 'is_active': True}
             )
             if not created and not access.is_active:
                 access.is_active = True
                 access.granted_by = request.user
                 access.save(update_fields=['is_active', 'granted_by'])
 
-            # Increment course student count (nice-to-have)
             course.total_students = CourseAccess.objects.filter(
                 course=course, is_active=True
             ).count()
@@ -2014,6 +2122,9 @@ def admin_course_payments(request):
                 (p.customer_name.split()[-1][:1] if p.customer_name and len(p.customer_name.split()) > 1 else '')
             ).upper() or 'ST',
             'course_title': p.course.title if p.course else '—',
+            'student_id': p.user_id or '',
+            'course_id': p.course_id or '',
+            'student_phone': p.customer_phone or '',
         })
 
     context = {
