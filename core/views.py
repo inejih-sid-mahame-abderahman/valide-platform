@@ -2487,15 +2487,20 @@ from django.shortcuts import render
 from django.db.models import Prefetch
 from .models import Course, Module
 
+# =========================================================
+# VALIDE LANDING — Algorithmes + Architecture (200 MRU)
+# =========================================================
+from django.shortcuts import render
+from django.db.models import Prefetch
+from .models import Course, Module
+
 def valide_landing(request):
     """
-    صفحة هبوط مستقلة: كورسان فقط (Algorithmes + Architecture) بسعر 200 MRU.
-    - تقرأ الكورسات من DB (Course model).
-    - زر تحميل مجاني للسيرة الذاتية (Google Drive).
-    - فيديو YouTube في الخلفية.
+    صفحة هبوط مستقلة: كورسان (Algorithmes + Architecture) بسعر 200 MRU.
+    - تركيز أساسي: تحميل مجاني لـ CV Algorithmes + Notebook Cheat Sheet (تحضير للامتحان).
+    - وسائل الدفع المحلية داخل نافذة الشراء.
     """
-    # الكورسان المستهدفان — نطابق بالـ slug أو العنوان
-    TARGET_SLUGS = ['algorithmes', 'architecture-des-ordinateurs', 'algorithme']
+    TARGET_SLUGS = ['algorithmes', 'architecture-des-ordinateurs', 'algorithme', 'architecture']
 
     courses = list(
         Course.objects.filter(is_active=True)
@@ -2511,20 +2516,50 @@ def valide_landing(request):
         .order_by('-is_open', '-created_at')
     )
 
-    # نأخذ فقط الكورسين المطلوبين — إن وُجدا
-    target = [c for c in courses if c.slug in TARGET_SLUGS or 'algorithm' in (c.slug or '').lower() or 'architecture' in (c.slug or '').lower()]
+    target = [
+        c for c in courses
+        if c.slug in TARGET_SLUGS
+        or 'algorithm' in (c.slug or '').lower()
+        or 'architecture' in (c.slug or '').lower()
+    ]
 
-    # إن لم نجد تطابقًا بالـ slug، نأخذ أول كورسين نشطين
     if not target:
         target = courses[:2]
 
-    # نضمن ظهور الكورسين حتى لو كان واحدًا فقط
     if len(target) < 2 and len(courses) >= 2:
         for c in courses:
             if c not in target:
                 target.append(c)
             if len(target) >= 2:
                 break
+
+    # وسائل الدفع المحلية (نفس أرقام الحساب)
+    payment_methods = [
+        {
+            'slug': 'bankily',
+            'name': 'بنكيلي / Bankily',
+            'account': '31708835',
+            'icon': '🏦',
+        },
+        {
+            'slug': 'masrivi',
+            'name': 'مصرفي / Masrivi',
+            'account': '31708835',
+            'icon': '💳',
+        },
+        {
+            'slug': 'bim',
+            'name': 'بيم بانك / BIM',
+            'account': '31708835',
+            'icon': '🏛️',
+        },
+        {
+            'slug': 'sedad',
+            'name': 'سداد / Sedad',
+            'account': '41882214',
+            'icon': '💰',
+        },
+    ]
 
     return render(request, 'features/valide_landing.html', {
         'courses': target,
@@ -2533,4 +2568,5 @@ def valide_landing(request):
         'price': 200,
         'old_price': 500,
         'whatsapp': '22231708835',
+        'payment_methods': payment_methods,
     })
