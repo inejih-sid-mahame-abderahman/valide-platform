@@ -6,8 +6,8 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#1b2f7a">
 <meta name="csrf-token" content="{{ csrf_token }}">
-<title>Valide — Algorithmes & Architecture des Ordinateurs | 200 MRU</title>
-<meta name="description" content="كورسان عمليان في Algorithmes و Architecture des Ordinateurs بسعر 200 أوقية جديدة فقط. حمّل السيرة الذاتية للخوارزميات مجانًا وابدأ رحلتك.">
+<title>Valide — CV Algorithmes مجانًا + كورسا Algorithmes & Architecture | 200 MRU</title>
+<meta name="description" content="امتحانك غدًا؟ حمّل الآن مجانًا CV Algorithmes + Notebook Cheat Sheet للتحضير السريع. ثم اشترك في كورسي Algorithmes و Architecture des Ordinateurs بسعر 200 أوقية جديدة فقط.">
 <meta name="robots" content="index, follow">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -84,7 +84,7 @@ header#nav{
 }
 .hero-overlay{
   position:absolute;inset:0;z-index:1;
-  background:linear-gradient(135deg,rgba(15,23,71,.88),rgba(27,47,122,.82) 60%,rgba(124,58,237,.78));
+  background:linear-gradient(135deg,rgba(15,23,71,.90),rgba(27,47,122,.84) 60%,rgba(124,58,237,.80));
 }
 .hero-content{
   position:relative;z-index:2;text-align:center;
@@ -92,17 +92,18 @@ header#nav{
 }
 .hero-badge{
   display:inline-flex;align-items:center;gap:8px;
-  background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.28);
-  color:#fff;padding:8px 20px;border-radius:30px;font-size:14px;font-weight:600;
+  background:rgba(247,201,72,.22);border:1px solid rgba(247,201,72,.6);
+  color:#fff;padding:8px 20px;border-radius:30px;font-size:14px;font-weight:700;
   backdrop-filter:blur(8px);margin-bottom:22px;
+  animation:heroPulse 2s ease-in-out infinite;
 }
-.hero-badge .dot{width:8px;height:8px;border-radius:50%;background:#1abf80;animation:pulse 1.8s infinite}
-@keyframes pulse{
-  0%,100%{transform:scale(1);opacity:1}
-  50%{transform:scale(1.4);opacity:.6}
+@keyframes heroPulse{
+  0%,100%{box-shadow:0 0 0 0 rgba(247,201,72,.5)}
+  50%{box-shadow:0 0 0 14px rgba(247,201,72,0)}
 }
+.hero-badge .dot{width:8px;height:8px;border-radius:50%;background:#f7c948}
 .hero h1{
-  color:#fff;font-size:clamp(30px,5.5vw,58px);font-weight:900;line-height:1.25;
+  color:#fff;font-size:clamp(28px,5.2vw,54px);font-weight:900;line-height:1.3;
   text-shadow:0 4px 30px rgba(0,0,0,.35);margin-bottom:18px;
 }
 .hero h1 .grad{
@@ -110,9 +111,10 @@ header#nav{
   -webkit-background-clip:text;background-clip:text;color:transparent;
 }
 .hero p.lead{
-  font-size:clamp(16px,2vw,19px);color:rgba(255,255,255,.92);
-  max-width:720px;margin:0 auto 30px;font-weight:500;
+  font-size:clamp(16px,2vw,19px);color:rgba(255,255,255,.94);
+  max-width:740px;margin:0 auto 30px;font-weight:500;
 }
+.hero p.lead b{color:#f7c948}
 .hero-cta{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
 .btn{
   display:inline-block;background:var(--green);color:#fff;
@@ -129,27 +131,35 @@ header#nav{
 .btn.outline:hover{background:#fff;color:var(--navy)}
 .btn.sm{padding:10px 24px;font-size:15px;border-radius:10px}
 .btn.block{width:100%}
-.btn.yel{background:var(--yel);color:var(--ink);box-shadow:0 10px 26px rgba(247,201,72,.4)}
+.btn.yel{background:var(--yel);color:var(--ink);box-shadow:0 10px 26px rgba(247,201,72,.45)}
 .btn.yel:hover{background:#ffd966}
 
-/* ============ FREE CV BANNER ============ */
+/* ============ FREE CV BANNER (HERO AREA) ============ */
 .cv-banner{
   background:linear-gradient(135deg,#fff9d6,#fef3c7);
-  border:2px dashed #e0b400;border-radius:20px;
-  padding:28px 26px;max-width:960px;margin:0 auto;
-  display:flex;gap:24px;align-items:center;flex-wrap:wrap;
-  box-shadow:0 8px 26px rgba(224,180,0,.15);
+  border:2px dashed #e0b400;border-radius:22px;
+  padding:30px 28px;max-width:980px;margin:0 auto;
+  display:flex;gap:26px;align-items:center;flex-wrap:wrap;
+  box-shadow:0 10px 34px rgba(224,180,0,.18);
+  position:relative;overflow:hidden;
+}
+.cv-banner::before{
+  content:"🎁 هدية";
+  position:absolute;top:14px;right:-38px;
+  background:var(--red);color:#fff;font-size:12px;font-weight:800;
+  padding:4px 46px;transform:rotate(45deg);
 }
 .cv-banner .cv-ic{
-  width:74px;height:74px;border-radius:18px;
+  width:78px;height:78px;border-radius:20px;
   background:linear-gradient(135deg,#f7c948,#f5b301);
-  display:grid;place-items:center;font-size:34px;flex:none;
-  box-shadow:0 6px 18px rgba(247,201,72,.4);
+  display:grid;place-items:center;font-size:36px;flex:none;
+  box-shadow:0 8px 22px rgba(247,201,72,.45);
 }
-.cv-banner .cv-txt{flex:1 1 300px}
-.cv-banner h3{font-size:22px;color:var(--ink);margin-bottom:4px}
-.cv-banner p{color:#7a6a2a;font-size:15px}
-.cv-banner .cv-actions{display:flex;gap:10px;flex-wrap:wrap}
+.cv-banner .cv-txt{flex:1 1 320px}
+.cv-banner h3{font-size:22px;color:var(--ink);margin-bottom:6px}
+.cv-banner p{color:#7a6a2a;font-size:15px;line-height:1.7}
+.cv-banner .cv-actions{display:flex;gap:10px;flex-wrap:wrap;flex-direction:column}
+.cv-banner .cv-actions .btn{width:100%;padding:12px 26px;font-size:15px}
 
 /* ============ PRICE BOX ============ */
 .price-box{
@@ -283,6 +293,8 @@ header#nav{
 }
 .details-stats span{display:inline-flex;align-items:center;gap:6px}
 .details-actions{display:flex;gap:10px}
+
+/* ============ BUY MODAL — with payment methods ============ */
 .buy-body{padding:28px 26px 26px}
 .buy-body h2{font-size:22px;text-align:right;margin-bottom:6px}
 .buy-course-name{
@@ -300,6 +312,40 @@ header#nav{
   padding:12px 14px;transition:.2s;background:#fff;
 }
 .buy-body input:focus{outline:0;border-color:var(--blue);box-shadow:0 0 0 3px rgba(52,84,180,.12)}
+
+/* Payment methods inside modal */
+.pay-methods{margin-top:14px}
+.pay-methods-title{
+  font-weight:800;color:var(--ink);font-size:15px;margin-bottom:10px;
+  display:flex;align-items:center;gap:8px;
+}
+.pay-method{
+  display:flex;gap:12px;align-items:center;
+  border:1.5px solid var(--line);border-radius:12px;
+  padding:12px 14px;margin-bottom:10px;background:#fff;
+  transition:.2s;
+}
+.pay-method:hover{border-color:var(--blue);background:#f5f8ff}
+.pay-method .pm-ic{
+  width:44px;height:44px;border-radius:10px;
+  background:linear-gradient(135deg,#e8f0ff,#d6e3ff);
+  display:grid;place-items:center;font-size:20px;flex:none;
+}
+.pay-method .pm-info{flex:1;min-width:0}
+.pay-method .pm-name{font-weight:700;color:var(--ink);font-size:14.5px}
+.pay-method .pm-account{
+  font-size:13px;color:var(--mut);direction:ltr;text-align:right;
+  font-family:monospace;font-weight:700;letter-spacing:1px;margin-top:2px;
+}
+.pay-method .pm-copy{
+  border:1.5px solid var(--line);background:#fff;color:var(--navy);
+  font-weight:700;font-size:13px;border-radius:8px;
+  padding:7px 14px;cursor:pointer;transition:.2s;flex:none;
+  font-family:inherit;
+}
+.pay-method .pm-copy:hover{background:var(--navy);color:#fff;border-color:var(--navy)}
+.pay-method .pm-copy.copied{background:var(--green);color:#fff;border-color:var(--green)}
+
 .buy-note{
   font-size:13px;color:var(--mut);margin-top:12px;line-height:1.7;
   background:#f7faff;border-radius:10px;padding:10px 12px;
@@ -363,6 +409,15 @@ footer{
 }
 #wa-float:hover{transform:translateY(-2px);box-shadow:0 10px 28px rgba(37,211,102,.5)}
 
+/* ============ Toast ============ */
+#toast{
+  position:fixed;left:50%;bottom:80px;transform:translateX(-50%) translateY(20px);
+  background:var(--ink);color:#fff;font-weight:700;font-size:14px;
+  padding:10px 22px;border-radius:30px;z-index:9999;
+  opacity:0;transition:.3s;pointer-events:none;
+}
+#toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+
 /* ============ Responsive ============ */
 @media(max-width:860px){
   .nav-links{display:none}
@@ -370,13 +425,14 @@ footer{
   .sec{padding:52px 0}
   .modal{max-width:100%;border-radius:16px}
   .cv-banner{flex-direction:column;text-align:center}
+  .cv-banner .cv-actions{width:100%}
 }
 @media(max-width:520px){
   .nav-inner{padding:10px 14px}
   .brand span{font-size:17px}
   .brand img{height:36px;width:36px}
   .btn{padding:13px 28px;font-size:15px}
-  .hero h1{font-size:28px}
+  .hero h1{font-size:26px}
   .course-actions{flex-direction:column}
   .details-actions{flex-direction:column}
 }
@@ -395,8 +451,8 @@ footer{
       <span>Valide</span>
     </a>
     <nav class="nav-links">
+      <a href="#cv">🎁 هدية مجانية</a>
       <a href="#courses">الكورسان</a>
-      <a href="#cv">السيرة الذاتية</a>
       <a href="#features">لماذا نحن</a>
       <a href="#faq">الأسئلة</a>
     </nav>
@@ -422,28 +478,36 @@ footer{
   <div class="hero-content">
     <div class="hero-badge">
       <span class="dot"></span>
-      <span>عرض خاص — كورسان بسعر واحد</span>
+      <span>امتحانك غدًا؟ — هدية مجانية للتحضير السريع</span>
     </div>
-    <h1>Algorithmes & <span class="grad">Architecture</span><br>بسعر <span class="grad">200 MRU</span> فقط</h1>
+    <h1>CV Algorithmes + <span class="grad">Notebook Cheat Sheet</span><br>مجانًا — للتحضير لامتحان الغد</h1>
     <p class="lead">
-      كورسان عمليان في الخوارزميات ومعمارية الحاسوب — شرح بالحسانية والمصطلحات الفرنسية،
-      مع تطبيقات وتمارين، و<b>سيرة ذاتية للخوارزميات مجانية</b> للتحميل.
+      حمّل الآن مجانًا <b>السيرة الذاتية للخوارزميات</b> + <b>Notebook Cheat Sheet</b> —
+      ملخص شامل، خطوات الحل، وأمثلة عملية. ثم اكتشف كورسي
+      <b>Algorithmes</b> و <b>Architecture des Ordinateurs</b> بسعر <b>200 MRU</b> فقط.
     </p>
     <div class="hero-cta">
-      <a href="#courses" class="btn">🎓 اكتشف الكورسين</a>
-      <a href="{{ cv_url }}" target="_blank" rel="noopener" class="btn yel">📄 حمّل السيرة الذاتية مجانًا</a>
+      <a href="{{ cv_download_url }}" target="_blank" rel="noopener" class="btn yel">⬇️ حمّل الهدية مجانًا</a>
+      <a href="#courses" class="btn outline">🎓 اكتشف الكورسين</a>
     </div>
   </div>
 </section>
 
-<!-- ============ FREE CV BANNER ============ -->
+<!-- ============ FREE CV + NOTEBOOK BANNER ============ -->
 <section class="sec" id="cv">
   <div class="w">
+    <h2>🎁 <span class="hl">هدية مجانية</span> — للتحضير لامتحان الغد</h2>
+    <p class="sub">لا تحتاج إلى دفع أو تسجيل — حمّل الآن واستعد لامتحانك.</p>
+
     <div class="cv-banner">
       <div class="cv-ic">📄</div>
       <div class="cv-txt">
-        <h3>🎁 هدية مجانية — السيرة الذاتية الكاملة للخوارزميات (CV Algorithmes)</h3>
-        <p>حمّل الآن مجانًا السيرة الذاتية الشاملة للخوارزميات — ملخص منظم، خطوات الحل، وأمثلة عملية. لا تحتاج إلى أي دفع.</p>
+        <h3>السيرة الذاتية الكاملة للخوارزميات + Notebook Cheat Sheet</h3>
+        <p>
+          <b>CV Algorithmes</b>: ملخص شامل، خطوات الحل، أمثلة عملية.<br>
+          <b>Notebook Cheat Sheet</b>: ورقة مراجعة سريعة — كل ما تحتاجه للامتحان في مكان واحد.<br>
+          <span style="color:var(--red);font-weight:800">مجاني 100% — بدون تسجيل.</span>
+        </p>
       </div>
       <div class="cv-actions">
         <a href="{{ cv_download_url }}" class="btn yel" target="_blank" rel="noopener">⬇️ تحميل مجاني</a>
@@ -541,16 +605,16 @@ footer{
     <p class="sub">كل ما تحتاج معرفته قبل الاشتراك.</p>
     <div class="faq">
       <details>
+        <summary>هل الهدية (CV + Notebook) مجانية فعلًا؟</summary>
+        <p>نعم — مجانية 100%. حمّلها من الزر أعلى الصفحة، دون أي دفع أو تسجيل. مصممة خصيصًا للطالب الذي عنده امتحان غدًا.</p>
+      </details>
+      <details>
         <summary>هل يمكنني الشراء بدون حساب؟</summary>
-        <p>نعم — يمكنك تصفّح الكورسين، رؤية التفاصيل، والضغط على «اشترِ الآن» لإدخال اسمك ورقمك وإتمام الطلب. لا حاجة إلى إنشاء حساب قبل الشراء.</p>
+        <p>نعم — يمكنك تصفّح الكورسين، رؤية التفاصيل، والضغط على «اشترِ الآن» لإدخال اسمك ورقمك واختيار وسيلة الدفع. لا حاجة إلى إنشاء حساب قبل الشراء.</p>
       </details>
       <details>
         <summary>كيف يتم الدفع؟</summary>
-        <p>نوفّر عدة وسائل دفع محلية (بنكيلي، مصرفي، بيم بانك، سداد). بعد إدخال معلوماتك، أرسل صورة التحويل عبر واتساب وسنؤكد طلبك.</p>
-      </details>
-      <details>
-        <summary>هل السيرة الذاتية للخوارزميات مجانية فعلًا؟</summary>
-        <p>نعم — مجانية 100%. حمّلها من الزر أعلى الصفحة، دون أي دفع أو تسجيل.</p>
+        <p>نوفّر عدة وسائل دفع محلية: <b>بنكيلي، مصرفي، بيم بانك، سداد</b>. بعد اختيار الوسيلة، انسخ رقم الحساب، حوّل المبلغ، وأرسل صورة التحويل عبر واتساب. سنؤكد طلبك ونفتح لك الوصول.</p>
       </details>
       <details>
         <summary>هل الكورسان مناسبان للمبتدئين؟</summary>
@@ -570,8 +634,8 @@ footer{
     <div class="foot-col">
       <h4>روابط سريعة</h4>
       <a href="{% url 'core:home' %}">الرئيسية</a>
+      <a href="#cv">الهدية المجانية</a>
       <a href="#courses">الكورسان</a>
-      <a href="#cv">السيرة الذاتية</a>
       <a href="{% url 'core:student_login' %}">تسجيل الدخول</a>
     </div>
     <div class="foot-col">
@@ -594,6 +658,9 @@ footer{
 <!-- ============ WhatsApp float ============ -->
 <a id="wa-float" href="https://wa.me/{{ whatsapp }}" target="_blank" rel="noopener">💬 المساعدة</a>
 
+<!-- ============ Toast ============ -->
+<div id="toast"></div>
+
 <!-- ============ COURSE DETAILS MODAL ============ -->
 <div class="modal-overlay" id="details-modal" aria-hidden="true">
   <div class="modal" role="dialog" aria-modal="true">
@@ -611,13 +678,13 @@ footer{
   </div>
 </div>
 
-<!-- ============ BUY MODAL ============ -->
+<!-- ============ BUY MODAL (with payment methods) ============ -->
 <div class="modal-overlay" id="buy-modal" aria-hidden="true">
   <div class="modal" role="dialog" aria-modal="true">
     <button class="modal-close" id="buy-close" aria-label="إغلاق">✕</button>
     <div class="buy-body">
       <h2>إتمام الطلب</h2>
-      <p style="color:var(--mut);font-size:14px;margin-bottom:14px">أدخل معلوماتك، ثم اختر طريقة إتمام الطلب.</p>
+      <p style="color:var(--mut);font-size:14px;margin-bottom:14px">أدخل معلوماتك، ثم اختر وسيلة الدفع المناسبة لك.</p>
       <div class="buy-course-name" id="buy-course-name">—</div>
 
       <form id="buy-form" method="post" action="{% url 'core:payment' %}">
@@ -631,15 +698,39 @@ footer{
         <label for="buy-phone">رقم الهاتف</label>
         <input type="tel" id="buy-phone" name="customer_phone" required placeholder="+222 ..." dir="ltr" style="text-align:right" autocomplete="tel">
 
+        <!-- ============ Payment Methods ============ -->
+        <div class="pay-methods">
+          <div class="pay-methods-title">
+            <span>💳</span> اختر وسيلة الدفع
+          </div>
+
+          {% for pm in payment_methods %}
+          <div class="pay-method" data-method="{{ pm.slug }}" data-name="{{ pm.name }}">
+            <div class="pm-ic">{{ pm.icon }}</div>
+            <div class="pm-info">
+              <div class="pm-name">{{ pm.name }}</div>
+              <div class="pm-account">{{ pm.account }}</div>
+            </div>
+            <button type="button" class="pm-copy" data-copy="{{ pm.account }}" aria-label="نسخ رقم الحساب">
+              📋 نسخ
+            </button>
+          </div>
+          {% endfor %}
+        </div>
+
         <p class="buy-note">
-          🔒 معلوماتك آمنة. بعد الضغط على «متابعة الدفع»، ستُوجَّه إلى صفحة الدفع حيث ستجد تفاصيل الحساب ووسائل الدفع المتاحة.
+          🔒 <b>كيف تدفع؟</b><br>
+          1. اختر وسيلة الدفع المناسبة.<br>
+          2. اضغط «نسخ» لنسخ رقم الحساب.<br>
+          3. حوّل المبلغ ({{ price }} أوقية جديدة) إلى رقم الحساب.<br>
+          4. اضغط «إرسال الطلب عبر واتساب» وأرسل صورة التحويل.
         </p>
 
         <div class="buy-err" id="buy-err"></div>
 
         <div class="buy-actions">
           <button type="submit" class="btn block">💳 متابعة الدفع</button>
-          <a class="wa" id="buy-wa" href="#" target="_blank" rel="noopener">📱 أو أرسل الطلب عبر واتساب</a>
+          <a class="wa" id="buy-wa" href="#" target="_blank" rel="noopener">📱 إرسال الطلب عبر واتساب</a>
         </div>
       </form>
     </div>
@@ -670,6 +761,59 @@ footer{
   const $  = (s, ctx) => (ctx||document).querySelector(s);
   const $$ = (s, ctx) => [...(ctx||document).querySelectorAll(s)];
 
+  // ============ Toast ============
+  let toastTimer = null;
+  function showToast(msg){
+    const t = $('#toast');
+    t.textContent = msg;
+    t.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => t.classList.remove('show'), 2200);
+  }
+
+  // ============ Copy button ============
+  document.addEventListener('click', (e) => {
+    const btn = e.target.closest('.pm-copy');
+    if (!btn) return;
+    e.preventDefault();
+    const text = btn.dataset.copy || '';
+    if (!text) return;
+
+    const done = () => {
+      const original = btn.textContent;
+      btn.textContent = '✓ تم النسخ';
+      btn.classList.add('copied');
+      showToast('📋 تم نسخ رقم الحساب: ' + text);
+      setTimeout(() => {
+        btn.textContent = original;
+        btn.classList.remove('copied');
+      }, 1800);
+    };
+
+    if (navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(text).then(done).catch(fallbackCopy);
+    } else {
+      fallbackCopy();
+    }
+
+    function fallbackCopy(){
+      try {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand('copy');
+        document.body.removeChild(ta);
+        done();
+      } catch(err){
+        showToast('تعذّر النسخ — انسخ الرقم يدويًا: ' + text);
+      }
+    }
+  });
+
+  // ============ Course data ============
   function getCourseData(slug){
     const el = document.getElementById('course-data-' + slug);
     if (!el) return null;
@@ -679,7 +823,9 @@ footer{
   const detailsModal = $('#details-modal');
   const buyModal     = $('#buy-modal');
   let currentCourse  = null;
+  let selectedMethod = null;
 
+  // ============ Details modal ============
   function openDetails(slug){
     const c = getCourseData(slug);
     if (!c) return;
@@ -709,6 +855,7 @@ footer{
     if (!buyModal.classList.contains('show')) document.body.style.overflow = '';
   }
 
+  // ============ Buy modal ============
   function openBuy(slug){
     const c = getCourseData(slug);
     if (!c) return;
@@ -720,6 +867,7 @@ footer{
     $('#buy-name').value = '';
     $('#buy-phone').value = '';
     $('#buy-err').textContent = '';
+    selectedMethod = null;
     updateWhatsAppLink();
 
     buyModal.classList.add('show');
@@ -734,22 +882,46 @@ footer{
     if (!detailsModal.classList.contains('show')) document.body.style.overflow = '';
   }
 
+  // ============ WhatsApp link ============
   function updateWhatsAppLink(){
     const c = currentCourse;
     if (!c) return;
     const name = ($('#buy-name').value || '').trim();
     const phone = ($('#buy-phone').value || '').trim();
+    const method = selectedMethod;
     const msg =
 `مرحبًا، أريد شراء دورة: ${c.title}
 
-الاسم: ${name || '—'}
-الهاتف: ${phone || '—'}
-السعر: ${c.price} أوقية جديدة
-
+👤 الاسم: ${name || '—'}
+📞 الهاتف: ${phone || '—'}
+💰 السعر: ${c.price} أوقية جديدة
+${method ? '💳 وسيلة الدفع: ' + method.name + '\n📋 رقم الحساب: ' + method.account + '\n' : ''}
 سأرسل صورة التحويل الآن.`;
-    $('#buy-wa').href = 'https://wa.me/22231708835?text=' + encodeURIComponent(msg);
+    $('#buy-wa').href = 'https://wa.me/{{ whatsapp }}?text=' + encodeURIComponent(msg);
   }
 
+  // ============ Payment method selection ============
+  document.addEventListener('click', (e) => {
+    const pm = e.target.closest('.pay-method');
+    if (!pm) return;
+    // Don't trigger if copy button clicked
+    if (e.target.closest('.pm-copy')) return;
+
+    $$('.pay-method').forEach(x => x.style.borderColor = 'var(--line)');
+    $$('.pay-method').forEach(x => x.style.background = '#fff');
+    pm.style.borderColor = 'var(--green)';
+    pm.style.background = '#effcf6';
+
+    selectedMethod = {
+      name: pm.dataset.name,
+      account: pm.querySelector('.pm-account').textContent.trim(),
+      slug: pm.dataset.method,
+    };
+    updateWhatsAppLink();
+    showToast('✅ اخترت: ' + selectedMethod.name);
+  });
+
+  // ============ Global click handler ============
   document.addEventListener('click', (e) => {
     const det = e.target.closest('.btn-details');
     if (det){ e.preventDefault(); openDetails(det.dataset.slug); return; }
@@ -785,6 +957,7 @@ footer{
     if (e.target.id === 'buy-name' || e.target.id === 'buy-phone') updateWhatsAppLink();
   });
 
+  // ============ Form validation ============
   $('#buy-form').addEventListener('submit', (e) => {
     const name = $('#buy-name').value.trim();
     const phone = $('#buy-phone').value.trim();
@@ -803,8 +976,14 @@ footer{
       $('#buy-phone').focus();
       return;
     }
+    if (!selectedMethod){
+      e.preventDefault();
+      errEl.textContent = 'الرجاء اختيار وسيلة الدفع أولاً.';
+      return;
+    }
   });
 
+  // ============ Smooth scroll ============
   $$('a[href^="#"]').forEach(a => {
     a.addEventListener('click', (e) => {
       const id = a.getAttribute('href');
