@@ -3,515 +3,216 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#1b2f7a">
-<title>Valide — دورة إتقان معمارية الحاسوب | Architecture des Ordinateurs Masterclass</title>
-<meta name="description" content="دورة عملية في معمارية الحاسوب لطلاب التخصصات التقنية في موريتانيا. ابدأ من الصفر، افهم الأساسيات، وحلّ التمارين بنفسك بشرح بالحسانية والمصطلحات الفرنسية. 9 دروس، 4 وحدات — 300 أوقية جديدة فقط.">
-<meta name="keywords" content="معمارية الحاسوب, Architecture des Ordinateurs, Valide, دورة معمارية الحاسوب, موريتانيا, FST, SUPNUM, LISCAE, برمجة, Algèbre de Boole">
-<meta name="author" content="إنيجيه سيد محمد عبد الرحمن">
+<title>Valide | منصة دورات للطلاب في موريتانيا — Architecture des Ordinateurs</title>
+<meta name="description" content="Valide منصة موريتانية لدورات عملية لطلاب التخصصات التقنية، بالحسانية مع المصطلحات الفرنسية. اختر دورتك وادفع عبر بنكيلي أو مصرفي أو BIM أو سداد.">
 <meta name="robots" content="index, follow">
-<link rel="canonical" href="https://valide.example.com/">
-<!-- Open Graph -->
+<meta name="theme-color" content="#0f1747">
+<link rel="canonical" href="{{ canonical }}">
 <meta property="og:type" content="website">
-<meta property="og:title" content="دورة إتقان معمارية الحاسوب — Architecture des Ordinateurs Masterclass | Valide">
-<meta property="og:description" content="تعلّم معمارية الحاسوب من الصفر، افهمها كما ينبغي، وحلّ التمارين بنفسك. 9 دروس و4 وحدات.">
+<meta property="og:title" content="Valide — افهم المادة وحلّ التمارين بنفسك">
+<meta property="og:description" content="دورات عملية لطلاب التخصصات التقنية في موريتانيا.">
+<meta property="og:url" content="{{ canonical }}">
 <meta property="og:image" content="https://res.cloudinary.com/dobbzalqp/image/upload/v1797342764/awpisjcwib0sseby6obo.png">
-<meta property="og:url" content="https://valide.example.com/">
 <meta property="og:locale" content="ar_MR">
-<!-- Twitter -->
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="دورة إتقان معمارية الحاسوب — Architecture des Ordinateurs Masterclass | Valide">
-<meta name="twitter:description" content="تعلّم معمارية الحاسوب من الصفر، افهمها كما ينبغي، وحلّ التمارين بنفسك.">
-<meta name="twitter:image" content="https://res.cloudinary.com/dobbzalqp/image/upload/v1797342764/awpisjcwib0sseby6obo.png">
-<!-- Preconnect -->
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="preconnect" href="https://res.cloudinary.com">
-<link rel="preconnect" href="https://www.youtube.com">
 <link rel="icon" href="https://res.cloudinary.com/dobbzalqp/image/upload/v1797342764/awpisjcwib0sseby6obo.png">
-<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+<script type="application/ld+json">{{ schema }}</script>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800;900&display=swap" rel="stylesheet">
 <style>
-:root{--navy:#1b2f7a;--ink:#0f1747;--blue:#3454b4;--bg:#f0f6ff;--green:#1abf80;--yel:#f7c948;--mut:#5b6486;--line:#e3e9f6}
-*{box-sizing:border-box;margin:0}
+:root{--ink:#0f1747;--navy:#1b2f7a;--green:#0c8f5c;--yel:#f7c948;--bg:#eef4ff;--mut:#525b7d}
+*{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth}
-body{font-family:Cairo,Tahoma,sans-serif;color:#1a1a2e;background:#fff;line-height:1.8;overflow-x:hidden}
-a{color:inherit}
-img{max-width:100%;display:block}
-.w{max-width:1000px;margin:auto;padding:0 18px}
-.sec{padding:56px 0}.alt{background:var(--bg)}
-h1,h2{color:var(--ink);font-weight:800;line-height:1.5}
-h2{font-size:clamp(24px,4vw,36px);text-align:center;margin-bottom:12px}
-.sub{text-align:center;color:var(--mut);max-width:720px;margin:0 auto 28px}
-.hl{color:var(--blue)}
-/* nav */
-#nav{position:sticky;top:0;z-index:50;background:linear-gradient(90deg,#172a6e,#24408f);color:#fff;display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;padding:10px 18px}
-#nav img{height:40px;border-radius:8px;background:#fff;flex:none}
-.pill{border:1px solid #ffffff55;border-radius:30px;padding:5px 14px;font-size:14px}
-.off{background:var(--yel);color:var(--ink);border-radius:12px;padding:2px 14px;font-weight:800;font-size:22px}
-.off s{font-size:13px;font-weight:600;opacity:.7}
-.cd{display:flex;gap:6px;align-items:center;font-size:13px;flex-wrap:wrap}
-.cd b{display:block;background:#ffffff1f;border:1px solid #ffffff33;border-radius:10px;min-width:46px;text-align:center;font-size:18px;line-height:1.3;padding:3px 6px}
-.cd small{display:block;font-size:10px;font-weight:400}
-.cd.l b{background:#fff;color:var(--ink);border-color:var(--line)}
-button.btn,a.btn,.btn{display:inline-block;background:#1abf80!important;color:#ffffff!important;-webkit-text-fill-color:#ffffff;font:700 18px Cairo,Tahoma,sans-serif;border:0!important;border-radius:12px;padding:12px 44px;cursor:pointer;box-shadow:0 8px 20px #1abf8040;transition:.2s;opacity:1!important;visibility:visible!important;text-decoration:none;appearance:none;-webkit-appearance:none;text-align:center}
-.btn:hover{transform:translateY(-2px);background:#17a86f!important}
-.cta{text-align:center;margin-top:30px}
-.cta p{font-size:13px;color:var(--mut);margin-top:8px}
-.auth{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
-a.nb{display:inline-block;font:700 14px Cairo,Tahoma,sans-serif;text-decoration:none;border-radius:10px;padding:7px 16px;white-space:nowrap;transition:.2s}
-a.nb.ln{background:transparent!important;color:#ffffff!important;border:1.5px solid #ffffffcc!important}
-a.nb.ln:hover{background:#ffffff26!important}
-a.nb.sg{background:#f7c948!important;color:#0f1747!important;border:1.5px solid #f7c948!important}
-a.nb.sg:hover{background:#ffd966!important}
-/* hero */
-.badge{background:#eaf2ff;border:1px solid #cfe0fb;color:var(--navy);border-radius:30px;padding:8px 20px;text-align:center;font-size:15px;max-width:900px;margin:30px auto 20px}
-.hero h1{font-size:clamp(26px,5vw,48px);text-align:center}
-.hero p.sub{margin-top:14px}
-.vid{position:relative;max-width:860px;margin:0 auto;aspect-ratio:16/9;border-radius:14px;overflow:hidden;background:#000 center/cover;box-shadow:0 14px 40px #1b2f7a30}
-.vid iframe{width:100%;height:100%;border:0;display:block}
-/* offer */
-.offer{max-width:900px;margin:auto;background:#fff;border:1px solid var(--line);border-radius:18px;box-shadow:0 8px 30px #1b2f7a14;overflow:hidden}
-.offer>header{background:linear-gradient(90deg,#172a6e,#24408f);color:#fff;padding:12px 22px;font-weight:700;display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
-.offer .in{display:flex;flex-wrap:wrap;gap:24px;padding:26px;align-items:center}
-.offer .in>div{flex:1 1 280px}
-.tbox{background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:18px;text-align:center}
-.tbox .cd{justify-content:center;margin-top:10px}
-.tag{display:inline-block;background:#e8f0ff;color:var(--navy);font-size:13px;border-radius:20px;padding:2px 14px}
-.price{font-size:clamp(26px,3.4vw,34px);font-weight:800;color:var(--navy)}.price s{font-size:20px;color:#888;margin:0 8px}
-/* cards */
-.g{display:grid;gap:18px;grid-template-columns:repeat(auto-fit,minmax(280px,1fr))}
-.c{background:#fff;border:1px solid var(--line);border-radius:16px;padding:22px;box-shadow:0 4px 16px #1b2f7a0d}
-.c h3{color:var(--ink);font-size:19px;margin:6px 0}.c p{color:var(--mut);font-size:15px}
-.ic{width:44px;height:44px;border-radius:12px;background:#e8f0ff;display:grid;place-items:center;font-size:22px}
-.yl .ic{background:#fdf1cf}.yl{border-top:3px solid var(--yel)}
-.tm img{width:60px;height:60px;border-radius:50%;object-fit:cover}
-.tm{display:flex;flex-direction:column;gap:12px}.tm .who{display:flex;gap:12px;align-items:center}
-.tm .who b{display:block;color:var(--ink)}.tm .who span{font-size:13px;color:var(--mut)}
-.st{color:#f5b301;letter-spacing:2px}
-/* modules */
-.mods{position:relative;max-width:940px;margin:auto}
-.mods:before{content:"";position:absolute;top:0;bottom:0;right:50%;width:1px;background:var(--line)}
-.mod{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:100px;align-items:center;margin:44px 0;position:relative}
-.mod>div{grid-column:1;grid-row:1}
-.mod img{grid-column:2;grid-row:1;justify-self:start;width:100%;max-width:410px;aspect-ratio:16/9;object-fit:cover;border-radius:12px;box-shadow:0 6px 18px #0002}
-.mod:nth-child(even)>div{grid-column:2}
-.mod:nth-child(even) img{grid-column:1;justify-self:end}
-.num{position:absolute;right:50%;transform:translateX(50%);flex:none!important;width:46px;height:46px;border-radius:50%;background:#fff;border:2px solid var(--blue);display:grid;place-items:center;color:var(--blue);font-weight:800}
-.mod small{color:var(--blue);font-weight:700}.mod h3{color:var(--ink);font-size:22px}
-.mod p,.mod li{color:var(--mut);font-size:15px}.mod ul{margin:10px 18px 10px 0;list-style:"◆ "}.mod ul li::marker{color:var(--blue)}
-.mod em{display:block;font-style:normal;font-size:14px;color:var(--navy);background:#eef4ff;border-radius:10px;padding:8px 12px;margin-top:8px}
-/* quiz */
-.qz{max-width:620px;margin:auto;background:#fff;border:1px solid var(--line);border-radius:18px;padding:26px;box-shadow:0 8px 30px #1b2f7a14}
-.bar{height:8px;background:#eceff7;border-radius:8px;overflow:hidden;margin:6px 0 20px}.bar i{display:block;height:100%;background:var(--blue);width:0;transition:.4s}
-.qz h3{color:var(--ink);margin-bottom:14px}
-.op{display:block;width:100%;text-align:right;font:600 15px Cairo;background:#fff;border:1.5px solid var(--line);border-radius:12px;padding:12px 16px;margin-bottom:10px;cursor:pointer}
-.op:hover,.op.on{border-color:var(--blue);background:#eef4ff}
-.nx{display:flex;justify-content:space-between;margin-top:10px}
-.nx button{font:700 15px Cairo;border:0;border-radius:10px;padding:9px 26px;cursor:pointer;background:var(--blue);color:#fff}.nx button:disabled{background:#eceff7;color:#999;cursor:default}
-.score{font-size:52px;font-weight:800;color:var(--blue);text-align:center}
-.qz ul{margin:8px 20px 8px 0;list-style:none}.qz li{color:var(--mut)}
-.qz h4{color:var(--ink);margin-top:14px}
-/* founder */
-.fd{display:flex;flex-wrap:wrap;gap:34px;align-items:center}
-.fd>div{flex:1 1 320px}.fd img{width:100%;max-width:380px;border-radius:18px;display:block;margin:auto;box-shadow:0 10px 30px #0003}
-.fd p{margin:10px 0;color:#38405f}
-/* steps */
-.stp{display:grid;gap:22px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));text-align:center}
-.stp small{color:#b58a0d;font-weight:700}.stp h3{color:var(--ink);font-size:24px}.stp p{color:var(--mut);font-size:15px}
-.stp .ic{margin:0 auto 6px;width:58px;height:58px;background:#fdf1cf;border-radius:50%}
-.note{max-width:760px;margin:26px auto 0;background:#eaf2ff;border-radius:12px;padding:12px 18px;text-align:center;color:var(--navy);font-size:15px}
-/* reviews */
-.rv{columns:3 220px;column-gap:14px}.rv img{width:100%;border-radius:12px;margin-bottom:14px;border:1px solid var(--line);display:block}
-/* compare */
-.cmp{display:grid;gap:20px;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));max-width:900px;margin:auto}
-.cmp .c.a{border:2px solid #b9cdf5;background:#f5f8ff}
-.cmp h3{font-size:20px;margin-bottom:10px}
-.cmp li{list-style:none;margin:12px 0;padding-right:28px;position:relative}
-.cmp li b{display:block;color:var(--ink);font-size:15px}.cmp li span{font-size:13px;color:var(--mut)}
-.cmp li:before{content:"✕";position:absolute;right:0;color:#888}.cmp .a li:before{content:"✓";color:var(--blue)}
-/* gifts */
-.gf{position:relative}.gf .t{position:absolute;top:14px;left:14px;background:#e8f0ff;color:var(--blue);font-size:12px;border-radius:20px;padding:0 12px}
-.gf .pr{border-top:1px solid var(--line);margin-top:14px;padding-top:10px;color:var(--blue);font-weight:700}.gf s{color:#888;font-weight:400;margin-left:6px}
-.all{max-width:640px;margin:auto;background:#fff;border:1px solid var(--line);border-radius:18px;padding:26px;text-align:center;box-shadow:0 8px 30px #1b2f7a14}
-.all img{max-width:100%;margin-top:-70px}
-.all .it{text-align:right;border-bottom:1px solid var(--line);padding:12px 0}.all .it b{color:var(--ink)}.all .it p{color:var(--mut);font-size:14px}.all s{color:#e03131;font-weight:700}
-.big{font-size:34px;font-weight:800}.big span{color:var(--green)}
-details{background:#fff;border:1px solid var(--line);border-radius:12px;margin:10px auto;max-width:800px;padding:14px 18px}
-summary{cursor:pointer;font-weight:700;color:var(--ink)}details p{color:var(--mut);margin-top:8px}
-footer{background:#24408f;color:#fff;text-align:center;padding:18px;font-size:14px}
-/* toast */
-#toast{position:fixed;left:16px;bottom:84px;z-index:60;background:#fff;border:1px solid var(--line);border-radius:14px;box-shadow:0 8px 26px #0002;padding:10px 16px;font-size:14px;max-width:290px;opacity:0;transform:translateY(12px);transition:.35s;pointer-events:none}
-#toast.s{opacity:1;transform:none}#toast b{color:var(--navy)}#toast small{display:block;color:var(--mut)}
-#wa{position:fixed;left:16px;bottom:18px;z-index:60;background:var(--green);color:#fff;text-decoration:none;font-weight:700;border-radius:30px;padding:10px 20px;box-shadow:0 6px 18px #0003}
-/* checkout */
-#co{display:none;background:var(--bg);min-height:100vh;padding:30px 0 60px}
-.ck{display:grid;gap:22px;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));align-items:start}
-.ck h1{font-size:28px;text-align:center;margin-bottom:6px}
-.fm label{display:block;font-weight:700;color:var(--ink);margin:12px 0 4px;font-size:14px}
-.fm input[type=text],.fm input[type=tel]{width:100%;font:16px Cairo;border:1.5px solid var(--line);border-radius:10px;padding:11px 14px}
-.pm{display:flex;gap:12px;align-items:center;border:1.5px solid var(--line);border-radius:12px;padding:10px 14px;margin-top:10px;cursor:pointer;background:#fff}
-.pm.on{border-color:var(--green);background:#effcf6}.pm img{width:46px;height:46px;object-fit:contain;border-radius:8px}
-.pm div{flex:1}.pm small{color:var(--mut)}.pm code{font-weight:800;color:var(--ink);letter-spacing:1px}
-.pm button{border:1px solid var(--line);background:#fff;border-radius:8px;font:13px Cairo;padding:3px 10px;cursor:pointer}
-.up{background:#fff9d6;border:2px dashed #e0b400;border-radius:12px;padding:12px;margin-top:16px;display:flex;gap:10px;font-size:14px}
-.up input{width:20px;height:20px;margin-top:6px}
-.tot{display:flex;justify-content:space-between;font-weight:800;font-size:20px;border-top:1px solid var(--line);margin-top:16px;padding-top:12px}
-#err{color:#d6336c;font-size:14px;min-height:22px;margin-top:8px}
-.back{background:none;border:0;color:var(--blue);font:700 15px Cairo;cursor:pointer;margin-bottom:10px}
-
-/* FLASH SALE POPUP */
-#flash-overlay{position:fixed;inset:0;background:rgba(15,23,71,.7);backdrop-filter:blur(4px);z-index:9999;display:none;align-items:flex-start;justify-content:center;padding:12px;opacity:0;transition:opacity .3s ease;overflow-y:auto}
-#flash-overlay.show{display:flex;opacity:1}
-.flash-modal{background:#fff;border-radius:20px;width:100%;max-width:480px;padding:30px;position:relative;text-align:center;box-shadow:0 20px 50px rgba(0,0,0,.3);transform:translateY(20px);transition:transform .3s ease;margin:20px auto;border-top:5px solid #f7c948}
-#flash-overlay.show .flash-modal{transform:translateY(0)}
-.flash-close{position:absolute;top:15px;right:15px;background:#f0f6ff;border:none;width:34px;height:34px;border-radius:50%;font-size:18px;color:#0f1747;cursor:pointer;transition:.2s;display:grid;place-items:center;font-weight:bold}
-.flash-close:hover{background:#e3e9f6;transform:rotate(90deg)}
-.flash-badge{display:inline-flex;align-items:center;gap:6px;background:#fff9d6;color:#b58a0d;border:1px solid #f7c948;padding:6px 16px;border-radius:30px;font-weight:700;font-size:14px;margin-bottom:15px}
-.flash-title{font-size:38px;font-weight:800;color:var(--navy);margin-bottom:5px;line-height:1.2}
-.flash-subtitle{font-size:18px;color:var(--ink);margin-bottom:20px;font-weight:600}
-.flash-timer-label{font-size:13px;color:var(--mut);margin-bottom:8px}
-.flash-timer{display:flex;justify-content:center;gap:10px;margin-bottom:25px;direction:ltr}
-.flash-timer div{background:var(--navy);color:#fff;border-radius:12px;padding:8px 12px;min-width:70px;box-shadow:0 4px 10px rgba(27,47,122,.2)}
-.flash-timer b{display:block;font-size:28px;line-height:1;margin-bottom:4px}
-.flash-timer small{font-size:11px;opacity:.8}
-.flash-prices{display:flex;gap:12px;margin-bottom:20px;justify-content:center}
-.flash-price-box{flex:1;border-radius:14px;padding:15px;border:1.5px solid var(--line);display:flex;flex-direction:column;align-items:center;justify-content:center}
-.flash-price-box.old{background:#fafbfc}
-.flash-price-box.new{background:#fff9d6;border-color:#f7c948}
-.flash-price-box span{font-size:12px;color:var(--mut);margin-bottom:4px}
-.flash-price-box s{color:#888;font-size:20px;font-weight:700}
-.flash-price-box b{color:var(--navy);font-size:32px;font-weight:800}
-.flash-save{background:#f7c948;color:var(--ink);font-weight:800;font-size:12px;padding:4px 12px;border-radius:20px;margin-top:8px;display:inline-block}
-.flash-desc{font-size:14px;color:var(--mut);margin-bottom:20px;line-height:1.6}
-.flash-btn{width:100%;border-radius:12px;padding:14px;font-size:18px}
-.flash-guarantee{font-size:12px;color:var(--mut);margin-top:15px;display:flex;align-items:center;justify-content:center;gap:6px}
-.flash-later{display:block;margin-top:12px;background:none;border:none;color:var(--blue);font:600 14px Cairo;cursor:pointer;text-decoration:underline}
-.flash-later:hover{color:var(--navy)}
-
-@media(max-width:760px){
-  .mods:before,.num{display:none}
-  .mod{grid-template-columns:1fr;gap:14px}
-  .mod>div,.mod img,.mod:nth-child(even)>div,.mod:nth-child(even) img{grid-column:1!important;grid-row:auto!important;justify-self:center!important}
-  .mod img{order:-1}
-  #nav{justify-content:center;padding:8px 10px}
-  .off{font-size:18px}
-  .flash-title{font-size:30px}
-  .flash-prices{flex-direction:column}
-  .flash-modal{padding:22px}
-  .all img{margin-top:-40px}
-}
-@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+body{font-family:Cairo,Tahoma,sans-serif;color:var(--ink);background:#fff;line-height:1.8}
+a{color:inherit;text-decoration:none}img{max-width:100%;display:block}
+.w{max-width:1080px;margin:auto;padding:0 18px}
+.btn{display:inline-block;border:0;border-radius:12px;padding:11px 28px;font:800 16px Cairo,sans-serif;background:var(--green);color:#fff;cursor:pointer;text-align:center}
+.btn.y{background:var(--yel);color:var(--ink)}
+.btn.o{background:transparent;color:inherit;border:2px solid currentColor}
+.btn:disabled{background:#9aa1b8;cursor:default}
+:focus-visible{outline:3px solid var(--yel);outline-offset:2px}
+nav{position:absolute;inset:0 0 auto;z-index:2;color:#fff}
+nav .w{display:flex;align-items:center;gap:18px;padding-block:14px}
+nav img{width:44px;border-radius:10px;background:#fff}
+nav b{font-size:22px;margin-inline-end:auto}
+nav .btn{padding:6px 16px;font-size:14px}
+.hero{position:relative;min-height:100vh;min-height:100svh;display:grid;align-items:end;overflow:hidden;color:#fff;background:var(--ink);container-type:size}
+.bgv{position:absolute;inset:0;background:url(https://i.ytimg.com/vi/zMEnscahYZc/hqdefault.jpg) center/cover;pointer-events:none}
+.bgv iframe{position:absolute;top:50%;left:50%;width:max(100cqw,177.8cqh);height:max(100cqh,56.25cqw);transform:translate(-50%,-50%);border:0}
+.hero:after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,#0f1747f5 10%,#0f174799 55%,#0f174766)}
+.hero .w{position:relative;z-index:1;width:100%;padding-block:110px 60px}
+h1{font-size:clamp(34px,7vw,72px);font-weight:900;line-height:1.35;max-width:780px}
+.hero p{max-width:580px;margin:14px 0 26px;font-size:18px}
+.row{display:flex;flex-wrap:wrap;gap:12px}
+section{padding:64px 0}.alt{background:var(--bg)}
+h2{font-size:clamp(26px,4vw,38px);font-weight:900;margin-bottom:22px;line-height:1.5}
+.grid{display:grid;gap:24px;grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr))}
+.card{display:flex;flex-direction:column;background:#fff;border-radius:18px;overflow:hidden;border:1px solid #dbe3f5;box-shadow:0 12px 30px #1b2f7a14}
+.card>img,.ph{width:100%;aspect-ratio:16/9;object-fit:cover;background:var(--navy)}
+.card>div{padding:20px;display:flex;flex-direction:column;gap:10px;flex:1}
+.card h3{font-size:20px;line-height:1.6}.card p{color:var(--mut);font-size:15px}
+.price{font-size:26px;font-weight:900;color:var(--navy);margin-top:auto}
+.price s{font-size:16px;color:#888;font-weight:400;margin-inline-start:8px}
+.card .row>*{flex:1}
+.three{display:grid;gap:28px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
+.three div{border-top:4px solid var(--yel);padding-top:12px}.three p{color:var(--mut)}
+.rv{columns:3 220px;column-gap:14px}.rv img{width:100%;margin-bottom:14px;border-radius:12px;border:1px solid #dbe3f5}
+.fd{display:flex;flex-wrap:wrap;gap:34px;align-items:center}.fd>*{flex:1 1 300px}
+.fd img{max-width:340px;border-radius:18px}
+details{background:#fff;border-radius:12px;padding:14px 18px;margin-bottom:10px}summary{cursor:pointer;font-weight:800}
+dialog{margin:auto;width:min(620px,94vw);max-height:90vh;max-height:90dvh;border:0;border-radius:18px;padding:24px;color:var(--ink)}
+dialog::backdrop{background:#0f1747cc}
+dialog h2{font-size:24px}dialog details{background:var(--bg)}dialog li{margin-inline-start:20px}
+.x{float:left;border:0;background:var(--bg);width:36px;height:36px;border-radius:50%;cursor:pointer;font-size:18px}
+.pre{white-space:pre-line;margin:12px 0}
+label{display:block;font-weight:800;margin-top:12px}
+input[type=text],input[type=tel]{width:100%;font:16px Cairo;padding:11px;border:2px solid #dbe3f5;border-radius:10px}
+.pm{display:flex;gap:10px;border:2px solid #dbe3f5;border-radius:10px;padding:8px 12px;margin-top:8px;font-weight:600}
+.pm:has(:checked){border-color:var(--green);background:#effcf6}
+.pm bdi{margin-inline-start:auto;font-weight:900}
+.err{background:#ffe8ee;color:#a3123a;border-radius:10px;padding:10px 14px;margin-bottom:18px}
+footer{background:var(--ink);color:#fff;text-align:center;padding:28px 18px 90px}
+.wa{position:fixed;left:16px;bottom:16px;z-index:5;box-shadow:0 8px 20px #0004}
 </style>
 </head>
 <body>
-<div id="lp">
-<div id="nav">
- <img src="https://res.cloudinary.com/dobbzalqp/image/upload/v1797342764/awpisjcwib0sseby6obo.png" alt="Valide logo" width="40" height="40" decoding="async">
- <span class="auth"><a class="nb ln" href="/login/">تسجيل الدخول</a><a class="nb sg" href="/signup/">إنشاء حساب</a></span>
- <span class="pill">👥 انضم إلى +500 طالب في <bdi>FST</bdi> · <bdi>SUPNUM</bdi> · <bdi>LISCAE</bdi></span>
- <span class="off">40% خصم <s>500</s> 300 أوقية جديدة</span>
- <span class="cd">ينتهي الخصم خلال: <span class="tm3"></span></span>
-</div>
+<nav><div class="w">
+  <img src="https://res.cloudinary.com/dobbzalqp/image/upload/v1797342764/awpisjcwib0sseby6obo.png" alt="شعار Valide">
+  <b>Valide</b>
+  <a href="{% url 'core:student_login' %}">دخول</a>
+  <a class="btn y" href="{% url 'core:student_signup' %}">حساب جديد</a>
+</div></nav>
 
-<section class="hero w">
- <div class="badge">للطلاب الذين يريدون فهم معمارية الحاسوب بعمق، وتحسين مستواهم في الدراسة، والاستعداد للامتحانات بثقة أكبر،</div>
- <h1>تعلّم <span class="hl">معمارية الحاسوب</span> من الصفر، وافهمها كما ينبغي<br>من أول تعليمة إلى حلّ التمارين <span class="hl">والدوائر المنطقية بنفسك</span></h1>
- <p class="sub"><b>دورة عملية في معمارية الحاسوب (Architecture des Ordinateurs)، صُمّمت خصيصًا لطلاب التخصصات التقنية في موريتانيا، تجمع بين الشرح بالحسانية والمصطلحات الفرنسية المستخدمة في الجامعة، والتطبيق خطوة بخطوة، حتى لا تبقى معمارية الحاسوب مجرد دروس تحفظها، بل تصبح مهارة تفهمها وتستخدمها بنفسك.</b></p>
- <div class="vid" id="vid">
-   <iframe src="https://www.youtube.com/embed/zMEnscahYZc" title="Architecture des Ordinateurs Masterclass — Valide" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen loading="lazy" decoding="async"></iframe>
- </div>
-</section>
+<header class="hero">
+  <div class="bgv" id="bgv" aria-hidden="true"></div>
+  <div class="w">
+    <h1>افهم المادة، وحلّ التمرين بنفسك</h1>
+    <p>دورات عملية لطلاب التخصصات التقنية في موريتانيا، بشرح بالحسانية مع المصطلحات الفرنسية التي تدرس بها.</p>
+    <div class="row">
+      <a class="btn y" href="#courses">شاهد الدورات</a>
+      <button class="btn o" type="button" onclick="show('video')">شاهد الفيديو بالصوت</button>
+    </div>
+  </div>
+</header>
 
-<section class="sec alt"><div class="offer">
- <header><span>● عرض الإطلاق — بسعر خاص</span><span class="pill">👥 انضم إلى +500 طالب</span></header>
- <div class="in">
-  <div class="tbox"><b>ينتهي الخصم خلال</b><br><small style="color:var(--mut)">استفد من السعر الخاص قبل انتهاء العرض</small><div class="cd l"><span class="tm3"></span></div></div>
+<main>
+<section class="alt" id="courses"><div class="w">
+  <h2>الدورات</h2>
+  {% if request.GET.error %}<p class="err" role="alert">لم يُرسل الطلب. أدخل اسمك ورقم هاتف من 8 أرقام على الأقل ثم أعد المحاولة.</p>{% endif %}
+  <div class="grid">
+  {% for c in courses %}
+    <article class="card">
+      {% if c.thumbnail_url %}<img src="{{ c.thumbnail_url }}" alt="{{ c.title }}" loading="lazy">{% else %}<div class="ph"></div>{% endif %}
+      <div>
+        <h3>{{ c.title }}</h3>
+        <p>{{ c.short_description|truncatechars:140 }}</p>
+        <div class="price">{{ c.price|floatformat:"0" }} أوقية{% if c.old_price %}<s>{{ c.old_price|floatformat:"0" }}</s>{% endif %}</div>
+        <div class="row">
+          <button type="button" class="btn o" onclick="show('d{{ c.pk }}')">التفاصيل</button>
+          {% if c.is_open %}<button type="button" class="btn" data-id="{{ c.pk }}" data-t="{{ c.title }}" data-p="{{ c.price|floatformat:'0' }}" onclick="buy(this)">اشترِ الآن</button>
+          {% else %}<button class="btn" disabled>التسجيل مغلق</button>{% endif %}
+        </div>
+      </div>
+    </article>
+  {% empty %}
+    <p>لا توجد دورات متاحة حاليًا. راسلنا على واتساب لنخبرك بموعد الدورة القادمة.</p>
+  {% endfor %}
+  </div>
+</div></section>
+
+<section><div class="w"><h2>كيف تشترك؟</h2>
+  <div class="three">
+    <div><h3>1. اختر دورتك</h3><p>اقرأ الوحدات والدروس قبل أن تقرر.</p></div>
+    <div><h3>2. حوّل المبلغ</h3><p>اكتب اسمك ورقمك، وادفع عبر تطبيقك المحلي. لا تحتاج إلى حساب.</p></div>
+    <div><h3>3. أرسل صورة التحويل</h3><p>عبر واتساب، وبعد التحقق نرشدك للوصول إلى الدورة.</p></div>
+  </div>
+</div></section>
+
+<section class="alt"><div class="w"><h2>ماذا يقول الطلاب؟</h2>
+  <div class="rv">
+    <img loading="lazy" alt="رأي طالب" src="https://res.cloudinary.com/dobbzalqp/image/upload/v1796053152/gkk8wadjhcdo1xz8jfax.jpg">
+    <img loading="lazy" alt="رأي طالب" src="https://res.cloudinary.com/dobbzalqp/image/upload/v1796053159/z3sy6unxxhl2pb0oh9wq.jpg">
+    <img loading="lazy" alt="رأي طالب" src="https://res.cloudinary.com/dobbzalqp/image/upload/v1796053164/iiqcirhce3bthdvipt7p.jpg">
+    <img loading="lazy" alt="رأي طالب" src="https://res.cloudinary.com/dobbzalqp/image/upload/v1796053169/oiyytsikd8u17eff2ukr.jpg">
+    <img loading="lazy" alt="رأي طالب" src="https://res.cloudinary.com/dobbzalqp/image/upload/v1796053174/oytp42g1lbkgc2exl5wt.jpg">
+    <img loading="lazy" alt="رأي طالب" src="https://res.cloudinary.com/dobbzalqp/image/upload/v1796053179/oywq1bofuututm28tpcx.jpg">
+  </div>
+</div></section>
+
+<section><div class="w fd">
   <div>
-   <span class="tag">دورة عملية صُمّمت لطلاب التخصصات التقنية في موريتانيا</span>
-   <h2 style="text-align:right;font-size:26px;margin:8px 0">Architecture des Ordinateurs Masterclass — دورة إتقان معمارية الحاسوب</h2>
-   <p style="color:var(--mut)">ابدأ من الصفر، وافهم أساسيات معمارية الحاسوب، وتدرّب على حل التمارين خطوة بخطوة، مع تطبيقات عملية ودوائر منطقية تساعدك على تحويل ما تتعلّمه إلى مهارة حقيقية.</p>
-   <div class="price"><span class="off" style="font-size:14px">40% خصم</span><s>500 أوقية جديدة</s>300 أوقية جديدة</div>
-   <small style="color:var(--mut)">مناسبة للمبتدئين — لا تحتاج إلى خبرة مسبقة · دفعة واحدة · هدايا مجانية مع الدورة · دون اشتراك شهري</small>
+    <h2>مع من ستتعلّم؟</h2>
+    <p><b>إنيجيه سيد محمد عبد الرحمن</b>، طالب ماستر في هندسة البيانات وتعلّم الآلة، ومطوّر.</p>
+    <p>حصلت في مرحلة من دراستي على 5/20 في معمارية الحاسوب، فأعدت بناء فهمي للمادة بدل حفظ الحلول. من هذه التجربة جاءت Valide.</p>
   </div>
- </div></div>
- <div class="cta"><button type="button" class="btn go">اشترك الآن</button></div>
-</section>
+  <img loading="lazy" alt="إنيجيه سيد محمد عبد الرحمن" src="https://res.cloudinary.com/dobbzalqp/image/upload/v1794320838/dwampd7frszbf8suinkk.jpg">
+</div></section>
 
-<section class="sec w"><h2>آراء المشتركين في Valide</h2>
- <p class="sub">تجارب طلاب يطمحون إلى فهم معمارية الحاسوب بشكل أفضل، وتطوير مهاراتهم في البرمجة، وتحقيق نتائج أفضل في دراستهم الجامعية.</p>
- <div class="g" id="t1"></div>
-</section>
+<section class="alt"><div class="w"><h2>الأسئلة الشائعة</h2>
+  <details><summary>هل أحتاج إلى حساب لأشتري؟</summary><p>لا. يكفي اسمك ورقم هاتفك.</p></details>
+  <details><summary>كيف أدفع؟</summary><p>عبر بنكيلي أو مصرفي أو BIM أو سداد، دون بطاقة بنكية.</p></details>
+  <details><summary>هل الدورة مناسبة للمبتدئين؟</summary><p>دورة معمارية الحاسوب تبدأ من الصفر ولا تحتاج إلى خبرة مسبقة.</p></details>
+</div></section>
+</main>
 
-<section class="sec alt"><div class="w"><h2>لماذا لا تحصل على العلامات التي تطمح إليها في معمارية الحاسوب؟</h2><br>
- <div class="g" id="pb"></div>
- <div class="cta"><button type="button" class="btn go">اشترك الآن</button><p><b>ابدأ تعلّم معمارية الحاسوب بطريقة مختلفة مع Valide.</b></p></div></div>
-</section>
+<footer>© {% now "Y" %} Valide — نواكشوط، موريتانيا · <bdi>+222 31 70 88 35</bdi></footer>
+<a class="btn wa" href="https://wa.me/{{ whatsapp }}" target="_blank" rel="noopener">المساعدة عبر واتساب</a>
 
-<section class="sec w"><h2>مسارك نحو إتقان معمارية الحاسوب</h2>
- <p class="sub">رحلة تعليمية تبدأ من المبادئ الأولى، وتنتهي بقدرتك على تحليل الدوائر المنطقية وفهم معمارية الحاسوب وحلّ التمارين بنفسك.</p>
- <p class="sub"><b>🎬 9 دروس | 📚 4 وحدات تعليمية | 💻 تطبيقات وتمارين ودوائر منطقية</b></p>
- <img src="https://res.cloudinary.com/dobbzalqp/image/upload/v1797342764/awpisjcwib0sseby6obo.png" alt="مسار التعلم" loading="lazy" decoding="async" style="display:block;max-width:420px;width:100%;margin:0 auto 20px;border-radius:14px">
- <div class="mods" id="md"></div>
- <p class="note"><b>ابدأ من الأساسيات، وطبّق مع كل درس، وابنِ مهارتك خطوة بخطوة مع Valide.</b></p>
-</section>
+{% for c in courses %}
+<dialog id="d{{ c.pk }}">
+  <button class="x" type="button" onclick="this.closest('dialog').close()" aria-label="إغلاق">✕</button>
+  <h2>{{ c.title }}</h2>
+  <p class="pre">{{ c.full_description|default:c.short_description }}</p>
+  {% for m in c.published %}
+    <details><summary>{{ m.title }}</summary>
+      <p>{{ m.description }}</p>
+      <ul>{% for l in m.lessons.all %}<li>{{ l.title }}</li>{% endfor %}</ul>
+    </details>
+  {% endfor %}
+  <p class="price">{{ c.price|floatformat:"0" }} أوقية جديدة</p>
+  {% if c.is_open %}<button type="button" class="btn" data-id="{{ c.pk }}" data-t="{{ c.title }}" data-p="{{ c.price|floatformat:'0' }}" onclick="buy(this)">اشترِ الآن</button>{% endif %}
+</dialog>
+{% endfor %}
 
-<section class="sec alt"><div class="w"><h2>هل أنت مستعد لإتقان <span class="hl">معمارية الحاسوب</span>؟</h2>
- <p class="sub">أجب عن الأسئلة التالية لتكتشف مدى فهمك لمعمارية الحاسوب، وقدرتك على تحليل الدوائر المنطقية وفهم الأنظمة العددية.<br><small>أربعة أسئلة · دقيقة واحدة · اكتشف ما تحتاج إلى تطويره</small></p>
- <div class="qz" id="qz"></div>
- <div class="cta"><button type="button" class="btn go">انضم للدورة الآن</button></div></div>
-</section>
+<dialog id="buy">
+  <button class="x" type="button" onclick="this.closest('dialog').close()" aria-label="إغلاق">✕</button>
+  <h2 id="bt"></h2>
+  <p class="price" id="bp"></p>
+  <form method="post" action="{% url 'core:home' %}">
+    {% csrf_token %}
+    <input type="hidden" name="course" id="bid">
+    <label for="nm">الاسم الكامل</label><input type="text" id="nm" name="name" required minlength="2" autocomplete="name">
+    <label for="ph">رقم الهاتف</label><input type="tel" id="ph" name="phone" required maxlength="20" pattern="[+0-9 ]{8,20}" dir="ltr" autocomplete="tel">
+    <label>حوّل المبلغ إلى أحد هذه الحسابات</label>
+    {% for key, m in methods.items %}
+      <label class="pm"><input type="radio" name="method" value="{{ key }}" {% if forloop.first %}checked{% endif %}>{{ m.0 }}<bdi>{{ m.1 }}</bdi></label>
+    {% endfor %}
+    <button class="btn" style="width:100%;margin-top:16px">أكمل الطلب عبر واتساب</button>
+  </form>
+</dialog>
 
-<section class="sec w"><div class="fd">
- <div><span class="tag">مع من ستتعلّم؟</span>
-  <h2 style="text-align:right;margin-top:8px">إنيجيه سيد محمد عبد الرحمن</h2>
-  <p class="hl"><b>مؤسس دورة Architecture des Ordinateurs Masterclass على منصة Valide</b> — <a href="https://inejih-sid-mhamed-protofolio.vercel.app/" target="_blank" rel="noopener noreferrer">بورتفوليو</a></p>
-  <p>أنا إنيجيه سيد محمد عبد الرحمن، طالب ماستر في هندسة البيانات وتعلّم الآلة، ومطوّر أعمل على بناء منتجات تقنية، وأهتم بالذكاء الاصطناعي والبرمجة ومشاركة المعرفة.</p>
-  <p>بدأت علاقتي بمعمارية الحاسوب بتجربة لم تكن سهلة. حصلت في مرحلة من دراستي على 5/20، وكانت هذه النتيجة سببًا في أن أراجع طريقتي في التعلّم، وأعيد بناء فهمي للمادة بدلًا من الاكتفاء بحفظ الحلول. ومن هنا جاءت فكرة دورة <b>Architecture des Ordinateurs Masterclass</b>.</p>
-  <p>أعرف أن بعض الطلاب يواجهون صعوبة في الانتقال من فهم شرح الأستاذ إلى حل التمرين بأنفسهم، لهذا أقدّم الدورة بالحسانية، مع المصطلحات الفرنسية المستخدمة في الدراسة الجامعية، حتى تكون المفاهيم أقرب إلى واقع الطالب الموريتاني.</p>
-  <p><b>هدفي ليس أن تحفظ معمارية الحاسوب وتعيد كتابتها كما هي، بل أن تفهم منطقها، وتعرف كيف تحلّ المسائل بنفسك، وتصبح أكثر استعدادًا لامتحاناتك ومشاريعك الجامعية.</b></p>
- </div>
- <div><img src="https://res.cloudinary.com/dobbzalqp/image/upload/v1794320838/dwampd7frszbf8suinkk.jpg" alt="إنيجيه سيد محمد عبد الرحمن" loading="lazy" decoding="async"></div></div>
- <div class="cta"><button type="button" class="btn go">اشترك الآن</button></div>
-</section>
-
-<section class="sec alt"><div class="w"><h2>لمن صُمّم هذا الكورس؟</h2>
- <p class="sub"><b>لطلاب الجامعات الموريتانية الذين يريدون فهم معمارية الحاسوب، والتغلّب على صعوباتها، وتحسين نتائجهم في الامتحانات</b></p>
- <div class="g" id="fw"></div></div>
-</section>
-
-<section class="sec w"><h2>كيف يعمل الكورس؟</h2>
- <p class="sub">رحلة عملية تأخذك من فهم أساسيات معمارية الحاسوب إلى كتابة الحلول بنفسك، دون التشتت بين المصادر أو الاكتفاء بحفظ التمارين الجاهزة.</p>
- <div class="stp" id="sp"></div>
- <p class="note">هذا التدرّج يساعدك على بناء أساس واضح في معمارية الحاسوب، وممارسة حل المسائل بصورة منتظمة، والاستعداد لامتحاناتك الجامعية بثقة أكبر.</p>
- <div class="cta"><button type="button" class="btn go">ابدأ رحلتك مع Valide الآن</button></div>
-</section>
-
-<section class="sec alt"><div class="w"><h2>بعد إتمام الكورس</h2>
- <p class="sub"><b>لن تكتفي بحفظ معمارية الحاسوب، بل ستتعلم كيف تستفيد منها بوعي وثقة في دراستك وعملك</b></p>
- <div class="g" id="af"></div></div>
-</section>
-
-<section class="sec w"><h2>ماذا يقول الطلاب عن الدورة؟</h2><br><div class="rv" id="rv"></div></section>
-
-<section class="sec alt"><div class="w"><h2>كيف <span class="hl">ستتغير</span> طريقة تعاملك مع معمارية الحاسوب؟</h2><br>
- <div class="cmp">
-  <div class="c a"><h3>✦ بعد الكورس</h3><ul id="ca"></ul></div>
-  <div class="c"><h3>✕ قبل الكورس</h3><ul id="cb"></ul></div>
- </div></div>
-</section>
-
-<section class="sec w"><h2>هدايا مجانية بقيمة <span class="hl">400 أوقية جديدة</span> ستحصل عليها مجانًا مع الكورس</h2><br>
- <div class="g" id="gf"></div>
- <div class="cta"><button type="button" class="btn go">اشترك الآن مقابل 300 أوقية جديدة</button><p>تعلّم بالوتيرة التي تناسبك، وراجع الدروس والتمارين كلما احتجت إلى ذلك.</p></div>
-</section>
-
-<section class="sec alt"><div class="w"><div class="all">
- <img src="https://res.cloudinary.com/dobbzalqp/image/upload/v1797342764/awpisjcwib0sseby6obo.png" alt="كل ما ستحصل عليه" loading="lazy" decoding="async">
- <h2>كل ما ستحصل عليه عند الاشتراك في Valide</h2><div id="al"></div>
- <p style="margin-top:14px;font-size:14px;color:var(--mut)">إجمالي القيمة المعلنة للدورة والهدايا: <s>900 أوقية جديدة</s></p>
- <div class="big">السعر الآن: <span>300 أوقية جديدة</span> فقط</div>
- <small style="color:var(--mut)">دفعة واحدة · دون اشتراك شهري</small><br><br>
- <button type="button" class="btn go" style="width:100%">اشترك الآن</button>
- <p style="font-size:13px;color:var(--mut);margin-top:8px">اشترك الآن وابدأ رحلتك في فهم معمارية الحاسوب مع Valide.</p>
-</div></div></section>
-
-<section class="sec w"><h2>الأسئلة الشائعة</h2><br><div id="fq"></div></section>
-<footer>© 2026 Valide. جميع الحقوق محفوظة.</footer>
-</div>
-
-<!-- CHECKOUT -->
-<div id="co"><div class="w">
- <button type="button" class="back" id="bk">← العودة إلى الصفحة الرئيسية</button>
- <h1>دورة إتقان معمارية الحاسوب — Architecture des Ordinateurs Masterclass</h1>
- <p class="sub"><b>ابدأ رحلتك في فهم معمارية الحاسوب من الصفر، وتعلّم كيف تحلّ التمارين بنفسك، وتستعد لامتحاناتك الجامعية.</b><br>ادفع مرة واحدة، واحصل على الدورة كاملة مع الهدايا المرافقة، دون اشتراك شهري.</p>
- <div class="ck">
-  <div class="c fm">
-   <h3>أدخل معلوماتك لإتمام الطلب</h3>
-   <label for="nm">الاسم الكامل</label><input type="text" id="nm" placeholder="الاسم الكامل..." autocomplete="name">
-   <label for="ph">رقم الهاتف</label><input type="tel" id="ph" placeholder="+222 ..." dir="ltr" style="text-align:right" autocomplete="tel">
-   <label>اختر وسيلة الدفع المحلية</label><div id="pms"></div>
-   <label class="up"><input type="checkbox" id="fc"><span><b>أضف شرحًا مباشرًا وجهًا لوجه مع إنيجيه مقابل 200 أوقية جديدة فقط.</b><br>جلسة شرح كاملة معي شخصيًا لمراجعة الدورة والإجابة عن أسئلتك — يصبح السعر 500 أوقية جديدة بدل 300.</span></label>
-   <div class="tot"><span>المجموع</span><span id="tt">300 أوقية جديدة</span></div>
-   <div id="err"></div>
-   <button type="button" class="btn" id="pay" style="width:100%">أكمل الطلب عبر واتساب</button>
-   <p style="font-size:13px;color:var(--mut);margin-top:8px">حوّل المبلغ ثم أرسل صورة التحويل واسمك ورقمك ووسيلة الدفع عبر واتساب. بعد التحقق نؤكد طلبك ونرشدك للوصول إلى الدورة. لا حاجة لبطاقة بنكية.</p>
-  </div>
-  <div class="c" style="text-align:center">
-   <img src="https://res.cloudinary.com/dobbzalqp/image/upload/v1797342764/awpisjcwib0sseby6obo.png" alt="محتويات الدورة" loading="lazy" decoding="async" style="max-width:100%">
-   <h3 style="font-size:26px">القيمة الكلية: <s style="color:#e03131">900</s></h3>
-   <div class="big">ولكن الآن بـ <span style="color:var(--green)">300 أوقية جديدة</span></div>
-   <div id="al2" style="text-align:right;margin-top:14px"></div>
-   <p style="margin-top:12px"><b>للدفع أو الاستفسار: +222 31 70 88 35</b></p>
-   <a class="btn" style="margin-top:10px;text-decoration:none" href="https://wa.me/22231708835" target="_blank" rel="noopener noreferrer">تواصل عبر واتساب</a>
-  </div>
- </div>
- <div class="c" style="margin-top:22px"><h3>لماذا صُمّمت هذه الدورة؟</h3><p>مررت بتجربة الحصول على 5/20 في معمارية الحاسوب، فأعدت بناء فهمي للمادة بدلًا من الاستسلام. ومن هذه التجربة جاءت الدورة: مساعدة الطلاب الموريتانيين على فهم معمارية الحاسوب من الأساس، بالحسانية والمصطلحات الفرنسية، مع التركيز على التطبيق — لطلاب FST وLISCAE وSUPNUM ولكل طالب يريد تقوية أساسياته. <b>هدفنا أن تفهم طريقة الحل، لا أن تحفظ الإجابة فقط.</b></p></div>
-</div></div>
-
-<!-- FLASH SALE POPUP -->
-<div id="flash-overlay">
-  <div class="flash-modal" role="dialog" aria-modal="true" aria-labelledby="flash-title">
-    <button type="button" class="flash-close" id="flash-close" aria-label="إغلاق">✕</button>
-    <div class="flash-badge">● عرض خاص لك · لمدة 24 ساعة فقط</div>
-    <h2 class="flash-title" id="flash-title">Flash Sale</h2>
-    <div class="flash-subtitle">دورة إتقان معمارية الحاسوب — Architecture des Ordinateurs Masterclass</div>
-    <div class="flash-timer-label">ينتهي العرض خلال</div>
-    <div class="flash-timer">
-      <div><b id="ft-h">23</b><small>ساعات</small></div>
-      <div><b id="ft-m">59</b><small>دقيقة</small></div>
-      <div><b id="ft-s">59</b><small>ثانية</small></div>
-    </div>
-    <div class="flash-prices">
-      <div class="flash-price-box old"><span>السعر الأساسي</span><s>500 MRU</s></div>
-      <div class="flash-price-box new"><span>العرض الخاص بك</span><b>300 MRU</b><span class="flash-save">وفر 40%</span></div>
-    </div>
-    <p class="flash-desc">السعر الأساسي للكورس <b>500 MRU</b>، لكن عرضك الخاص <b>300 MRU</b> فقط إذا اشتركت قبل انتهاء العدّاد.</p>
-    <button type="button" class="btn flash-btn go" id="flash-buy">اشترك الآن بـ 300 MRU</button>
-    <button type="button" class="flash-later" id="flash-later">لاحقًا، شكرًا</button>
-  </div>
-</div>
-
-<div id="toast" role="status" aria-live="polite"></div>
-<a id="wa" href="https://wa.me/22231708835" target="_blank" rel="noopener noreferrer">💬 المساعدة</a>
+<dialog id="video">
+  <button class="x" type="button" onclick="this.closest('dialog').close()" aria-label="إغلاق">✕</button>
+  <h2>تعرّف على الدورة</h2>
+  <iframe id="player" title="فيديو Valide" style="width:100%;aspect-ratio:16/9;border:0" allow="autoplay;fullscreen;encrypted-media" allowfullscreen></iframe>
+</dialog>
 
 <script>
-const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
-const I=(i,t,p)=>`<div class="c"><div class="ic">${i}</div><h3>${t}</h3><p>${p}</p></div>`;
-// countdown (24h, loops forever)
-const t0=Date.now(),p2=n=>String(n).padStart(2,'0');
-function tick(){const e=Math.floor((Date.now()-t0)/1000)%86400,r=86400-e,h=p2(r/3600|0),m=p2(r%3600/60|0),s=p2(r%60);
-$$('.tm3').forEach(el=>el.innerHTML=`<span class="cd" style="display:inline-flex"><b>${s}<small>ثانية</small></b>:<b>${m}<small>دقيقة</small></b>:<b>${h}<small>ساعة</small></b></span>`)}
-tick();setInterval(tick,1000);
-
-// Flash Sale Timer Logic — 24 hours
-let flashTime = 24 * 60 * 60;
-setInterval(() => {
-  if(flashTime > 0) flashTime--;
-  let h = p2(Math.floor(flashTime / 3600));
-  let m = p2(Math.floor((flashTime % 3600) / 60));
-  let s = p2(flashTime % 60);
-  if($('#ft-h')) {
-    $('#ft-h').textContent = h;
-    $('#ft-m').textContent = m;
-    $('#ft-s').textContent = s;
-  }
-}, 1000);
-
-setTimeout(() => {
-  $('#flash-overlay').classList.add('show');
-  const overlay = $('#flash-overlay');
-  overlay.scrollTop = 0;
-}, 3000);
-
-$('#flash-close').onclick = () => $('#flash-overlay').classList.remove('show');
-$('#flash-later').onclick = () => $('#flash-overlay').classList.remove('show');
-$('#flash-overlay').addEventListener('click', (e) => {
-  if (e.target === $('#flash-overlay')) $('#flash-overlay').classList.remove('show');
-});
-
-// testimonials 1
-const U='https://res.cloudinary.com/dobbzalqp/image/upload/';
-$('#t1').innerHTML=[
-['«هذ مشالله يستحق أكثر من سعرو»','Ahmedou Bamba','طالب ماستر في هندسة البيانات وتعلّم الآلة (Data Engineering & Machine Learning)','https://img.magnific.com/premium-vector/male-face-avatar-icon-set-flat-design-social-media-profiles_1281173-3806.jpg?w=2000'],
-['«ازين منتج هون»','طالب في تخصص تقني','Fatimetou Mint Ahmed','https://img.magnific.com/premium-vector/male-face-avatar-icon-set-flat-design-social-media-profiles_1281173-3806.jpg?w=2000'],
-['«مادكد تتخيل كم ساعدني هذ le course »','طالبة في تخصص تقني','Mohamed Lemine','https://img.magnific.com/vecteurs-premium/image-profil-avatar-homme-isolee-arriere-plan-image-profil-avatar-pour-homme_1293239-4841.jpg'],
-['«يستحق أكثر من ذ السعر»','طالب جامعي','mohamed','https://img.magnific.com/vecteurs-premium/image-profil-avatar-homme-isolee-arriere-plan-image-profil-avatar-pour-homme_1293239-4841.jpg']
-].map(a=>`<div class="c tm"><div class="st">★★★★★</div><p>${a[0]}</p><div class="who"><img src="${a[3]}" alt="${a[1]}" loading="lazy" decoding="async" width="60" height="60"><div><b>${a[1]}</b><span>${a[2]}</span></div></div></div>`).join('');
-
-$('#pb').innerHTML=[['📝','الاعتماد على حفظ الحلول الجاهزة','حفظ خوارزمية أو تمرين دون فهم خطوات الحل يجعلك تواجه صعوبة عندما يتغيّر السؤال أو يأتيك تمرين جديد في الامتحان.'],
-['🧩','فهم الدرس دون القدرة على التطبيق','قد تفهم شرح الأستاذ أثناء المحاضرة، لكن عندما تمسك ورقة التمرين وحدك، تجد صعوبة في تحديد نقطة البداية وكيفية بناء الحل.'],
-['⚡','التسرّع في كتابة الخوارزمية','الانتقال مباشرةً إلى كتابة التعليمات دون تحليل المسألة وفهم المعطيات والنتيجة المطلوبة قد يؤدي إلى أخطاء يصعب اكتشافها لاحقًا.'],
-['🧭','الدراسة دون منهج واضح للتدريب','التنقل بين الدروس والمصادر المختلفة دون التدرّج من الأساسيات إلى التمارين التطبيقية يجعل التعلّم مشتتًا ويصعّب معرفة النقاط التي تحتاج إلى تحسينها.']].map(a=>I(...a)).join('');
-
-// modules — 4 modules with your exact images
-$('#md').innerHTML=[
-['الأولى','١','ابدأ من الصفر واستعد للتعلّم','قبل الدخول في التفاصيل، ستتعرّف على الدورة وكيفية الاستفادة منها، وستجهّز الأدوات والبرامج اللازمة لمتابعة الدروس والتطبيق معها.',['مقدمة عن الدورة وطريقة الدراسة','مقدمة في الحاسوب وكيف يعمل (Introduction to Computers)'],'افهم كيف تبدأ رحلتك في معمارية الحاسوب من الأساس.','https://res.cloudinary.com/dobbzalqp/image/upload/v1797342795/egtzugquzj1ovfjk4krx.png'],
-['الثانية','٢','افهم أساسيات معمارية الحاسوب خطوة بخطوة','تعرّف على مكونات الحاسوب، والجبر البولياني، والأنظمة العددية، والدوائر المنطقية التوافقية والتتابعية.',['مكونات الحاسوب: المعالج، الذاكرة، الساعة، اللوحات، بطاقات الرسومات','الجبر البولياني (Algèbre de Boole) وقوانين دي مورغان','الأنظمة العددية: العشري، الثنائي، السداسي عشري','الدوائر التوافقية (Circuits Combinatoires)','الدوائر التتابعية (Circuits Séquentiels)'],'بدل أن تحفظ التعليمات دون فهمها، تعلّم كيف تختار التعليمة المناسبة، ومتى تستخدمها، وكيف تربطها ببقية خطوات الحل.','https://res.cloudinary.com/dobbzalqp/image/upload/v1797342789/ngez2t5i0sgxyzpf8icf.png'],
-['الثالثة','٣','انتقل من فهم الدروس إلى حلّ التمارين','المعرفة النظرية وحدها لا تكفي. ستعمل على سلسلتين من التمارين لتطبّق ما تعلّمته، وتتدرّب على تحليل المسائل والوصول إلى حلول واضحة ومنظمة.',['سلسلة التمارين الأولى (10 إلى 20 تمرينًا)','سلسلة التمارين الثانية'],'كل تمرين هو فرصة لتختبر فهمك، وتكتشف أخطاءك، وتطوّر طريقة تفكيرك قبل الامتحان.','https://res.cloudinary.com/dobbzalqp/image/upload/v1797342800/q02kmikjcliwmkbb5itc.png'],
-['الرابعة','٤','الخاتمة وأدوات الدراسة الذكية','بعد التعرّف على المفاهيم الأساسية والتدرّب على التمارين، ستنتقل إلى الخاتمة لربط النقاط واكتشاف أدوات الدراسة الذكية.',['ربط النقاط وكل ما درسناه','أدوات الدراسة الذكية: الدفاتر (Notebooks) والذكاء الاصطناعي (AI)','نصائح لمواصلة التعلّم والاستعداد للامتحانات'],'الهدف ليس أن تنهي مشاهدة الدروس فحسب، بل أن تخرج بفهم أفضل لمعمارية الحاسوب، وخبرة عملية تساعدك على التعامل مع تمارين جديدة بثقة أكبر.','https://res.cloudinary.com/dobbzalqp/image/upload/v1797342783/eue3xdz4kiovgkew8yxr.png']
-].map(m=>`<div class="mod"><img src="${m[6]}" alt="الوحدة ${m[0]}" loading="lazy" decoding="async"><span class="num">${m[1]}</span><div><small>الوحدة ${m[0]}</small><h3>${m[2]}</h3><p>${m[3]}</p><ul>${m[4].map(x=>`<li><b>${x}</b></li>`).join('')}</ul><em>${m[5]}</em></div></div>`).join('');
-
-// quiz — architecture des ordinateurs specific questions
-const Q=[['ما هو دور الساعة (Horloge) في الحاسوب؟',['تنظيم توقيت العمليات','تخزين البيانات','عرض الصور','توصيل المكونات']],
-['ما هي قاعدة دي مورغان لـ NOT (A AND B)؟',['(NOT A) OR (NOT B)','(NOT A) AND (NOT B)','A AND B','A OR B']],
-['ما هي قاعدة النظام الثنائي (Binaire)؟',['2','10','16','8']],
-['ما الفرق بين الدائرة التوافقية والتتابعية؟',['التتابعية بها ذاكرة، التوافقية لا','التوافقية بها ذاكرة','لا فرق بينهما','التوافقية أسرع فقط']]];
-let qi=0,sel=null;
-function qr(){const q=$('#qz');
-if(qi>=4){q.innerHTML=`<div class="bar"><i style="width:100%"></i></div><div class="score">15 من 100</div><h3 style="text-align:center">لديك أساس تبني عليه، لكن الطريق ما زال في بدايته</h3><p>ربما درست معمارية الحاسوب من قبل، وتعرّفت على بعض التعليمات والقواعد، لكنك لا تزال تواجه صعوبة عندما يتطلب التمرين تحليلًا أو اختيارًا للطريقة المناسبة للحل.</p><p>هذا لا يعني أنك غير قادر على التقدّم. قد تحتاج إلى مراجعة الأساسيات، والتدرّب بطريقة منظمة، وفهم كيفية الانتقال من نص المسألة إلى خوارزمية واضحة.</p><p><b>معرفة بعض التعليمات شيء، والقدرة على استخدامها لحل مسألة جديدة شيء آخر.</b></p><p><b>🔒 أمامك مهارات يمكنك تطويرها بالممارسة والفهم الصحيح.</b></p><h4>ما تحتاج إلى التركيز عليه:</h4><ul>${['فهم مكونات الحاسوب ووظيفة كل جزء.','حفظ قوانين الجبر البولياني مثل دي مورغان.','التحويل بين الأنظمة العددية: العشري، الثنائي، السداسي عشري.','فهم الفرق بين الدوائر التوافقية والتتابعية.','تحليل الدوائر المنطقية وتبسيطها.','اختبار الحلول واكتشاف الأخطاء وتصحيحها بدلًا من الاكتفاء بحفظ الإجابات.'].map(x=>`<li>← ${x}</li>`).join('')}</ul><h4>حان الوقت لتنتقل من الحفظ إلى الفهم والتطبيق</h4><p>مع دورة <b>Architecture des Ordinateurs Masterclass من Valide</b>، ستبدأ من الأساسيات، ثم تتدرّج عبر الدروس والتمارين التطبيقية وصولًا إلى الدوائر المنطقية. هدفك ليس حفظ خوارزمية واحدة، بل تعلّم طريقة تفكير تساعدك على الاستعداد لامتحاناتك بمستوى أفضل.</p>`;return}
-sel=null;q.innerHTML=`<small>السؤال ${qi+1} من 4</small><div class="bar"><i style="width:${qi*25}%"></i></div><h3>${Q[qi][0]}</h3>${Q[qi][1].map((o,i)=>`<button type="button" class="op" data-i="${i}">${o}</button>`).join('')}<div class="nx"><button type="button" id="qn" disabled>${qi==3?'عرض النتيجة':'التالي'}</button><span></span></div>`;
-$$('.op').forEach(b=>b.onclick=()=>{$$('.op').forEach(x=>x.classList.remove('on'));b.classList.add('on');$('#qn').disabled=false});
-$('#qn').onclick=()=>{qi++;qr()}}
-qr();
-
-$('#fw').innerHTML=[['🧠','تريد فهم معمارية الحاسوب بدلًا من حفظها','إذا كنت تدرس في FST أو LISCAE أو SUPNUM أو أي مؤسسة جامعية أخرى، فستتعلّم كيف تفهم منطق معمارية الحاسوب وتطبّقه بنفسك، بدلًا من حفظ الحلول دون استيعابها.'],
-['🌱','تبدأ من الصفر وتحتاج إلى شرح واضح','لا بأس إن كانت الأساسيات ما زالت غير واضحة لك. ستبدأ خطوة بخطوة، من المفاهيم الأولى إلى التمارين الأكثر تقدّمًا، مع شرح بالحسانية والمصطلحات الفرنسية التي تستخدمها في دراستك.'],
-['📈','تريد تحسين مستواك في التمارين والامتحانات','ستتدرّب على حلّ التمارين تدريجيًا، وتتعلم كيف تحلّل المسألة، وترتّب خطوات الحل، وتكتب خوارزمية بنفسك بدلًا من الاعتماد على أمثلة جاهزة.'],
-['🛠️','تريد الانتقال من الدروس إلى التطبيق','لن تكتفي بمشاهدة الشرح؛ ستطبّق ما تتعلّمه من خلال سلاسل تمارين ودوائر منطقية تساعدك على ترسيخ المفاهيم واستخدامها بثقة أكبر في دراستك.']].map((a,i)=>I(...a).replace('class="c"',i?'class="c"':'class="c yl"')).join('');
-
-$('#sp').innerHTML=[['الأولى','💡','الفهم','ستتعرّف على أساسيات معمارية الحاسوب، وتفهم مكونات الحاسوب، والجبر البولياني، والأنظمة العددية، والدوائر المنطقية، وكيف تعمل هذه العناصر معًا.'],
-['الثانية','✍️','التدريب','ستطبّق ما تعلّمته على سلسلتين من التمارين، وتتدرّب على تحليل المسائل وترتيب خطوات الحل وكتابة الخوارزميات بنفسك، بدلًا من الاعتماد على الحفظ والتقليد.'],
-['الثالثة','🚀','التطبيق','ستنتقل إلى الخاتمة لربط النقاط واكتشاف أدوات الدراسة الذكية، مع التعرّف على خطوات الحل والاستعداد لمواصلة التعلّم بشكل مستقل.']].map(a=>`<div><div class="ic">${a[1]}</div><small>الخطوة ${a[0]}</small><h3>${a[2]}</h3><p>${a[3]}</p></div>`).join('');
-
-$('#af').innerHTML=[['✨','استخدام أي أداة ذكاء اصطناعي','تكتسب أساسًا يمكّنك من التعامل مع أدوات الذكاء الاصطناعي المختلفة، وفهم الأدوات الجديدة دون الحاجة إلى البدء من الصفر في كل مرة.'],
-['🛡️','فهم أساسيات الذكاء الاصطناعي','تفهم كيف يعمل الذكاء الاصطناعي، وما الذي يمكنه فعله، وكيف تستفيد منه مع معرفة حدوده.'],
-['👁️','التمييز بين المعلومات الصحيحة والخاطئة','تتعلم كيف تكتشف الإجابات غير الدقيقة، وتتحقق من المعلومات قبل الاعتماد عليها.'],
-['💡','اتخاذ قرارات أكثر ذكاءً','تستفيد من الذكاء الاصطناعي في التخطيط، وتنظيم الأفكار، وتحليل المعلومات، مع الاحتفاظ بدورك في التفكير واتخاذ القرار.'],
-['🎯','صياغة أوامر أكثر دقة','تتعلم كيف تصوغ طلبات واضحة ومحددة للحصول على نتائج أقرب إلى ما تحتاجه، مع تقليل المحاولات غير الضرورية.'],
-['🏆','ميزة تنافسية في 2026 وما بعدها','تطوّر مهارة أصبحت مهمة في الدراسة والعمل، وتتعلم كيف تستخدم الذكاء الاصطناعي لإنجاز مهامك بفاعلية أكبر.']].map(a=>I(...a)).join('');
-
-// reviews
-$('#rv').innerHTML=[
-'https://res.cloudinary.com/dobbzalqp/image/upload/v1796053152/gkk8wadjhcdo1xz8jfax.jpg',
-'https://res.cloudinary.com/dobbzalqp/image/upload/v1796053152/gkk8wadjhcdo1xz8jfax.jpg',
-'https://res.cloudinary.com/dobbzalqp/image/upload/v1796053159/z3sy6unxxhl2pb0oh9wq.jpg',
-'https://res.cloudinary.com/dobbzalqp/image/upload/v1796053164/iiqcirhce3bthdvipt7p.jpg',
-'https://res.cloudinary.com/dobbzalqp/image/upload/v1796053169/oiyytsikd8u17eff2ukr.jpg',
-'https://res.cloudinary.com/dobbzalqp/image/upload/v1796053174/oytp42g1lbkgc2exl5wt.jpg',
-'https://res.cloudinary.com/dobbzalqp/image/upload/v1796053179/oywq1bofuututm28tpcx.jpg',
-'https://res.cloudinary.com/dobbzalqp/image/upload/v1796053184/w0a3vbx2h0dwmnyu0s92.jpg'
-].map(x=>`<img src="${x}" alt="رأي طالب" loading="lazy" decoding="async" style="width:100%;height:auto;object-fit:contain;border-radius:12px;margin-bottom:14px;border:1px solid var(--line);display:block;">`).join('');
-
-const L=a=>a.map(x=>`<li><b>${x[0]}</b><span>${x[1]}</span></li>`).join('');
-$('#cb').innerHTML=L([['تحفظ معمارية الحاسوب دون أن تفهم طريقة حلّ التمارين','تراجع الأمثلة وتعيد كتابة الحلول، لكنك تجد صعوبة عندما تواجه مسألة جديدة في الامتحان.'],['تعتقد أن معمارية الحاسوب أصعب مما تستطيع فهمه','تتراكم عليك المفاهيم، وتصبح العمليات والشروط والحلقات مربكة بدلًا من أن تكون أدوات تساعدك على الحل.'],['تحتار عندما تبدأ حلّ تمرين وحدك','تفهم شرح الأستاذ، لكنك لا تعرف كيف تحوّل نص المسألة إلى خطوات واضحة وخوارزمية صحيحة.'],['تدرس دون تدريب كافٍ أو منهج واضح','تتنقل بين الدروس والمصادر، دون أن تعرف كيف تربط المفاهيم ببعضها أو تحدد نقاط ضعفك.']]);
-$('#ca').innerHTML=L([['تفهم معمارية الحاسوب بدلًا من الاكتفاء بحفظها','تتعرّف على منطق التعليمات، وتفهم كيف تستخدم العمليات والشروط والحلقات والمصفوفات في بناء الحلول.'],['تتعلم كيف تحلّ التمارين خطوة بخطوة','تتدرّب على تحليل المسألة، وتحديد المعطيات، وترتيب خطوات الحل، وكتابة الخوارزمية بنفسك.'],['تصبح أكثر استعدادًا للامتحانات الجامعية','تطبّق ما تعلّمته على سلسلتين من التمارين، وتكتشف أخطاءك وتعمل على تحسين طريقة تفكيرك.'],['تنتقل من المعرفة النظرية إلى التطبيق العملي','تجمع المفاهيم التي درستها في دوائر منطقية، وتبني أساسًا يساعدك على مواصلة التعلّم والتقدّم في دراستك التقنية.']]);
-
-$('#gf').innerHTML=[['البونص ١','📄','حلول التمارين','ملف يضم حلول التمارين التي ستتدرب عليها خلال الكورس، لتتمكن من مراجعة إجاباتك ومقارنة خطوات الحل وفهم الأخطاء التي قد تقع فيها.','100'],['البونص ٢','📘','الملخص الكامل لمعمارية الحاسوب','ملخص منظم لأهم مفاهيم معمارية الحاسوب، من مكونات الحاسوب إلى الجبر البولياني والأنظمة العددية والدوائر المنطقية، لتسهيل المراجعة والاستعداد للامتحانات.','200'],['البونص ٣','🗂️','ملفات وموارد الكورس','مجموعة من الملفات والموارد المرافقة للدروس، تساعدك على متابعة التطبيق العملي وتنظيم تعلمك والرجوع إلى المفاهيم التي تحتاج إلى مراجعتها.','100']].map(a=>`<div class="c gf"><span class="t">${a[0]}</span><div class="ic">${a[1]}</div><h3>${a[2]}</h3><p>${a[3]}</p><div class="pr"><s>${a[4]} أوقية جديدة</s> مجانًا</div></div>`).join('');
-
-const AL=[['دورة إتقان معمارية الحاسوب — Architecture des Ordinateurs Masterclass','تعلّم أساسيات معمارية الحاسوب من الصفر، وتدرّب على حل التمارين، وطبّق ما تعلّمته في دوائر منطقية، بشرح بالحسانية مع المصطلحات الفرنسية المستخدمة في الجامعة.','القيمة المعلنة: <s>500 أوقية جديدة</s>'],['ملف حلول التمارين','راجع حلول التمارين، وقارن خطواتك بالحلول المقترحة، واستفد من أخطائك لتطوير طريقة تفكيرك.','القيمة: <s>100 أوقية جديدة</s> — مجانًا'],['الملخص الكامل لمعمارية الحاسوب','ملخص يساعدك على مراجعة المفاهيم الأساسية والرجوع إلى أهم النقاط أثناء الدراسة والاستعداد للامتحانات.','القيمة: <s>200 أوقية جديدة</s> — مجانًا'],['موارد الدورة','ملفات وموارد إضافية تساعدك على متابعة الدروس والتطبيق العملي وتنظيم رحلتك التعليمية.','القيمة: <s>100 أوقية جديدة</s> — مجانًا']];
-$('#al').innerHTML=AL.map(a=>`<div class="it"><b>${a[0]}</b><p>${a[1]}</p><p>${a[2]}</p></div>`).join('');
-$('#al2').innerHTML=AL.map(a=>`<div class="it"><b>${a[0]}</b> <span style="float:left">${a[2].split(':')[1]}</span></div>`).join('');
-
-$('#fq').innerHTML=[['هل دورة إتقان معمارية الحاسوب مناسبة لجميع المستويات؟','نعم، الدورة مناسبة للمبتدئين الذين يريدون تعلّم معمارية الحاسوب من الصفر، وكذلك للطلاب الذين لديهم أساسيات ويريدون تقوية فهمهم والتدرّب أكثر على حل التمارين. ستتعلّم خطوة بخطوة، من المفاهيم الأساسية إلى التمارين المتقدمة والدوائر المنطقية.'],['هل سيتم تحديث محتوى الدورة مع ظهور أدوات وتقنيات جديدة؟','تركّز الدورة على أساسيات معمارية الحاسوب ومبادئ التفكير المنطقي وحل المشكلات، وهي مهارات تبقى مهمة مهما تغيّرت الأدوات والتقنيات. وأي تحديثات مستقبلية للمحتوى ستكون وفقًا لما يتم توفيره فعليًا ضمن الدورة.'],['كم من الوقت أحتاج حتى ألاحظ تحسّنًا في مستواي؟','يعتمد ذلك على مستواك الحالي والوقت الذي تخصصه للتعلّم والتطبيق. كلما تابعت الدروس بانتظام وحللت التمارين بنفسك، ستتاح لك فرصة أفضل لفهم معمارية الحاسوب وتحسين طريقة حلّك للمسائل. الأهم ليس مشاهدة الدروس فقط، بل الممارسة المستمرة.'],['هل يمكنني استرداد أموالي إذا لم تناسبني الدورة؟','يُرجى الاطلاع على سياسة الاسترداد المعتمدة لدى Valide قبل الاشتراك لمعرفة الشروط والأحكام المطبّقة.']].map(a=>`<details><summary>${a[0]}</summary><p>${a[1]}</p></details>`).join('');
-
-// social-proof toast
-const N=['محمد','فاطمة','أحمد','مريم','سيدي','خديجة','عبد الله','عائشة','الشيخ','زينب','إبراهيم','آمنة'],C=['نواكشوط','نواذيبو','روصو','كيفة','أطار','ألاك'],S=['FST','SUPNUM','LISCAE'],T=['الآن','منذ دقيقة','منذ 3 دقائق','منذ 5 دقائق'];
-const rnd=a=>a[Math.random()*a.length|0];
-setInterval(()=>{const t=$('#toast');t.innerHTML=`<b>${rnd(N)}</b> من ${rnd(C)} (${rnd(S)}) اشترك في دورة معمارية الحاسوب<small>${rnd(T)}</small>`;t.classList.add('s');setTimeout(()=>t.classList.remove('s'),1700)},2500);
-
-// checkout
-const PM=[['bankily','بنكيلي / Bankily','v1784469744/rdhnjzqxyp4qmqsm40ck.png','31708835'],['masrivi','مصرفي / Masrivi','v1784469739/wftfghzhkm16ndfcpuud.avif','31708835'],['bim','بيم بانك / BIM','v1784469733/ay8ln66pk15asfkvp28h.jpg','31708835'],['sedad','سداد / Sedad','v1789464497/yau8yruich0sebr18qax.jpg','41882214']];
-let pm=0;
-function rp(){$('#pms').innerHTML=PM.map((p,i)=>`<div class="pm ${i==pm?'on':''}" data-i="${i}"><img src="${U+p[2]}" alt="${p[1]}" loading="lazy" decoding="async"><div><b>${p[1]}</b><br><small>رقم الحساب:</small> <code>${p[3]}</code></div><button type="button" data-c="${p[3]}">نسخ</button></div>`).join('');
-$$('.pm').forEach(e=>e.onclick=ev=>{pm=+e.dataset.i;if(ev.target.dataset.c)navigator.clipboard&&navigator.clipboard.writeText(ev.target.dataset.c);rp()})}
-rp();
-
-const tot=()=>$('#fc').checked?500:300;
-$('#fc').onchange=()=>$('#tt').textContent=tot()+' أوقية جديدة';
-
-const open=()=>{
-  $('#flash-overlay').classList.remove('show');
-  $('#lp').style.display='none';
-  $('#co').style.display='block';
-  $('#wa').style.display=$('#toast').style.display='none';
-  scrollTo(0,0);
-};
-$$('.go').forEach(b=>b.onclick=open);
-$('#bk').onclick=()=>{$('#co').style.display='none';$('#lp').style.display='block';$('#wa').style.display=$('#toast').style.display='';scrollTo(0,0)};
-$('#pay').onclick=()=>{const n=$('#nm').value.trim(),p=$('#ph').value.trim();
-if(n.length<2||p.replace(/\D/g,'').length<8){$('#err').textContent='يرجى إدخال اسمك الكامل ورقم هاتفك الصحيح.';return}
-$('#err').textContent='';
-const m=`مرحبا، أريد الدفع لدورة إتقان معمارية الحاسوب (Architecture des Ordinateurs Masterclass) على Valide.\nالاسم: ${n}\nالهاتف: ${p}\nوسيلة الدفع: ${PM[pm][1]}\nالمبلغ: ${tot()} أوقية جديدة${$('#fc').checked?' (مع الشرح المباشر وجهًا لوجه)':''}\n\nأريد الاستفادة من عرض الخصم الخاص للطلاب بسعر 300 أوقية جديدة.\nسأرسل صورة التحويل الآن.`;
-location.href='https://wa.me/22231708835?text='+encodeURIComponent(m)};
+const $=id=>document.getElementById(id),V='https://www.youtube.com/embed/zMEnscahYZc';
+function show(id){
+  $(id).showModal();
+  if(id==='video')$('player').src=V+'?autoplay=1';
+}
+$('video').onclose=()=>$('player').removeAttribute('src');
+function buy(b){
+  document.querySelectorAll('dialog[open]').forEach(d=>d.close());
+  $('bid').value=b.dataset.id;
+  $('bt').textContent=b.dataset.t;
+  $('bp').textContent=b.dataset.p+' أوقية جديدة';
+  show('buy');
+}
+if(!matchMedia('(prefers-reduced-motion: reduce)').matches){
+  $('bgv').innerHTML='<iframe tabindex="-1" title="" allow="autoplay;encrypted-media" src="'+V+'?autoplay=1&mute=1&loop=1&playlist=zMEnscahYZc&controls=0&playsinline=1&rel=0&disablekb=1"></iframe>';
+}
 </script>
 </body>
 </html>

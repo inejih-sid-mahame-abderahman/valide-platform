@@ -1852,6 +1852,79 @@ def admin_lessons(request, course_id):
         'total_lessons': lessons_qs.count(),
     }
     return render(request, 'admin/lessons.html', context)
+# Paste at the BOTTOM of core/views_courses.py
+import json
+from urllib.parse import quote
+
+from django.db.models import Prefetch
+from django.http import HttpResponseRedirect
+from django.shortcuts import get_object_or_404, redirect, render
+from django.urls import reverse
+from django.utils.safestring import mark_safe
+
+from .models import Course, CoursePayment, Module
+
+WHATSAPP = '22231708835'
+PAY_METHODS = {  # key: (name, account)
+    'bankily': ('بنكيلي Bankily', '31708835'),
+    'masrivi': ('مصرفي Masrivi', '31708835'),
+    'bim': ('بيم بانك BIM', '31708835'),
+    'sedad': ('سداد Sedad', '41882214'),
+}
+
+
+def homepage(request):
+    if request.method == 'POST':  # guest order, no login needed
+        course = get_object_or_404(
+            Course, pk=request.POST.get('course') or 0, is_active=True, is_open=True)
+        name = request.POST.get('name', '').strip()[:200]
+        phone = request.POST.get('phone', '').strip()[:20]
+        method = PAY_METHODS.get(request.POST.get('method'))
+        if len(name) < 2 or sum(ch.isdigit() for ch in phone) < 8 or not method:
+            return redirect(reverse('core:home') + '?error=1#courses')
+
+        if course.price > 0:  # saved so you also see it in the admin panel
+            CoursePayment.objects.get_or_create(
+                course=course, customer_phone=phone, status='pending',
+                defaults={
+                    'customer_name': name,
+                    'amount': course.price,
+                    'admin_notes': f'طلب من الصفحة الرئيسية — {method[0]}',
+                })
+
+        message = (
+            f'السلام عليكم،\n\nأرغب في الاشتراك في: {course.title}\n'
+            f'المبلغ: {int(course.price):,} أوقية جديدة\n'
+            f'وسيلة الدفع: {method[0]}\n\n👤 الاسم: {name}\n📞 الهاتف: {phone}\n\n'
+            'سأرسل لقطة شاشة التحويل بعد قليل.')
+        return HttpResponseRedirect(f'https://wa.me/{WHATSAPP}?text={quote(message)}')
+
+    courses = list(
+        Course.objects.filter(is_active=True)
+        .order_by('-is_open', '-created_at')
+        .prefetch_related(Prefetch(
+            'modules',
+            queryset=Module.objects.filter(is_published=True)
+            .order_by('order', 'id').prefetch_related('lessons'),
+            to_attr='published')))
+
+    schema = {'@context': 'https://schema.org', '@graph': [
+        {'@type': 'EducationalOrganization', 'name': 'Valide',
+         'url': request.build_absolute_uri('/')}
+    ] + [
+        {'@type': 'Course', 'name': c.title,
+         'description': c.short_description or c.title,
+         'provider': {'@type': 'Organization', 'name': 'Valide'},
+         'offers': {'@type': 'Offer', 'price': str(c.price), 'priceCurrency': 'MRU'}}
+        for c in courses]}
+
+    return render(request, 'valide_home.html', {
+        'courses': courses,
+        'methods': PAY_METHODS,
+        'whatsapp': WHATSAPP,
+        'canonical': request.build_absolute_uri(request.path),
+        'schema': mark_safe(json.dumps(schema, ensure_ascii=False).replace('<', '\\u003c')),
+    })
 # =========================================================
 # ADMIN COURSE PAYMENTS — Verify + grant access + edit/delete
 # =========================================================
