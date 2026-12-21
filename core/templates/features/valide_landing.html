@@ -1,0 +1,830 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#1b2f7a">
+<meta name="csrf-token" content="{{ csrf_token }}">
+<title>Valide — Algorithmes & Architecture des Ordinateurs | 200 MRU</title>
+<meta name="description" content="كورسان عمليان في Algorithmes و Architecture des Ordinateurs بسعر 200 أوقية جديدة فقط. حمّل السيرة الذاتية للخوارزميات مجانًا وابدأ رحلتك.">
+<meta name="robots" content="index, follow">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://www.youtube.com">
+<link rel="icon" href="https://res.cloudinary.com/dobbzalqp/image/upload/v1797342764/awpisjcwib0sseby6obo.png">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --navy:#1b2f7a; --ink:#0f1747; --blue:#3454b4; --bg:#f0f6ff;
+  --green:#1abf80; --yel:#f7c948; --mut:#5b6486; --line:#e3e9f6;
+  --red:#e03131; --purple:#7c3aed;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  font-family:Cairo,Tahoma,sans-serif;
+  color:#1a1a2e;background:#fff;line-height:1.8;overflow-x:hidden;
+  -webkit-font-smoothing:antialiased;
+}
+a{color:inherit;text-decoration:none}
+img{max-width:100%;display:block}
+button{font-family:inherit}
+.w{max-width:1180px;margin:auto;padding:0 20px}
+.sec{padding:72px 0}
+.alt{background:var(--bg)}
+h1,h2,h3,h4{color:var(--ink);font-weight:800;line-height:1.4}
+h2{font-size:clamp(26px,4vw,40px);text-align:center;margin-bottom:10px}
+.sub{text-align:center;color:var(--mut);max-width:740px;margin:0 auto 34px;font-size:16px}
+.hl{color:var(--blue)}
+.tag{display:inline-block;background:#e8f0ff;color:var(--navy);font-size:13px;border-radius:20px;padding:3px 14px;font-weight:700}
+
+/* ============ NAV ============ */
+header#nav{
+  position:sticky;top:0;z-index:100;
+  background:rgba(255,255,255,0.92);
+  backdrop-filter:saturate(180%) blur(14px);
+  -webkit-backdrop-filter:saturate(180%) blur(14px);
+  border-bottom:1px solid var(--line);
+}
+.nav-inner{
+  max-width:1180px;margin:auto;padding:12px 20px;
+  display:flex;align-items:center;justify-content:space-between;gap:18px;
+}
+.brand{display:flex;align-items:center;gap:10px}
+.brand img{height:42px;width:42px;border-radius:10px;background:#fff;object-fit:contain}
+.brand span{font-weight:900;font-size:20px;color:var(--navy);letter-spacing:-0.5px}
+.nav-links{display:flex;gap:22px;align-items:center;flex-wrap:wrap}
+.nav-links a{font-weight:600;color:var(--ink);font-size:15px;transition:color .2s}
+.nav-links a:hover{color:var(--blue)}
+.auth{display:flex;gap:8px;align-items:center}
+.btn-auth{
+  display:inline-block;font-weight:700;font-size:14px;border-radius:10px;
+  padding:8px 18px;white-space:nowrap;transition:.2s;border:1.5px solid transparent;
+}
+.btn-auth.ln{background:transparent;color:var(--navy);border-color:var(--navy)}
+.btn-auth.ln:hover{background:var(--navy);color:#fff}
+.btn-auth.sg{background:var(--navy);color:#fff}
+.btn-auth.sg:hover{background:var(--blue)}
+
+/* ============ HERO with YouTube BG ============ */
+.hero{
+  position:relative;min-height:640px;height:88vh;overflow:hidden;
+  display:flex;align-items:center;justify-content:center;color:#fff;
+}
+.hero-video-bg{
+  position:absolute;inset:0;z-index:0;pointer-events:none;overflow:hidden;
+}
+.hero-video-bg iframe{
+  position:absolute;top:50%;left:50%;
+  width:100vw;height:56.25vw;
+  min-height:100vh;min-width:177.78vh;
+  transform:translate(-50%,-50%);
+  border:0;pointer-events:none;
+}
+.hero-overlay{
+  position:absolute;inset:0;z-index:1;
+  background:linear-gradient(135deg,rgba(15,23,71,.88),rgba(27,47,122,.82) 60%,rgba(124,58,237,.78));
+}
+.hero-content{
+  position:relative;z-index:2;text-align:center;
+  padding:60px 20px;max-width:920px;margin:auto;
+}
+.hero-badge{
+  display:inline-flex;align-items:center;gap:8px;
+  background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.28);
+  color:#fff;padding:8px 20px;border-radius:30px;font-size:14px;font-weight:600;
+  backdrop-filter:blur(8px);margin-bottom:22px;
+}
+.hero-badge .dot{width:8px;height:8px;border-radius:50%;background:#1abf80;animation:pulse 1.8s infinite}
+@keyframes pulse{
+  0%,100%{transform:scale(1);opacity:1}
+  50%{transform:scale(1.4);opacity:.6}
+}
+.hero h1{
+  color:#fff;font-size:clamp(30px,5.5vw,58px);font-weight:900;line-height:1.25;
+  text-shadow:0 4px 30px rgba(0,0,0,.35);margin-bottom:18px;
+}
+.hero h1 .grad{
+  background:linear-gradient(90deg,#f7c948,#1abf80);
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+}
+.hero p.lead{
+  font-size:clamp(16px,2vw,19px);color:rgba(255,255,255,.92);
+  max-width:720px;margin:0 auto 30px;font-weight:500;
+}
+.hero-cta{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
+.btn{
+  display:inline-block;background:var(--green);color:#fff;
+  font-weight:800;font-size:17px;border:0;border-radius:14px;
+  padding:15px 40px;cursor:pointer;transition:.25s;
+  box-shadow:0 10px 26px rgba(26,191,128,.35);
+  text-align:center;
+}
+.btn:hover{transform:translateY(-3px);box-shadow:0 14px 32px rgba(26,191,128,.45);background:#17a86f}
+.btn.outline{
+  background:rgba(255,255,255,.08);color:#fff;
+  border:2px solid rgba(255,255,255,.7);box-shadow:none;
+}
+.btn.outline:hover{background:#fff;color:var(--navy)}
+.btn.sm{padding:10px 24px;font-size:15px;border-radius:10px}
+.btn.block{width:100%}
+.btn.yel{background:var(--yel);color:var(--ink);box-shadow:0 10px 26px rgba(247,201,72,.4)}
+.btn.yel:hover{background:#ffd966}
+
+/* ============ FREE CV BANNER ============ */
+.cv-banner{
+  background:linear-gradient(135deg,#fff9d6,#fef3c7);
+  border:2px dashed #e0b400;border-radius:20px;
+  padding:28px 26px;max-width:960px;margin:0 auto;
+  display:flex;gap:24px;align-items:center;flex-wrap:wrap;
+  box-shadow:0 8px 26px rgba(224,180,0,.15);
+}
+.cv-banner .cv-ic{
+  width:74px;height:74px;border-radius:18px;
+  background:linear-gradient(135deg,#f7c948,#f5b301);
+  display:grid;place-items:center;font-size:34px;flex:none;
+  box-shadow:0 6px 18px rgba(247,201,72,.4);
+}
+.cv-banner .cv-txt{flex:1 1 300px}
+.cv-banner h3{font-size:22px;color:var(--ink);margin-bottom:4px}
+.cv-banner p{color:#7a6a2a;font-size:15px}
+.cv-banner .cv-actions{display:flex;gap:10px;flex-wrap:wrap}
+
+/* ============ PRICE BOX ============ */
+.price-box{
+  max-width:560px;margin:0 auto 40px;text-align:center;
+  background:#fff;border:2px solid var(--yel);border-radius:22px;
+  padding:30px 26px;box-shadow:0 14px 40px rgba(247,201,72,.25);
+  position:relative;overflow:hidden;
+}
+.price-box::before{
+  content:"🔥 عرض خاص";
+  position:absolute;top:14px;right:-36px;
+  background:var(--red);color:#fff;font-size:12px;font-weight:800;
+  padding:4px 44px;transform:rotate(45deg);
+}
+.price-box .old-price{
+  font-size:22px;color:#999;text-decoration:line-through;margin-bottom:4px;
+}
+.price-box .new-price{
+  font-size:clamp(40px,7vw,64px);font-weight:900;color:var(--navy);
+  line-height:1;margin-bottom:6px;
+}
+.price-box .new-price small{font-size:20px;font-weight:700;color:var(--mut)}
+.price-box .save{
+  display:inline-block;background:var(--green);color:#fff;
+  font-size:13px;font-weight:800;padding:4px 16px;border-radius:20px;margin-bottom:16px;
+}
+.price-box .price-note{color:var(--mut);font-size:14px;margin-bottom:18px}
+
+/* ============ COURSES GRID ============ */
+.courses-grid{
+  display:grid;gap:26px;
+  grid-template-columns:repeat(auto-fit,minmax(320px,1fr));
+  max-width:960px;margin:0 auto;
+}
+.course-card{
+  background:#fff;border:1px solid var(--line);border-radius:22px;
+  overflow:hidden;display:flex;flex-direction:column;
+  transition:.3s;box-shadow:0 6px 22px rgba(27,47,122,.06);
+}
+.course-card:hover{
+  transform:translateY(-8px);
+  box-shadow:0 22px 48px rgba(27,47,122,.16);
+  border-color:#b9cdf5;
+}
+.course-thumb{
+  aspect-ratio:16/9;background:linear-gradient(135deg,#1b2f7a,#7c3aed);
+  position:relative;overflow:hidden;
+}
+.course-thumb img{width:100%;height:100%;object-fit:cover}
+.course-thumb .badge{
+  position:absolute;top:14px;left:14px;
+  background:var(--yel);color:var(--ink);font-size:12px;font-weight:800;
+  padding:4px 14px;border-radius:20px;
+}
+.course-body{padding:24px 24px 26px;display:flex;flex-direction:column;flex:1}
+.course-body h3{font-size:20px;margin-bottom:10px;line-height:1.4}
+.course-body p{
+  color:var(--mut);font-size:14.5px;margin-bottom:16px;flex:1;
+  display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;
+}
+.course-meta{
+  display:flex;gap:16px;font-size:13px;color:var(--mut);
+  margin-bottom:16px;flex-wrap:wrap;
+}
+.course-meta span{display:inline-flex;align-items:center;gap:4px}
+.course-actions{display:flex;gap:10px}
+.course-actions button{
+  flex:1;padding:12px 14px;border-radius:12px;font-weight:700;font-size:14.5px;
+  cursor:pointer;transition:.2s;border:1.5px solid var(--line);background:#fff;color:var(--ink);
+}
+.course-actions button:hover{border-color:var(--blue);color:var(--blue);background:#f5f8ff}
+.course-actions button.buy{
+  background:var(--green);color:#fff;border-color:var(--green);
+  box-shadow:0 6px 16px rgba(26,191,128,.3);
+}
+.course-actions button.buy:hover{background:#17a86f;border-color:#17a86f;color:#fff;transform:translateY(-1px)}
+
+/* ============ FEATURES ============ */
+.features-grid{
+  display:grid;gap:20px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));
+}
+.feat{
+  background:#fff;border:1px solid var(--line);border-radius:18px;padding:26px 22px;
+  transition:.3s;
+}
+.feat:hover{transform:translateY(-5px);box-shadow:0 14px 34px rgba(27,47,122,.12);border-color:#cfddf6}
+.feat .ic{
+  width:54px;height:54px;border-radius:14px;background:linear-gradient(135deg,#e8f0ff,#d6e3ff);
+  display:grid;place-items:center;font-size:26px;margin-bottom:14px;
+}
+.feat h3{font-size:18px;margin-bottom:6px}
+.feat p{color:var(--mut);font-size:15px}
+
+/* ============ MODALS ============ */
+.modal-overlay{
+  position:fixed;inset:0;z-index:9999;
+  background:rgba(15,23,71,.72);backdrop-filter:blur(6px);
+  display:none;align-items:center;justify-content:center;
+  padding:20px;overflow-y:auto;
+}
+.modal-overlay.show{display:flex}
+.modal{
+  background:#fff;border-radius:20px;width:100%;max-width:600px;
+  box-shadow:0 24px 64px rgba(0,0,0,.35);
+  animation:modalIn .3s ease;position:relative;
+  max-height:92vh;overflow-y:auto;
+}
+@keyframes modalIn{
+  from{opacity:0;transform:translateY(20px) scale(.97)}
+  to{opacity:1;transform:none}
+}
+.modal-close{
+  position:absolute;top:14px;left:14px;z-index:3;
+  background:#f0f6ff;border:0;width:36px;height:36px;border-radius:50%;
+  font-size:18px;color:var(--ink);cursor:pointer;font-weight:700;
+  transition:.2s;display:grid;place-items:center;
+}
+.modal-close:hover{background:#e3e9f6;transform:rotate(90deg)}
+.details-head{
+  aspect-ratio:16/9;background:linear-gradient(135deg,#1b2f7a,#7c3aed);
+  position:relative;overflow:hidden;border-radius:20px 20px 0 0;
+}
+.details-head img{width:100%;height:100%;object-fit:cover}
+.details-body{padding:26px 28px 30px}
+.details-body h2{font-size:24px;text-align:right;margin-bottom:8px}
+.details-body .desc{color:var(--mut);font-size:15px;margin-bottom:18px;line-height:1.8}
+.details-stats{
+  display:flex;gap:18px;flex-wrap:wrap;margin-bottom:18px;
+  padding:14px 16px;background:var(--bg);border-radius:12px;
+  font-size:14px;color:var(--navy);font-weight:600;
+}
+.details-stats span{display:inline-flex;align-items:center;gap:6px}
+.details-actions{display:flex;gap:10px}
+.buy-body{padding:28px 26px 26px}
+.buy-body h2{font-size:22px;text-align:right;margin-bottom:6px}
+.buy-course-name{
+  background:var(--bg);border:1px solid var(--line);border-radius:10px;
+  padding:10px 14px;font-weight:700;color:var(--navy);margin-bottom:18px;
+  font-size:15px;
+}
+.buy-body label{
+  display:block;font-weight:700;color:var(--ink);
+  font-size:14px;margin:14px 0 6px;
+}
+.buy-body input[type=text],.buy-body input[type=tel]{
+  width:100%;font-family:inherit;font-size:15px;
+  border:1.5px solid var(--line);border-radius:10px;
+  padding:12px 14px;transition:.2s;background:#fff;
+}
+.buy-body input:focus{outline:0;border-color:var(--blue);box-shadow:0 0 0 3px rgba(52,84,180,.12)}
+.buy-note{
+  font-size:13px;color:var(--mut);margin-top:12px;line-height:1.7;
+  background:#f7faff;border-radius:10px;padding:10px 12px;
+}
+.buy-actions{display:flex;flex-direction:column;gap:10px;margin-top:18px}
+.buy-actions .wa{
+  display:block;text-align:center;background:#25D366;color:#fff;
+  font-weight:700;font-size:15px;border:0;border-radius:12px;
+  padding:13px 20px;cursor:pointer;transition:.2s;text-decoration:none;
+}
+.buy-actions .wa:hover{background:#1fb857;transform:translateY(-2px)}
+.buy-err{color:var(--red);font-size:13px;min-height:18px;margin-top:8px}
+
+/* ============ FAQ ============ */
+.faq{max-width:820px;margin:auto}
+details{
+  background:#fff;border:1px solid var(--line);border-radius:14px;
+  margin:12px 0;padding:18px 22px;transition:.2s;
+}
+details[open]{border-color:#b9cdf5;box-shadow:0 6px 18px rgba(27,47,122,.08)}
+summary{
+  cursor:pointer;font-weight:700;color:var(--ink);font-size:16px;
+  list-style:none;position:relative;padding-left:28px;
+}
+summary::-webkit-details-marker{display:none}
+summary::before{
+  content:"+";position:absolute;left:0;top:50%;transform:translateY(-50%);
+  width:22px;height:22px;border-radius:50%;background:var(--bg);color:var(--blue);
+  display:grid;place-items:center;font-weight:800;font-size:16px;
+}
+details[open] summary::before{content:"−";background:var(--blue);color:#fff}
+details p{color:var(--mut);margin-top:12px;font-size:15px;line-height:1.8}
+
+/* ============ FOOTER ============ */
+footer{
+  background:linear-gradient(135deg,#0f1747,#1b2f7a);color:#fff;
+  padding:56px 0 24px;
+}
+.foot-grid{
+  display:grid;gap:32px;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));
+  max-width:1180px;margin:auto;padding:0 20px;
+}
+.foot-col h4{color:#fff;font-size:16px;margin-bottom:14px}
+.foot-col a,.foot-col p{
+  display:block;color:rgba(255,255,255,.75);font-size:14px;margin-bottom:8px;
+  transition:.2s;
+}
+.foot-col a:hover{color:var(--yel)}
+.foot-bottom{
+  text-align:center;color:rgba(255,255,255,.55);font-size:13px;
+  padding-top:24px;margin-top:32px;border-top:1px solid rgba(255,255,255,.12);
+}
+
+/* ============ WhatsApp Float ============ */
+#wa-float{
+  position:fixed;left:20px;bottom:20px;z-index:90;
+  background:#25D366;color:#fff;text-decoration:none;
+  font-weight:700;font-size:14px;border-radius:30px;
+  padding:12px 22px;box-shadow:0 8px 22px rgba(37,211,102,.4);
+  transition:.2s;
+}
+#wa-float:hover{transform:translateY(-2px);box-shadow:0 10px 28px rgba(37,211,102,.5)}
+
+/* ============ Responsive ============ */
+@media(max-width:860px){
+  .nav-links{display:none}
+  .hero{height:80vh;min-height:540px}
+  .sec{padding:52px 0}
+  .modal{max-width:100%;border-radius:16px}
+  .cv-banner{flex-direction:column;text-align:center}
+}
+@media(max-width:520px){
+  .nav-inner{padding:10px 14px}
+  .brand span{font-size:17px}
+  .brand img{height:36px;width:36px}
+  .btn{padding:13px 28px;font-size:15px}
+  .hero h1{font-size:28px}
+  .course-actions{flex-direction:column}
+  .details-actions{flex-direction:column}
+}
+@media(prefers-reduced-motion:reduce){
+  *{animation:none!important;transition:none!important}
+}
+</style>
+</head>
+<body>
+
+<!-- ============ NAV ============ -->
+<header id="nav">
+  <div class="nav-inner">
+    <a href="{% url 'core:home' %}" class="brand">
+      <img src="https://res.cloudinary.com/dobbzalqp/image/upload/v1797342764/awpisjcwib0sseby6obo.png" alt="Valide logo">
+      <span>Valide</span>
+    </a>
+    <nav class="nav-links">
+      <a href="#courses">الكورسان</a>
+      <a href="#cv">السيرة الذاتية</a>
+      <a href="#features">لماذا نحن</a>
+      <a href="#faq">الأسئلة</a>
+    </nav>
+    <div class="auth">
+      <a class="btn-auth ln" href="{% url 'core:student_login' %}">تسجيل الدخول</a>
+      <a class="btn-auth sg" href="{% url 'core:student_signup' %}">إنشاء حساب</a>
+    </div>
+  </div>
+</header>
+
+<!-- ============ HERO with YouTube BG ============ -->
+<section class="hero">
+  <div class="hero-video-bg">
+    <iframe
+      src="https://www.youtube.com/embed/zMEnscahYZc?autoplay=1&mute=1&loop=1&playlist=zMEnscahYZc&controls=0&showinfo=0&modestbranding=1&rel=0&playsinline=1&disablekb=1&fs=0&iv_load_policy=3"
+      title="Valide — Algorithmes & Architecture"
+      allow="autoplay; encrypted-media"
+      allowfullscreen
+      loading="eager">
+    </iframe>
+  </div>
+  <div class="hero-overlay"></div>
+  <div class="hero-content">
+    <div class="hero-badge">
+      <span class="dot"></span>
+      <span>عرض خاص — كورسان بسعر واحد</span>
+    </div>
+    <h1>Algorithmes & <span class="grad">Architecture</span><br>بسعر <span class="grad">200 MRU</span> فقط</h1>
+    <p class="lead">
+      كورسان عمليان في الخوارزميات ومعمارية الحاسوب — شرح بالحسانية والمصطلحات الفرنسية،
+      مع تطبيقات وتمارين، و<b>سيرة ذاتية للخوارزميات مجانية</b> للتحميل.
+    </p>
+    <div class="hero-cta">
+      <a href="#courses" class="btn">🎓 اكتشف الكورسين</a>
+      <a href="{{ cv_url }}" target="_blank" rel="noopener" class="btn yel">📄 حمّل السيرة الذاتية مجانًا</a>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FREE CV BANNER ============ -->
+<section class="sec" id="cv">
+  <div class="w">
+    <div class="cv-banner">
+      <div class="cv-ic">📄</div>
+      <div class="cv-txt">
+        <h3>🎁 هدية مجانية — السيرة الذاتية الكاملة للخوارزميات (CV Algorithmes)</h3>
+        <p>حمّل الآن مجانًا السيرة الذاتية الشاملة للخوارزميات — ملخص منظم، خطوات الحل، وأمثلة عملية. لا تحتاج إلى أي دفع.</p>
+      </div>
+      <div class="cv-actions">
+        <a href="{{ cv_download_url }}" class="btn yel" target="_blank" rel="noopener">⬇️ تحميل مجاني</a>
+        <a href="{{ cv_url }}" class="btn outline" style="color:var(--navy);border-color:var(--navy)" target="_blank" rel="noopener">👁️ معاينة</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ PRICE + COURSES ============ -->
+<section class="sec alt" id="courses">
+  <div class="w">
+    <h2>الكورسان <span class="hl">المتاحان</span></h2>
+    <p class="sub">كورسان عمليان — سعر واحد فقط <b>200 أوقية جديدة</b> بدل 500.</p>
+
+    <div class="price-box">
+      <div class="old-price">{{ old_price }} أوقية جديدة</div>
+      <div class="new-price">{{ price }} <small>أوقية جديدة</small></div>
+      <span class="save">وفّر 60%</span>
+      <p class="price-note">دفعة واحدة · وصول مدى الحياة · بدون اشتراك شهري</p>
+      <a href="#courses" class="btn block">اشترك الآن بـ {{ price }} MRU</a>
+    </div>
+
+    {% if courses %}
+    <div class="courses-grid">
+      {% for course in courses %}
+      <article class="course-card" data-slug="{{ course.slug }}">
+        <div class="course-thumb">
+          {% if course.thumbnail_url %}
+            <img src="{{ course.thumbnail_url }}" alt="{{ course.title }}" loading="lazy">
+          {% endif %}
+          {% if course.old_price and course.old_price > course.price %}
+            <span class="badge">خصم</span>
+          {% endif %}
+        </div>
+        <div class="course-body">
+          <h3>{{ course.title }}</h3>
+          <p>{{ course.short_description|default:"دورة عملية مع تطبيقات وتمارين." }}</p>
+          <div class="course-meta">
+            <span>📚 {{ course.total_modules }} وحدة</span>
+            <span>🎬 {{ course.total_lessons }} درس</span>
+            {% if course.is_open %}<span style="color:var(--green);font-weight:700">● التسجيل مفتوح</span>{% endif %}
+          </div>
+          <div class="course-actions">
+            <button type="button" class="btn-details" data-slug="{{ course.slug }}">التفاصيل</button>
+            <button type="button" class="buy" data-slug="{{ course.slug }}">اشترِ الآن</button>
+          </div>
+        </div>
+      </article>
+      {% endfor %}
+    </div>
+    {% else %}
+    <div style="text-align:center;padding:60px 20px;color:var(--mut);background:#fff;border:2px dashed var(--line);border-radius:18px">
+      <p style="font-size:18px;margin-bottom:12px">📚 لا توجد دورات متاحة حاليًا</p>
+      <p>عد قريبًا لاكتشاف دوراتنا الجديدة.</p>
+    </div>
+    {% endif %}
+  </div>
+</section>
+
+<!-- ============ FEATURES ============ -->
+<section class="sec" id="features">
+  <div class="w">
+    <h2>لماذا <span class="hl">Valide</span>؟</h2>
+    <p class="sub">تجربة تعليمية مصممة لتناسب الطالب الموريتاني.</p>
+    <div class="features-grid">
+      <div class="feat">
+        <div class="ic">🗣️</div>
+        <h3>شرح بالحسانية + مصطلحات فرنسية</h3>
+        <p>نفهمك بلغتك، ونعلّمك بالمصطلحات التي ستواجهها في المحاضرات والامتحانات.</p>
+      </div>
+      <div class="feat">
+        <div class="ic">🎯</div>
+        <h3>تطبيق عملي من أول درس</h3>
+        <p>لا اكتفاء بالنظري — تمارين، دوائر منطقية، ومشاريع صغيرة ترسّخ الفهم.</p>
+      </div>
+      <div class="feat">
+        <div class="ic">💬</div>
+        <h3>دعم مباشر عبر واتساب</h3>
+        <p>أي سؤال، أي استفسار — فريقنا موجود للإجابة عليك والمساعدة في أي وقت.</p>
+      </div>
+      <div class="feat">
+        <div class="ic">♾️</div>
+        <h3>وصول مدى الحياة</h3>
+        <p>ادفع مرة واحدة، وراجع الدروس متى شئت، ومن أي جهاز.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FAQ ============ -->
+<section class="sec alt" id="faq">
+  <div class="w">
+    <h2>الأسئلة <span class="hl">الشائعة</span></h2>
+    <p class="sub">كل ما تحتاج معرفته قبل الاشتراك.</p>
+    <div class="faq">
+      <details>
+        <summary>هل يمكنني الشراء بدون حساب؟</summary>
+        <p>نعم — يمكنك تصفّح الكورسين، رؤية التفاصيل، والضغط على «اشترِ الآن» لإدخال اسمك ورقمك وإتمام الطلب. لا حاجة إلى إنشاء حساب قبل الشراء.</p>
+      </details>
+      <details>
+        <summary>كيف يتم الدفع؟</summary>
+        <p>نوفّر عدة وسائل دفع محلية (بنكيلي، مصرفي، بيم بانك، سداد). بعد إدخال معلوماتك، أرسل صورة التحويل عبر واتساب وسنؤكد طلبك.</p>
+      </details>
+      <details>
+        <summary>هل السيرة الذاتية للخوارزميات مجانية فعلًا؟</summary>
+        <p>نعم — مجانية 100%. حمّلها من الزر أعلى الصفحة، دون أي دفع أو تسجيل.</p>
+      </details>
+      <details>
+        <summary>هل الكورسان مناسبان للمبتدئين؟</summary>
+        <p>نعم — كل دورة تبدأ من الأساسيات، مع شرح مبسّط بالحسانية والمصطلحات الفرنسية. لا تحتاج إلى خبرة مسبقة.</p>
+      </details>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FOOTER ============ -->
+<footer>
+  <div class="foot-grid">
+    <div class="foot-col">
+      <h4>Valide</h4>
+      <p>منصة موريتانية للتعلّم العملي. دورات في معمارية الحاسوب، الخوارزميات، والذكاء الاصطناعي.</p>
+    </div>
+    <div class="foot-col">
+      <h4>روابط سريعة</h4>
+      <a href="{% url 'core:home' %}">الرئيسية</a>
+      <a href="#courses">الكورسان</a>
+      <a href="#cv">السيرة الذاتية</a>
+      <a href="{% url 'core:student_login' %}">تسجيل الدخول</a>
+    </div>
+    <div class="foot-col">
+      <h4>تواصل معنا</h4>
+      <a href="https://wa.me/{{ whatsapp }}" target="_blank" rel="noopener">واتساب: +222 31 70 88 35</a>
+      <p>نواكشوط — موريتانيا</p>
+    </div>
+    <div class="foot-col">
+      <h4>تابعنا</h4>
+      <a href="#" target="_blank" rel="noopener">فيسبوك</a>
+      <a href="#" target="_blank" rel="noopener">إنستغرام</a>
+      <a href="#" target="_blank" rel="noopener">يوتيوب</a>
+    </div>
+  </div>
+  <div class="foot-bottom">
+    © 2026 Valide. جميع الحقوق محفوظة.
+  </div>
+</footer>
+
+<!-- ============ WhatsApp float ============ -->
+<a id="wa-float" href="https://wa.me/{{ whatsapp }}" target="_blank" rel="noopener">💬 المساعدة</a>
+
+<!-- ============ COURSE DETAILS MODAL ============ -->
+<div class="modal-overlay" id="details-modal" aria-hidden="true">
+  <div class="modal" role="dialog" aria-modal="true">
+    <button class="modal-close" id="details-close" aria-label="إغلاق">✕</button>
+    <div class="details-head" id="d-head"></div>
+    <div class="details-body">
+      <h2 id="d-title">—</h2>
+      <p class="desc" id="d-desc">—</p>
+      <div class="details-stats" id="d-stats"></div>
+      <div class="details-actions">
+        <button type="button" class="btn buy" id="d-buy" style="flex:1">اشترِ الآن</button>
+        <button type="button" class="btn sm" id="d-close2" style="background:#f0f6ff;color:var(--navy);box-shadow:none">رجوع</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ============ BUY MODAL ============ -->
+<div class="modal-overlay" id="buy-modal" aria-hidden="true">
+  <div class="modal" role="dialog" aria-modal="true">
+    <button class="modal-close" id="buy-close" aria-label="إغلاق">✕</button>
+    <div class="buy-body">
+      <h2>إتمام الطلب</h2>
+      <p style="color:var(--mut);font-size:14px;margin-bottom:14px">أدخل معلوماتك، ثم اختر طريقة إتمام الطلب.</p>
+      <div class="buy-course-name" id="buy-course-name">—</div>
+
+      <form id="buy-form" method="post" action="{% url 'core:payment' %}">
+        {% csrf_token %}
+        <input type="hidden" name="course_slug" id="buy-course-slug" value="">
+        <input type="hidden" name="amount" id="buy-amount" value="{{ price }}">
+
+        <label for="buy-name">الاسم الكامل</label>
+        <input type="text" id="buy-name" name="customer_name" required placeholder="مثال: محمد أحمد" autocomplete="name">
+
+        <label for="buy-phone">رقم الهاتف</label>
+        <input type="tel" id="buy-phone" name="customer_phone" required placeholder="+222 ..." dir="ltr" style="text-align:right" autocomplete="tel">
+
+        <p class="buy-note">
+          🔒 معلوماتك آمنة. بعد الضغط على «متابعة الدفع»، ستُوجَّه إلى صفحة الدفع حيث ستجد تفاصيل الحساب ووسائل الدفع المتاحة.
+        </p>
+
+        <div class="buy-err" id="buy-err"></div>
+
+        <div class="buy-actions">
+          <button type="submit" class="btn block">💳 متابعة الدفع</button>
+          <a class="wa" id="buy-wa" href="#" target="_blank" rel="noopener">📱 أو أرسل الطلب عبر واتساب</a>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>
+
+<!-- ============ JSON data for courses ============ -->
+{% for course in courses %}
+<script type="application/json" id="course-data-{{ course.slug }}">
+{
+  "slug": "{{ course.slug|escapejs }}",
+  "title": "{{ course.title|escapejs }}",
+  "short_description": "{{ course.short_description|escapejs }}",
+  "full_description": "{{ course.full_description|escapejs|default:'' }}",
+  "price": "{{ course.price }}",
+  "old_price": "{{ course.old_price|default:'' }}",
+  "thumbnail": "{{ course.thumbnail_url|escapejs }}",
+  "lessons": {{ course.total_lessons }},
+  "modules": {{ course.total_modules }},
+  "is_open": {% if course.is_open %}true{% else %}false{% endif %}
+}
+</script>
+{% endfor %}
+
+<script>
+(function(){
+  'use strict';
+  const $  = (s, ctx) => (ctx||document).querySelector(s);
+  const $$ = (s, ctx) => [...(ctx||document).querySelectorAll(s)];
+
+  function getCourseData(slug){
+    const el = document.getElementById('course-data-' + slug);
+    if (!el) return null;
+    try { return JSON.parse(el.textContent); } catch(e){ return null; }
+  }
+
+  const detailsModal = $('#details-modal');
+  const buyModal     = $('#buy-modal');
+  let currentCourse  = null;
+
+  function openDetails(slug){
+    const c = getCourseData(slug);
+    if (!c) return;
+    currentCourse = c;
+
+    const head = $('#d-head');
+    head.innerHTML = c.thumbnail
+      ? `<img src="${c.thumbnail}" alt="${escapeHtml(c.title)}" loading="lazy">`
+      : '';
+
+    $('#d-title').textContent = c.title;
+    $('#d-desc').textContent = c.full_description || c.short_description || '';
+    $('#d-stats').innerHTML = `
+      <span>📚 ${c.modules} وحدة</span>
+      <span>🎬 ${c.lessons} درس</span>
+      ${c.is_open ? '<span style="color:var(--green)">● التسجيل مفتوح</span>' : ''}
+    `;
+
+    detailsModal.classList.add('show');
+    detailsModal.setAttribute('aria-hidden','false');
+    document.body.style.overflow = 'hidden';
+  }
+
+  function closeDetails(){
+    detailsModal.classList.remove('show');
+    detailsModal.setAttribute('aria-hidden','true');
+    if (!buyModal.classList.contains('show')) document.body.style.overflow = '';
+  }
+
+  function openBuy(slug){
+    const c = getCourseData(slug);
+    if (!c) return;
+    currentCourse = c;
+
+    $('#buy-course-name').textContent = c.title;
+    $('#buy-course-slug').value = c.slug;
+    $('#buy-amount').value = c.price;
+    $('#buy-name').value = '';
+    $('#buy-phone').value = '';
+    $('#buy-err').textContent = '';
+    updateWhatsAppLink();
+
+    buyModal.classList.add('show');
+    buyModal.setAttribute('aria-hidden','false');
+    document.body.style.overflow = 'hidden';
+    setTimeout(() => $('#buy-name').focus(), 120);
+  }
+
+  function closeBuy(){
+    buyModal.classList.remove('show');
+    buyModal.setAttribute('aria-hidden','true');
+    if (!detailsModal.classList.contains('show')) document.body.style.overflow = '';
+  }
+
+  function updateWhatsAppLink(){
+    const c = currentCourse;
+    if (!c) return;
+    const name = ($('#buy-name').value || '').trim();
+    const phone = ($('#buy-phone').value || '').trim();
+    const msg =
+`مرحبًا، أريد شراء دورة: ${c.title}
+
+الاسم: ${name || '—'}
+الهاتف: ${phone || '—'}
+السعر: ${c.price} أوقية جديدة
+
+سأرسل صورة التحويل الآن.`;
+    $('#buy-wa').href = 'https://wa.me/22231708835?text=' + encodeURIComponent(msg);
+  }
+
+  document.addEventListener('click', (e) => {
+    const det = e.target.closest('.btn-details');
+    if (det){ e.preventDefault(); openDetails(det.dataset.slug); return; }
+
+    const buy = e.target.closest('.course-actions .buy');
+    if (buy){ e.preventDefault(); openBuy(buy.dataset.slug); return; }
+
+    if (e.target.id === 'd-buy'){
+      e.preventDefault();
+      const slug = currentCourse && currentCourse.slug;
+      closeDetails();
+      if (slug) setTimeout(() => openBuy(slug), 60);
+      return;
+    }
+    if (e.target.id === 'details-close' || e.target.id === 'd-close2'){
+      e.preventDefault(); closeDetails(); return;
+    }
+    if (e.target.id === 'buy-close'){
+      e.preventDefault(); closeBuy(); return;
+    }
+    if (e.target === detailsModal) closeDetails();
+    if (e.target === buyModal) closeBuy();
+  });
+
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape'){
+      if (detailsModal.classList.contains('show')) closeDetails();
+      if (buyModal.classList.contains('show')) closeBuy();
+    }
+  });
+
+  document.addEventListener('input', (e) => {
+    if (e.target.id === 'buy-name' || e.target.id === 'buy-phone') updateWhatsAppLink();
+  });
+
+  $('#buy-form').addEventListener('submit', (e) => {
+    const name = $('#buy-name').value.trim();
+    const phone = $('#buy-phone').value.trim();
+    const errEl = $('#buy-err');
+
+    if (name.length < 2){
+      e.preventDefault();
+      errEl.textContent = 'الرجاء إدخال اسمك الكامل (حرفين على الأقل).';
+      $('#buy-name').focus();
+      return;
+    }
+    const digits = phone.replace(/\D/g, '');
+    if (digits.length < 8 || digits.length > 15){
+      e.preventDefault();
+      errEl.textContent = 'الرجاء إدخال رقم هاتف صحيح.';
+      $('#buy-phone').focus();
+      return;
+    }
+  });
+
+  $$('a[href^="#"]').forEach(a => {
+    a.addEventListener('click', (e) => {
+      const id = a.getAttribute('href');
+      if (id.length > 1){
+        const target = document.querySelector(id);
+        if (target){
+          e.preventDefault();
+          target.scrollIntoView({behavior:'smooth', block:'start'});
+        }
+      }
+    });
+  });
+
+  function escapeHtml(str){
+    return String(str || '').replace(/[&<>"']/g, s => ({
+      '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'
+    }[s]));
+  }
+})();
+</script>
+
+</body>
+</html>
