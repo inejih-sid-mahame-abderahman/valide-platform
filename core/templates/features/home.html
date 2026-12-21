@@ -1,924 +1,517 @@
-{% load static %}
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#1b2f7a">
-<meta name="csrf-token" content="{{ csrf_token }}">
-<title>{% if site_settings and site_settings.site_name %}{{ site_settings.site_name }}{% else %}Valide{% endif %} — منصتك للدورات العملية</title>
-<meta name="description" content="منصة Valide — دورات عملية في معمارية الحاسوب والبرمجة والذكاء الاصطناعي. تعلّم بلغتك، طبّق عمليًا، وتفوّق.">
+<title>Valide — دورة إتقان معمارية الحاسوب | Architecture des Ordinateurs Masterclass</title>
+<meta name="description" content="دورة عملية في معمارية الحاسوب لطلاب التخصصات التقنية في موريتانيا. ابدأ من الصفر، افهم الأساسيات، وحلّ التمارين بنفسك بشرح بالحسانية والمصطلحات الفرنسية. 9 دروس، 4 وحدات — 300 أوقية جديدة فقط.">
+<meta name="keywords" content="معمارية الحاسوب, Architecture des Ordinateurs, Valide, دورة معمارية الحاسوب, موريتانيا, FST, SUPNUM, LISCAE, برمجة, Algèbre de Boole">
+<meta name="author" content="إنيجيه سيد محمد عبد الرحمن">
 <meta name="robots" content="index, follow">
+<link rel="canonical" href="https://valide.example.com/">
+<!-- Open Graph -->
+<meta property="og:type" content="website">
+<meta property="og:title" content="دورة إتقان معمارية الحاسوب — Architecture des Ordinateurs Masterclass | Valide">
+<meta property="og:description" content="تعلّم معمارية الحاسوب من الصفر، افهمها كما ينبغي، وحلّ التمارين بنفسك. 9 دروس و4 وحدات.">
+<meta property="og:image" content="https://res.cloudinary.com/dobbzalqp/image/upload/v1797342764/awpisjcwib0sseby6obo.png">
+<meta property="og:url" content="https://valide.example.com/">
+<meta property="og:locale" content="ar_MR">
+<!-- Twitter -->
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="دورة إتقان معمارية الحاسوب — Architecture des Ordinateurs Masterclass | Valide">
+<meta name="twitter:description" content="تعلّم معمارية الحاسوب من الصفر، افهمها كما ينبغي، وحلّ التمارين بنفسك.">
+<meta name="twitter:image" content="https://res.cloudinary.com/dobbzalqp/image/upload/v1797342764/awpisjcwib0sseby6obo.png">
+<!-- Preconnect -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://res.cloudinary.com">
 <link rel="preconnect" href="https://www.youtube.com">
 <link rel="icon" href="https://res.cloudinary.com/dobbzalqp/image/upload/v1797342764/awpisjcwib0sseby6obo.png">
-<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
 <style>
-:root{
-  --navy:#1b2f7a; --ink:#0f1747; --blue:#3454b4; --bg:#f0f6ff;
-  --green:#1abf80; --yel:#f7c948; --mut:#5b6486; --line:#e3e9f6;
-  --red:#e03131;
-}
-*{box-sizing:border-box;margin:0;padding:0}
+:root{--navy:#1b2f7a;--ink:#0f1747;--blue:#3454b4;--bg:#f0f6ff;--green:#1abf80;--yel:#f7c948;--mut:#5b6486;--line:#e3e9f6}
+*{box-sizing:border-box;margin:0}
 html{scroll-behavior:smooth}
-body{
-  font-family:Cairo,Tahoma,sans-serif;
-  color:#1a1a2e;background:#fff;line-height:1.8;overflow-x:hidden;
-  -webkit-font-smoothing:antialiased;
-}
-a{color:inherit;text-decoration:none}
+body{font-family:Cairo,Tahoma,sans-serif;color:#1a1a2e;background:#fff;line-height:1.8;overflow-x:hidden}
+a{color:inherit}
 img{max-width:100%;display:block}
-button{font-family:inherit}
-
-.w{max-width:1180px;margin:auto;padding:0 20px}
-.sec{padding:72px 0}
-.alt{background:var(--bg)}
-h1,h2,h3,h4{color:var(--ink);font-weight:800;line-height:1.4}
-h2{font-size:clamp(26px,4vw,40px);text-align:center;margin-bottom:10px}
-.sub{text-align:center;color:var(--mut);max-width:740px;margin:0 auto 34px;font-size:16px}
+.w{max-width:1000px;margin:auto;padding:0 18px}
+.sec{padding:56px 0}.alt{background:var(--bg)}
+h1,h2{color:var(--ink);font-weight:800;line-height:1.5}
+h2{font-size:clamp(24px,4vw,36px);text-align:center;margin-bottom:12px}
+.sub{text-align:center;color:var(--mut);max-width:720px;margin:0 auto 28px}
 .hl{color:var(--blue)}
-.tag{display:inline-block;background:#e8f0ff;color:var(--navy);font-size:13px;border-radius:20px;padding:3px 14px;font-weight:700}
+/* nav */
+#nav{position:sticky;top:0;z-index:50;background:linear-gradient(90deg,#172a6e,#24408f);color:#fff;display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;padding:10px 18px}
+#nav img{height:40px;border-radius:8px;background:#fff;flex:none}
+.pill{border:1px solid #ffffff55;border-radius:30px;padding:5px 14px;font-size:14px}
+.off{background:var(--yel);color:var(--ink);border-radius:12px;padding:2px 14px;font-weight:800;font-size:22px}
+.off s{font-size:13px;font-weight:600;opacity:.7}
+.cd{display:flex;gap:6px;align-items:center;font-size:13px;flex-wrap:wrap}
+.cd b{display:block;background:#ffffff1f;border:1px solid #ffffff33;border-radius:10px;min-width:46px;text-align:center;font-size:18px;line-height:1.3;padding:3px 6px}
+.cd small{display:block;font-size:10px;font-weight:400}
+.cd.l b{background:#fff;color:var(--ink);border-color:var(--line)}
+button.btn,a.btn,.btn{display:inline-block;background:#1abf80!important;color:#ffffff!important;-webkit-text-fill-color:#ffffff;font:700 18px Cairo,Tahoma,sans-serif;border:0!important;border-radius:12px;padding:12px 44px;cursor:pointer;box-shadow:0 8px 20px #1abf8040;transition:.2s;opacity:1!important;visibility:visible!important;text-decoration:none;appearance:none;-webkit-appearance:none;text-align:center}
+.btn:hover{transform:translateY(-2px);background:#17a86f!important}
+.cta{text-align:center;margin-top:30px}
+.cta p{font-size:13px;color:var(--mut);margin-top:8px}
+.auth{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+a.nb{display:inline-block;font:700 14px Cairo,Tahoma,sans-serif;text-decoration:none;border-radius:10px;padding:7px 16px;white-space:nowrap;transition:.2s}
+a.nb.ln{background:transparent!important;color:#ffffff!important;border:1.5px solid #ffffffcc!important}
+a.nb.ln:hover{background:#ffffff26!important}
+a.nb.sg{background:#f7c948!important;color:#0f1747!important;border:1.5px solid #f7c948!important}
+a.nb.sg:hover{background:#ffd966!important}
+/* hero */
+.badge{background:#eaf2ff;border:1px solid #cfe0fb;color:var(--navy);border-radius:30px;padding:8px 20px;text-align:center;font-size:15px;max-width:900px;margin:30px auto 20px}
+.hero h1{font-size:clamp(26px,5vw,48px);text-align:center}
+.hero p.sub{margin-top:14px}
+.vid{position:relative;max-width:860px;margin:0 auto;aspect-ratio:16/9;border-radius:14px;overflow:hidden;background:#000 center/cover;box-shadow:0 14px 40px #1b2f7a30}
+.vid iframe{width:100%;height:100%;border:0;display:block}
+/* offer */
+.offer{max-width:900px;margin:auto;background:#fff;border:1px solid var(--line);border-radius:18px;box-shadow:0 8px 30px #1b2f7a14;overflow:hidden}
+.offer>header{background:linear-gradient(90deg,#172a6e,#24408f);color:#fff;padding:12px 22px;font-weight:700;display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
+.offer .in{display:flex;flex-wrap:wrap;gap:24px;padding:26px;align-items:center}
+.offer .in>div{flex:1 1 280px}
+.tbox{background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:18px;text-align:center}
+.tbox .cd{justify-content:center;margin-top:10px}
+.tag{display:inline-block;background:#e8f0ff;color:var(--navy);font-size:13px;border-radius:20px;padding:2px 14px}
+.price{font-size:clamp(26px,3.4vw,34px);font-weight:800;color:var(--navy)}.price s{font-size:20px;color:#888;margin:0 8px}
+/* cards */
+.g{display:grid;gap:18px;grid-template-columns:repeat(auto-fit,minmax(280px,1fr))}
+.c{background:#fff;border:1px solid var(--line);border-radius:16px;padding:22px;box-shadow:0 4px 16px #1b2f7a0d}
+.c h3{color:var(--ink);font-size:19px;margin:6px 0}.c p{color:var(--mut);font-size:15px}
+.ic{width:44px;height:44px;border-radius:12px;background:#e8f0ff;display:grid;place-items:center;font-size:22px}
+.yl .ic{background:#fdf1cf}.yl{border-top:3px solid var(--yel)}
+.tm img{width:60px;height:60px;border-radius:50%;object-fit:cover}
+.tm{display:flex;flex-direction:column;gap:12px}.tm .who{display:flex;gap:12px;align-items:center}
+.tm .who b{display:block;color:var(--ink)}.tm .who span{font-size:13px;color:var(--mut)}
+.st{color:#f5b301;letter-spacing:2px}
+/* modules */
+.mods{position:relative;max-width:940px;margin:auto}
+.mods:before{content:"";position:absolute;top:0;bottom:0;right:50%;width:1px;background:var(--line)}
+.mod{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:100px;align-items:center;margin:44px 0;position:relative}
+.mod>div{grid-column:1;grid-row:1}
+.mod img{grid-column:2;grid-row:1;justify-self:start;width:100%;max-width:410px;aspect-ratio:16/9;object-fit:cover;border-radius:12px;box-shadow:0 6px 18px #0002}
+.mod:nth-child(even)>div{grid-column:2}
+.mod:nth-child(even) img{grid-column:1;justify-self:end}
+.num{position:absolute;right:50%;transform:translateX(50%);flex:none!important;width:46px;height:46px;border-radius:50%;background:#fff;border:2px solid var(--blue);display:grid;place-items:center;color:var(--blue);font-weight:800}
+.mod small{color:var(--blue);font-weight:700}.mod h3{color:var(--ink);font-size:22px}
+.mod p,.mod li{color:var(--mut);font-size:15px}.mod ul{margin:10px 18px 10px 0;list-style:"◆ "}.mod ul li::marker{color:var(--blue)}
+.mod em{display:block;font-style:normal;font-size:14px;color:var(--navy);background:#eef4ff;border-radius:10px;padding:8px 12px;margin-top:8px}
+/* quiz */
+.qz{max-width:620px;margin:auto;background:#fff;border:1px solid var(--line);border-radius:18px;padding:26px;box-shadow:0 8px 30px #1b2f7a14}
+.bar{height:8px;background:#eceff7;border-radius:8px;overflow:hidden;margin:6px 0 20px}.bar i{display:block;height:100%;background:var(--blue);width:0;transition:.4s}
+.qz h3{color:var(--ink);margin-bottom:14px}
+.op{display:block;width:100%;text-align:right;font:600 15px Cairo;background:#fff;border:1.5px solid var(--line);border-radius:12px;padding:12px 16px;margin-bottom:10px;cursor:pointer}
+.op:hover,.op.on{border-color:var(--blue);background:#eef4ff}
+.nx{display:flex;justify-content:space-between;margin-top:10px}
+.nx button{font:700 15px Cairo;border:0;border-radius:10px;padding:9px 26px;cursor:pointer;background:var(--blue);color:#fff}.nx button:disabled{background:#eceff7;color:#999;cursor:default}
+.score{font-size:52px;font-weight:800;color:var(--blue);text-align:center}
+.qz ul{margin:8px 20px 8px 0;list-style:none}.qz li{color:var(--mut)}
+.qz h4{color:var(--ink);margin-top:14px}
+/* founder */
+.fd{display:flex;flex-wrap:wrap;gap:34px;align-items:center}
+.fd>div{flex:1 1 320px}.fd img{width:100%;max-width:380px;border-radius:18px;display:block;margin:auto;box-shadow:0 10px 30px #0003}
+.fd p{margin:10px 0;color:#38405f}
+/* steps */
+.stp{display:grid;gap:22px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));text-align:center}
+.stp small{color:#b58a0d;font-weight:700}.stp h3{color:var(--ink);font-size:24px}.stp p{color:var(--mut);font-size:15px}
+.stp .ic{margin:0 auto 6px;width:58px;height:58px;background:#fdf1cf;border-radius:50%}
+.note{max-width:760px;margin:26px auto 0;background:#eaf2ff;border-radius:12px;padding:12px 18px;text-align:center;color:var(--navy);font-size:15px}
+/* reviews */
+.rv{columns:3 220px;column-gap:14px}.rv img{width:100%;border-radius:12px;margin-bottom:14px;border:1px solid var(--line);display:block}
+/* compare */
+.cmp{display:grid;gap:20px;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));max-width:900px;margin:auto}
+.cmp .c.a{border:2px solid #b9cdf5;background:#f5f8ff}
+.cmp h3{font-size:20px;margin-bottom:10px}
+.cmp li{list-style:none;margin:12px 0;padding-right:28px;position:relative}
+.cmp li b{display:block;color:var(--ink);font-size:15px}.cmp li span{font-size:13px;color:var(--mut)}
+.cmp li:before{content:"✕";position:absolute;right:0;color:#888}.cmp .a li:before{content:"✓";color:var(--blue)}
+/* gifts */
+.gf{position:relative}.gf .t{position:absolute;top:14px;left:14px;background:#e8f0ff;color:var(--blue);font-size:12px;border-radius:20px;padding:0 12px}
+.gf .pr{border-top:1px solid var(--line);margin-top:14px;padding-top:10px;color:var(--blue);font-weight:700}.gf s{color:#888;font-weight:400;margin-left:6px}
+.all{max-width:640px;margin:auto;background:#fff;border:1px solid var(--line);border-radius:18px;padding:26px;text-align:center;box-shadow:0 8px 30px #1b2f7a14}
+.all img{max-width:100%;margin-top:-70px}
+.all .it{text-align:right;border-bottom:1px solid var(--line);padding:12px 0}.all .it b{color:var(--ink)}.all .it p{color:var(--mut);font-size:14px}.all s{color:#e03131;font-weight:700}
+.big{font-size:34px;font-weight:800}.big span{color:var(--green)}
+details{background:#fff;border:1px solid var(--line);border-radius:12px;margin:10px auto;max-width:800px;padding:14px 18px}
+summary{cursor:pointer;font-weight:700;color:var(--ink)}details p{color:var(--mut);margin-top:8px}
+footer{background:#24408f;color:#fff;text-align:center;padding:18px;font-size:14px}
+/* toast */
+#toast{position:fixed;left:16px;bottom:84px;z-index:60;background:#fff;border:1px solid var(--line);border-radius:14px;box-shadow:0 8px 26px #0002;padding:10px 16px;font-size:14px;max-width:290px;opacity:0;transform:translateY(12px);transition:.35s;pointer-events:none}
+#toast.s{opacity:1;transform:none}#toast b{color:var(--navy)}#toast small{display:block;color:var(--mut)}
+#wa{position:fixed;left:16px;bottom:18px;z-index:60;background:var(--green);color:#fff;text-decoration:none;font-weight:700;border-radius:30px;padding:10px 20px;box-shadow:0 6px 18px #0003}
+/* checkout */
+#co{display:none;background:var(--bg);min-height:100vh;padding:30px 0 60px}
+.ck{display:grid;gap:22px;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));align-items:start}
+.ck h1{font-size:28px;text-align:center;margin-bottom:6px}
+.fm label{display:block;font-weight:700;color:var(--ink);margin:12px 0 4px;font-size:14px}
+.fm input[type=text],.fm input[type=tel]{width:100%;font:16px Cairo;border:1.5px solid var(--line);border-radius:10px;padding:11px 14px}
+.pm{display:flex;gap:12px;align-items:center;border:1.5px solid var(--line);border-radius:12px;padding:10px 14px;margin-top:10px;cursor:pointer;background:#fff}
+.pm.on{border-color:var(--green);background:#effcf6}.pm img{width:46px;height:46px;object-fit:contain;border-radius:8px}
+.pm div{flex:1}.pm small{color:var(--mut)}.pm code{font-weight:800;color:var(--ink);letter-spacing:1px}
+.pm button{border:1px solid var(--line);background:#fff;border-radius:8px;font:13px Cairo;padding:3px 10px;cursor:pointer}
+.up{background:#fff9d6;border:2px dashed #e0b400;border-radius:12px;padding:12px;margin-top:16px;display:flex;gap:10px;font-size:14px}
+.up input{width:20px;height:20px;margin-top:6px}
+.tot{display:flex;justify-content:space-between;font-weight:800;font-size:20px;border-top:1px solid var(--line);margin-top:16px;padding-top:12px}
+#err{color:#d6336c;font-size:14px;min-height:22px;margin-top:8px}
+.back{background:none;border:0;color:var(--blue);font:700 15px Cairo;cursor:pointer;margin-bottom:10px}
 
-/* ============ NAV ============ */
-header#nav{
-  position:sticky;top:0;z-index:100;
-  background:rgba(255,255,255,0.92);
-  backdrop-filter:saturate(180%) blur(14px);
-  -webkit-backdrop-filter:saturate(180%) blur(14px);
-  border-bottom:1px solid var(--line);
-}
-.nav-inner{
-  max-width:1180px;margin:auto;padding:12px 20px;
-  display:flex;align-items:center;justify-content:space-between;gap:18px;
-}
-.brand{display:flex;align-items:center;gap:10px}
-.brand img{height:42px;width:42px;border-radius:10px;background:#fff;object-fit:contain}
-.brand span{font-weight:900;font-size:20px;color:var(--navy);letter-spacing:-0.5px}
-.nav-links{display:flex;gap:22px;align-items:center;flex-wrap:wrap}
-.nav-links a{font-weight:600;color:var(--ink);font-size:15px;transition:color .2s}
-.nav-links a:hover{color:var(--blue)}
-.auth{display:flex;gap:8px;align-items:center}
-.btn-auth{
-  display:inline-block;font-weight:700;font-size:14px;border-radius:10px;
-  padding:8px 18px;white-space:nowrap;transition:.2s;border:1.5px solid transparent;
-}
-.btn-auth.ln{background:transparent;color:var(--navy);border-color:var(--navy)}
-.btn-auth.ln:hover{background:var(--navy);color:#fff}
-.btn-auth.sg{background:var(--navy);color:#fff}
-.btn-auth.sg:hover{background:var(--blue)}
+/* FLASH SALE POPUP */
+#flash-overlay{position:fixed;inset:0;background:rgba(15,23,71,.7);backdrop-filter:blur(4px);z-index:9999;display:none;align-items:flex-start;justify-content:center;padding:12px;opacity:0;transition:opacity .3s ease;overflow-y:auto}
+#flash-overlay.show{display:flex;opacity:1}
+.flash-modal{background:#fff;border-radius:20px;width:100%;max-width:480px;padding:30px;position:relative;text-align:center;box-shadow:0 20px 50px rgba(0,0,0,.3);transform:translateY(20px);transition:transform .3s ease;margin:20px auto;border-top:5px solid #f7c948}
+#flash-overlay.show .flash-modal{transform:translateY(0)}
+.flash-close{position:absolute;top:15px;right:15px;background:#f0f6ff;border:none;width:34px;height:34px;border-radius:50%;font-size:18px;color:#0f1747;cursor:pointer;transition:.2s;display:grid;place-items:center;font-weight:bold}
+.flash-close:hover{background:#e3e9f6;transform:rotate(90deg)}
+.flash-badge{display:inline-flex;align-items:center;gap:6px;background:#fff9d6;color:#b58a0d;border:1px solid #f7c948;padding:6px 16px;border-radius:30px;font-weight:700;font-size:14px;margin-bottom:15px}
+.flash-title{font-size:38px;font-weight:800;color:var(--navy);margin-bottom:5px;line-height:1.2}
+.flash-subtitle{font-size:18px;color:var(--ink);margin-bottom:20px;font-weight:600}
+.flash-timer-label{font-size:13px;color:var(--mut);margin-bottom:8px}
+.flash-timer{display:flex;justify-content:center;gap:10px;margin-bottom:25px;direction:ltr}
+.flash-timer div{background:var(--navy);color:#fff;border-radius:12px;padding:8px 12px;min-width:70px;box-shadow:0 4px 10px rgba(27,47,122,.2)}
+.flash-timer b{display:block;font-size:28px;line-height:1;margin-bottom:4px}
+.flash-timer small{font-size:11px;opacity:.8}
+.flash-prices{display:flex;gap:12px;margin-bottom:20px;justify-content:center}
+.flash-price-box{flex:1;border-radius:14px;padding:15px;border:1.5px solid var(--line);display:flex;flex-direction:column;align-items:center;justify-content:center}
+.flash-price-box.old{background:#fafbfc}
+.flash-price-box.new{background:#fff9d6;border-color:#f7c948}
+.flash-price-box span{font-size:12px;color:var(--mut);margin-bottom:4px}
+.flash-price-box s{color:#888;font-size:20px;font-weight:700}
+.flash-price-box b{color:var(--navy);font-size:32px;font-weight:800}
+.flash-save{background:#f7c948;color:var(--ink);font-weight:800;font-size:12px;padding:4px 12px;border-radius:20px;margin-top:8px;display:inline-block}
+.flash-desc{font-size:14px;color:var(--mut);margin-bottom:20px;line-height:1.6}
+.flash-btn{width:100%;border-radius:12px;padding:14px;font-size:18px}
+.flash-guarantee{font-size:12px;color:var(--mut);margin-top:15px;display:flex;align-items:center;justify-content:center;gap:6px}
+.flash-later{display:block;margin-top:12px;background:none;border:none;color:var(--blue);font:600 14px Cairo;cursor:pointer;text-decoration:underline}
+.flash-later:hover{color:var(--navy)}
 
-/* ============ HERO with YouTube BG ============ */
-.hero{
-  position:relative;min-height:640px;height:88vh;overflow:hidden;
-  display:flex;align-items:center;justify-content:center;color:#fff;
+@media(max-width:760px){
+  .mods:before,.num{display:none}
+  .mod{grid-template-columns:1fr;gap:14px}
+  .mod>div,.mod img,.mod:nth-child(even)>div,.mod:nth-child(even) img{grid-column:1!important;grid-row:auto!important;justify-self:center!important}
+  .mod img{order:-1}
+  #nav{justify-content:center;padding:8px 10px}
+  .off{font-size:18px}
+  .flash-title{font-size:30px}
+  .flash-prices{flex-direction:column}
+  .flash-modal{padding:22px}
+  .all img{margin-top:-40px}
 }
-.hero-video-bg{
-  position:absolute;inset:0;z-index:0;pointer-events:none;overflow:hidden;
-}
-.hero-video-bg iframe{
-  position:absolute;top:50%;left:50%;
-  width:100vw;height:56.25vw;
-  min-height:100vh;min-width:177.78vh;
-  transform:translate(-50%,-50%);
-  border:0;pointer-events:none;
-}
-.hero-overlay{
-  position:absolute;inset:0;z-index:1;
-  background:linear-gradient(135deg,rgba(15,23,71,.88),rgba(27,47,122,.82) 60%,rgba(52,84,180,.78));
-}
-.hero-content{
-  position:relative;z-index:2;text-align:center;
-  padding:60px 20px;max-width:920px;margin:auto;
-}
-.hero-badge{
-  display:inline-flex;align-items:center;gap:8px;
-  background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.28);
-  color:#fff;padding:8px 20px;border-radius:30px;font-size:14px;font-weight:600;
-  backdrop-filter:blur(8px);margin-bottom:22px;
-}
-.hero-badge .dot{width:8px;height:8px;border-radius:50%;background:#1abf80;animation:pulse 1.8s infinite}
-@keyframes pulse{
-  0%,100%{transform:scale(1);opacity:1}
-  50%{transform:scale(1.4);opacity:.6}
-}
-.hero h1{
-  color:#fff;font-size:clamp(30px,5.5vw,58px);font-weight:900;line-height:1.25;
-  text-shadow:0 4px 30px rgba(0,0,0,.35);margin-bottom:18px;
-}
-.hero h1 .grad{
-  background:linear-gradient(90deg,#f7c948,#1abf80);
-  -webkit-background-clip:text;background-clip:text;color:transparent;
-}
-.hero p.lead{
-  font-size:clamp(16px,2vw,19px);color:rgba(255,255,255,.92);
-  max-width:720px;margin:0 auto 30px;font-weight:500;
-}
-.hero-cta{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
-.btn{
-  display:inline-block;background:var(--green);color:#fff;
-  font-weight:800;font-size:17px;border:0;border-radius:14px;
-  padding:15px 40px;cursor:pointer;transition:.25s;
-  box-shadow:0 10px 26px rgba(26,191,128,.35);
-  text-align:center;
-}
-.btn:hover{transform:translateY(-3px);box-shadow:0 14px 32px rgba(26,191,128,.45);background:#17a86f}
-.btn.outline{
-  background:rgba(255,255,255,.08);color:#fff;
-  border:2px solid rgba(255,255,255,.7);box-shadow:none;
-}
-.btn.outline:hover{background:#fff;color:var(--navy)}
-.btn.sm{padding:10px 24px;font-size:15px;border-radius:10px}
-.btn.block{width:100%}
-
-/* ============ FEATURES ============ */
-.features-grid{
-  display:grid;gap:20px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));
-}
-.feat{
-  background:#fff;border:1px solid var(--line);border-radius:18px;padding:26px 22px;
-  text-align:right;transition:.3s;
-}
-.feat:hover{transform:translateY(-5px);box-shadow:0 14px 34px rgba(27,47,122,.12);border-color:#cfddf6}
-.feat .ic{
-  width:54px;height:54px;border-radius:14px;background:linear-gradient(135deg,#e8f0ff,#d6e3ff);
-  display:grid;place-items:center;font-size:26px;margin-bottom:14px;
-}
-.feat h3{font-size:18px;margin-bottom:6px}
-.feat p{color:var(--mut);font-size:15px}
-
-/* ============ COURSES ============ */
-.courses-grid{
-  display:grid;gap:24px;
-  grid-template-columns:repeat(auto-fit,minmax(300px,1fr));
-}
-.course-card{
-  background:#fff;border:1px solid var(--line);border-radius:20px;
-  overflow:hidden;display:flex;flex-direction:column;
-  transition:.3s;box-shadow:0 4px 18px rgba(27,47,122,.05);
-}
-.course-card:hover{
-  transform:translateY(-6px);
-  box-shadow:0 18px 42px rgba(27,47,122,.15);
-  border-color:#b9cdf5;
-}
-.course-thumb{
-  aspect-ratio:16/9;background:linear-gradient(135deg,#1b2f7a,#3454b4);
-  position:relative;overflow:hidden;
-}
-.course-thumb img{width:100%;height:100%;object-fit:cover}
-.course-thumb .badge{
-  position:absolute;top:12px;left:12px;
-  background:var(--yel);color:var(--ink);font-size:12px;font-weight:800;
-  padding:3px 12px;border-radius:20px;
-}
-.course-body{padding:20px 22px;display:flex;flex-direction:column;flex:1}
-.course-body h3{font-size:19px;margin-bottom:8px;line-height:1.4}
-.course-body p{
-  color:var(--mut);font-size:14.5px;margin-bottom:14px;flex:1;
-  display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;
-}
-.course-meta{
-  display:flex;gap:14px;font-size:13px;color:var(--mut);
-  margin-bottom:14px;flex-wrap:wrap;
-}
-.course-meta span{display:inline-flex;align-items:center;gap:4px}
-.course-price{
-  display:flex;align-items:baseline;gap:10px;margin-bottom:14px;
-}
-.course-price .now{font-size:24px;font-weight:900;color:var(--navy)}
-.course-price .old{font-size:16px;color:#999;text-decoration:line-through}
-.course-price .cur{font-size:13px;color:var(--mut);font-weight:600}
-.course-actions{display:flex;gap:10px}
-.course-actions button{
-  flex:1;padding:11px 14px;border-radius:12px;font-weight:700;font-size:14.5px;
-  cursor:pointer;transition:.2s;border:1.5px solid var(--line);background:#fff;color:var(--ink);
-}
-.course-actions button:hover{border-color:var(--blue);color:var(--blue);background:#f5f8ff}
-.course-actions button.buy{
-  background:var(--green);color:#fff;border-color:var(--green);
-  box-shadow:0 6px 16px rgba(26,191,128,.3);
-}
-.course-actions button.buy:hover{background:#17a86f;border-color:#17a86f;color:#fff;transform:translateY(-1px)}
-.empty-state{
-  text-align:center;padding:60px 20px;color:var(--mut);
-  background:#fff;border:2px dashed var(--line);border-radius:18px;
-}
-
-/* ============ STEPS ============ */
-.steps{
-  display:grid;gap:22px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));
-  text-align:center;
-}
-.step .ic{
-  width:64px;height:64px;border-radius:50%;background:linear-gradient(135deg,#fdf1cf,#fbe5a1);
-  display:grid;place-items:center;font-size:28px;margin:0 auto 12px;
-}
-.step small{color:#b58a0d;font-weight:800;letter-spacing:1px}
-.step h3{font-size:22px;margin:4px 0 6px}
-.step p{color:var(--mut);font-size:15px}
-
-/* ============ TESTIMONIALS ============ */
-.testimonials-grid{
-  display:grid;gap:18px;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
-}
-.testimonial{
-  background:#fff;border:1px solid var(--line);border-radius:16px;padding:22px;
-  transition:.3s;
-}
-.testimonial:hover{transform:translateY(-3px);box-shadow:0 10px 26px rgba(27,47,122,.1)}
-.stars{color:#f5b301;font-size:16px;letter-spacing:2px;margin-bottom:10px}
-.testimonial p{color:#38405f;font-size:15px;margin-bottom:16px;font-style:italic}
-.who{display:flex;gap:12px;align-items:center}
-.who img{width:48px;height:48px;border-radius:50%;object-fit:cover}
-.who b{display:block;color:var(--ink);font-size:15px}
-.who span{font-size:12.5px;color:var(--mut)}
-
-/* ============ FAQ ============ */
-.faq{max-width:820px;margin:auto}
-details{
-  background:#fff;border:1px solid var(--line);border-radius:14px;
-  margin:12px 0;padding:18px 22px;transition:.2s;
-}
-details[open]{border-color:#b9cdf5;box-shadow:0 6px 18px rgba(27,47,122,.08)}
-summary{
-  cursor:pointer;font-weight:700;color:var(--ink);font-size:16px;
-  list-style:none;position:relative;padding-left:28px;
-}
-summary::-webkit-details-marker{display:none}
-summary::before{
-  content:"+";position:absolute;left:0;top:50%;transform:translateY(-50%);
-  width:22px;height:22px;border-radius:50%;background:var(--bg);color:var(--blue);
-  display:grid;place-items:center;font-weight:800;font-size:16px;
-}
-details[open] summary::before{content:"−";background:var(--blue);color:#fff}
-details p{color:var(--mut);margin-top:12px;font-size:15px;line-height:1.8}
-
-/* ============ FOOTER ============ */
-footer{
-  background:linear-gradient(135deg,#0f1747,#1b2f7a);color:#fff;
-  padding:56px 0 24px;
-}
-.foot-grid{
-  display:grid;gap:32px;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));
-  max-width:1180px;margin:auto;padding:0 20px;
-}
-.foot-col h4{color:#fff;font-size:16px;margin-bottom:14px}
-.foot-col a,.foot-col p{
-  display:block;color:rgba(255,255,255,.75);font-size:14px;margin-bottom:8px;
-  transition:.2s;
-}
-.foot-col a:hover{color:var(--yel)}
-.foot-bottom{
-  text-align:center;color:rgba(255,255,255,.55);font-size:13px;
-  padding-top:24px;margin-top:32px;border-top:1px solid rgba(255,255,255,.12);
-}
-
-/* ============ MODALS ============ */
-.modal-overlay{
-  position:fixed;inset:0;z-index:9999;
-  background:rgba(15,23,71,.72);backdrop-filter:blur(6px);
-  display:none;align-items:center;justify-content:center;
-  padding:20px;overflow-y:auto;
-}
-.modal-overlay.show{display:flex}
-.modal{
-  background:#fff;border-radius:20px;width:100%;max-width:600px;
-  box-shadow:0 24px 64px rgba(0,0,0,.35);
-  animation:modalIn .3s ease;position:relative;
-  max-height:92vh;overflow-y:auto;
-}
-@keyframes modalIn{
-  from{opacity:0;transform:translateY(20px) scale(.97)}
-  to{opacity:1;transform:none}
-}
-.modal-close{
-  position:absolute;top:14px;left:14px;z-index:3;
-  background:#f0f6ff;border:0;width:36px;height:36px;border-radius:50%;
-  font-size:18px;color:var(--ink);cursor:pointer;font-weight:700;
-  transition:.2s;display:grid;place-items:center;
-}
-.modal-close:hover{background:#e3e9f6;transform:rotate(90deg)}
-
-/* Details modal */
-.details-head{
-  aspect-ratio:16/9;background:linear-gradient(135deg,#1b2f7a,#3454b4);
-  position:relative;overflow:hidden;border-radius:20px 20px 0 0;
-}
-.details-head img{width:100%;height:100%;object-fit:cover}
-.details-body{padding:26px 28px 30px}
-.details-body h2{font-size:24px;text-align:right;margin-bottom:8px}
-.details-body .desc{color:var(--mut);font-size:15px;margin-bottom:18px;line-height:1.8}
-.details-stats{
-  display:flex;gap:18px;flex-wrap:wrap;margin-bottom:18px;
-  padding:14px 16px;background:var(--bg);border-radius:12px;
-  font-size:14px;color:var(--navy);font-weight:600;
-}
-.details-stats span{display:inline-flex;align-items:center;gap:6px}
-.details-price{
-  display:flex;align-items:baseline;gap:12px;margin-bottom:18px;
-  padding-bottom:16px;border-bottom:1px solid var(--line);
-}
-.details-price .now{font-size:30px;font-weight:900;color:var(--navy)}
-.details-price .old{font-size:18px;color:#999;text-decoration:line-through}
-.details-price .cur{font-size:14px;color:var(--mut)}
-.details-actions{display:flex;gap:10px}
-
-/* Buy modal */
-.buy-body{padding:28px 26px 26px}
-.buy-body h2{font-size:22px;text-align:right;margin-bottom:6px}
-.buy-course-name{
-  background:var(--bg);border:1px solid var(--line);border-radius:10px;
-  padding:10px 14px;font-weight:700;color:var(--navy);margin-bottom:18px;
-  font-size:15px;
-}
-.buy-body label{
-  display:block;font-weight:700;color:var(--ink);
-  font-size:14px;margin:14px 0 6px;
-}
-.buy-body input[type=text],.buy-body input[type=tel]{
-  width:100%;font-family:inherit;font-size:15px;
-  border:1.5px solid var(--line);border-radius:10px;
-  padding:12px 14px;transition:.2s;background:#fff;
-}
-.buy-body input:focus{outline:0;border-color:var(--blue);box-shadow:0 0 0 3px rgba(52,84,180,.12)}
-.buy-note{
-  font-size:13px;color:var(--mut);margin-top:12px;line-height:1.7;
-  background:#f7faff;border-radius:10px;padding:10px 12px;
-}
-.buy-actions{display:flex;flex-direction:column;gap:10px;margin-top:18px}
-.buy-actions .wa{
-  display:block;text-align:center;background:#25D366;color:#fff;
-  font-weight:700;font-size:15px;border:0;border-radius:12px;
-  padding:13px 20px;cursor:pointer;transition:.2s;text-decoration:none;
-}
-.buy-actions .wa:hover{background:#1fb857;transform:translateY(-2px)}
-.buy-err{color:var(--red);font-size:13px;min-height:18px;margin-top:8px}
-
-/* ============ WhatsApp Float ============ */
-#wa-float{
-  position:fixed;left:20px;bottom:20px;z-index:90;
-  background:#25D366;color:#fff;text-decoration:none;
-  font-weight:700;font-size:14px;border-radius:30px;
-  padding:12px 22px;box-shadow:0 8px 22px rgba(37,211,102,.4);
-  transition:.2s;
-}
-#wa-float:hover{transform:translateY(-2px);box-shadow:0 10px 28px rgba(37,211,102,.5)}
-
-/* ============ Responsive ============ */
-@media(max-width:860px){
-  .nav-links{display:none}
-  .hero{height:80vh;min-height:540px}
-  .sec{padding:52px 0}
-  .modal{max-width:100%;border-radius:16px}
-}
-@media(max-width:520px){
-  .nav-inner{padding:10px 14px}
-  .brand span{font-size:17px}
-  .brand img{height:36px;width:36px}
-  .btn{padding:13px 28px;font-size:15px}
-  .hero h1{font-size:28px}
-  .course-actions{flex-direction:column}
-  .details-actions{flex-direction:column}
-}
-@media(prefers-reduced-motion:reduce){
-  *{animation:none!important;transition:none!important}
-}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
+<div id="lp">
+<div id="nav">
+ <img src="https://res.cloudinary.com/dobbzalqp/image/upload/v1797342764/awpisjcwib0sseby6obo.png" alt="Valide logo" width="40" height="40" decoding="async">
+ <span class="auth"><a class="nb ln" href="/login/">تسجيل الدخول</a><a class="nb sg" href="/signup/">إنشاء حساب</a></span>
+ <span class="pill">👥 انضم إلى +500 طالب في <bdi>FST</bdi> · <bdi>SUPNUM</bdi> · <bdi>LISCAE</bdi></span>
+ <span class="off">40% خصم <s>500</s> 300 أوقية جديدة</span>
+ <span class="cd">ينتهي الخصم خلال: <span class="tm3"></span></span>
+</div>
 
-<!-- ============ NAV ============ -->
-<header id="nav">
-  <div class="nav-inner">
-    <a href="{% url 'core:home' %}" class="brand">
-      <img src="https://res.cloudinary.com/dobbzalqp/image/upload/v1797342764/awpisjcwib0sseby6obo.png" alt="Valide logo">
-      <span>Valide</span>
-    </a>
-    <nav class="nav-links">
-      <a href="{% url 'core:home' %}">الرئيسية</a>
-      <a href="#courses">الدورات</a>
-      <a href="{% url 'core:products' %}">المنتجات</a>
-      <a href="#features">لماذا نحن</a>
-      <a href="#faq">الأسئلة</a>
-    </nav>
-    <div class="auth">
-      <a class="btn-auth ln" href="{% url 'core:student_login' %}">تسجيل الدخول</a>
-      <a class="btn-auth sg" href="{% url 'core:student_signup' %}">إنشاء حساب</a>
-    </div>
-  </div>
-</header>
-
-<!-- ============ HERO with YouTube BG ============ -->
-<section class="hero">
-  <div class="hero-video-bg">
-    <iframe
-      src="https://www.youtube.com/embed/zMEnscahYZc?autoplay=1&mute=1&loop=1&playlist=zMEnscahYZc&controls=0&showinfo=0&modestbranding=1&rel=0&playsinline=1&disablekb=1&fs=0&iv_load_policy=3"
-      title="Valide — Architecture des Ordinateurs"
-      allow="autoplay; encrypted-media"
-      allowfullscreen
-      loading="eager">
-    </iframe>
-  </div>
-  <div class="hero-overlay"></div>
-  <div class="hero-content">
-    <div class="hero-badge">
-      <span class="dot"></span>
-      <span>منصة موريتانية للتعلّم العملي</span>
-    </div>
-    <h1>تعلّم. طبّق. <span class="grad">تفوّق.</span></h1>
-    <p class="lead">
-      دورات عملية في معمارية الحاسوب، البرمجة، والذكاء الاصطناعي —
-      بلغتك الأم، بالمصطلحات الفرنسية التي تستخدمها في الجامعة،
-      مع تطبيقات وتمارين عملية ودعم مباشر عبر واتساب.
-    </p>
-    <div class="hero-cta">
-      <a href="#courses" class="btn">🎓 اكتشف الدورات</a>
-      <a href="{% url 'core:products' %}" class="btn outline">📚 تصفّح المنتجات</a>
-    </div>
-  </div>
+<section class="hero w">
+ <div class="badge">للطلاب الذين يريدون فهم معمارية الحاسوب بعمق، وتحسين مستواهم في الدراسة، والاستعداد للامتحانات بثقة أكبر،</div>
+ <h1>تعلّم <span class="hl">معمارية الحاسوب</span> من الصفر، وافهمها كما ينبغي<br>من أول تعليمة إلى حلّ التمارين <span class="hl">والدوائر المنطقية بنفسك</span></h1>
+ <p class="sub"><b>دورة عملية في معمارية الحاسوب (Architecture des Ordinateurs)، صُمّمت خصيصًا لطلاب التخصصات التقنية في موريتانيا، تجمع بين الشرح بالحسانية والمصطلحات الفرنسية المستخدمة في الجامعة، والتطبيق خطوة بخطوة، حتى لا تبقى معمارية الحاسوب مجرد دروس تحفظها، بل تصبح مهارة تفهمها وتستخدمها بنفسك.</b></p>
+ <div class="vid" id="vid">
+   <iframe src="https://www.youtube.com/embed/zMEnscahYZc" title="Architecture des Ordinateurs Masterclass — Valide" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen loading="lazy" decoding="async"></iframe>
+ </div>
 </section>
 
-<!-- ============ FEATURES ============ -->
-<section class="sec" id="features">
-  <div class="w">
-    <h2>لماذا <span class="hl">Valide</span>؟</h2>
-    <p class="sub">تجربة تعليمية مصممة لتناسب الطالب الموريتاني — بلغتك، بمستواك، وبوتيرتك.</p>
-    <div class="features-grid">
-      <div class="feat">
-        <div class="ic">🗣️</div>
-        <h3>شرح بالحسانية + مصطلحات فرنسية</h3>
-        <p>نفهمك بلغتك، ونعلّمك بالمصطلحات التي ستواجهها فعلًا في المحاضرات والامتحانات.</p>
-      </div>
-      <div class="feat">
-        <div class="ic">🎯</div>
-        <h3>تطبيق عملي من أول درس</h3>
-        <p>لا اكتفاء بالنظري — تمارين، دوائر منطقية، ومشاريع صغيرة ترسّخ الفهم.</p>
-      </div>
-      <div class="feat">
-        <div class="ic">💬</div>
-        <h3>دعم مباشر عبر واتساب</h3>
-        <p>أي سؤال، أي استفسار — فريقنا موجود للإجابة عليك والمساعدة في أي وقت.</p>
-      </div>
-      <div class="feat">
-        <div class="ic">♾️</div>
-        <h3>وصول مدى الحياة</h3>
-        <p>ادفع مرة واحدة، وراجع الدروس متى شئت، ومن أي جهاز — دون اشتراك شهري.</p>
-      </div>
-    </div>
+<section class="sec alt"><div class="offer">
+ <header><span>● عرض الإطلاق — بسعر خاص</span><span class="pill">👥 انضم إلى +500 طالب</span></header>
+ <div class="in">
+  <div class="tbox"><b>ينتهي الخصم خلال</b><br><small style="color:var(--mut)">استفد من السعر الخاص قبل انتهاء العرض</small><div class="cd l"><span class="tm3"></span></div></div>
+  <div>
+   <span class="tag">دورة عملية صُمّمت لطلاب التخصصات التقنية في موريتانيا</span>
+   <h2 style="text-align:right;font-size:26px;margin:8px 0">Architecture des Ordinateurs Masterclass — دورة إتقان معمارية الحاسوب</h2>
+   <p style="color:var(--mut)">ابدأ من الصفر، وافهم أساسيات معمارية الحاسوب، وتدرّب على حل التمارين خطوة بخطوة، مع تطبيقات عملية ودوائر منطقية تساعدك على تحويل ما تتعلّمه إلى مهارة حقيقية.</p>
+   <div class="price"><span class="off" style="font-size:14px">40% خصم</span><s>500 أوقية جديدة</s>300 أوقية جديدة</div>
+   <small style="color:var(--mut)">مناسبة للمبتدئين — لا تحتاج إلى خبرة مسبقة · دفعة واحدة · هدايا مجانية مع الدورة · دون اشتراك شهري</small>
   </div>
+ </div></div>
+ <div class="cta"><button type="button" class="btn go">اشترك الآن</button></div>
 </section>
 
-<!-- ============ COURSES FROM DB ============ -->
-<section class="sec alt" id="courses">
-  <div class="w">
-    <h2>الدورات <span class="hl">المتاحة</span></h2>
-    <p class="sub">اختر دورتك، اطّلع على التفاصيل الكاملة، واشترِ في أقل من دقيقة — بدون تعقيد.</p>
-
-    {% if courses %}
-    <div class="courses-grid">
-      {% for course in courses %}
-      {% if course.is_active %}
-      <article class="course-card" data-slug="{{ course.slug }}">
-        <div class="course-thumb">
-          {% if course.thumbnail_url %}
-            <img src="{{ course.thumbnail_url }}" alt="{{ course.title }}" loading="lazy">
-          {% endif %}
-          {% if course.old_price and course.old_price > course.price %}
-            <span class="badge">خصم</span>
-          {% endif %}
-        </div>
-        <div class="course-body">
-          <h3>{{ course.title }}</h3>
-          <p>{{ course.short_description|default:"دورة عملية مع تطبيقات وتمارين." }}</p>
-          <div class="course-meta">
-            <span>📚 {{ course.total_modules }} وحدة</span>
-            <span>🎬 {{ course.total_lessons }} درس</span>
-            {% if course.is_open %}<span style="color:var(--green);font-weight:700">● التسجيل مفتوح</span>{% endif %}
-          </div>
-          <div class="course-price">
-            <span class="now">{{ course.price }}</span>
-            {% if course.old_price %}<span class="old">{{ course.old_price }}</span>{% endif %}
-            <span class="cur">أوقية جديدة</span>
-          </div>
-          <div class="course-actions">
-            <button type="button" class="btn-details" data-slug="{{ course.slug }}">التفاصيل</button>
-            <button type="button" class="buy" data-slug="{{ course.slug }}">اشترِ الآن</button>
-          </div>
-        </div>
-      </article>
-      {% endif %}
-      {% endfor %}
-    </div>
-    {% else %}
-    <div class="empty-state">
-      <p style="font-size:18px;margin-bottom:12px">📚 لا توجد دورات متاحة حاليًا</p>
-      <p>عد قريبًا لاكتشاف دوراتنا الجديدة، أو تصفّح <a href="{% url 'core:products' %}" style="color:var(--blue);font-weight:700">المنتجات الرقمية</a>.</p>
-    </div>
-    {% endif %}
-  </div>
+<section class="sec w"><h2>آراء المشتركين في Valide</h2>
+ <p class="sub">تجارب طلاب يطمحون إلى فهم معمارية الحاسوب بشكل أفضل، وتطوير مهاراتهم في البرمجة، وتحقيق نتائج أفضل في دراستهم الجامعية.</p>
+ <div class="g" id="t1"></div>
 </section>
 
-<!-- ============ HOW IT WORKS ============ -->
-<section class="sec">
-  <div class="w">
-    <h2>كيف تعمل <span class="hl">الرحلة</span>؟</h2>
-    <p class="sub">ثلاث خطوات بسيطة تفصلك عن أول درس.</p>
-    <div class="steps">
-      <div class="step">
-        <div class="ic">🎯</div>
-        <small>الخطوة الأولى</small>
-        <h3>اختر دورتك</h3>
-        <p>تصفّح الدورات المتاحة، واطّلع على التفاصيل الكاملة لكل دورة قبل الشراء.</p>
-      </div>
-      <div class="step">
-        <div class="ic">💳</div>
-        <small>الخطوة الثانية</small>
-        <h3>أكمل الطلب</h3>
-        <p>أدخل اسمك ورقمك، حوّل المبلغ عبر وسيلة الدفع المفضلة لديك — بدون بطاقة بنكية.</p>
-      </div>
-      <div class="step">
-        <div class="ic">🚀</div>
-        <small>الخطوة الثالثة</small>
-        <h3>ابدأ التعلّم</h3>
-        <p>بعد التحقق من الدفع، نفتح لك الوصول الكامل للدورة وتبدأ رحلتك فورًا.</p>
-      </div>
-    </div>
-  </div>
+<section class="sec alt"><div class="w"><h2>لماذا لا تحصل على العلامات التي تطمح إليها في معمارية الحاسوب؟</h2><br>
+ <div class="g" id="pb"></div>
+ <div class="cta"><button type="button" class="btn go">اشترك الآن</button><p><b>ابدأ تعلّم معمارية الحاسوب بطريقة مختلفة مع Valide.</b></p></div></div>
 </section>
 
-<!-- ============ TESTIMONIALS ============ -->
-<section class="sec alt">
-  <div class="w">
-    <h2>ماذا يقول <span class="hl">الطلاب</span>؟</h2>
-    <p class="sub">تجارب حقيقية من طلاب غيّرت طريقتهم في التعلّم.</p>
-    <div class="testimonials-grid">
-      <div class="testimonial">
-        <div class="stars">★★★★★</div>
-        <p>«هذا مشالله يستحق أكثر من سعره — شرح واضح، تطبيق عملي، ومتابعة مستمرة.»</p>
-        <div class="who">
-          <img src="https://img.magnific.com/premium-vector/male-face-avatar-icon-set-flat-design-social-media-profiles_1281173-3806.jpg?w=200" alt="Ahmedou">
-          <div><b>Ahmedou Bamba</b><span>طالب ماستر — هندسة البيانات</span></div>
-        </div>
-      </div>
-      <div class="testimonial">
-        <div class="stars">★★★★★</div>
-        <p>«أزين منتج هنا — كنت نعاني مع معمارية الحاسوب، والآن نفهمها خطوة بخطوة.»</p>
-        <div class="who">
-          <img src="https://img.magnific.com/premium-vector/male-face-avatar-icon-set-flat-design-social-media-profiles_1281173-3806.jpg?w=200" alt="Fatimetou">
-          <div><b>Fatimetou Mint Ahmed</b><span>طالبة — تخصص تقني</span></div>
-        </div>
-      </div>
-      <div class="testimonial">
-        <div class="stars">★★★★★</div>
-        <p>«ما كنت أتخيل كم ساعدني هذا الكورس — بالخصوص التمارين والدوائر المنطقية.»</p>
-        <div class="who">
-          <img src="https://img.magnific.com/vecteurs-premium/image-profil-avatar-homme-isolee-arriere-plan-image-profil-avatar-pour-homme_1293239-4841.jpg?w=200" alt="Mohamed">
-          <div><b>Mohamed Lemine</b><span>طالب جامعي</span></div>
-        </div>
-      </div>
-    </div>
-  </div>
+<section class="sec w"><h2>مسارك نحو إتقان معمارية الحاسوب</h2>
+ <p class="sub">رحلة تعليمية تبدأ من المبادئ الأولى، وتنتهي بقدرتك على تحليل الدوائر المنطقية وفهم معمارية الحاسوب وحلّ التمارين بنفسك.</p>
+ <p class="sub"><b>🎬 9 دروس | 📚 4 وحدات تعليمية | 💻 تطبيقات وتمارين ودوائر منطقية</b></p>
+ <img src="https://res.cloudinary.com/dobbzalqp/image/upload/v1797342764/awpisjcwib0sseby6obo.png" alt="مسار التعلم" loading="lazy" decoding="async" style="display:block;max-width:420px;width:100%;margin:0 auto 20px;border-radius:14px">
+ <div class="mods" id="md"></div>
+ <p class="note"><b>ابدأ من الأساسيات، وطبّق مع كل درس، وابنِ مهارتك خطوة بخطوة مع Valide.</b></p>
 </section>
 
-<!-- ============ FAQ ============ -->
-<section class="sec" id="faq">
-  <div class="w">
-    <h2>الأسئلة <span class="hl">الشائعة</span></h2>
-    <p class="sub">كل ما تحتاج معرفته قبل الاشتراك.</p>
-    <div class="faq">
-      <details>
-        <summary>هل يمكنني الشراء بدون حساب؟</summary>
-        <p>نعم — يمكنك تصفّح الدورات، رؤية التفاصيل، والضغط على «اشترِ الآن» لإدخال اسمك ورقمك وإتمام الطلب. لا حاجة إلى إنشاء حساب قبل الشراء. بعد تأكيد الدفع، يمكنك إنشاء حساب للوصول إلى الدورة.</p>
-      </details>
-      <details>
-        <summary>كيف يتم الدفع؟</summary>
-        <p>نوفّر عدة وسائل دفع محلية (بنكيلي، مصرفي، بيم بانك، سداد) بالإضافة إلى التحويل الدولي. بعد إدخال معلوماتك، ستُوجَّه إلى صفحة الدفع حيث ستجد تفاصيل الحساب. أرسل صورة التحويل عبر واتساب وسنؤكد طلبك.</p>
-      </details>
-      <details>
-        <summary>هل الدورات مناسبة للمبتدئين؟</summary>
-        <p>نعم — كل دورة تبدأ من الأساسيات، مع شرح مبسّط بالحسانية والمصطلحات الفرنسية. لا تحتاج إلى خبرة مسبقة، فقط الرغبة في التعلّم والتطبيق.</p>
-      </details>
-      <details>
-        <summary>كم من الوقت أحتاج لإكمال دورة؟</summary>
-        <p>يعتمد على وتيرتك — لكن الدروس مصممة لتكون قصيرة ومركّزة. يمكنك التقدّم بالسرعة التي تناسبك، والرجوع إلى الدروس متى شئت، فوصولك للدورة مدى الحياة.</p>
-      </details>
-      <details>
-        <summary>هل هناك دعم بعد الشراء؟</summary>
-        <p>بالتأكيد — فريق Valide متاح عبر واتساب للإجابة عن أسئلتك ومساعدتك في أي خطوة. كما تجد ملفات الدورة والمرفقات كاملة داخل لوحة الطالب.</p>
-      </details>
-    </div>
-  </div>
+<section class="sec alt"><div class="w"><h2>هل أنت مستعد لإتقان <span class="hl">معمارية الحاسوب</span>؟</h2>
+ <p class="sub">أجب عن الأسئلة التالية لتكتشف مدى فهمك لمعمارية الحاسوب، وقدرتك على تحليل الدوائر المنطقية وفهم الأنظمة العددية.<br><small>أربعة أسئلة · دقيقة واحدة · اكتشف ما تحتاج إلى تطويره</small></p>
+ <div class="qz" id="qz"></div>
+ <div class="cta"><button type="button" class="btn go">انضم للدورة الآن</button></div></div>
 </section>
 
-<!-- ============ FOOTER ============ -->
-<footer>
-  <div class="foot-grid">
-    <div class="foot-col">
-      <h4>Valide</h4>
-      <p>منصة موريتانية للتعلّم العملي. دورات في معمارية الحاسوب، البرمجة، والذكاء الاصطناعي — بلغتك، وبمستواك.</p>
-    </div>
-    <div class="foot-col">
-      <h4>روابط سريعة</h4>
-      <a href="{% url 'core:home' %}">الرئيسية</a>
-      <a href="#courses">الدورات</a>
-      <a href="{% url 'core:products' %}">المنتجات</a>
-      <a href="{% url 'core:student_login' %}">تسجيل الدخول</a>
-    </div>
-    <div class="foot-col">
-      <h4>تواصل معنا</h4>
-      <a href="https://wa.me/22231708835" target="_blank" rel="noopener">واتساب: +222 31 70 88 35</a>
-      <a href="mailto:contact@valide.mr">contact@valide.mr</a>
-      <p>نواكشوط — موريتانيا</p>
-    </div>
-    <div class="foot-col">
-      <h4>تابعنا</h4>
-      <a href="#" target="_blank" rel="noopener">فيسبوك</a>
-      <a href="#" target="_blank" rel="noopener">إنستغرام</a>
-      <a href="#" target="_blank" rel="noopener">يوتيوب</a>
-    </div>
-  </div>
-  <div class="foot-bottom">
-    © 2026 Valide. جميع الحقوق محفوظة.
-  </div>
-</footer>
+<section class="sec w"><div class="fd">
+ <div><span class="tag">مع من ستتعلّم؟</span>
+  <h2 style="text-align:right;margin-top:8px">إنيجيه سيد محمد عبد الرحمن</h2>
+  <p class="hl"><b>مؤسس دورة Architecture des Ordinateurs Masterclass على منصة Valide</b> — <a href="https://inejih-sid-mhamed-protofolio.vercel.app/" target="_blank" rel="noopener noreferrer">بورتفوليو</a></p>
+  <p>أنا إنيجيه سيد محمد عبد الرحمن، طالب ماستر في هندسة البيانات وتعلّم الآلة، ومطوّر أعمل على بناء منتجات تقنية، وأهتم بالذكاء الاصطناعي والبرمجة ومشاركة المعرفة.</p>
+  <p>بدأت علاقتي بمعمارية الحاسوب بتجربة لم تكن سهلة. حصلت في مرحلة من دراستي على 5/20، وكانت هذه النتيجة سببًا في أن أراجع طريقتي في التعلّم، وأعيد بناء فهمي للمادة بدلًا من الاكتفاء بحفظ الحلول. ومن هنا جاءت فكرة دورة <b>Architecture des Ordinateurs Masterclass</b>.</p>
+  <p>أعرف أن بعض الطلاب يواجهون صعوبة في الانتقال من فهم شرح الأستاذ إلى حل التمرين بأنفسهم، لهذا أقدّم الدورة بالحسانية، مع المصطلحات الفرنسية المستخدمة في الدراسة الجامعية، حتى تكون المفاهيم أقرب إلى واقع الطالب الموريتاني.</p>
+  <p><b>هدفي ليس أن تحفظ معمارية الحاسوب وتعيد كتابتها كما هي، بل أن تفهم منطقها، وتعرف كيف تحلّ المسائل بنفسك، وتصبح أكثر استعدادًا لامتحاناتك ومشاريعك الجامعية.</b></p>
+ </div>
+ <div><img src="https://res.cloudinary.com/dobbzalqp/image/upload/v1794320838/dwampd7frszbf8suinkk.jpg" alt="إنيجيه سيد محمد عبد الرحمن" loading="lazy" decoding="async"></div></div>
+ <div class="cta"><button type="button" class="btn go">اشترك الآن</button></div>
+</section>
 
-<!-- ============ WhatsApp float ============ -->
-<a id="wa-float" href="https://wa.me/22231708835" target="_blank" rel="noopener">💬 المساعدة</a>
+<section class="sec alt"><div class="w"><h2>لمن صُمّم هذا الكورس؟</h2>
+ <p class="sub"><b>لطلاب الجامعات الموريتانية الذين يريدون فهم معمارية الحاسوب، والتغلّب على صعوباتها، وتحسين نتائجهم في الامتحانات</b></p>
+ <div class="g" id="fw"></div></div>
+</section>
 
-<!-- ============ COURSE DETAILS MODAL ============ -->
-<div class="modal-overlay" id="details-modal" aria-hidden="true">
-  <div class="modal" role="dialog" aria-modal="true">
-    <button class="modal-close" id="details-close" aria-label="إغلاق">✕</button>
-    <div class="details-head" id="d-head"></div>
-    <div class="details-body">
-      <h2 id="d-title">—</h2>
-      <p class="desc" id="d-desc">—</p>
-      <div class="details-stats" id="d-stats"></div>
-      <div class="details-price" id="d-price"></div>
-      <div class="details-actions">
-        <button type="button" class="btn buy" id="d-buy" style="flex:1">اشترِ الآن</button>
-        <button type="button" class="btn sm" id="d-close2" style="background:#f0f6ff;color:var(--navy);box-shadow:none">رجوع</button>
-      </div>
+<section class="sec w"><h2>كيف يعمل الكورس؟</h2>
+ <p class="sub">رحلة عملية تأخذك من فهم أساسيات معمارية الحاسوب إلى كتابة الحلول بنفسك، دون التشتت بين المصادر أو الاكتفاء بحفظ التمارين الجاهزة.</p>
+ <div class="stp" id="sp"></div>
+ <p class="note">هذا التدرّج يساعدك على بناء أساس واضح في معمارية الحاسوب، وممارسة حل المسائل بصورة منتظمة، والاستعداد لامتحاناتك الجامعية بثقة أكبر.</p>
+ <div class="cta"><button type="button" class="btn go">ابدأ رحلتك مع Valide الآن</button></div>
+</section>
+
+<section class="sec alt"><div class="w"><h2>بعد إتمام الكورس</h2>
+ <p class="sub"><b>لن تكتفي بحفظ معمارية الحاسوب، بل ستتعلم كيف تستفيد منها بوعي وثقة في دراستك وعملك</b></p>
+ <div class="g" id="af"></div></div>
+</section>
+
+<section class="sec w"><h2>ماذا يقول الطلاب عن الدورة؟</h2><br><div class="rv" id="rv"></div></section>
+
+<section class="sec alt"><div class="w"><h2>كيف <span class="hl">ستتغير</span> طريقة تعاملك مع معمارية الحاسوب؟</h2><br>
+ <div class="cmp">
+  <div class="c a"><h3>✦ بعد الكورس</h3><ul id="ca"></ul></div>
+  <div class="c"><h3>✕ قبل الكورس</h3><ul id="cb"></ul></div>
+ </div></div>
+</section>
+
+<section class="sec w"><h2>هدايا مجانية بقيمة <span class="hl">400 أوقية جديدة</span> ستحصل عليها مجانًا مع الكورس</h2><br>
+ <div class="g" id="gf"></div>
+ <div class="cta"><button type="button" class="btn go">اشترك الآن مقابل 300 أوقية جديدة</button><p>تعلّم بالوتيرة التي تناسبك، وراجع الدروس والتمارين كلما احتجت إلى ذلك.</p></div>
+</section>
+
+<section class="sec alt"><div class="w"><div class="all">
+ <img src="https://res.cloudinary.com/dobbzalqp/image/upload/v1797342764/awpisjcwib0sseby6obo.png" alt="كل ما ستحصل عليه" loading="lazy" decoding="async">
+ <h2>كل ما ستحصل عليه عند الاشتراك في Valide</h2><div id="al"></div>
+ <p style="margin-top:14px;font-size:14px;color:var(--mut)">إجمالي القيمة المعلنة للدورة والهدايا: <s>900 أوقية جديدة</s></p>
+ <div class="big">السعر الآن: <span>300 أوقية جديدة</span> فقط</div>
+ <small style="color:var(--mut)">دفعة واحدة · دون اشتراك شهري</small><br><br>
+ <button type="button" class="btn go" style="width:100%">اشترك الآن</button>
+ <p style="font-size:13px;color:var(--mut);margin-top:8px">اشترك الآن وابدأ رحلتك في فهم معمارية الحاسوب مع Valide.</p>
+</div></div></section>
+
+<section class="sec w"><h2>الأسئلة الشائعة</h2><br><div id="fq"></div></section>
+<footer>© 2026 Valide. جميع الحقوق محفوظة.</footer>
+</div>
+
+<!-- CHECKOUT -->
+<div id="co"><div class="w">
+ <button type="button" class="back" id="bk">← العودة إلى الصفحة الرئيسية</button>
+ <h1>دورة إتقان معمارية الحاسوب — Architecture des Ordinateurs Masterclass</h1>
+ <p class="sub"><b>ابدأ رحلتك في فهم معمارية الحاسوب من الصفر، وتعلّم كيف تحلّ التمارين بنفسك، وتستعد لامتحاناتك الجامعية.</b><br>ادفع مرة واحدة، واحصل على الدورة كاملة مع الهدايا المرافقة، دون اشتراك شهري.</p>
+ <div class="ck">
+  <div class="c fm">
+   <h3>أدخل معلوماتك لإتمام الطلب</h3>
+   <label for="nm">الاسم الكامل</label><input type="text" id="nm" placeholder="الاسم الكامل..." autocomplete="name">
+   <label for="ph">رقم الهاتف</label><input type="tel" id="ph" placeholder="+222 ..." dir="ltr" style="text-align:right" autocomplete="tel">
+   <label>اختر وسيلة الدفع المحلية</label><div id="pms"></div>
+   <label class="up"><input type="checkbox" id="fc"><span><b>أضف شرحًا مباشرًا وجهًا لوجه مع إنيجيه مقابل 200 أوقية جديدة فقط.</b><br>جلسة شرح كاملة معي شخصيًا لمراجعة الدورة والإجابة عن أسئلتك — يصبح السعر 500 أوقية جديدة بدل 300.</span></label>
+   <div class="tot"><span>المجموع</span><span id="tt">300 أوقية جديدة</span></div>
+   <div id="err"></div>
+   <button type="button" class="btn" id="pay" style="width:100%">أكمل الطلب عبر واتساب</button>
+   <p style="font-size:13px;color:var(--mut);margin-top:8px">حوّل المبلغ ثم أرسل صورة التحويل واسمك ورقمك ووسيلة الدفع عبر واتساب. بعد التحقق نؤكد طلبك ونرشدك للوصول إلى الدورة. لا حاجة لبطاقة بنكية.</p>
+  </div>
+  <div class="c" style="text-align:center">
+   <img src="https://res.cloudinary.com/dobbzalqp/image/upload/v1797342764/awpisjcwib0sseby6obo.png" alt="محتويات الدورة" loading="lazy" decoding="async" style="max-width:100%">
+   <h3 style="font-size:26px">القيمة الكلية: <s style="color:#e03131">900</s></h3>
+   <div class="big">ولكن الآن بـ <span style="color:var(--green)">300 أوقية جديدة</span></div>
+   <div id="al2" style="text-align:right;margin-top:14px"></div>
+   <p style="margin-top:12px"><b>للدفع أو الاستفسار: +222 31 70 88 35</b></p>
+   <a class="btn" style="margin-top:10px;text-decoration:none" href="https://wa.me/22231708835" target="_blank" rel="noopener noreferrer">تواصل عبر واتساب</a>
+  </div>
+ </div>
+ <div class="c" style="margin-top:22px"><h3>لماذا صُمّمت هذه الدورة؟</h3><p>مررت بتجربة الحصول على 5/20 في معمارية الحاسوب، فأعدت بناء فهمي للمادة بدلًا من الاستسلام. ومن هذه التجربة جاءت الدورة: مساعدة الطلاب الموريتانيين على فهم معمارية الحاسوب من الأساس، بالحسانية والمصطلحات الفرنسية، مع التركيز على التطبيق — لطلاب FST وLISCAE وSUPNUM ولكل طالب يريد تقوية أساسياته. <b>هدفنا أن تفهم طريقة الحل، لا أن تحفظ الإجابة فقط.</b></p></div>
+</div></div>
+
+<!-- FLASH SALE POPUP -->
+<div id="flash-overlay">
+  <div class="flash-modal" role="dialog" aria-modal="true" aria-labelledby="flash-title">
+    <button type="button" class="flash-close" id="flash-close" aria-label="إغلاق">✕</button>
+    <div class="flash-badge">● عرض خاص لك · لمدة 24 ساعة فقط</div>
+    <h2 class="flash-title" id="flash-title">Flash Sale</h2>
+    <div class="flash-subtitle">دورة إتقان معمارية الحاسوب — Architecture des Ordinateurs Masterclass</div>
+    <div class="flash-timer-label">ينتهي العرض خلال</div>
+    <div class="flash-timer">
+      <div><b id="ft-h">23</b><small>ساعات</small></div>
+      <div><b id="ft-m">59</b><small>دقيقة</small></div>
+      <div><b id="ft-s">59</b><small>ثانية</small></div>
     </div>
+    <div class="flash-prices">
+      <div class="flash-price-box old"><span>السعر الأساسي</span><s>500 MRU</s></div>
+      <div class="flash-price-box new"><span>العرض الخاص بك</span><b>300 MRU</b><span class="flash-save">وفر 40%</span></div>
+    </div>
+    <p class="flash-desc">السعر الأساسي للكورس <b>500 MRU</b>، لكن عرضك الخاص <b>300 MRU</b> فقط إذا اشتركت قبل انتهاء العدّاد.</p>
+    <button type="button" class="btn flash-btn go" id="flash-buy">اشترك الآن بـ 300 MRU</button>
+    <button type="button" class="flash-later" id="flash-later">لاحقًا، شكرًا</button>
   </div>
 </div>
 
-<!-- ============ BUY MODAL ============ -->
-<div class="modal-overlay" id="buy-modal" aria-hidden="true">
-  <div class="modal" role="dialog" aria-modal="true">
-    <button class="modal-close" id="buy-close" aria-label="إغلاق">✕</button>
-    <div class="buy-body">
-      <h2>إتمام الطلب</h2>
-      <p style="color:var(--mut);font-size:14px;margin-bottom:14px">أدخل معلوماتك، ثم اختر طريقة إتمام الطلب.</p>
-      <div class="buy-course-name" id="buy-course-name">—</div>
-
-      <form id="buy-form" method="post" action="{% url 'core:payment' %}">
-        {% csrf_token %}
-        <input type="hidden" name="course_slug" id="buy-course-slug" value="">
-        <input type="hidden" name="amount" id="buy-amount" value="">
-
-        <label for="buy-name">الاسم الكامل</label>
-        <input type="text" id="buy-name" name="customer_name" required placeholder="مثال: محمد أحمد" autocomplete="name">
-
-        <label for="buy-phone">رقم الهاتف</label>
-        <input type="tel" id="buy-phone" name="customer_phone" required placeholder="+222 ..." dir="ltr" style="text-align:right" autocomplete="tel">
-
-        <p class="buy-note">
-          🔒 معلوماتك آمنة، ولن نشاركها مع أي طرف ثالث.
-          بعد الضغط على «متابعة الدفع»، ستُوجَّه إلى صفحة الدفع حيث ستجد تفاصيل الحساب ووسائل الدفع المتاحة.
-        </p>
-
-        <div class="buy-err" id="buy-err"></div>
-
-        <div class="buy-actions">
-          <button type="submit" class="btn block">💳 متابعة الدفع</button>
-          <a class="wa" id="buy-wa" href="#" target="_blank" rel="noopener">📱 أو أرسل الطلب عبر واتساب</a>
-        </div>
-      </form>
-    </div>
-  </div>
-</div>
-
-<!-- ============ JSON data for courses (safe from Django) ============ -->
-{% for course in courses %}
-{% if course.is_active %}
-<script type="application/json" id="course-data-{{ course.slug }}">
-{
-  "slug": "{{ course.slug|escapejs }}",
-  "title": "{{ course.title|escapejs }}",
-  "short_description": "{{ course.short_description|escapejs }}",
-  "full_description": "{{ course.full_description|escapejs|default:'' }}",
-  "price": "{{ course.price }}",
-  "old_price": "{{ course.old_price|default:'' }}",
-  "thumbnail": "{{ course.thumbnail_url|escapejs }}",
-  "lessons": {{ course.total_lessons }},
-  "modules": {{ course.total_modules }},
-  "is_open": {% if course.is_open %}true{% else %}false{% endif %}
-}
-</script>
-{% endif %}
-{% endfor %}
+<div id="toast" role="status" aria-live="polite"></div>
+<a id="wa" href="https://wa.me/22231708835" target="_blank" rel="noopener noreferrer">💬 المساعدة</a>
 
 <script>
-(function(){
-  'use strict';
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const I=(i,t,p)=>`<div class="c"><div class="ic">${i}</div><h3>${t}</h3><p>${p}</p></div>`;
+// countdown (24h, loops forever)
+const t0=Date.now(),p2=n=>String(n).padStart(2,'0');
+function tick(){const e=Math.floor((Date.now()-t0)/1000)%86400,r=86400-e,h=p2(r/3600|0),m=p2(r%3600/60|0),s=p2(r%60);
+$$('.tm3').forEach(el=>el.innerHTML=`<span class="cd" style="display:inline-flex"><b>${s}<small>ثانية</small></b>:<b>${m}<small>دقيقة</small></b>:<b>${h}<small>ساعة</small></b></span>`)}
+tick();setInterval(tick,1000);
 
-  // ============ Helpers ============
-  const $  = (s, ctx) => (ctx||document).querySelector(s);
-  const $$ = (s, ctx) => [...(ctx||document).querySelectorAll(s)];
-
-  function getCourseData(slug){
-    const el = document.getElementById('course-data-' + slug);
-    if (!el) return null;
-    try { return JSON.parse(el.textContent); } catch(e){ return null; }
+// Flash Sale Timer Logic — 24 hours
+let flashTime = 24 * 60 * 60;
+setInterval(() => {
+  if(flashTime > 0) flashTime--;
+  let h = p2(Math.floor(flashTime / 3600));
+  let m = p2(Math.floor((flashTime % 3600) / 60));
+  let s = p2(flashTime % 60);
+  if($('#ft-h')) {
+    $('#ft-h').textContent = h;
+    $('#ft-m').textContent = m;
+    $('#ft-s').textContent = s;
   }
+}, 1000);
 
-  // ============ Course Details Modal ============
-  const detailsModal = $('#details-modal');
-  const buyModal     = $('#buy-modal');
-  let currentCourse  = null;
+setTimeout(() => {
+  $('#flash-overlay').classList.add('show');
+  const overlay = $('#flash-overlay');
+  overlay.scrollTop = 0;
+}, 3000);
 
-  function openDetails(slug){
-    const c = getCourseData(slug);
-    if (!c) return;
-    currentCourse = c;
+$('#flash-close').onclick = () => $('#flash-overlay').classList.remove('show');
+$('#flash-later').onclick = () => $('#flash-overlay').classList.remove('show');
+$('#flash-overlay').addEventListener('click', (e) => {
+  if (e.target === $('#flash-overlay')) $('#flash-overlay').classList.remove('show');
+});
 
-    // head image
-    const head = $('#d-head');
-    head.innerHTML = c.thumbnail
-      ? `<img src="${c.thumbnail}" alt="${escapeHtml(c.title)}" loading="lazy">`
-      : '';
+// testimonials 1
+const U='https://res.cloudinary.com/dobbzalqp/image/upload/';
+$('#t1').innerHTML=[
+['«هذ مشالله يستحق أكثر من سعرو»','Ahmedou Bamba','طالب ماستر في هندسة البيانات وتعلّم الآلة (Data Engineering & Machine Learning)','https://img.magnific.com/premium-vector/male-face-avatar-icon-set-flat-design-social-media-profiles_1281173-3806.jpg?w=2000'],
+['«ازين منتج هون»','طالب في تخصص تقني','Fatimetou Mint Ahmed','https://img.magnific.com/premium-vector/male-face-avatar-icon-set-flat-design-social-media-profiles_1281173-3806.jpg?w=2000'],
+['«مادكد تتخيل كم ساعدني هذ le course »','طالبة في تخصص تقني','Mohamed Lemine','https://img.magnific.com/vecteurs-premium/image-profil-avatar-homme-isolee-arriere-plan-image-profil-avatar-pour-homme_1293239-4841.jpg'],
+['«يستحق أكثر من ذ السعر»','طالب جامعي','mohamed','https://img.magnific.com/vecteurs-premium/image-profil-avatar-homme-isolee-arriere-plan-image-profil-avatar-pour-homme_1293239-4841.jpg']
+].map(a=>`<div class="c tm"><div class="st">★★★★★</div><p>${a[0]}</p><div class="who"><img src="${a[3]}" alt="${a[1]}" loading="lazy" decoding="async" width="60" height="60"><div><b>${a[1]}</b><span>${a[2]}</span></div></div></div>`).join('');
 
-    $('#d-title').textContent = c.title;
-    $('#d-desc').textContent = c.full_description || c.short_description || '';
+$('#pb').innerHTML=[['📝','الاعتماد على حفظ الحلول الجاهزة','حفظ خوارزمية أو تمرين دون فهم خطوات الحل يجعلك تواجه صعوبة عندما يتغيّر السؤال أو يأتيك تمرين جديد في الامتحان.'],
+['🧩','فهم الدرس دون القدرة على التطبيق','قد تفهم شرح الأستاذ أثناء المحاضرة، لكن عندما تمسك ورقة التمرين وحدك، تجد صعوبة في تحديد نقطة البداية وكيفية بناء الحل.'],
+['⚡','التسرّع في كتابة الخوارزمية','الانتقال مباشرةً إلى كتابة التعليمات دون تحليل المسألة وفهم المعطيات والنتيجة المطلوبة قد يؤدي إلى أخطاء يصعب اكتشافها لاحقًا.'],
+['🧭','الدراسة دون منهج واضح للتدريب','التنقل بين الدروس والمصادر المختلفة دون التدرّج من الأساسيات إلى التمارين التطبيقية يجعل التعلّم مشتتًا ويصعّب معرفة النقاط التي تحتاج إلى تحسينها.']].map(a=>I(...a)).join('');
 
-    // stats
-    $('#d-stats').innerHTML = `
-      <span>📚 ${c.modules} وحدة</span>
-      <span>🎬 ${c.lessons} درس</span>
-      ${c.is_open ? '<span style="color:var(--green)">● التسجيل مفتوح</span>' : ''}
-    `;
+// modules — 4 modules with your exact images
+$('#md').innerHTML=[
+['الأولى','١','ابدأ من الصفر واستعد للتعلّم','قبل الدخول في التفاصيل، ستتعرّف على الدورة وكيفية الاستفادة منها، وستجهّز الأدوات والبرامج اللازمة لمتابعة الدروس والتطبيق معها.',['مقدمة عن الدورة وطريقة الدراسة','مقدمة في الحاسوب وكيف يعمل (Introduction to Computers)'],'افهم كيف تبدأ رحلتك في معمارية الحاسوب من الأساس.','https://res.cloudinary.com/dobbzalqp/image/upload/v1797342795/egtzugquzj1ovfjk4krx.png'],
+['الثانية','٢','افهم أساسيات معمارية الحاسوب خطوة بخطوة','تعرّف على مكونات الحاسوب، والجبر البولياني، والأنظمة العددية، والدوائر المنطقية التوافقية والتتابعية.',['مكونات الحاسوب: المعالج، الذاكرة، الساعة، اللوحات، بطاقات الرسومات','الجبر البولياني (Algèbre de Boole) وقوانين دي مورغان','الأنظمة العددية: العشري، الثنائي، السداسي عشري','الدوائر التوافقية (Circuits Combinatoires)','الدوائر التتابعية (Circuits Séquentiels)'],'بدل أن تحفظ التعليمات دون فهمها، تعلّم كيف تختار التعليمة المناسبة، ومتى تستخدمها، وكيف تربطها ببقية خطوات الحل.','https://res.cloudinary.com/dobbzalqp/image/upload/v1797342789/ngez2t5i0sgxyzpf8icf.png'],
+['الثالثة','٣','انتقل من فهم الدروس إلى حلّ التمارين','المعرفة النظرية وحدها لا تكفي. ستعمل على سلسلتين من التمارين لتطبّق ما تعلّمته، وتتدرّب على تحليل المسائل والوصول إلى حلول واضحة ومنظمة.',['سلسلة التمارين الأولى (10 إلى 20 تمرينًا)','سلسلة التمارين الثانية'],'كل تمرين هو فرصة لتختبر فهمك، وتكتشف أخطاءك، وتطوّر طريقة تفكيرك قبل الامتحان.','https://res.cloudinary.com/dobbzalqp/image/upload/v1797342800/q02kmikjcliwmkbb5itc.png'],
+['الرابعة','٤','الخاتمة وأدوات الدراسة الذكية','بعد التعرّف على المفاهيم الأساسية والتدرّب على التمارين، ستنتقل إلى الخاتمة لربط النقاط واكتشاف أدوات الدراسة الذكية.',['ربط النقاط وكل ما درسناه','أدوات الدراسة الذكية: الدفاتر (Notebooks) والذكاء الاصطناعي (AI)','نصائح لمواصلة التعلّم والاستعداد للامتحانات'],'الهدف ليس أن تنهي مشاهدة الدروس فحسب، بل أن تخرج بفهم أفضل لمعمارية الحاسوب، وخبرة عملية تساعدك على التعامل مع تمارين جديدة بثقة أكبر.','https://res.cloudinary.com/dobbzalqp/image/upload/v1797342783/eue3xdz4kiovgkew8yxr.png']
+].map(m=>`<div class="mod"><img src="${m[6]}" alt="الوحدة ${m[0]}" loading="lazy" decoding="async"><span class="num">${m[1]}</span><div><small>الوحدة ${m[0]}</small><h3>${m[2]}</h3><p>${m[3]}</p><ul>${m[4].map(x=>`<li><b>${x}</b></li>`).join('')}</ul><em>${m[5]}</em></div></div>`).join('');
 
-    // price
-    $('#d-price').innerHTML = `
-      <span class="now">${c.price}</span>
-      ${c.old_price ? `<span class="old">${c.old_price}</span>` : ''}
-      <span class="cur">أوقية جديدة</span>
-    `;
+// quiz — architecture des ordinateurs specific questions
+const Q=[['ما هو دور الساعة (Horloge) في الحاسوب؟',['تنظيم توقيت العمليات','تخزين البيانات','عرض الصور','توصيل المكونات']],
+['ما هي قاعدة دي مورغان لـ NOT (A AND B)؟',['(NOT A) OR (NOT B)','(NOT A) AND (NOT B)','A AND B','A OR B']],
+['ما هي قاعدة النظام الثنائي (Binaire)؟',['2','10','16','8']],
+['ما الفرق بين الدائرة التوافقية والتتابعية؟',['التتابعية بها ذاكرة، التوافقية لا','التوافقية بها ذاكرة','لا فرق بينهما','التوافقية أسرع فقط']]];
+let qi=0,sel=null;
+function qr(){const q=$('#qz');
+if(qi>=4){q.innerHTML=`<div class="bar"><i style="width:100%"></i></div><div class="score">15 من 100</div><h3 style="text-align:center">لديك أساس تبني عليه، لكن الطريق ما زال في بدايته</h3><p>ربما درست معمارية الحاسوب من قبل، وتعرّفت على بعض التعليمات والقواعد، لكنك لا تزال تواجه صعوبة عندما يتطلب التمرين تحليلًا أو اختيارًا للطريقة المناسبة للحل.</p><p>هذا لا يعني أنك غير قادر على التقدّم. قد تحتاج إلى مراجعة الأساسيات، والتدرّب بطريقة منظمة، وفهم كيفية الانتقال من نص المسألة إلى خوارزمية واضحة.</p><p><b>معرفة بعض التعليمات شيء، والقدرة على استخدامها لحل مسألة جديدة شيء آخر.</b></p><p><b>🔒 أمامك مهارات يمكنك تطويرها بالممارسة والفهم الصحيح.</b></p><h4>ما تحتاج إلى التركيز عليه:</h4><ul>${['فهم مكونات الحاسوب ووظيفة كل جزء.','حفظ قوانين الجبر البولياني مثل دي مورغان.','التحويل بين الأنظمة العددية: العشري، الثنائي، السداسي عشري.','فهم الفرق بين الدوائر التوافقية والتتابعية.','تحليل الدوائر المنطقية وتبسيطها.','اختبار الحلول واكتشاف الأخطاء وتصحيحها بدلًا من الاكتفاء بحفظ الإجابات.'].map(x=>`<li>← ${x}</li>`).join('')}</ul><h4>حان الوقت لتنتقل من الحفظ إلى الفهم والتطبيق</h4><p>مع دورة <b>Architecture des Ordinateurs Masterclass من Valide</b>، ستبدأ من الأساسيات، ثم تتدرّج عبر الدروس والتمارين التطبيقية وصولًا إلى الدوائر المنطقية. هدفك ليس حفظ خوارزمية واحدة، بل تعلّم طريقة تفكير تساعدك على الاستعداد لامتحاناتك بمستوى أفضل.</p>`;return}
+sel=null;q.innerHTML=`<small>السؤال ${qi+1} من 4</small><div class="bar"><i style="width:${qi*25}%"></i></div><h3>${Q[qi][0]}</h3>${Q[qi][1].map((o,i)=>`<button type="button" class="op" data-i="${i}">${o}</button>`).join('')}<div class="nx"><button type="button" id="qn" disabled>${qi==3?'عرض النتيجة':'التالي'}</button><span></span></div>`;
+$$('.op').forEach(b=>b.onclick=()=>{$$('.op').forEach(x=>x.classList.remove('on'));b.classList.add('on');$('#qn').disabled=false});
+$('#qn').onclick=()=>{qi++;qr()}}
+qr();
 
-    detailsModal.classList.add('show');
-    detailsModal.setAttribute('aria-hidden','false');
-    document.body.style.overflow = 'hidden';
-  }
+$('#fw').innerHTML=[['🧠','تريد فهم معمارية الحاسوب بدلًا من حفظها','إذا كنت تدرس في FST أو LISCAE أو SUPNUM أو أي مؤسسة جامعية أخرى، فستتعلّم كيف تفهم منطق معمارية الحاسوب وتطبّقه بنفسك، بدلًا من حفظ الحلول دون استيعابها.'],
+['🌱','تبدأ من الصفر وتحتاج إلى شرح واضح','لا بأس إن كانت الأساسيات ما زالت غير واضحة لك. ستبدأ خطوة بخطوة، من المفاهيم الأولى إلى التمارين الأكثر تقدّمًا، مع شرح بالحسانية والمصطلحات الفرنسية التي تستخدمها في دراستك.'],
+['📈','تريد تحسين مستواك في التمارين والامتحانات','ستتدرّب على حلّ التمارين تدريجيًا، وتتعلم كيف تحلّل المسألة، وترتّب خطوات الحل، وتكتب خوارزمية بنفسك بدلًا من الاعتماد على أمثلة جاهزة.'],
+['🛠️','تريد الانتقال من الدروس إلى التطبيق','لن تكتفي بمشاهدة الشرح؛ ستطبّق ما تتعلّمه من خلال سلاسل تمارين ودوائر منطقية تساعدك على ترسيخ المفاهيم واستخدامها بثقة أكبر في دراستك.']].map((a,i)=>I(...a).replace('class="c"',i?'class="c"':'class="c yl"')).join('');
 
-  function closeDetails(){
-    detailsModal.classList.remove('show');
-    detailsModal.setAttribute('aria-hidden','true');
-    if (!buyModal.classList.contains('show')) document.body.style.overflow = '';
-  }
+$('#sp').innerHTML=[['الأولى','💡','الفهم','ستتعرّف على أساسيات معمارية الحاسوب، وتفهم مكونات الحاسوب، والجبر البولياني، والأنظمة العددية، والدوائر المنطقية، وكيف تعمل هذه العناصر معًا.'],
+['الثانية','✍️','التدريب','ستطبّق ما تعلّمته على سلسلتين من التمارين، وتتدرّب على تحليل المسائل وترتيب خطوات الحل وكتابة الخوارزميات بنفسك، بدلًا من الاعتماد على الحفظ والتقليد.'],
+['الثالثة','🚀','التطبيق','ستنتقل إلى الخاتمة لربط النقاط واكتشاف أدوات الدراسة الذكية، مع التعرّف على خطوات الحل والاستعداد لمواصلة التعلّم بشكل مستقل.']].map(a=>`<div><div class="ic">${a[1]}</div><small>الخطوة ${a[0]}</small><h3>${a[2]}</h3><p>${a[3]}</p></div>`).join('');
 
-  // ============ Buy Modal ============
-  function openBuy(slug){
-    const c = getCourseData(slug);
-    if (!c) return;
-    currentCourse = c;
+$('#af').innerHTML=[['✨','استخدام أي أداة ذكاء اصطناعي','تكتسب أساسًا يمكّنك من التعامل مع أدوات الذكاء الاصطناعي المختلفة، وفهم الأدوات الجديدة دون الحاجة إلى البدء من الصفر في كل مرة.'],
+['🛡️','فهم أساسيات الذكاء الاصطناعي','تفهم كيف يعمل الذكاء الاصطناعي، وما الذي يمكنه فعله، وكيف تستفيد منه مع معرفة حدوده.'],
+['👁️','التمييز بين المعلومات الصحيحة والخاطئة','تتعلم كيف تكتشف الإجابات غير الدقيقة، وتتحقق من المعلومات قبل الاعتماد عليها.'],
+['💡','اتخاذ قرارات أكثر ذكاءً','تستفيد من الذكاء الاصطناعي في التخطيط، وتنظيم الأفكار، وتحليل المعلومات، مع الاحتفاظ بدورك في التفكير واتخاذ القرار.'],
+['🎯','صياغة أوامر أكثر دقة','تتعلم كيف تصوغ طلبات واضحة ومحددة للحصول على نتائج أقرب إلى ما تحتاجه، مع تقليل المحاولات غير الضرورية.'],
+['🏆','ميزة تنافسية في 2026 وما بعدها','تطوّر مهارة أصبحت مهمة في الدراسة والعمل، وتتعلم كيف تستخدم الذكاء الاصطناعي لإنجاز مهامك بفاعلية أكبر.']].map(a=>I(...a)).join('');
 
-    $('#buy-course-name').textContent = c.title;
-    $('#buy-course-slug').value = c.slug;
-    $('#buy-amount').value = c.price;
+// reviews
+$('#rv').innerHTML=[
+'https://res.cloudinary.com/dobbzalqp/image/upload/v1796053152/gkk8wadjhcdo1xz8jfax.jpg',
+'https://res.cloudinary.com/dobbzalqp/image/upload/v1796053152/gkk8wadjhcdo1xz8jfax.jpg',
+'https://res.cloudinary.com/dobbzalqp/image/upload/v1796053159/z3sy6unxxhl2pb0oh9wq.jpg',
+'https://res.cloudinary.com/dobbzalqp/image/upload/v1796053164/iiqcirhce3bthdvipt7p.jpg',
+'https://res.cloudinary.com/dobbzalqp/image/upload/v1796053169/oiyytsikd8u17eff2ukr.jpg',
+'https://res.cloudinary.com/dobbzalqp/image/upload/v1796053174/oytp42g1lbkgc2exl5wt.jpg',
+'https://res.cloudinary.com/dobbzalqp/image/upload/v1796053179/oywq1bofuututm28tpcx.jpg',
+'https://res.cloudinary.com/dobbzalqp/image/upload/v1796053184/w0a3vbx2h0dwmnyu0s92.jpg'
+].map(x=>`<img src="${x}" alt="رأي طالب" loading="lazy" decoding="async" style="width:100%;height:auto;object-fit:contain;border-radius:12px;margin-bottom:14px;border:1px solid var(--line);display:block;">`).join('');
 
-    // Reset form fields
-    $('#buy-name').value = '';
-    $('#buy-phone').value = '';
-    $('#buy-err').textContent = '';
+const L=a=>a.map(x=>`<li><b>${x[0]}</b><span>${x[1]}</span></li>`).join('');
+$('#cb').innerHTML=L([['تحفظ معمارية الحاسوب دون أن تفهم طريقة حلّ التمارين','تراجع الأمثلة وتعيد كتابة الحلول، لكنك تجد صعوبة عندما تواجه مسألة جديدة في الامتحان.'],['تعتقد أن معمارية الحاسوب أصعب مما تستطيع فهمه','تتراكم عليك المفاهيم، وتصبح العمليات والشروط والحلقات مربكة بدلًا من أن تكون أدوات تساعدك على الحل.'],['تحتار عندما تبدأ حلّ تمرين وحدك','تفهم شرح الأستاذ، لكنك لا تعرف كيف تحوّل نص المسألة إلى خطوات واضحة وخوارزمية صحيحة.'],['تدرس دون تدريب كافٍ أو منهج واضح','تتنقل بين الدروس والمصادر، دون أن تعرف كيف تربط المفاهيم ببعضها أو تحدد نقاط ضعفك.']]);
+$('#ca').innerHTML=L([['تفهم معمارية الحاسوب بدلًا من الاكتفاء بحفظها','تتعرّف على منطق التعليمات، وتفهم كيف تستخدم العمليات والشروط والحلقات والمصفوفات في بناء الحلول.'],['تتعلم كيف تحلّ التمارين خطوة بخطوة','تتدرّب على تحليل المسألة، وتحديد المعطيات، وترتيب خطوات الحل، وكتابة الخوارزمية بنفسك.'],['تصبح أكثر استعدادًا للامتحانات الجامعية','تطبّق ما تعلّمته على سلسلتين من التمارين، وتكتشف أخطاءك وتعمل على تحسين طريقة تفكيرك.'],['تنتقل من المعرفة النظرية إلى التطبيق العملي','تجمع المفاهيم التي درستها في دوائر منطقية، وتبني أساسًا يساعدك على مواصلة التعلّم والتقدّم في دراستك التقنية.']]);
 
-    // Pre-build WhatsApp message
-    updateWhatsAppLink();
+$('#gf').innerHTML=[['البونص ١','📄','حلول التمارين','ملف يضم حلول التمارين التي ستتدرب عليها خلال الكورس، لتتمكن من مراجعة إجاباتك ومقارنة خطوات الحل وفهم الأخطاء التي قد تقع فيها.','100'],['البونص ٢','📘','الملخص الكامل لمعمارية الحاسوب','ملخص منظم لأهم مفاهيم معمارية الحاسوب، من مكونات الحاسوب إلى الجبر البولياني والأنظمة العددية والدوائر المنطقية، لتسهيل المراجعة والاستعداد للامتحانات.','200'],['البونص ٣','🗂️','ملفات وموارد الكورس','مجموعة من الملفات والموارد المرافقة للدروس، تساعدك على متابعة التطبيق العملي وتنظيم تعلمك والرجوع إلى المفاهيم التي تحتاج إلى مراجعتها.','100']].map(a=>`<div class="c gf"><span class="t">${a[0]}</span><div class="ic">${a[1]}</div><h3>${a[2]}</h3><p>${a[3]}</p><div class="pr"><s>${a[4]} أوقية جديدة</s> مجانًا</div></div>`).join('');
 
-    buyModal.classList.add('show');
-    buyModal.setAttribute('aria-hidden','false');
-    document.body.style.overflow = 'hidden';
-    setTimeout(() => $('#buy-name').focus(), 120);
-  }
+const AL=[['دورة إتقان معمارية الحاسوب — Architecture des Ordinateurs Masterclass','تعلّم أساسيات معمارية الحاسوب من الصفر، وتدرّب على حل التمارين، وطبّق ما تعلّمته في دوائر منطقية، بشرح بالحسانية مع المصطلحات الفرنسية المستخدمة في الجامعة.','القيمة المعلنة: <s>500 أوقية جديدة</s>'],['ملف حلول التمارين','راجع حلول التمارين، وقارن خطواتك بالحلول المقترحة، واستفد من أخطائك لتطوير طريقة تفكيرك.','القيمة: <s>100 أوقية جديدة</s> — مجانًا'],['الملخص الكامل لمعمارية الحاسوب','ملخص يساعدك على مراجعة المفاهيم الأساسية والرجوع إلى أهم النقاط أثناء الدراسة والاستعداد للامتحانات.','القيمة: <s>200 أوقية جديدة</s> — مجانًا'],['موارد الدورة','ملفات وموارد إضافية تساعدك على متابعة الدروس والتطبيق العملي وتنظيم رحلتك التعليمية.','القيمة: <s>100 أوقية جديدة</s> — مجانًا']];
+$('#al').innerHTML=AL.map(a=>`<div class="it"><b>${a[0]}</b><p>${a[1]}</p><p>${a[2]}</p></div>`).join('');
+$('#al2').innerHTML=AL.map(a=>`<div class="it"><b>${a[0]}</b> <span style="float:left">${a[2].split(':')[1]}</span></div>`).join('');
 
-  function closeBuy(){
-    buyModal.classList.remove('show');
-    buyModal.setAttribute('aria-hidden','true');
-    if (!detailsModal.classList.contains('show')) document.body.style.overflow = '';
-  }
+$('#fq').innerHTML=[['هل دورة إتقان معمارية الحاسوب مناسبة لجميع المستويات؟','نعم، الدورة مناسبة للمبتدئين الذين يريدون تعلّم معمارية الحاسوب من الصفر، وكذلك للطلاب الذين لديهم أساسيات ويريدون تقوية فهمهم والتدرّب أكثر على حل التمارين. ستتعلّم خطوة بخطوة، من المفاهيم الأساسية إلى التمارين المتقدمة والدوائر المنطقية.'],['هل سيتم تحديث محتوى الدورة مع ظهور أدوات وتقنيات جديدة؟','تركّز الدورة على أساسيات معمارية الحاسوب ومبادئ التفكير المنطقي وحل المشكلات، وهي مهارات تبقى مهمة مهما تغيّرت الأدوات والتقنيات. وأي تحديثات مستقبلية للمحتوى ستكون وفقًا لما يتم توفيره فعليًا ضمن الدورة.'],['كم من الوقت أحتاج حتى ألاحظ تحسّنًا في مستواي؟','يعتمد ذلك على مستواك الحالي والوقت الذي تخصصه للتعلّم والتطبيق. كلما تابعت الدروس بانتظام وحللت التمارين بنفسك، ستتاح لك فرصة أفضل لفهم معمارية الحاسوب وتحسين طريقة حلّك للمسائل. الأهم ليس مشاهدة الدروس فقط، بل الممارسة المستمرة.'],['هل يمكنني استرداد أموالي إذا لم تناسبني الدورة؟','يُرجى الاطلاع على سياسة الاسترداد المعتمدة لدى Valide قبل الاشتراك لمعرفة الشروط والأحكام المطبّقة.']].map(a=>`<details><summary>${a[0]}</summary><p>${a[1]}</p></details>`).join('');
 
-  function updateWhatsAppLink(){
-    const c = currentCourse;
-    if (!c) return;
-    const name = ($('#buy-name').value || '').trim();
-    const phone = ($('#buy-phone').value || '').trim();
-    const msg =
-`مرحبًا، أريد شراء دورة: ${c.title}
+// social-proof toast
+const N=['محمد','فاطمة','أحمد','مريم','سيدي','خديجة','عبد الله','عائشة','الشيخ','زينب','إبراهيم','آمنة'],C=['نواكشوط','نواذيبو','روصو','كيفة','أطار','ألاك'],S=['FST','SUPNUM','LISCAE'],T=['الآن','منذ دقيقة','منذ 3 دقائق','منذ 5 دقائق'];
+const rnd=a=>a[Math.random()*a.length|0];
+setInterval(()=>{const t=$('#toast');t.innerHTML=`<b>${rnd(N)}</b> من ${rnd(C)} (${rnd(S)}) اشترك في دورة معمارية الحاسوب<small>${rnd(T)}</small>`;t.classList.add('s');setTimeout(()=>t.classList.remove('s'),1700)},2500);
 
-الاسم: ${name || '—'}
-الهاتف: ${phone || '—'}
-السعر: ${c.price} أوقية جديدة
+// checkout
+const PM=[['bankily','بنكيلي / Bankily','v1784469744/rdhnjzqxyp4qmqsm40ck.png','31708835'],['masrivi','مصرفي / Masrivi','v1784469739/wftfghzhkm16ndfcpuud.avif','31708835'],['bim','بيم بانك / BIM','v1784469733/ay8ln66pk15asfkvp28h.jpg','31708835'],['sedad','سداد / Sedad','v1789464497/yau8yruich0sebr18qax.jpg','41882214']];
+let pm=0;
+function rp(){$('#pms').innerHTML=PM.map((p,i)=>`<div class="pm ${i==pm?'on':''}" data-i="${i}"><img src="${U+p[2]}" alt="${p[1]}" loading="lazy" decoding="async"><div><b>${p[1]}</b><br><small>رقم الحساب:</small> <code>${p[3]}</code></div><button type="button" data-c="${p[3]}">نسخ</button></div>`).join('');
+$$('.pm').forEach(e=>e.onclick=ev=>{pm=+e.dataset.i;if(ev.target.dataset.c)navigator.clipboard&&navigator.clipboard.writeText(ev.target.dataset.c);rp()})}
+rp();
 
-سأرسل صورة التحويل الآن.`;
-    $('#buy-wa').href = 'https://wa.me/22231708835?text=' + encodeURIComponent(msg);
-  }
+const tot=()=>$('#fc').checked?500:300;
+$('#fc').onchange=()=>$('#tt').textContent=tot()+' أوقية جديدة';
 
-  // ============ Event wiring ============
-  document.addEventListener('click', (e) => {
-    // Details button
-    const det = e.target.closest('.btn-details');
-    if (det){
-      e.preventDefault();
-      openDetails(det.dataset.slug);
-      return;
-    }
-    // Buy button on card
-    const buy = e.target.closest('.course-actions .buy');
-    if (buy){
-      e.preventDefault();
-      openBuy(buy.dataset.slug);
-      return;
-    }
-    // Buy from inside details
-    if (e.target.id === 'd-buy'){
-      e.preventDefault();
-      const slug = currentCourse && currentCourse.slug;
-      closeDetails();
-      if (slug) setTimeout(() => openBuy(slug), 60);
-      return;
-    }
-    // Close buttons
-    if (e.target.id === 'details-close' || e.target.id === 'd-close2'){
-      e.preventDefault(); closeDetails(); return;
-    }
-    if (e.target.id === 'buy-close'){
-      e.preventDefault(); closeBuy(); return;
-    }
-    // Backdrop click
-    if (e.target === detailsModal) closeDetails();
-    if (e.target === buyModal) closeBuy();
-  });
-
-  // Escape key closes modals
-  document.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape'){
-      if (detailsModal.classList.contains('show')) closeDetails();
-      if (buyModal.classList.contains('show')) closeBuy();
-    }
-  });
-
-  // Live-update WhatsApp link as user types
-  document.addEventListener('input', (e) => {
-    if (e.target.id === 'buy-name' || e.target.id === 'buy-phone'){
-      updateWhatsAppLink();
-    }
-  });
-
-  // ============ Form submit handling ============
-  $('#buy-form').addEventListener('submit', (e) => {
-    const name = $('#buy-name').value.trim();
-    const phone = $('#buy-phone').value.trim();
-    const errEl = $('#buy-err');
-
-    if (name.length < 2){
-      e.preventDefault();
-      errEl.textContent = 'الرجاء إدخال اسمك الكامل (حرفين على الأقل).';
-      $('#buy-name').focus();
-      return;
-    }
-    const digits = phone.replace(/\D/g, '');
-    if (digits.length < 8 || digits.length > 15){
-      e.preventDefault();
-      errEl.textContent = 'الرجاء إدخال رقم هاتف صحيح.';
-      $('#buy-phone').focus();
-      return;
-    }
-    // Form will POST to /payment/ with CSRF token — that's secure.
-  });
-
-  // ============ Smooth scroll for in-page anchors ============
-  $$('a[href^="#"]').forEach(a => {
-    a.addEventListener('click', (e) => {
-      const id = a.getAttribute('href');
-      if (id.length > 1){
-        const target = document.querySelector(id);
-        if (target){
-          e.preventDefault();
-          target.scrollIntoView({behavior:'smooth', block:'start'});
-        }
-      }
-    });
-  });
-
-  // ============ Escape HTML helper ============
-  function escapeHtml(str){
-    return String(str || '').replace(/[&<>"']/g, s => ({
-      '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'
-    }[s]));
-  }
-})();
+const open=()=>{
+  $('#flash-overlay').classList.remove('show');
+  $('#lp').style.display='none';
+  $('#co').style.display='block';
+  $('#wa').style.display=$('#toast').style.display='none';
+  scrollTo(0,0);
+};
+$$('.go').forEach(b=>b.onclick=open);
+$('#bk').onclick=()=>{$('#co').style.display='none';$('#lp').style.display='block';$('#wa').style.display=$('#toast').style.display='';scrollTo(0,0)};
+$('#pay').onclick=()=>{const n=$('#nm').value.trim(),p=$('#ph').value.trim();
+if(n.length<2||p.replace(/\D/g,'').length<8){$('#err').textContent='يرجى إدخال اسمك الكامل ورقم هاتفك الصحيح.';return}
+$('#err').textContent='';
+const m=`مرحبا، أريد الدفع لدورة إتقان معمارية الحاسوب (Architecture des Ordinateurs Masterclass) على Valide.\nالاسم: ${n}\nالهاتف: ${p}\nوسيلة الدفع: ${PM[pm][1]}\nالمبلغ: ${tot()} أوقية جديدة${$('#fc').checked?' (مع الشرح المباشر وجهًا لوجه)':''}\n\nأريد الاستفادة من عرض الخصم الخاص للطلاب بسعر 300 أوقية جديدة.\nسأرسل صورة التحويل الآن.`;
+location.href='https://wa.me/22231708835?text='+encodeURIComponent(m)};
 </script>
-
 </body>
 </html>
