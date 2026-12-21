@@ -5,7 +5,6 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#1b2f7a">
-<meta name="csrf-token" content="{{ csrf_token }}">
 <title>Valide — CV Algorithmes مجانًا + كورسا Algorithmes & Architecture | 200 MRU</title>
 <meta name="description" content="امتحانك غدًا؟ حمّل الآن مجانًا CV Algorithmes + Notebook Cheat Sheet للتحضير السريع. ثم اشترك في كورسي Algorithmes و Architecture des Ordinateurs بسعر 200 أوقية جديدة فقط.">
 <meta name="robots" content="index, follow">
@@ -134,7 +133,7 @@ header#nav{
 .btn.yel{background:var(--yel);color:var(--ink);box-shadow:0 10px 26px rgba(247,201,72,.45)}
 .btn.yel:hover{background:#ffd966}
 
-/* ============ FREE CV BANNER (HERO AREA) ============ */
+/* ============ FREE CV BANNER ============ */
 .cv-banner{
   background:linear-gradient(135deg,#fff9d6,#fef3c7);
   border:2px dashed #e0b400;border-radius:22px;
@@ -323,7 +322,7 @@ header#nav{
   display:flex;gap:12px;align-items:center;
   border:1.5px solid var(--line);border-radius:12px;
   padding:12px 14px;margin-bottom:10px;background:#fff;
-  transition:.2s;
+  transition:.2s;cursor:pointer;
 }
 .pay-method:hover{border-color:var(--blue);background:#f5f8ff}
 .pay-method .pm-ic{
@@ -678,61 +677,54 @@ footer{
   </div>
 </div>
 
-<!-- ============ BUY MODAL (with payment methods) ============ -->
+<!-- ============ BUY MODAL (direct WhatsApp — NO form, NO CSRF) ============ -->
 <div class="modal-overlay" id="buy-modal" aria-hidden="true">
   <div class="modal" role="dialog" aria-modal="true">
     <button class="modal-close" id="buy-close" aria-label="إغلاق">✕</button>
     <div class="buy-body">
       <h2>إتمام الطلب</h2>
-      <p style="color:var(--mut);font-size:14px;margin-bottom:14px">أدخل معلوماتك، ثم اختر وسيلة الدفع المناسبة لك.</p>
+      <p style="color:var(--mut);font-size:14px;margin-bottom:14px">أدخل معلوماتك، اختر وسيلة الدفع، ثم أرسل الطلب عبر واتساب.</p>
       <div class="buy-course-name" id="buy-course-name">—</div>
 
-      <form id="buy-form" method="post" action="{% url 'core:payment' %}">
-        {% csrf_token %}
-        <input type="hidden" name="course_slug" id="buy-course-slug" value="">
-        <input type="hidden" name="amount" id="buy-amount" value="{{ price }}">
+      <label for="buy-name">الاسم الكامل</label>
+      <input type="text" id="buy-name" required placeholder="مثال: محمد أحمد" autocomplete="name">
 
-        <label for="buy-name">الاسم الكامل</label>
-        <input type="text" id="buy-name" name="customer_name" required placeholder="مثال: محمد أحمد" autocomplete="name">
+      <label for="buy-phone">رقم الهاتف</label>
+      <input type="tel" id="buy-phone" required placeholder="+222 ..." dir="ltr" style="text-align:right" autocomplete="tel">
 
-        <label for="buy-phone">رقم الهاتف</label>
-        <input type="tel" id="buy-phone" name="customer_phone" required placeholder="+222 ..." dir="ltr" style="text-align:right" autocomplete="tel">
-
-        <!-- ============ Payment Methods ============ -->
-        <div class="pay-methods">
-          <div class="pay-methods-title">
-            <span>💳</span> اختر وسيلة الدفع
-          </div>
-
-          {% for pm in payment_methods %}
-          <div class="pay-method" data-method="{{ pm.slug }}" data-name="{{ pm.name }}">
-            <div class="pm-ic">{{ pm.icon }}</div>
-            <div class="pm-info">
-              <div class="pm-name">{{ pm.name }}</div>
-              <div class="pm-account">{{ pm.account }}</div>
-            </div>
-            <button type="button" class="pm-copy" data-copy="{{ pm.account }}" aria-label="نسخ رقم الحساب">
-              📋 نسخ
-            </button>
-          </div>
-          {% endfor %}
+      <!-- ============ Payment Methods ============ -->
+      <div class="pay-methods">
+        <div class="pay-methods-title">
+          <span>💳</span> اختر وسيلة الدفع
         </div>
 
-        <p class="buy-note">
-          🔒 <b>كيف تدفع؟</b><br>
-          1. اختر وسيلة الدفع المناسبة.<br>
-          2. اضغط «نسخ» لنسخ رقم الحساب.<br>
-          3. حوّل المبلغ ({{ price }} أوقية جديدة) إلى رقم الحساب.<br>
-          4. اضغط «إرسال الطلب عبر واتساب» وأرسل صورة التحويل.
-        </p>
-
-        <div class="buy-err" id="buy-err"></div>
-
-        <div class="buy-actions">
-          <button type="submit" class="btn block">💳 متابعة الدفع</button>
-          <a class="wa" id="buy-wa" href="#" target="_blank" rel="noopener">📱 إرسال الطلب عبر واتساب</a>
+        {% for pm in payment_methods %}
+        <div class="pay-method" data-method="{{ pm.slug }}" data-name="{{ pm.name }}">
+          <div class="pm-ic">{{ pm.icon }}</div>
+          <div class="pm-info">
+            <div class="pm-name">{{ pm.name }}</div>
+            <div class="pm-account">{{ pm.account }}</div>
+          </div>
+          <button type="button" class="pm-copy" data-copy="{{ pm.account }}" aria-label="نسخ رقم الحساب">
+            📋 نسخ
+          </button>
         </div>
-      </form>
+        {% endfor %}
+      </div>
+
+      <p class="buy-note">
+        🔒 <b>كيف تدفع؟</b><br>
+        1. اختر وسيلة الدفع المناسبة.<br>
+        2. اضغط «نسخ» لنسخ رقم الحساب.<br>
+        3. حوّل المبلغ ({{ price }} أوقية جديدة) إلى رقم الحساب.<br>
+        4. اضغط «إرسال الطلب عبر واتساب» وأرسل صورة التحويل.
+      </p>
+
+      <div class="buy-err" id="buy-err"></div>
+
+      <div class="buy-actions">
+        <a class="wa" id="buy-wa" href="#" target="_blank" rel="noopener">📱 إرسال الطلب عبر واتساب</a>
+      </div>
     </div>
   </div>
 </div>
@@ -862,12 +854,14 @@ footer{
     currentCourse = c;
 
     $('#buy-course-name').textContent = c.title;
-    $('#buy-course-slug').value = c.slug;
-    $('#buy-amount').value = c.price;
     $('#buy-name').value = '';
     $('#buy-phone').value = '';
     $('#buy-err').textContent = '';
     selectedMethod = null;
+    $$('.pay-method').forEach(x => {
+      x.style.borderColor = 'var(--line)';
+      x.style.background = '#fff';
+    });
     updateWhatsAppLink();
 
     buyModal.classList.add('show');
@@ -907,8 +901,10 @@ ${method ? '💳 وسيلة الدفع: ' + method.name + '\n📋 رقم الح�
     // Don't trigger if copy button clicked
     if (e.target.closest('.pm-copy')) return;
 
-    $$('.pay-method').forEach(x => x.style.borderColor = 'var(--line)');
-    $$('.pay-method').forEach(x => x.style.background = '#fff');
+    $$('.pay-method').forEach(x => {
+      x.style.borderColor = 'var(--line)';
+      x.style.background = '#fff';
+    });
     pm.style.borderColor = 'var(--green)';
     pm.style.background = '#effcf6';
 
@@ -957,11 +953,12 @@ ${method ? '💳 وسيلة الدفع: ' + method.name + '\n📋 رقم الح�
     if (e.target.id === 'buy-name' || e.target.id === 'buy-phone') updateWhatsAppLink();
   });
 
-  // ============ Form validation ============
-  $('#buy-form').addEventListener('submit', (e) => {
+  // ============ Validate + send to WhatsApp ============
+  $('#buy-wa').addEventListener('click', (e) => {
     const name = $('#buy-name').value.trim();
     const phone = $('#buy-phone').value.trim();
     const errEl = $('#buy-err');
+    errEl.textContent = '';
 
     if (name.length < 2){
       e.preventDefault();
@@ -981,6 +978,7 @@ ${method ? '💳 وسيلة الدفع: ' + method.name + '\n📋 رقم الح�
       errEl.textContent = 'الرجاء اختيار وسيلة الدفع أولاً.';
       return;
     }
+    // href is already up to date via updateWhatsAppLink() — let it navigate
   });
 
   // ============ Smooth scroll ============
