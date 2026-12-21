@@ -42,7 +42,8 @@ urlpatterns = [
     # =========================================================
     path('panel/login/',       views.admin_login,       name='admin_login'),
     path('panel/logout/',      views.admin_logout,      name='admin_logout'),
-
+# core/urls.py — أضف هذا السطر داخل urlpatterns
+path('valide/', views.valide_landing, name='valide_landing'),
     path('panel/',             views.admin_dashboard,   name='admin_dashboard'),
     path('panel/products/',    views.admin_products,    name='admin_products'),
     path('panel/payments/',    views.admin_payments,    name='admin_payments'),

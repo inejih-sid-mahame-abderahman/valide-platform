@@ -2480,3 +2480,57 @@ def admin_user_detail(request, user_id):
         'total_quiz_attempts': QuizAttempt.objects.filter(user=user).count(),
     }
     return render(request, 'admin/user_detail.html', context)
+# =========================================================
+# VALIDE LANDING — Algorithmes + Architecture (200 MRU)
+# =========================================================
+from django.shortcuts import render
+from django.db.models import Prefetch
+from .models import Course, Module
+
+def valide_landing(request):
+    """
+    صفحة هبوط مستقلة: كورسان فقط (Algorithmes + Architecture) بسعر 200 MRU.
+    - تقرأ الكورسات من DB (Course model).
+    - زر تحميل مجاني للسيرة الذاتية (Google Drive).
+    - فيديو YouTube في الخلفية.
+    """
+    # الكورسان المستهدفان — نطابق بالـ slug أو العنوان
+    TARGET_SLUGS = ['algorithmes', 'architecture-des-ordinateurs', 'algorithme']
+
+    courses = list(
+        Course.objects.filter(is_active=True)
+        .prefetch_related(
+            Prefetch(
+                'modules',
+                queryset=Module.objects.filter(is_published=True)
+                .order_by('order', 'id')
+                .prefetch_related('lessons'),
+                to_attr='published_modules',
+            )
+        )
+        .order_by('-is_open', '-created_at')
+    )
+
+    # نأخذ فقط الكورسين المطلوبين — إن وُجدا
+    target = [c for c in courses if c.slug in TARGET_SLUGS or 'algorithm' in (c.slug or '').lower() or 'architecture' in (c.slug or '').lower()]
+
+    # إن لم نجد تطابقًا بالـ slug، نأخذ أول كورسين نشطين
+    if not target:
+        target = courses[:2]
+
+    # نضمن ظهور الكورسين حتى لو كان واحدًا فقط
+    if len(target) < 2 and len(courses) >= 2:
+        for c in courses:
+            if c not in target:
+                target.append(c)
+            if len(target) >= 2:
+                break
+
+    return render(request, 'features/valide_landing.html', {
+        'courses': target,
+        'cv_url': 'https://drive.google.com/file/d/1ymxLHipL2ghXJj58NKwF-4msTmn_4NtO/view?usp=sharing',
+        'cv_download_url': 'https://drive.google.com/uc?export=download&id=1ymxLHipL2ghXJj58NKwF-4msTmn_4NtO',
+        'price': 200,
+        'old_price': 500,
+        'whatsapp': '22231708835',
+    })
