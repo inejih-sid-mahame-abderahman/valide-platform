@@ -40,14 +40,23 @@ details{border-bottom:1px solid var(--line);padding-block:16px}summary{cursor:po
 footer{background:var(--ink);color:#fff;padding-block:44px}
 dialog{margin:auto;border:0;border-radius:22px;width:min(94vw,520px);max-height:90vh;padding:24px;color:var(--ink)}dialog::backdrop{background:#080d2ecc}.x{float:inline-end;width:38px;height:38px;border:0;border-radius:50%;background:#fff;color:#000;box-shadow:0 2px 8px #0003;cursor:pointer;font-size:18px}
 label{display:block;font-weight:600;margin-top:12px}.pm{display:flex;align-items:center;gap:10px;border:1.5px solid var(--line);border-radius:12px;padding:8px 10px;margin-top:8px}.pm:has(:checked){border-color:var(--green);background:#effcf6}.pm label{display:flex;align-items:center;gap:10px;flex:1;margin:0;min-width:0}.pm input,.chk input{width:auto}.pm img{width:44px;height:44px;object-fit:contain}.pm .btn{font-size:12px;padding:2px 10px}.chk{display:flex;gap:10px}#err{color:var(--red);min-height:28px}
-#promo{background:var(--red);color:#fff;text-align:center;width:min(92vw,440px);border:4px solid var(--yel)}#promo p{color:#fff}#promo .big{font-size:84px;font-weight:800;line-height:1.2;color:var(--yel)}#promo .now{background:#fff;color:var(--ink);border-radius:14px;padding:10px;margin-block:12px;font-size:34px;font-weight:800}#promo s{font-size:20px;color:var(--mut);margin-inline-end:14px}#promo .btn{width:100%;background:var(--ink);color:#fff;border-color:var(--ink)}
 #zoom{padding:12px;width:auto}#zoom img{max-height:80vh;clear:both;margin:auto}
 @media(max-width:900px){#menu{display:inline-block}nav{display:none;width:100%;flex-direction:column;align-items:stretch;padding-bottom:16px}nav.open{display:flex}header{max-height:100vh;overflow-y:auto}section{padding-block:56px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+#tick{display:block;width:100%;border:0;background:#fff6dc;color:var(--ink);font:800 14px Cairo,Tahoma,sans-serif;overflow:hidden;white-space:nowrap;padding:5px 0;cursor:pointer;direction:ltr}
+.run{display:inline-flex;animation:run 25s linear infinite}.run>span{display:inline-flex;gap:22px;align-items:center;padding-inline-end:22px}.run b{background:var(--ink);color:var(--yel);border-radius:8px;padding:0 12px}.run em{background:var(--yel);border-radius:8px;padding:0 12px;font-style:normal}
+@keyframes run{to{transform:translateX(-50%)}}html{scroll-padding-top:120px}
+#promo{text-align:center;width:min(94vw,460px);border-top:6px solid var(--yel)}#promo h2{color:var(--navy)}
+.badge{clear:both;display:inline-block;background:#fff6dc;border:1px solid var(--yel);border-radius:30px;padding:2px 14px;font-weight:800;font-size:14px}
+.cd{display:flex;justify-content:center;gap:8px;margin-block:12px;direction:ltr}.cd span{background:var(--navy);color:#fff;border-radius:12px;min-width:68px;padding:6px}.cd b{display:block;font-size:28px;line-height:1.3}.cd small{font-size:11px}
+.pr{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-block:14px}.pr div{border:1.5px solid var(--line);border-radius:14px;padding:10px;font-size:13px}.pr div+div{background:#fff6dc;border-color:var(--yel)}.pr s,.pr strong{display:block;font-size:clamp(20px,6vw,28px);white-space:nowrap}
+#later{display:block;margin:10px auto 0;background:none;border:0;text-decoration:underline;color:var(--blue);font:600 14px Cairo,sans-serif;cursor:pointer}
+@media(prefers-reduced-motion:reduce){.run{animation:none}}
 </style>
 </head>
 <body>
-<header><div class="w">
+<header><button type="button" id="tick"><span class="run"><span><b data-fr="2 cours à 100 MRU" data-en="2 courses for 100 MRU">دورتان بـ 100 أوقية</b><span data-fr="Algorithmique et Architecture" data-en="Algorithms and Architecture">الخوارزميات ومعمارية الحاسوب</span><em class="left" dir="ltr"></em><span data-fr="L’offre se termine le 31 décembre" data-en="Offer ends 31 December">العرض ينتهي يوم 31 ديسمبر</span><span>✦</span></span><span><b data-fr="2 cours à 100 MRU" data-en="2 courses for 100 MRU">دورتان بـ 100 أوقية</b><span data-fr="Algorithmique et Architecture" data-en="Algorithms and Architecture">الخوارزميات ومعمارية الحاسوب</span><em class="left" dir="ltr"></em><span data-fr="L’offre se termine le 31 décembre" data-en="Offer ends 31 December">العرض ينتهي يوم 31 ديسمبر</span><span>✦</span></span></span></button><div class="w">
  <a href="#home"><img src="https://res.cloudinary.com/dobbzalqp/image/upload/v1795866215/y5b17ct10gwge8vavgup.jpg" alt="Valide"></a>
  <select id="lang" aria-label="Langue / Language / اللغة"><option value="ar">العربية</option><option value="fr">Français</option><option value="en">English</option></select>
  <button class="btn" id="menu" aria-expanded="false" aria-controls="nav" aria-label="Menu">☰</button>
@@ -75,14 +84,14 @@ label{display:block;font-weight:600;margin-top:12px}.pm{display:flex;align-items
  <label for="nm" data-fr="Nom complet" data-en="Full name">الاسم الكامل</label><input id="nm" autocomplete="name">
  <label for="ph" data-fr="Numéro de téléphone" data-en="Phone number">رقم الهاتف</label><input id="ph" type="tel" autocomplete="tel" dir="ltr" placeholder="+222">
  <label data-fr="Moyen de paiement" data-en="Payment method">وسيلة الدفع</label><div id="pms"></div>
- <label class="chk"><input type="checkbox" id="fc"><span data-fr="Ajouter une séance en présentiel avec Inejih (+200 MRU)" data-en="Add a face-to-face session with Inejih (+200 MRU)">أضف شرحًا وجهًا لوجه مع إنيجيه (+200 أوقية جديدة)</span></label>
+ <label class="chk"><input type="checkbox" id="fc"><span data-fr="Ajouter une séance en présentiel avec Inejih (+200 MRU) : révision du cours et vos questions" data-en="Add a face-to-face session with Inejih (+200 MRU): review the course and ask questions">أضف شرحًا وجهًا لوجه مع إنيجيه لمراجعة الدورة والإجابة عن أسئلتك (+200 أوقية جديدة)</span></label>
  <div class="price" id="tt" aria-live="polite"></div>
  <div id="err" role="alert"></div>
  <button class="btn pri" style="width:100%" data-fr="Envoyer via WhatsApp" data-en="Send via WhatsApp">أرسل الطلب عبر واتساب</button>
- <p data-fr="Effectuez le transfert, puis joignez la capture dans WhatsApp." data-en="Make the transfer, then attach the screenshot in WhatsApp.">حوّل المبلغ ثم أرفق صورة التحويل في واتساب.</p>
+ <p data-fr="Effectuez le transfert puis envoyez la capture sur WhatsApp. Après vérification, nous confirmons et vous guidons. Aucune carte bancaire requise." data-en="Transfer, then send the screenshot on WhatsApp. After checking it we confirm and guide you to the course. No bank card needed.">حوّل المبلغ ثم أرسل صورة التحويل عبر واتساب. بعد التحقق نؤكد طلبك ونرشدك للوصول إلى الدورة. لا حاجة لبطاقة بنكية.</p>
 </form></dialog>
 
-<dialog id="promo" aria-labelledby="pt"><button type="button" class="x" aria-label="Close">✕</button><h2 id="pt" data-fr="Offre Architecture" data-en="Computer Architecture offer">عرض معمارية الحاسوب</h2><p><bdi>Architecture des Ordinateurs Masterclass</bdi></p><div class="big" dir="ltr">-40%</div><div class="now" dir="ltr"><s>500</s>300 MRU</div><p data-fr="Vous économisez 200 MRU. Uniquement sur ce cours, paiement unique." data-en="You save 200 MRU. This course only, one payment.">توفّر 200 أوقية جديدة. العرض على دورة معمارية الحاسوب فقط، دفعة واحدة.</p><button type="button" class="btn" id="see" data-fr="Profiter de l’offre" data-en="Get the offer">اشترِ بالعرض</button></dialog><dialog id="zoom" aria-label="Zoom"><button type="button" class="x" aria-label="Close">✕</button><img alt=""></dialog>
+<dialog id="promo" aria-labelledby="pt"><button type="button" class="x" aria-label="Close">✕</button><span class="badge" data-fr="Offre spéciale jusqu’au 31 décembre" data-en="Special offer until 31 December">عرض خاص حتى 31 ديسمبر</span><h2 id="pt">Flash Sale</h2><h3 data-fr="Les deux cours : Algorithmique et Architecture" data-en="Both courses: Algorithms and Architecture">الدورتان معًا: الخوارزميات ومعمارية الحاسوب</h3><p data-fr="L’offre se termine dans" data-en="Offer ends in">ينتهي العرض خلال</p><div class="cd"><span><b id="t0">00</b><small data-fr="jours" data-en="days">أيام</small></span><span><b id="t1">00</b><small data-fr="heures" data-en="hours">ساعات</small></span><span><b id="t2">00</b><small data-fr="min" data-en="min">دقيقة</small></span><span><b id="t3">00</b><small data-fr="sec" data-en="sec">ثانية</small></span></div><div class="pr"><div><span data-fr="Les deux séparément" data-en="Bought separately">سعر الدورتين منفصلتين</span><s>400 MRU</s></div><div><span data-fr="Prix de l’offre" data-en="Offer price">سعر العرض</span><strong>100 MRU</strong><b data-fr="-75 %" data-en="Save 75%">وفّر 75%</b></div></div><button type="button" class="btn pri" id="see" style="width:100%" data-fr="Les 2 cours à 100 MRU" data-en="Get both for 100 MRU">احصل على الدورتين بـ 100 MRU</button><button type="button" id="later" data-fr="Plus tard, merci" data-en="Maybe later">لاحقًا، شكرًا</button></dialog><dialog id="zoom" aria-label="Zoom"><button type="button" class="x" aria-label="Close">✕</button><img alt=""></dialog>
 <script>
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const U='https://res.cloudinary.com/dobbzalqp/image/upload/';
@@ -98,6 +107,9 @@ const C=[
  d:T('افهم مكونات الحاسوب والدوائر المنطقية وتدرّب على التمارين.','Comprenez l’ordinateur et les circuits logiques.','Understand computer parts and logic circuits.'),
  l:[T('الأنظمة العددية','Systèmes de numération','Number systems'),T('الجبر البولياني','Algèbre de Boole','Boolean algebra'),T('الدوائر التوافقية والتتابعية','Circuits combinatoires et séquentiels','Combinational and sequential circuits')]}];
 $('#cards').innerHTML=C.map((c,i)=>`<article class="card" style="--c:${i?'#0f1747':'#3454b4'}"><div class="cover"><img loading="lazy" src="${U+c.i}" alt="${c.n}"></div><div class="b"><h3><bdi>${c.n}</bdi></h3><p>${c.d}</p><ul>${c.l.map(x=>`<li>${x}</li>`).join('')}</ul><div class="price">${c.p} MRU${i?'<s>500 MRU</s>':''}</div><div class="row"><button class="btn pri buy" data-i="${i}">${T('اشترِ الآن','Acheter','Buy now')}</button><a class="btn" href="${c.u}">${T('عرض الدورة','Voir le cours','View course')}</a></div></div></article>`).join('');
+// العرض: غيّر تاريخ النهاية هنا (وحدّث نص التاريخ في الشريط والنافذة)
+const END=Date.parse('2026-12-31T23:59:59Z'),ON=Date.now()<END;
+if(ON)C.push({n:'Algorithms + Architecture des Ordinateurs (100 MRU)',p:100});
 $('#co').innerHTML=C.map((c,i)=>`<option value="${i}">${c.n}</option>`).join('');
 const PM=[['Bankily','v1784469744/rdhnjzqxyp4qmqsm40ck.png','31708835'],['Masrivi','v1784469739/wftfghzhkm16ndfcpuud.avif','31708835'],['BIM','v1784469733/ay8ln66pk15asfkvp28h.jpg','31708835'],['Sedad','v1789464497/yau8yruich0sebr18qax.jpg','41882214']];
 $('#pms').innerHTML=PM.map((p,i)=>`<div class="pm"><label><input type="radio" name="pm" value="${i}" ${i?'':'checked'}><img loading="lazy" src="${U+p[1]}" alt=""><span><b>${p[0]}</b><br><bdi>${p[2]}</bdi></span></label><button type="button" class="btn copy" data-n="${p[2]}">${T('نسخ','Copier','Copy')}</button></div>`).join('');
@@ -115,7 +127,14 @@ $$('#nav a').forEach(a=>a.onclick=()=>menu(false));
 addEventListener('keydown',e=>{if(e.key=='Escape')menu(false)});
 $$('.buy').forEach(b=>b.onclick=()=>{$('#co').value=b.dataset.i;$('#err').textContent='';show();$('#order').showModal()});
 $$('dialog').forEach(d=>{d.addEventListener('click',e=>{const r=d.getBoundingClientRect();if(e.target==d&&(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom))d.close()});d.querySelector('.x').onclick=()=>d.close()});
-$('#see').onclick=()=>{$('#promo').close();$('#co').value=1;show();$('#order').showModal()};
+const buyBoth=()=>{$('#promo').close();$('#co').value=2;$('#err').textContent='';show();$('#order').showModal()};
+$('#see').onclick=$('#tick').onclick=buyBoth;
+$('#later').onclick=()=>$('#promo').close();
+function count(){const r=END-Date.now();if(r<=0){location.reload();return}
+const v=[r/864e5,r/36e5%24,r/6e4%60,r/1e3%60].map(x=>String(Math.floor(x)).padStart(2,'0'));
+v.forEach((x,i)=>$('#t'+i).textContent=x);
+$$('.left').forEach(e=>e.textContent=(r<864e5?'⏳ ':'')+`${v[0]}d ${v[1]}:${v[2]}:${v[3]}`)}
+if(ON){count();setInterval(count,1000)}else $('#tick').remove();
 $$('.shot').forEach(b=>b.onclick=()=>{$('#zoom img').src=b.firstChild.src;$('#zoom').showModal()});
 $$('.copy').forEach(b=>b.onclick=async()=>{const s=b.firstChild;try{await navigator.clipboard.writeText(b.dataset.n);s.textContent='✓';setTimeout(()=>s.textContent=s.dataset[lang],1500)}catch(e){$('#err').textContent=b.dataset.n}});
 $('#form').onsubmit=e=>{e.preventDefault();const n=$('#nm').value.trim(),p=$('#ph').value.trim(),k=L.indexOf(lang);
@@ -124,7 +143,7 @@ const h=[['مرحبا، أريد شراء دورة على Valide','الدورة'
 const m=[h[0],`${h[1]}: ${C[$('#co').value].n}`,`${h[2]}: ${n}`,`${h[3]}: ${p}`,`${h[4]}: ${PM[$('[name=pm]:checked').value][0]}`,`${h[5]}: ${total()} MRU`,...($('#fc').checked?[h[6]]:[]),h[7]].join('\n');
 location.href='https://wa.me/22231708835?text='+encodeURIComponent(m)};
 $('#yr').textContent=new Date().getFullYear();
-setTimeout(()=>{try{if(sessionStorage.getItem('validePromo')||$('dialog[open]'))return;sessionStorage.setItem('validePromo',1)}catch(e){}if(!$('dialog[open]'))$('#promo').showModal()},8000);
+if(ON)setTimeout(()=>{try{if(sessionStorage.getItem('validePromo')||$('dialog[open]'))return;sessionStorage.setItem('validePromo',1)}catch(e){}if(!$('dialog[open]'))$('#promo').showModal()},5000);
 </script>
 </body>
 </html>
