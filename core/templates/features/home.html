@@ -13,58 +13,36 @@
 <link rel="icon" href="https://res.cloudinary.com/dobbzalqp/image/upload/v1795866215/y5b17ct10gwge8vavgup.jpg">
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800&display=swap" rel="stylesheet">
 <style>
-:root{--navy:#1b2f7a;--ink:#0f1747;--blue:#3454b4;--bg:#f0f6ff;--green:#1abf80;--yel:#f7c948;--mut:#5b6486;--line:#e3e9f6}
-*{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth;scroll-padding-top:76px}
-body{font-family:Cairo,Tahoma,sans-serif;color:var(--ink);line-height:1.8;overflow-wrap:break-word}
-img{max-width:100%;display:block}a{color:inherit;text-decoration:none}
-:focus-visible{outline:3px solid var(--yel);outline-offset:2px}
-.w{max-width:1100px;margin:auto;padding-inline:18px}
-section{padding-block:56px}.alt{background:var(--bg)}
-h1{font-size:clamp(28px,5vw,48px);line-height:1.45}h2{font-size:clamp(23px,3.5vw,34px);line-height:1.5;margin-bottom:18px}
-p{color:var(--mut)}
-header{position:sticky;top:0;z-index:10;background:#fff;border-bottom:1px solid var(--line)}
-header .w,nav{display:flex;align-items:center;gap:14px}
-header .w{min-height:68px;justify-content:space-between;flex-wrap:wrap}
-header img{height:44px;width:auto}
-nav{font-weight:600;font-size:14px;flex-wrap:wrap}
-select,input{font:inherit;border:1.5px solid var(--line);border-radius:10px;padding:8px 10px;background:#fff;color:var(--ink);width:100%}
-#lang{width:auto}#menu{display:none}
-.btn{display:inline-block;font:800 15px Cairo,Tahoma,sans-serif;border:2px solid var(--navy);border-radius:10px;padding:8px 20px;cursor:pointer;background:#fff;color:var(--navy);text-align:center}
-.pri{background:var(--green);border-color:var(--green);color:var(--ink)}
-.row{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px}
-.hero{background:var(--ink);color:#fff}.hero p{color:#d5dcf5;max-width:620px;margin-top:14px}
-.hero .w,.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr));gap:30px;align-items:center}
-.hero img{width:100%;max-height:360px;object-fit:contain;border-radius:18px}
-.hero .btn:not(.pri){background:transparent;color:#fff;border-color:#fff}
-.g{display:grid;gap:22px;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr))}
-.v{border-top:3px solid var(--yel);padding-top:12px}
-.two{align-items:stretch}
-.card{background:#fff;border:1px solid var(--line);border-radius:18px;overflow:hidden;display:flex;flex-direction:column;box-shadow:0 10px 30px #1b2f7a14}
-.card>img{width:100%;aspect-ratio:16/9;object-fit:contain;background:var(--bg)}
-.card div.b{padding:20px;display:flex;flex-direction:column;flex:1;gap:8px}
-.card ul{padding-inline-start:20px;color:var(--mut)}
-.price{font-size:26px;font-weight:800;color:var(--navy);margin-top:auto}
-.card .row{margin-top:0}.card .row>*{flex:1 1 130px}
-.pv img{aspect-ratio:16/9;object-fit:cover;width:100%;border-radius:12px}
-details{border-bottom:1px solid var(--line);padding-block:12px}summary{cursor:pointer;font-weight:800}
-footer{background:var(--ink);color:#fff;padding:30px 0;font-size:14px}
-dialog{margin:auto;border:0;border-radius:18px;width:min(94vw,520px);max-height:92vh;padding:22px;color:var(--ink)}
-dialog::backdrop{background:#0f1747bb}
-.x{float:inline-end;border:0;background:var(--bg);width:36px;height:36px;border-radius:50%;cursor:pointer;font-size:18px}
-label{display:block;font-weight:600;margin-top:12px}
-.pm{display:flex;align-items:center;gap:10px;border:1.5px solid var(--line);border-radius:12px;padding:8px 10px;margin-top:8px}
-.pm:has(:checked){border-color:var(--green);background:#effcf6}
-.pm label{display:flex;align-items:center;gap:10px;margin:0;flex:1;cursor:pointer;min-width:0}
-.pm input,.chk input{width:auto}.pm img{width:44px;height:44px;object-fit:contain}
-.pm .btn{padding:2px 10px;font-size:12px}.chk{display:flex;gap:10px;align-items:start}
-#err{color:#c2255c;min-height:26px}
-#promo{text-align:center;border-top:6px solid var(--yel)}
-@media(max-width:860px){
- #menu{display:inline-block}
- nav{display:none;width:100%;flex-direction:column;align-items:stretch;padding-bottom:14px}
- nav.open{display:flex}header{max-height:100vh;overflow-y:auto}
-}
+:root{--navy:#1b2f7a;--ink:#0f1747;--blue:#3454b4;--bg:#f0f6ff;--green:#1abf80;--yel:#f7c948;--mut:#4d5678;--line:#dbe3f5;--red:#c9182b}
+*{box-sizing:border-box;margin:0;padding:0}html{scroll-behavior:smooth;scroll-padding-top:80px}
+body{font:17px/1.8 Cairo,Tahoma,sans-serif;color:var(--ink);overflow-x:hidden}img{display:block;max-width:100%}a{color:inherit;text-decoration:none}
+:focus-visible{outline:3px solid var(--yel);outline-offset:2px}.w{max-width:1140px;margin:auto;padding-inline:20px}section{padding-block:80px}
+h1{font-size:clamp(32px,5.2vw,58px);line-height:1.35;font-weight:800}h2{font-size:clamp(27px,3.8vw,42px);line-height:1.4;margin-bottom:12px}h3{font-size:22px;line-height:1.5}p{color:var(--mut)}
+header{position:sticky;top:0;z-index:10;background:#fffffff2;border-bottom:1px solid var(--line)}header .w{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;min-height:70px}header img{height:46px}
+nav{display:flex;align-items:center;gap:18px;font-weight:600;font-size:15px}
+select,input{font:inherit;width:100%;padding:8px 10px;border:1.5px solid var(--line);border-radius:10px;background:#fff;color:var(--ink)}#lang{width:auto;font-size:14px}#menu{display:none}
+.btn{display:inline-block;font:800 16px Cairo,Tahoma,sans-serif;padding:10px 22px;border:2px solid currentColor;border-radius:12px;background:transparent;color:var(--navy);cursor:pointer;text-align:center}
+.btn.pri{background:var(--green);border-color:var(--green);color:var(--ink)}.row{display:flex;flex-wrap:wrap;gap:12px;margin-top:24px}
+.dark{background-color:var(--ink);color:#fff;background-image:linear-gradient(#ffffff0d 1px,transparent 1px),linear-gradient(90deg,#ffffff0d 1px,transparent 1px);background-size:34px 34px}.dark p{color:#ced6f5}.dark .btn:not(.pri){color:#fff}
+.split{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:48px;align-items:center}
+.tags{display:flex;flex-wrap:wrap;gap:8px;list-style:none;margin-top:22px}.tags li{border:1px solid #ffffff44;border-radius:8px;padding:2px 12px;font-size:14px}
+.stage{position:relative;padding-bottom:110px}.stage>img{border-radius:16px;width:88%;background:#fff;box-shadow:0 24px 60px #0008}.stage .a{transform:rotate(-2deg)}.stage .b{position:absolute;bottom:0;inset-inline-start:0;width:58%;transform:rotate(4deg);border:5px solid var(--yel)}
+.prob{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));column-gap:48px;margin-top:30px}.prob div{border-top:2px solid var(--ink);padding-block:18px}.prob b{display:block;font-size:20px}
+.alt{background:var(--bg)}
+.card{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,440px),1fr));background:#fff;border-radius:28px;overflow:hidden;margin-top:36px;box-shadow:0 20px 50px #1b2f7a1f}
+.cover{background:var(--c);padding:28px;display:grid;place-items:center}.cover img{border-radius:14px;box-shadow:0 14px 34px #0005}
+.card .b{padding:32px}.card ul{margin-block:14px;list-style:none}.card li{padding-block:6px;border-bottom:1px dashed var(--line)}.price{font-size:34px;font-weight:800;color:var(--navy)}.price s{font-size:18px;color:var(--mut);margin-inline-start:10px}.card .row{margin-top:10px}.card .row>*{flex:1 1 150px}
+.shots{display:flex;justify-content:center;flex-wrap:wrap;gap:28px;margin-top:40px}.shot{border:0;background:#000;cursor:zoom-in;overflow:hidden;width:min(100%,290px);border:8px solid #2b3670;border-radius:34px}.shot img{width:100%;aspect-ratio:9/18;object-fit:contain}
+.more{display:flex;gap:14px;overflow-x:auto;padding-block:20px}.more .shot{flex:0 0 170px;border-width:4px;border-radius:18px}
+.pv{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr));gap:24px;margin-top:30px}.pv img{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:16px}figcaption{font-weight:600;margin-top:6px}
+.flow{list-style:none;counter-reset:s;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:30px;margin-top:34px}.flow li{counter-increment:s;border:2px solid var(--blue);padding:22px;border-radius:40px 10px}.flow li:before{content:counter(s);display:grid;place-items:center;width:44px;height:44px;background:var(--yel);border-radius:50%;font-weight:800}
+details{border-bottom:1px solid var(--line);padding-block:16px}summary{cursor:pointer;font-weight:800}
+footer{background:var(--ink);color:#fff;padding-block:44px}
+dialog{margin:auto;border:0;border-radius:22px;width:min(94vw,520px);max-height:90vh;padding:24px;color:var(--ink)}dialog::backdrop{background:#080d2ecc}.x{float:inline-end;width:38px;height:38px;border:0;border-radius:50%;background:#fff;color:#000;box-shadow:0 2px 8px #0003;cursor:pointer;font-size:18px}
+label{display:block;font-weight:600;margin-top:12px}.pm{display:flex;align-items:center;gap:10px;border:1.5px solid var(--line);border-radius:12px;padding:8px 10px;margin-top:8px}.pm:has(:checked){border-color:var(--green);background:#effcf6}.pm label{display:flex;align-items:center;gap:10px;flex:1;margin:0;min-width:0}.pm input,.chk input{width:auto}.pm img{width:44px;height:44px;object-fit:contain}.pm .btn{font-size:12px;padding:2px 10px}.chk{display:flex;gap:10px}#err{color:var(--red);min-height:28px}
+#promo{background:var(--red);color:#fff;text-align:center;width:min(92vw,440px);border:4px solid var(--yel)}#promo p{color:#fff}#promo .big{font-size:84px;font-weight:800;line-height:1.2;color:var(--yel)}#promo .now{background:#fff;color:var(--ink);border-radius:14px;padding:10px;margin-block:12px;font-size:34px;font-weight:800}#promo s{font-size:20px;color:var(--mut);margin-inline-end:14px}#promo .btn{width:100%;background:var(--ink);color:#fff;border-color:var(--ink)}
+#zoom{padding:12px;width:auto}#zoom img{max-height:80vh;clear:both;margin:auto}
+@media(max-width:900px){#menu{display:inline-block}nav{display:none;width:100%;flex-direction:column;align-items:stretch;padding-bottom:16px}nav.open{display:flex}header{max-height:100vh;overflow-y:auto}section{padding-block:56px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style>
 </head>
@@ -77,67 +55,14 @@ label{display:block;font-weight:600;margin-top:12px}
   <a href="#home" data-fr="Accueil" data-en="Home">الرئيسية</a>
   <a href="#courses" data-fr="Cours" data-en="Courses">الدورات</a>
   <a href="#about" data-fr="À propos" data-en="About">عن Valide</a>
+  <a href="#results" data-fr="Témoignages" data-en="Results">آراء الطلاب</a>
   <a href="#how" data-fr="Comment ça marche" data-en="How it works">كيف يعمل</a>
   <a class="btn" href="/login/" data-fr="Connexion" data-en="Log in">تسجيل الدخول</a>
   <a class="btn pri" href="/signup/" data-fr="Créer un compte" data-en="Sign up">إنشاء حساب</a>
  </nav>
 </div></header>
-<main>
-<section class="hero" id="home"><div class="w">
- <div>
-  <h1 data-fr="Comprenez vos cours. Développez vos compétences. Préparez vos examens avec confiance." data-en="Understand your courses. Build your skills. Face your exams with confidence.">افهم دروسك. طوّر مهاراتك. واستعد لامتحاناتك بثقة.</h1>
-  <p data-fr="Valide aide les étudiants en Mauritanie à comprendre les matières universitaires difficiles grâce à des cours pratiques, des explications claires et des exercices." data-en="Valide helps students in Mauritania understand difficult university subjects through practical courses, clear explanations and exercises.">Valide منصة تساعد الطلاب في موريتانيا على فهم المواد الجامعية الصعبة من خلال دورات عملية وشروحات واضحة وتمارين.</p>
-  <div class="row"><a class="btn pri" href="#courses" data-fr="Découvrir les cours" data-en="Explore courses">اكتشف الدورات</a><a class="btn" href="/signup/" data-fr="Créer un compte" data-en="Create an account">أنشئ حسابك</a></div>
- </div>
- <img src="https://res.cloudinary.com/dobbzalqp/image/upload/v1796053124/qlx7xtj8cnltlgx4bcu4.png" alt="Algorithms Masterclass" fetchpriority="high">
-</div></section>
-
-<section><div class="w">
- <h2 data-fr="Plus que des leçons : apprendre et pratiquer" data-en="More than lessons: learn and practise">أكثر من مجرد دروس: بيئة للتعلّم والتطبيق</h2>
- <div class="g">
-  <p class="v" data-fr="Comprendre les notions pas à pas, au lieu de mémoriser les solutions." data-en="Understand concepts step by step instead of memorising solutions.">فهم أعمق: تعلّم المفاهيم خطوة بخطوة بدل حفظ الحلول.</p>
-  <p class="v" data-fr="S’entraîner avec des exercices pour résoudre seul les problèmes." data-en="Practise with exercises so you can solve problems on your own.">تطبيق عملي: تمارين تطوّر قدرتك على الحل بنفسك.</p>
-  <p class="v" data-fr="Progresser des bases vers les notions avancées." data-en="Progress from the basics to more advanced ideas.">تعلّم منظّم: من الأساسيات إلى المفاهيم المتقدمة.</p>
-  <p class="v" data-fr="Des explications en hassaniya avec les termes français de l’université." data-en="Explanations in Hassaniya with the French terms used at university.">قريب من الطالب: شرح بالحسانية مع المصطلحات الفرنسية.</p>
- </div>
-</div></section>
-
-<section class="alt" id="courses"><div class="w">
- <h2 data-fr="Découvrez les cours Valide" data-en="Explore Valide courses">اكتشف دورات Valide</h2>
- <div class="two" id="cards"></div>
-</div></section>
-
-<section id="how"><div class="w">
- <h2 data-fr="Commencez en trois étapes" data-en="Start in three steps">ابدأ رحلتك في ثلاث خطوات</h2>
- <div class="g">
-  <p class="v" data-fr="1. Découvrez : choisissez le cours qui vous convient." data-en="1. Discover: choose the course that fits you.">1. اكتشف: اختر الدورة التي تناسب احتياجاتك.</p>
-  <p class="v" data-fr="2. Apprenez : consultez le contenu et les ressources du cours." data-en="2. Learn: see the course content and resources.">2. تعلّم: اطّلع على محتوى الدورة ومواردها.</p>
-  <p class="v" data-fr="3. Pratiquez : suivez les leçons et faites les exercices." data-en="3. Practise: follow the lessons and do the exercises.">3. طبّق: تابع الدروس وحلّ التمارين.</p>
- </div>
- <h2 style="margin-top:44px" data-fr="Aperçu du contenu" data-en="A look inside">من داخل الدورات</h2>
- <div class="g pv">
-  <img loading="lazy" src="https://res.cloudinary.com/dobbzalqp/image/upload/v1796079334/pwhdtow7cdmfifpgalxb.png" alt="Algorithms: module 2">
-  <img loading="lazy" src="https://res.cloudinary.com/dobbzalqp/image/upload/v1796079326/palhhslyskdzbcbzdmpk.png" alt="Algorithms: module 3">
-  <img loading="lazy" src="https://res.cloudinary.com/dobbzalqp/image/upload/v1797342789/ngez2t5i0sgxyzpf8icf.png" alt="Architecture: module 2">
-  <img loading="lazy" src="https://res.cloudinary.com/dobbzalqp/image/upload/v1797342800/q02kmikjcliwmkbb5itc.png" alt="Architecture: module 3">
- </div>
-</div></section>
-
-<section class="alt" id="about"><div class="w">
- <h2 data-fr="Une formation proche des besoins de l’étudiant mauritanien" data-en="Learning built around Mauritanian students">تجربة تعليمية أقرب إلى الطالب الموريتاني</h2>
- <p data-fr="Valide veut rendre l’apprentissage universitaire plus clair et mieux organisé, avec des cours et des ressources pratiques." data-en="Valide aims to make university learning clearer and better organised, with practical courses and resources.">تسعى Valide إلى جعل التعلّم الأكاديمي أكثر وضوحًا وتنظيمًا من خلال دورات وموارد عملية.</p>
-</div></section>
-
-<section><div class="w">
- <h2 data-fr="Questions fréquentes" data-en="FAQ">الأسئلة الشائعة</h2>
- <details><summary data-fr="Quels cours sont disponibles ?" data-en="Which courses are available?">ما الدورات المتاحة حاليًا؟</summary><p data-fr="Algorithmique et Architecture des Ordinateurs." data-en="Algorithms and Computer Architecture.">الخوارزميات ومعمارية الحاسوب.</p></details>
- <details><summary data-fr="Faut-il un compte pour commander ?" data-en="Do I need an account to order?">هل أحتاج إلى حساب لإرسال الطلب؟</summary><p data-fr="Non. Utilisez « Acheter » : la demande est envoyée par WhatsApp." data-en="No. Use “Buy now” and your request goes through WhatsApp.">لا. اضغط «اشترِ الآن» ويُرسل طلبك عبر واتساب.</p></details>
- <details><summary data-fr="Comment voir le contenu et le prix ?" data-en="How do I see content and price?">كيف أطلع على المحتوى والسعر؟</summary><p data-fr="Le prix est sur la carte ; le contenu complet est dans « Détails »." data-en="The price is on the card; full content is under “Details”.">السعر على البطاقة، والمحتوى الكامل في «التفاصيل».</p></details>
- <details><summary data-fr="Comment contacter Valide ?" data-en="How do I contact Valide?">كيف أتواصل مع فريق Valide؟</summary><p><a href="https://wa.me/22231708835" dir="ltr">WhatsApp +222 31 70 88 35</a></p></details>
- <div class="row"><a class="btn pri" href="#courses" data-fr="Découvrir les cours" data-en="Explore courses">اكتشف الدورات</a><a class="btn" href="/signup/" data-fr="Créer un compte" data-en="Sign up">إنشاء حساب</a></div>
-</div></section>
-</main>
-<footer><div class="w">
+<main><section class="dark" id="home"><div class="w split"><div><h1 data-fr="Comprenez les matières techniques, entraînez-vous et préparez vos examens avec confiance." data-en="Understand technical subjects, practise, and face your exams with confidence.">افهم المواد التقنية، تدرّب على التمارين، واستعد لامتحاناتك بثقة.</h1><p data-fr="Valide aide les étudiants des filières techniques en Mauritanie à comprendre leurs matières, résoudre des problèmes et réviser." data-en="Valide helps technical students in Mauritania understand their subjects, solve problems and revise.">Valide تساعد طلاب التخصصات التقنية في موريتانيا على فهم المواد الجامعية وحل المسائل ومراجعة الدروس بطريقة عملية ومنظمة.</p><div class="row"><a class="btn pri" href="#courses" data-fr="Voir les cours" data-en="View courses">اكتشف الدورات</a><a class="btn" href="/signup/" data-fr="Créer un compte" data-en="Create account">أنشئ حسابك</a></div><ul class="tags"><li><bdi>Algorithmique</bdi></li><li><bdi>Architecture des Ordinateurs</bdi></li></ul></div><div class="stage"><img class="a" src="https://res.cloudinary.com/dobbzalqp/image/upload/v1796053124/qlx7xtj8cnltlgx4bcu4.png" alt="Algorithms Masterclass"><img class="b" src="https://res.cloudinary.com/dobbzalqp/image/upload/v1797342764/awpisjcwib0sseby6obo.png" alt="Architecture des Ordinateurs"></div></div></section><section id="about"><div class="w"><h2 data-fr="Le cours est clair, mais l’exercice bloque ?" data-en="Got the lesson, then stuck on the exercise?">فهمت الدرس، ثم توقفت أمام التمرين؟</h2><p data-fr="Valide existe pour rapprocher les matières techniques de l’étudiant mauritanien." data-en="Valide exists to bring technical subjects closer to Mauritanian students.">لهذا وُجدت Valide: لتقريب المواد التقنية من الطالب الموريتاني.</p><div class="prob"><div><b data-fr="Un vocabulaire difficile" data-en="Hard terminology">المصطلحات صعبة</b><p data-fr="Explications en hassaniya avec les termes français." data-en="Hassaniya explanations with the French university terms.">شرح بالحسانية مع المصطلحات الفرنسية المستعملة في الجامعة.</p></div><div><b data-fr="Un nouvel exercice déroute" data-en="New exercises confuse">التمرين الجديد يربك</b><p data-fr="Des séries d’exercices pour analyser pas à pas." data-en="Exercise sets to practise analysing step by step.">سلاسل تمارين تتدرّب بها على تحليل المسألة خطوة بخطوة.</p></div><div><b data-fr="Des révisions dispersées" data-en="Scattered revision">المراجعة مشتتة</b><p data-fr="Résumés, corrigés et ressources avec les cours." data-en="Summaries, solutions and resources with the courses.">ملخصات وحلول وموارد مرافقة للدورات.</p></div></div></div></section><section class="alt" id="courses"><div class="w"><h2 data-fr="Nos cours" data-en="Our courses">دوراتنا</h2><div id="cards"></div></div></section><section class="dark" id="results"><div class="w"><h2 data-fr="Messages de nos étudiants après les examens" data-en="Messages from our students after exams">رسائل من طلابنا بعد الامتحانات</h2><p data-fr="Captures réelles sur des résultats en algorithmique et architecture. Touchez pour agrandir. Les résultats varient." data-en="Real screenshots about algorithms and architecture exam results. Tap to enlarge. Results vary by student.">لقطات حقيقية عن نتائج في امتحانات الخوارزميات ومعمارية الحاسوب. اضغط للتكبير. النتائج تختلف من طالب لآخر.</p><div class="shots"><button class="shot " type="button" aria-label="Zoom 1"><img loading="lazy" src="https://res.cloudinary.com/dobbzalqp/image/upload/v1796053179/oywq1bofuututm28tpcx.jpg" alt="رسالة طالب 1"></button><button class="shot " type="button" aria-label="Zoom 2"><img loading="lazy" src="https://res.cloudinary.com/dobbzalqp/image/upload/v1796053184/w0a3vbx2h0dwmnyu0s92.jpg" alt="رسالة طالب 2"></button></div><h3 style="margin-top:40px" data-fr="Autres messages d’étudiants" data-en="More student messages">رسائل أخرى من الطلاب</h3><div class="more"><button class="shot " type="button" aria-label="Zoom 3"><img loading="lazy" src="https://res.cloudinary.com/dobbzalqp/image/upload/v1796053152/gkk8wadjhcdo1xz8jfax.jpg" alt="رسالة طالب 3"></button><button class="shot " type="button" aria-label="Zoom 4"><img loading="lazy" src="https://res.cloudinary.com/dobbzalqp/image/upload/v1796053159/z3sy6unxxhl2pb0oh9wq.jpg" alt="رسالة طالب 4"></button><button class="shot " type="button" aria-label="Zoom 5"><img loading="lazy" src="https://res.cloudinary.com/dobbzalqp/image/upload/v1796053164/iiqcirhce3bthdvipt7p.jpg" alt="رسالة طالب 5"></button><button class="shot " type="button" aria-label="Zoom 6"><img loading="lazy" src="https://res.cloudinary.com/dobbzalqp/image/upload/v1796053169/oiyytsikd8u17eff2ukr.jpg" alt="رسالة طالب 6"></button><button class="shot " type="button" aria-label="Zoom 7"><img loading="lazy" src="https://res.cloudinary.com/dobbzalqp/image/upload/v1796053174/oytp42g1lbkgc2exl5wt.jpg" alt="رسالة طالب 7"></button></div></div></section><section><div class="w"><h2 data-fr="Voyez le contenu avant d’acheter" data-en="See the material before you buy">شاهد المحتوى قبل الشراء</h2><div class="pv"><figure><img loading="lazy" src="https://res.cloudinary.com/dobbzalqp/image/upload/v1796079334/pwhdtow7cdmfifpgalxb.png" alt="Algorithms: fundamentals"><figcaption data-fr="Algorithmique : les bases" data-en="Algorithms: fundamentals">الخوارزميات: الأساسيات</figcaption></figure><figure><img loading="lazy" src="https://res.cloudinary.com/dobbzalqp/image/upload/v1796079326/palhhslyskdzbcbzdmpk.png" alt="Algorithms: exercises"><figcaption data-fr="Algorithmique : exercices" data-en="Algorithms: exercises">الخوارزميات: التمارين</figcaption></figure><figure><img loading="lazy" src="https://res.cloudinary.com/dobbzalqp/image/upload/v1797342789/ngez2t5i0sgxyzpf8icf.png" alt="Architecture: fundamentals"><figcaption data-fr="Architecture : les bases" data-en="Architecture: fundamentals">المعمارية: الأساسيات</figcaption></figure><figure><img loading="lazy" src="https://res.cloudinary.com/dobbzalqp/image/upload/v1797342800/q02kmikjcliwmkbb5itc.png" alt="Architecture: exercises"><figcaption data-fr="Architecture : exercices" data-en="Architecture: exercises">المعمارية: التمارين</figcaption></figure></div></div></section><section class="alt" id="how"><div class="w"><h2 data-fr="Comment ça marche" data-en="How it works">كيف تعمل Valide</h2><ol class="flow"><li data-fr="Choisissez votre cours et commandez sur WhatsApp." data-en="Choose your course and order on WhatsApp.">اختر دورة مادتك واطلب عبر واتساب.</li><li data-fr="Étudiez les leçons et les résumés." data-en="Study the lessons and summaries.">راجع الدروس والملخصات المتاحة.</li><li data-fr="Faites les exercices et préparez l’examen." data-en="Do the exercises and prepare for the exam.">حلّ التمارين واستعد للامتحان.</li></ol></div></section><section><div class="w"><h2 data-fr="Questions fréquentes" data-en="FAQ">الأسئلة الشائعة</h2><details><summary data-fr="Quels cours et quel contenu ?" data-en="Which courses, and what is in them?">ما الدورات المتاحة وماذا تحتوي؟</summary><p data-fr="Algorithmique (conditions, boucles, tableaux, fonctions, projet) et Architecture (numération, Boole, circuits)." data-en="Algorithms (conditions, loops, arrays, functions, project) and Architecture (number systems, Boolean algebra, circuits).">الخوارزميات (الشروط، الحلقات، المصفوفات، الدوال، مشروع) ومعمارية الحاسوب (الأنظمة العددية، الجبر البولياني، الدوائر المنطقية).</p></details><details><summary data-fr="Quel est le prix ?" data-en="How much is each course?">كم سعر كل دورة؟</summary><p data-fr="Algorithmique 100 MRU, Architecture 300 MRU." data-en="Algorithms 100 MRU, Architecture 300 MRU.">الخوارزميات 100 أوقية جديدة، ومعمارية الحاسوب 300 أوقية جديدة.</p></details><details><summary data-fr="Comment acheter et payer ?" data-en="How do I buy and pay?">كيف أشتري، وما وسائل الدفع؟</summary><p data-fr="Cliquez « Acheter », payez via Bankily, Masrivi, BIM ou Sedad, puis envoyez la capture sur WhatsApp." data-en="Press “Buy now”, pay with Bankily, Masrivi, BIM or Sedad, then send the screenshot on WhatsApp.">اضغط «اشترِ الآن»، حوّل عبر Bankily أو Masrivi أو BIM أو Sedad، ثم أرسل الطلب وصورة التحويل عبر واتساب.</p></details><details><summary data-fr="Comment vous contacter ?" data-en="How can I contact you?">كيف أتواصل معكم؟</summary><p data-fr="Sur WhatsApp : +222 31 70 88 35" data-en="On WhatsApp: +222 31 70 88 35">عبر واتساب: ‎+222 31 70 88 35</p></details></div></section></main>
+<footer><div class="w"><p style="color:#fff" data-fr="Comprendre et pratiquer les matières techniques." data-en="Helping technical students understand and practise.">منصة تساعد طلاب التخصصات التقنية على الفهم والتطبيق.</p>
  <img src="https://res.cloudinary.com/dobbzalqp/image/upload/v1795866215/y5b17ct10gwge8vavgup.jpg" alt="Valide" style="height:44px">
  <div class="row"><a href="algorithms.html">Algorithms</a><a href="architechuredesordinatures.html">Architecture des Ordinateurs</a><a href="/login/" data-fr="Connexion" data-en="Log in">تسجيل الدخول</a><a href="/signup/" data-fr="Créer un compte" data-en="Sign up">إنشاء حساب</a><a href="https://wa.me/22231708835">WhatsApp</a></div>
  <div>© <span id="yr"></span> Valide</div>
@@ -157,14 +82,7 @@ label{display:block;font-weight:600;margin-top:12px}
  <p data-fr="Effectuez le transfert, puis joignez la capture dans WhatsApp." data-en="Make the transfer, then attach the screenshot in WhatsApp.">حوّل المبلغ ثم أرفق صورة التحويل في واتساب.</p>
 </form></dialog>
 
-<dialog id="promo" aria-labelledby="pt">
- <button type="button" class="x" aria-label="Close">✕</button>
- <h2 id="pt" data-fr="Offre spéciale Valide" data-en="Valide special offer">عرض خاص من Valide</h2>
- <p><s>500 MRU</s></p><div class="price">200 MRU</div>
- <strong data-fr="Remise de 60 %" data-en="60% off">خصم 60%</strong>
- <p data-fr="Sur une offre sélectionnée. Vérifiez sur WhatsApp le cours concerné avant de payer." data-en="On a selected offer. Confirm the eligible course on WhatsApp before paying.">على عرض محدد. تأكّد عبر واتساب من الدورة المشمولة قبل الدفع.</p>
- <a class="btn pri" id="see" href="#courses" data-fr="Découvrir l’offre" data-en="See the offer">اكتشف العرض</a>
-</dialog>
+<dialog id="promo" aria-labelledby="pt"><button type="button" class="x" aria-label="Close">✕</button><h2 id="pt" data-fr="Offre Architecture" data-en="Computer Architecture offer">عرض معمارية الحاسوب</h2><p><bdi>Architecture des Ordinateurs Masterclass</bdi></p><div class="big" dir="ltr">-40%</div><div class="now" dir="ltr"><s>500</s>300 MRU</div><p data-fr="Vous économisez 200 MRU. Uniquement sur ce cours, paiement unique." data-en="You save 200 MRU. This course only, one payment.">توفّر 200 أوقية جديدة. العرض على دورة معمارية الحاسوب فقط، دفعة واحدة.</p><button type="button" class="btn" id="see" data-fr="Profiter de l’offre" data-en="Get the offer">اشترِ بالعرض</button></dialog><dialog id="zoom" aria-label="Zoom"><button type="button" class="x" aria-label="Close">✕</button><img alt=""></dialog>
 <script>
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const U='https://res.cloudinary.com/dobbzalqp/image/upload/';
@@ -179,7 +97,7 @@ const C=[
 {n:'Architecture des Ordinateurs',u:'architechuredesordinatures.html',p:300,i:'v1797342764/awpisjcwib0sseby6obo.png',
  d:T('افهم مكونات الحاسوب والدوائر المنطقية وتدرّب على التمارين.','Comprenez l’ordinateur et les circuits logiques.','Understand computer parts and logic circuits.'),
  l:[T('الأنظمة العددية','Systèmes de numération','Number systems'),T('الجبر البولياني','Algèbre de Boole','Boolean algebra'),T('الدوائر التوافقية والتتابعية','Circuits combinatoires et séquentiels','Combinational and sequential circuits')]}];
-$('#cards').innerHTML=C.map((c,i)=>`<article class="card"><img loading="lazy" src="${U+c.i}" alt="${c.n}"><div class="b"><h3><bdi>${c.n}</bdi></h3><p>${c.d}</p><ul>${c.l.map(x=>`<li>${x}</li>`).join('')}</ul><div class="price">${c.p} MRU</div><div class="row"><button class="btn pri buy" data-i="${i}">${T('اشترِ الآن','Acheter','Buy now')}</button><a class="btn" href="${c.u}">${T('التفاصيل','Détails','Details')}</a></div></div></article>`).join('');
+$('#cards').innerHTML=C.map((c,i)=>`<article class="card" style="--c:${i?'#0f1747':'#3454b4'}"><div class="cover"><img loading="lazy" src="${U+c.i}" alt="${c.n}"></div><div class="b"><h3><bdi>${c.n}</bdi></h3><p>${c.d}</p><ul>${c.l.map(x=>`<li>${x}</li>`).join('')}</ul><div class="price">${c.p} MRU${i?'<s>500 MRU</s>':''}</div><div class="row"><button class="btn pri buy" data-i="${i}">${T('اشترِ الآن','Acheter','Buy now')}</button><a class="btn" href="${c.u}">${T('عرض الدورة','Voir le cours','View course')}</a></div></div></article>`).join('');
 $('#co').innerHTML=C.map((c,i)=>`<option value="${i}">${c.n}</option>`).join('');
 const PM=[['Bankily','v1784469744/rdhnjzqxyp4qmqsm40ck.png','31708835'],['Masrivi','v1784469739/wftfghzhkm16ndfcpuud.avif','31708835'],['BIM','v1784469733/ay8ln66pk15asfkvp28h.jpg','31708835'],['Sedad','v1789464497/yau8yruich0sebr18qax.jpg','41882214']];
 $('#pms').innerHTML=PM.map((p,i)=>`<div class="pm"><label><input type="radio" name="pm" value="${i}" ${i?'':'checked'}><img loading="lazy" src="${U+p[1]}" alt=""><span><b>${p[0]}</b><br><bdi>${p[2]}</bdi></span></label><button type="button" class="btn copy" data-n="${p[2]}">${T('نسخ','Copier','Copy')}</button></div>`).join('');
@@ -197,7 +115,8 @@ $$('#nav a').forEach(a=>a.onclick=()=>menu(false));
 addEventListener('keydown',e=>{if(e.key=='Escape')menu(false)});
 $$('.buy').forEach(b=>b.onclick=()=>{$('#co').value=b.dataset.i;$('#err').textContent='';show();$('#order').showModal()});
 $$('dialog').forEach(d=>{d.addEventListener('click',e=>{const r=d.getBoundingClientRect();if(e.target==d&&(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom))d.close()});d.querySelector('.x').onclick=()=>d.close()});
-$('#see').onclick=()=>$('#promo').close();
+$('#see').onclick=()=>{$('#promo').close();$('#co').value=1;show();$('#order').showModal()};
+$$('.shot').forEach(b=>b.onclick=()=>{$('#zoom img').src=b.firstChild.src;$('#zoom').showModal()});
 $$('.copy').forEach(b=>b.onclick=async()=>{const s=b.firstChild;try{await navigator.clipboard.writeText(b.dataset.n);s.textContent='✓';setTimeout(()=>s.textContent=s.dataset[lang],1500)}catch(e){$('#err').textContent=b.dataset.n}});
 $('#form').onsubmit=e=>{e.preventDefault();const n=$('#nm').value.trim(),p=$('#ph').value.trim(),k=L.indexOf(lang);
 if(n.length<2||p.replace(/\D/g,'').length<8){$('#err').textContent=['أدخل اسمك ورقم هاتف صحيحًا.','Saisissez votre nom et un numéro valide.','Enter your name and a valid phone number.'][k];return}
@@ -205,7 +124,7 @@ const h=[['مرحبا، أريد شراء دورة على Valide','الدورة'
 const m=[h[0],`${h[1]}: ${C[$('#co').value].n}`,`${h[2]}: ${n}`,`${h[3]}: ${p}`,`${h[4]}: ${PM[$('[name=pm]:checked').value][0]}`,`${h[5]}: ${total()} MRU`,...($('#fc').checked?[h[6]]:[]),h[7]].join('\n');
 location.href='https://wa.me/22231708835?text='+encodeURIComponent(m)};
 $('#yr').textContent=new Date().getFullYear();
-setTimeout(()=>{try{if(sessionStorage.getItem('validePromo')||$('#order').open)return;sessionStorage.setItem('validePromo',1)}catch(e){}if(!$('#order').open)$('#promo').showModal()},8000);
+setTimeout(()=>{try{if(sessionStorage.getItem('validePromo')||$('dialog[open]'))return;sessionStorage.setItem('validePromo',1)}catch(e){}if(!$('dialog[open]'))$('#promo').showModal()},8000);
 </script>
 </body>
 </html>
