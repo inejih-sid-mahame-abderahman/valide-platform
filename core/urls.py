@@ -1,5 +1,6 @@
 # core/urls.py
 from django.urls import path
+from django.views.generic import TemplateView
 
 from core import views_courses
 from . import views
