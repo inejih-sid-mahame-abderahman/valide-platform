@@ -40,6 +40,17 @@ urlpatterns = [
     # =========================================================
     # ADMIN PANEL
     # =========================================================
+      # NEW: serve the two course landing pages
+    path(
+        "algorithms.html",
+        TemplateView.as_view(template_name="algorithms.html"),
+        name="algorithms_landing",
+    ),
+    path(
+        "architechuredesordinatures.html",
+        TemplateView.as_view(template_name="architechuredesordinatures.html"),
+        name="architecture_landing",
+    ),
     path('panel/login/',       views.admin_login,       name='admin_login'),
     path('panel/logout/',      views.admin_logout,      name='admin_logout'),
 # core/urls.py — أضف هذا السطر داخل urlpatterns
