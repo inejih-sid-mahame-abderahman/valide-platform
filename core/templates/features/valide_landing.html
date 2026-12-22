@@ -5,8 +5,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#1b2f7a">
-<title>Valide — CV Algorithmes مجانًا + كورسا Algorithmes & Architecture | 200 MRU</title>
-<meta name="description" content="امتحانك غدًا؟ حمّل الآن مجانًا CV Algorithmes + Notebook Cheat Sheet للتحضير السريع. ثم اشترك في كورسي Algorithmes و Architecture des Ordinateurs بسعر 200 أوقية جديدة فقط.">
+<title>Valide — CV Algorithmes + CV Architecture مجانًا | كورسان بـ 200 MRU</title>
+<meta name="description" content="امتحانك غدًا؟ حمّل الآن مجانًا CV Algorithmes + CV Architecture des Ordinateurs. ثم اشترك في كورسي Algorithmes و Architecture بسعر 200 أوقية جديدة فقط (بدل 700).">
 <meta name="robots" content="index, follow">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -159,6 +159,41 @@ header#nav{
 .cv-banner p{color:#7a6a2a;font-size:15px;line-height:1.7}
 .cv-banner .cv-actions{display:flex;gap:10px;flex-wrap:wrap;flex-direction:column}
 .cv-banner .cv-actions .btn{width:100%;padding:12px 26px;font-size:15px}
+
+/* ============ TWO GIFTS GRID ============ */
+.gifts-grid{
+  display:grid;gap:22px;grid-template-columns:repeat(auto-fit,minmax(340px,1fr));
+  max-width:1080px;margin:0 auto;
+}
+.gift-card{
+  background:linear-gradient(135deg,#fff9d6,#fef3c7);
+  border:2px dashed #e0b400;border-radius:22px;
+  padding:26px 24px;
+  display:flex;flex-direction:column;gap:14px;
+  box-shadow:0 10px 34px rgba(224,180,0,.18);
+  position:relative;overflow:hidden;
+}
+.gift-card::before{
+  content:"🎁";
+  position:absolute;top:-8px;right:-8px;
+  font-size:48px;opacity:.15;transform:rotate(15deg);
+}
+.gift-card .gc-head{display:flex;gap:14px;align-items:center}
+.gift-card .gc-ic{
+  width:64px;height:64px;border-radius:16px;
+  background:linear-gradient(135deg,#f7c948,#f5b301);
+  display:grid;place-items:center;font-size:30px;flex:none;
+  box-shadow:0 6px 18px rgba(247,201,72,.4);
+}
+.gift-card .gc-title{font-size:19px;color:var(--ink);font-weight:800;line-height:1.3}
+.gift-card .gc-sub{font-size:13px;color:#7a6a2a;font-weight:600}
+.gift-card p{color:#7a6a2a;font-size:14.5px;line-height:1.7;flex:1}
+.gift-card .gc-actions{display:flex;gap:10px;flex-wrap:wrap}
+.gift-card .gc-actions .btn{flex:1;padding:11px 20px;font-size:14.5px;min-width:140px}
+.gift-card .gc-actions .btn.outline{
+  color:var(--navy);border-color:var(--navy);background:#fff;
+}
+.gift-card .gc-actions .btn.outline:hover{background:var(--navy);color:#fff}
 
 /* ============ PRICE BOX ============ */
 .price-box{
@@ -423,8 +458,7 @@ footer{
   .hero{height:80vh;min-height:540px}
   .sec{padding:52px 0}
   .modal{max-width:100%;border-radius:16px}
-  .cv-banner{flex-direction:column;text-align:center}
-  .cv-banner .cv-actions{width:100%}
+  .gifts-grid{grid-template-columns:1fr}
 }
 @media(max-width:520px){
   .nav-inner{padding:10px 14px}
@@ -434,6 +468,7 @@ footer{
   .hero h1{font-size:26px}
   .course-actions{flex-direction:column}
   .details-actions{flex-direction:column}
+  .gift-card .gc-actions{flex-direction:column}
 }
 @media(prefers-reduced-motion:reduce){
   *{animation:none!important;transition:none!important}
@@ -450,7 +485,7 @@ footer{
       <span>Valide</span>
     </a>
     <nav class="nav-links">
-      <a href="#cv">🎁 هدية مجانية</a>
+      <a href="#cv">🎁 هديتان مجانيتان</a>
       <a href="#courses">الكورسان</a>
       <a href="#features">لماذا نحن</a>
       <a href="#faq">الأسئلة</a>
@@ -477,40 +512,67 @@ footer{
   <div class="hero-content">
     <div class="hero-badge">
       <span class="dot"></span>
-      <span>امتحانك غدًا؟ — هدية مجانية للتحضير السريع</span>
+      <span>امتحانك غدًا؟ — هديتان مجانيتان للتحضير السريع</span>
     </div>
-    <h1>CV Algorithmes + <span class="grad">Notebook Cheat Sheet</span><br>مجانًا — للتحضير لامتحان الغد</h1>
+    <h1>CV Algorithmes + <span class="grad">CV Architecture</span><br>مجانًا — للتحضير لامتحان الغد</h1>
     <p class="lead">
-      حمّل الآن مجانًا <b>السيرة الذاتية للخوارزميات</b> + <b>Notebook Cheat Sheet</b> —
+      حمّل الآن مجانًا <b>السيرة الذاتية للخوارزميات</b> + <b>السيرة الذاتية لمعمارية الحاسوب</b> —
       ملخص شامل، خطوات الحل، وأمثلة عملية. ثم اكتشف كورسي
-      <b>Algorithmes</b> و <b>Architecture des Ordinateurs</b> بسعر <b>200 MRU</b> فقط.
+      <b>Algorithmes</b> و <b>Architecture des Ordinateurs</b> بسعر <b>200 MRU</b> فقط (بدل 700).
     </p>
     <div class="hero-cta">
-      <a href="{{ cv_download_url }}" target="_blank" rel="noopener" class="btn yel">⬇️ حمّل الهدية مجانًا</a>
+      <a href="{{ cv_download_url }}" target="_blank" rel="noopener" class="btn yel">⬇️ حمّل CV Algorithmes</a>
+      <a href="{{ arch_download_url }}" target="_blank" rel="noopener" class="btn yel">⬇️ حمّل CV Architecture</a>
       <a href="#courses" class="btn outline">🎓 اكتشف الكورسين</a>
     </div>
   </div>
 </section>
 
-<!-- ============ FREE CV + NOTEBOOK BANNER ============ -->
+<!-- ============ FREE CV + NOTEBOOK BANNER (2 GIFTS) ============ -->
 <section class="sec" id="cv">
   <div class="w">
-    <h2>🎁 <span class="hl">هدية مجانية</span> — للتحضير لامتحان الغد</h2>
+    <h2>🎁 <span class="hl">هديتان مجانيتان</span> — للتحضير لامتحان الغد</h2>
     <p class="sub">لا تحتاج إلى دفع أو تسجيل — حمّل الآن واستعد لامتحانك.</p>
 
-    <div class="cv-banner">
-      <div class="cv-ic">📄</div>
-      <div class="cv-txt">
-        <h3>السيرة الذاتية الكاملة للخوارزميات + Notebook Cheat Sheet</h3>
+    <div class="gifts-grid">
+      <!-- 🎁 Gift 1: CV Algorithmes -->
+      <div class="gift-card">
+        <div class="gc-head">
+          <div class="gc-ic">📄</div>
+          <div>
+            <div class="gc-title">CV Algorithmes</div>
+            <div class="gc-sub">السيرة الذاتية الكاملة للخوارزميات</div>
+          </div>
+        </div>
         <p>
           <b>CV Algorithmes</b>: ملخص شامل، خطوات الحل، أمثلة عملية.<br>
           <b>Notebook Cheat Sheet</b>: ورقة مراجعة سريعة — كل ما تحتاجه للامتحان في مكان واحد.<br>
           <span style="color:var(--red);font-weight:800">مجاني 100% — بدون تسجيل.</span>
         </p>
+        <div class="gc-actions">
+          <a href="{{ cv_download_url }}" class="btn yel" target="_blank" rel="noopener">⬇️ تحميل مجاني</a>
+          <a href="{{ cv_url }}" class="btn outline" target="_blank" rel="noopener">👁️ معاينة</a>
+        </div>
       </div>
-      <div class="cv-actions">
-        <a href="{{ cv_download_url }}" class="btn yel" target="_blank" rel="noopener">⬇️ تحميل مجاني</a>
-        <a href="{{ cv_url }}" class="btn outline" style="color:var(--navy);border-color:var(--navy)" target="_blank" rel="noopener">👁️ معاينة</a>
+
+      <!-- 🎁 Gift 2: CV Architecture des Ordinateurs -->
+      <div class="gift-card">
+        <div class="gc-head">
+          <div class="gc-ic">🏛️</div>
+          <div>
+            <div class="gc-title">CV Architecture des Ordinateurs</div>
+            <div class="gc-sub">السيرة الذاتية الكاملة لمعمارية الحاسوب</div>
+          </div>
+        </div>
+        <p>
+          <b>CV Architecture</b>: ملخص شامل لمكونات الحاسوب، الدوائر المنطقية، والأنظمة العددية.<br>
+          <b>خطوات الحل</b>: شرح مبسّط بالحسانية والمصطلحات الفرنسية.<br>
+          <span style="color:var(--red);font-weight:800">مجاني 100% — بدون تسجيل.</span>
+        </p>
+        <div class="gc-actions">
+          <a href="{{ arch_download_url }}" class="btn yel" target="_blank" rel="noopener">⬇️ تحميل مجاني</a>
+          <a href="{{ arch_url }}" class="btn outline" target="_blank" rel="noopener">👁️ معاينة</a>
+        </div>
       </div>
     </div>
   </div>
@@ -520,12 +582,12 @@ footer{
 <section class="sec alt" id="courses">
   <div class="w">
     <h2>الكورسان <span class="hl">المتاحان</span></h2>
-    <p class="sub">كورسان عمليان — سعر واحد فقط <b>200 أوقية جديدة</b> بدل 500.</p>
+    <p class="sub">كورسان عمليان — سعر واحد فقط <b>200 أوقية جديدة</b> بدل 700.</p>
 
     <div class="price-box">
       <div class="old-price">{{ old_price }} أوقية جديدة</div>
       <div class="new-price">{{ price }} <small>أوقية جديدة</small></div>
-      <span class="save">وفّر 60%</span>
+      <span class="save">وفّر أكثر من 70%</span>
       <p class="price-note">دفعة واحدة · وصول مدى الحياة · بدون اشتراك شهري</p>
       <a href="#courses" class="btn block">اشترك الآن بـ {{ price }} MRU</a>
     </div>
@@ -604,8 +666,8 @@ footer{
     <p class="sub">كل ما تحتاج معرفته قبل الاشتراك.</p>
     <div class="faq">
       <details>
-        <summary>هل الهدية (CV + Notebook) مجانية فعلًا؟</summary>
-        <p>نعم — مجانية 100%. حمّلها من الزر أعلى الصفحة، دون أي دفع أو تسجيل. مصممة خصيصًا للطالب الذي عنده امتحان غدًا.</p>
+        <summary>هل الهديتان (CV Algorithmes + CV Architecture) مجانيتان فعلًا؟</summary>
+        <p>نعم — مجانيتان 100%. حمّلهما من الأزرار أعلى الصفحة، دون أي دفع أو تسجيل. مصممتان خصيصًا للطالب الذي عنده امتحان غدًا.</p>
       </details>
       <details>
         <summary>هل يمكنني الشراء بدون حساب؟</summary>
@@ -613,7 +675,7 @@ footer{
       </details>
       <details>
         <summary>كيف يتم الدفع؟</summary>
-        <p>نوفّر عدة وسائل دفع محلية: <b>بنكيلي، مصرفي، بيم بانك، سداد</b>. بعد اختيار الوسيلة، انسخ رقم الحساب، حوّل المبلغ، وأرسل صورة التحويل عبر واتساب. سنؤكد طلبك ونفتح لك الوصول.</p>
+        <p>نوفّر عدة وسائل دفع محلية: <b>بنكيلي، مصرفي، بيم بانك، سداد</b>. بعد اختيار الوسيلة، انسخ رقم الحساب، حوّل المبلغ (200 أوقية جديدة)، وأرسل صورة التحويل عبر واتساب. سنؤكد طلبك ونفتح لك الوصول.</p>
       </details>
       <details>
         <summary>هل الكورسان مناسبان للمبتدئين؟</summary>
@@ -633,7 +695,7 @@ footer{
     <div class="foot-col">
       <h4>روابط سريعة</h4>
       <a href="{% url 'core:home' %}">الرئيسية</a>
-      <a href="#cv">الهدية المجانية</a>
+      <a href="#cv">الهديتان المجانيتان</a>
       <a href="#courses">الكورسان</a>
       <a href="{% url 'core:student_login' %}">تسجيل الدخول</a>
     </div>
@@ -716,7 +778,7 @@ footer{
         🔒 <b>كيف تدفع؟</b><br>
         1. اختر وسيلة الدفع المناسبة.<br>
         2. اضغط «نسخ» لنسخ رقم الحساب.<br>
-        3. حوّل المبلغ ({{ price }} أوقية جديدة) إلى رقم الحساب.<br>
+        3. حوّل المبلغ (<b>{{ price }} أوقية جديدة</b>) إلى رقم الحساب.<br>
         4. اضغط «إرسال الطلب عبر واتساب» وأرسل صورة التحويل.
       </p>
 
@@ -752,6 +814,9 @@ footer{
   'use strict';
   const $  = (s, ctx) => (ctx||document).querySelector(s);
   const $$ = (s, ctx) => [...(ctx||document).querySelectorAll(s)];
+
+  // ============ ⚠️ السعر الثابت (200 MRU) — لا يعتمد على DB ============
+  const FIXED_PRICE = {{ price|default:200 }};
 
   // ============ Toast ============
   let toastTimer = null;
@@ -876,7 +941,7 @@ footer{
     if (!detailsModal.classList.contains('show')) document.body.style.overflow = '';
   }
 
-  // ============ WhatsApp link ============
+  // ============ WhatsApp link — ⚠️ يستعمل FIXED_PRICE بدل c.price ============
   function updateWhatsAppLink(){
     const c = currentCourse;
     if (!c) return;
@@ -888,7 +953,7 @@ footer{
 
 👤 الاسم: ${name || '—'}
 📞 الهاتف: ${phone || '—'}
-💰 السعر: ${c.price} أوقية جديدة
+💰 السعر: ${FIXED_PRICE} أوقية جديدة
 ${method ? '💳 وسيلة الدفع: ' + method.name + '\n📋 رقم الحساب: ' + method.account + '\n' : ''}
 سأرسل صورة التحويل الآن.`;
     $('#buy-wa').href = 'https://wa.me/{{ whatsapp }}?text=' + encodeURIComponent(msg);
