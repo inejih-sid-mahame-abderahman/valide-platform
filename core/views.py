@@ -2494,11 +2494,18 @@ from django.shortcuts import render
 from django.db.models import Prefetch
 from .models import Course, Module
 
+# =========================================================
+# VALIDE LANDING — CV Algorithmes + CV Architecture (200 MRU)
+# =========================================================
+from django.shortcuts import render
+from django.db.models import Prefetch
+from .models import Course, Module
+
 def valide_landing(request):
     """
-    صفحة هبوط مستقلة: كورسان (Algorithmes + Architecture) بسعر 200 MRU.
-    - تركيز أساسي: تحميل مجاني لـ CV Algorithmes + Notebook Cheat Sheet (تحضير للامتحان).
-    - وسائل الدفع المحلية داخل نافذة الشراء.
+    صفحة هبوط مستقلة: كورسان (Algorithmes + Architecture) بسعر 200 MRU ثابت.
+    - هديتان مجانيتان: CV Algorithmes + CV Architecture.
+    - السعر ثابت في الكود (200) — لا يعتمد على price من DB.
     """
     TARGET_SLUGS = ['algorithmes', 'architecture-des-ordinateurs', 'algorithme', 'architecture']
 
@@ -2533,40 +2540,24 @@ def valide_landing(request):
             if len(target) >= 2:
                 break
 
-    # وسائل الدفع المحلية (نفس أرقام الحساب)
     payment_methods = [
-        {
-            'slug': 'bankily',
-            'name': 'بنكيلي / Bankily',
-            'account': '31708835',
-            'icon': '🏦',
-        },
-        {
-            'slug': 'masrivi',
-            'name': 'مصرفي / Masrivi',
-            'account': '31708835',
-            'icon': '💳',
-        },
-        {
-            'slug': 'bim',
-            'name': 'بيم بانك / BIM',
-            'account': '31708835',
-            'icon': '🏛️',
-        },
-        {
-            'slug': 'sedad',
-            'name': 'سداد / Sedad',
-            'account': '41882214',
-            'icon': '💰',
-        },
+        {'slug': 'bankily', 'name': 'بنكيلي / Bankily', 'account': '31708835', 'icon': '🏦'},
+        {'slug': 'masrivi', 'name': 'مصرفي / Masrivi',  'account': '31708835', 'icon': '💳'},
+        {'slug': 'bim',     'name': 'بيم بانك / BIM',   'account': '31708835', 'icon': '🏛️'},
+        {'slug': 'sedad',   'name': 'سداد / Sedad',     'account': '41882214', 'icon': '💰'},
     ]
 
     return render(request, 'features/valide_landing.html', {
         'courses': target,
-        'cv_url': 'https://drive.google.com/file/d/1ymxLHipL2ghXJj58NKwF-4msTmn_4NtO/view?usp=sharing',
+        # 🎁 هدية 1: CV Algorithmes
+        'cv_url':          'https://drive.google.com/file/d/1ymxLHipL2ghXJj58NKwF-4msTmn_4NtO/view?usp=sharing',
         'cv_download_url': 'https://drive.google.com/uc?export=download&id=1ymxLHipL2ghXJj58NKwF-4msTmn_4NtO',
+        # 🎁 هدية 2: CV Architecture des Ordinateurs
+        'arch_url':          'https://drive.google.com/file/d/12tqYtyamXl6jhLKjATB4tmeZYVtmWk6m/view?usp=sharing',
+        'arch_download_url': 'https://drive.google.com/uc?export=download&id=12tqYtyamXl6jhLKjATB4tmeZYVtmWk6m',
+        # 💰 سعر ثابت (موش من DB)
         'price': 200,
-        'old_price': 500,
+        'old_price': 700,
         'whatsapp': '22231708835',
         'payment_methods': payment_methods,
     })
