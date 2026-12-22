@@ -42,14 +42,14 @@ urlpatterns = [
     # ADMIN PANEL
     # =========================================================
       # NEW: serve the two course landing pages
-    path(
+  path(
         "algorithms.html",
-        TemplateView.as_view(template_name="algorithms.html"),
+        TemplateView.as_view(template_name="features/algorithms.html"),
         name="algorithms_landing",
     ),
     path(
         "architechuredesordinatures.html",
-        TemplateView.as_view(template_name="architechuredesordinatures.html"),
+        TemplateView.as_view(template_name="features/architechuredesordinatures.html"),
         name="architecture_landing",
     ),
     path('panel/login/',       views.admin_login,       name='admin_login'),
