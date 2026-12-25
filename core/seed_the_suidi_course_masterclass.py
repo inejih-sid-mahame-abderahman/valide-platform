@@ -137,7 +137,7 @@ def build_course():
         thumbnail_url=COURSE_THUMBNAIL,
         intro_video_url='',
         price=Decimal('300.00'),
-        old_price=Decimal('500.00'),
+        old_price=Decimal('900.00'),
         is_open=True,
         is_active=True,
         total_students=0,
