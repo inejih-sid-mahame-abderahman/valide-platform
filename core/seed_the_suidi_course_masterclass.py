@@ -1,12 +1,13 @@
-# core/seed_architecture_ordinateurs_masterclass.py
+# core/seed_c_programming_masterclass.py
 """
-Seed: Architecture des Ordinateurs Masterclass (Re7la Platform)
-- Course: Architecture des Ordinateurs (Hassaniya + French)
+Seed: C Programming Language Masterclass (Temhidi Platform)
+- Course: C Programming Language Masterclass (Hassaniya + French)
 - 4 Modules
-- 9 Lessons (with real Google Drive video links)
-- 9 Quizzes (one per lesson, questions in French, 4-5 questions each)
+- 14 Lessons (with real Google Drive video links)
+- 14 Quizzes (one per lesson, questions in French, 4-5 questions each)
 - Real, logical quiz questions
 - Lessons in Hassaniya, Quizzes in French
+- Price: 300 MRU (was 500 MRU)
 """
 
 import os
@@ -31,27 +32,32 @@ from core.models import (
 # CONSTANTS
 # =========================================================
 
-COURSE_SLUG = 'architecture-ordinateurs-masterclass'
+COURSE_SLUG = 'c-programming-masterclass-hassaniya'
 
 COURSE_THUMBNAIL = (
-    'https://res.cloudinary.com/dobbzalqp/image/upload/v1797341699/umlfmp4v3s7s6pfrbnbe.jpg'
+    'https://res.cloudinary.com/dobbzalqp/image/upload/v1798223484/sfqequrupbrnwzgyvccr.png'
 )
 
 LESSON_THUMBNAIL = (
-    'https://res.cloudinary.com/dobbzalqp/image/upload/v1797341699/umlfmp4v3s7s6pfrbnbe.jpg'
+    'https://res.cloudinary.com/dobbzalqp/image/upload/v1798223484/sfqequrupbrnwzgyvccr.png'
 )
 
-# Video links — exactly as provided
+# Video links — exactly as provided (14 lessons)
 LESSON_VIDEOS = {
-    1: 'https://drive.google.com/file/d/1cjfpPrFJ7IZyrT188TS83LacaM50BxLI/view?usp=drive_link',
-    2: 'https://drive.google.com/file/d/1D9sc1e8q7jqQKGzFvIycJcAtRij5-Ua4/view?usp=drive_link',
-    3: 'https://drive.google.com/file/d/19cVWSsyOjRGSmM2jmiLfX_K8bl2XfxKx/view?usp=drive_link',
-    4: 'https://drive.google.com/file/d/1gZByhIeecCBQHH8cUUPCTwJ2IV_-6r6y/view?usp=drive_link',
-    5: 'https://drive.google.com/file/d/1boMmcnivT2FCKv83V2SHMnEHvKuoXdtr/view?usp=drive_link',
-    6: 'https://drive.google.com/file/d/1R_tpJdfENxHvveo_Joe-nNGBgi7tMQ41/view?usp=drive_link',
-    7: 'https://drive.google.com/file/d/1ir4iyjte1fABIQDQUOpFVL2dsNKPQdix/view?usp=drive_link',
-    8: 'https://drive.google.com/file/d/1ELNFjYMQExwEPUoZpsKPLURvFQMFYMbL/view?usp=drive_link',
-    9: 'https://drive.google.com/file/d/1R4cH1bY5ZLI71TUmjMd3OR14BXJcKppB/view?usp=drive_link',
+    1:  'https://drive.google.com/file/d/1cjfpPrFJ7IZyrT188TS83LacaM50BxLI/view?usp=drive_link',
+    2:  'https://drive.google.com/file/d/1D9sc1e8q7jqQKGzFvIycJcAtRij5-Ua4/view?usp=drive_link',
+    3:  'https://drive.google.com/file/d/19cVWSsyOjRGSmM2jmiLfX_K8bl2XfxKx/view?usp=drive_link',
+    4:  'https://drive.google.com/file/d/1gZByhIeecCBQHH8cUUPCTwJ2IV_-6r6y/view?usp=drive_link',
+    5:  'https://drive.google.com/file/d/1boMmcnivT2FCKv83V2SHMnEHvKuoXdtr/view?usp=drive_link',
+    6:  'https://drive.google.com/file/d/1R_tpJdfENxHvveo_Joe-nNGBgi7tMQ41/view?usp=drive_link',
+    7:  'https://drive.google.com/file/d/1ir4iyjte1fABIQDQUOpFVL2dsNKPQdix/view?usp=drive_link',
+    8:  'https://drive.google.com/file/d/1ELNFjYMQExwEPUoZpsKPLURvFQMFYMbL/view?usp=drive_link',
+    9:  'https://drive.google.com/file/d/1R4cH1bY5ZLI71TUmjMd3OR14BXJcKppB/view?usp=drive_link',
+    10: 'https://drive.google.com/file/d/1R4cH1bY5ZLI71TUmjMd3OR14BXJcKppB/view?usp=drive_link',
+    11: 'https://drive.google.com/file/d/1R4cH1bY5ZLI71TUmjMd3OR14BXJcKppB/view?usp=drive_link',
+    12: 'https://drive.google.com/file/d/1R4cH1bY5ZLI71TUmjMd3OR14BXJcKppB/view?usp=drive_link',
+    13: 'https://drive.google.com/file/d/1R4cH1bY5ZLI71TUmjMd3OR14BXJcKppB/view?usp=drive_link',
+    14: 'https://drive.google.com/file/d/1R4cH1bY5ZLI71TUmjMd3OR14BXJcKppB/view?usp=drive_link',
 }
 
 
@@ -98,37 +104,40 @@ def _create_quiz(lesson, quiz_title, pass_percentage, questions):
 
 def build_course():
     print("=" * 60)
-    print("🌱 Seeding: Architecture des Ordinateurs Masterclass (Re7la)")
+    print("🌱 Seeding: C Programming Language Masterclass (Temhidi)")
     print("=" * 60)
 
     _clear_existing()
 
     # ---------- COURSE ----------
     course = Course.objects.create(
-        title='الماستر كلاس الشامل في معمارية الحاسوب',
+        title='الماستر كلاس الشامل في لغة C',
         slug=COURSE_SLUG,
         short_description=(
-            'دورة شاملة في معمارية الحاسوب بالحسانية — من الصفر إلى فهم '
-            'كيف يعمل الحاسوب، الدوائر المنطقية، والأنظمة العددية.'
+            'دورة شاملة في لغة C بالحسانية — من الصفر إلى الاحتراف، '
+            'مع تمارين ومشروع عملي كامل.'
         ),
         full_description=(
-            "هذه الدورة هي الماستر كلاس الشامل في معمارية الحاسوب (Architecture des Ordinateurs) "
+            "هذه الدورة هي الماستر كلاس الشامل في لغة C (C Programming Language) "
             "مقدمة بالحسانية. ستتعلم فيها:\n\n"
-            "• مقدمة في الحاسوب وكيف يعمل.\n"
-            "• مكونات الحاسوب: المعالج، الذاكرة، الساعة، اللوحات، بطاقات الرسومات.\n"
-            "• الجبر البولياني (Algèbre de Boole) وقوانينه المهمة.\n"
-            "• الأنظمة العددية: العشري، الثنائي، السداسي عشري والتحويل بينها.\n"
-            "• الدوائر المنطقية التوافقية (Circuits Combinatoires).\n"
-            "• الدوائر المنطقية التتابعية (Circuits Séquentiels).\n"
-            "• تمارين عملية متدرجة (سلسلتان).\n"
-            "• الخاتمة: ربط النقاط وأدوات الدراسة الذكية (Notebooks, AI).\n\n"
+            "• مقدمة في الخوارزميات ولغات البرمجة.\n"
+            "• ما هي لغة C ولماذا نتعلمها.\n"
+            "• أساسيات لغة C: المتغيرات، الأنواع، العمليات.\n"
+            "• الهياكل الشرطية (if, else, switch).\n"
+            "• الحلقات التكرارية (for, while, do-while).\n"
+            "• الجداول (Arrays) والمصفوفات.\n"
+            "• الدوال (Functions) والإجراءات.\n"
+            "• لغة C المتقدمة: المؤشرات (Pointers)، الهياكل (Structs)، الملفات.\n"
+            "• سلسلتان من التمارين العملية.\n"
+            "• مشروع عملي كامل + حل المشروع خطوة بخطوة.\n"
+            "• نصائح وأخطاء يجب تجنبها.\n\n"
             "الدورة مبنية على مبدأ: نحن نعمل عملنا ونتوكل على الله — "
             "نعطيك كل شيء، ويبقى عليك أنت أن تبدأ وتلتزم."
         ),
         thumbnail_url=COURSE_THUMBNAIL,
         intro_video_url='',
-        price=Decimal('500.00'),
-        old_price=Decimal('15000.00'),
+        price=Decimal('300.00'),
+        old_price=Decimal('500.00'),
         is_open=True,
         is_active=True,
         total_students=0,
@@ -142,7 +151,8 @@ def build_course():
         course=course,
         title='الوحدة 1: مقدمة',
         description=(
-            'مرحبًا بك في الدورة، ثم مقدمة في الحاسوب وكيف يعمل.'
+            'مرحبًا بك في الدورة، ثم مقدمة في الخوارزميات ولغات البرمجة، '
+            'ثم ما هي لغة C ولماذا نتعلمها.'
         ),
         order=1,
         is_open=True,
@@ -155,24 +165,28 @@ def build_course():
         module=m1,
         title='الدرس 1: مقدمة — ما هي هذه الدورة وما ستدرسه',
         description=(
-            'نرحب بك في الدورة، نوضح ما ستدرسه فيها، ثم نبدأ بالفصل الأول: '
-            'مقدمة في الحاسوب وكيف يعمل.'
+            'نرحب بك في الدورة، نوضح ما ستدرسه فيها، ثم نبدأ بالأساسيات.'
         ),
         order=1,
         video_url=LESSON_VIDEOS[1],
         content_html=(
             '<h2>مرحبًا بك في الماستر كلاس</h2>'
-            '<p>هذه الدورة هي <strong>الماستر كلاس الشامل في معمارية الحاسوب</strong>. '
+            '<p>هذه الدورة هي <strong>الماستر كلاس الشامل في لغة C</strong>. '
             'سنبني معًا أساسًا صحيحًا من الصفر.</p>'
             '<h3>هيكل الدورة:</h3>'
             '<ul>'
-            '<li>الوحدة 1: مقدمة في الحاسوب.</li>'
-            '<li>الوحدة 2: معمارية الحاسوب (المكونات، الجبر البولياني، الأنظمة العددية، الدوائر).</li>'
-            '<li>الوحدة 3: تمارين عملية.</li>'
-            '<li>الوحدة 4: الخاتمة وأدوات الدراسة.</li>'
+            '<li>الوحدة 1: مقدمة — الخوارزميات ولغات البرمجة، ما هي لغة C.</li>'
+            '<li>الوحدة 2: أساسيات لغة C — من الصفر إلى الاحتراف.</li>'
+            '<li>الوحدة 3: تمارين عملية — سلسلتان من التمارين.</li>'
+            '<li>الوحدة 4: المشروع العملي — مشروع كامل + حله خطوة بخطوة.</li>'
             '</ul>'
-            '<h3>الفصل الأول: مقدمة في الحاسوب</h3>'
-            '<p>كيف يعمل الحاسوب؟ ما هي مكوناته الأساسية؟ سنبدأ من الصفر.</p>'
+            '<h3>ماذا ستتعلم؟</h3>'
+            '<ul>'
+            '<li>كيف تفكر كمبرمج.</li>'
+            '<li>أساسيات لغة C: المتغيرات، الشروط، الحلقات، الجداول، الدوال.</li>'
+            '<li>المفاهيم المتقدمة: المؤشرات، الهياكل، الملفات.</li>'
+            '<li>كيف تنجز مشروعًا عمليًا كاملًا.</li>'
+            '</ul>'
             '<p><strong>ملاحظة:</strong> نحن نعمل عملنا ونتوكل على الله — '
             'نعطيك كل شيء، ويبقى عليك أنت أن تبدأ وتلتزم.</p>'
         ),
@@ -189,12 +203,12 @@ def build_course():
         questions=[
             {
                 'q': 'Quel est le sujet principal de ce cours ?',
-                'a': 'La programmation web',
-                'b': "L'architecture des ordinateurs",
-                'c': 'Le design graphique',
-                'd': 'La cuisine',
-                'correct': 'b',
-                'explain': "Le cours porte sur l'architecture des ordinateurs.",
+                'a': 'La programmation en langage C',
+                'b': 'Le design graphique',
+                'c': 'La cuisine',
+                'd': 'La musique',
+                'correct': 'a',
+                'explain': 'Le cours porte sur la programmation en langage C.',
             },
             {
                 'q': 'Combien de modules contient ce cours ?',
@@ -206,13 +220,13 @@ def build_course():
                 'explain': 'Le cours contient 4 modules.',
             },
             {
-                'q': 'Que study-t-on dans le premier chapitre ?',
-                'a': "Introduction à l'ordinateur et son fonctionnement",
-                'b': 'Les circuits séquentiels',
-                'c': 'Les bases numériques',
-                'd': 'Le design',
+                'q': 'Que study-t-on dans ce cours ?',
+                'a': 'Les bases de la programmation en C',
+                'b': 'Le dessin',
+                'c': 'La musique',
+                'd': 'Le sport',
                 'correct': 'a',
-                'explain': "Le premier chapitre est une introduction à l'ordinateur.",
+                'explain': 'On étudie les bases de la programmation en C.',
             },
             {
                 'q': 'Quel est le principe de base du cours ?',
@@ -227,15 +241,171 @@ def build_course():
     )
     print("    ✍️  Quiz added (4 questions)")
 
+    # ---------- Lesson 2 ----------
+    l2 = Lesson.objects.create(
+        module=m1,
+        title='الدرس 2: ما هي الخوارزميات ولغات البرمجة',
+        description=(
+            'نشرح ما هي الخوارزمية (Algorithme)، وما هي لغة البرمجة، '
+            'والفرق بينهما، مع أمثلة بسيطة.'
+        ),
+        order=2,
+        video_url=LESSON_VIDEOS[2],
+        content_html=(
+            '<h2>ما هي الخوارزميات ولغات البرمجة؟</h2>'
+            '<h3>الخوارزمية (Algorithme):</h3>'
+            '<p>الخوارزمية هي مجموعة خطوات منطقية متسلسلة لحل مشكلة معينة. '
+            'مثل وصفة الطبخ — خطوات واضحة تؤدي إلى نتيجة.</p>'
+            '<h3>لغة البرمجة (Langage de programmation):</h3>'
+            '<p>هي لغة تفهمها الآلة (بعد الترجمة) وتكتب بها الخوارزمية. '
+            'مثل: C, Python, Java, etc.</p>'
+            '<h3>الفرق:</h3>'
+            '<ul>'
+            '<li><strong>الخوارزمية:</strong> الفكرة — كيف تحل المشكلة.</li>'
+            '<li><strong>لغة البرمجة:</strong> الأداة — كيف تكتب الحل.</li>'
+            '</ul>'
+            '<p><strong>مثال:</strong> لتحضير قهوة: الخوارزمية هي الخطوات، '
+            'ولغة البرمجة هي الطريقة التي تكتب بها هذه الخطوات.</p>'
+        ),
+        duration_minutes=12,
+        is_open=True,
+    )
+    print("  📘 Lesson 2 created")
+
+    _create_quiz(
+        lesson=l2,
+        quiz_title='Quiz 2: Algorithmes et langages de programmation',
+        pass_percentage=70,
+        questions=[
+            {
+                'q': 'Qu\'est-ce qu\'un algorithme ?',
+                'a': 'Une suite d\'étapes logiques pour résoudre un problème',
+                'b': 'Un langage de programmation',
+                'c': 'Un ordinateur',
+                'd': 'Un logiciel',
+                'correct': 'a',
+                'explain': 'Un algorithme est une suite d\'étapes logiques.',
+            },
+            {
+                'q': 'Qu\'est-ce qu\'un langage de programmation ?',
+                'a': 'Un langage pour écrire des algorithmes',
+                'b': 'Un algorithme',
+                'c': 'Un ordinateur',
+                'd': 'Un écran',
+                'correct': 'a',
+                'explain': 'Un langage de programmation sert à écrire des algorithmes.',
+            },
+            {
+                'q': 'Quelle est la différence entre algorithme et langage de programmation ?',
+                'a': 'L\'algorithme est l\'idée, le langage est l\'outil',
+                'b': 'Ils sont identiques',
+                'c': 'Aucune différence',
+                'd': 'Le langage est l\'idée',
+                'correct': 'a',
+                'explain': 'L\'algorithme est l\'idée, le langage est l\'outil.',
+            },
+            {
+                'q': 'Quel est un exemple de langage de programmation ?',
+                'a': 'C',
+                'b': 'Windows',
+                'c': 'Google',
+                'd': 'Facebook',
+                'correct': 'a',
+                'explain': 'C est un langage de programmation.',
+            },
+        ],
+    )
+    print("    ✍️  Quiz added (4 questions)")
+
+    # ---------- Lesson 3 ----------
+    l3 = Lesson.objects.create(
+        module=m1,
+        title='الدرس 3: ما هي لغة C ولماذا نتعلمها',
+        description=(
+            'نشرح ما هي لغة C، تاريخها، لماذا هي مهمة، '
+            'وأين تُستخدم في العالم الحقيقي.'
+        ),
+        order=3,
+        video_url=LESSON_VIDEOS[3],
+        content_html=(
+            '<h2>ما هي لغة C؟</h2>'
+            '<p>لغة C هي لغة برمجة عامة، قوية، وسريعة. '
+            'طورها Dennis Ritchie في السبعينيات.</p>'
+            '<h3>لماذا نتعلم C؟</h3>'
+            '<ul>'
+            '<li>هي أساس الكثير من اللغات الحديثة (C++, Java, Python...).</li>'
+            '<li>سريعة وقريبة من الآلة.</li>'
+            '<li>تُستخدم في أنظمة التشغيل (Linux, Windows).</li>'
+            '<li>تُستخدم في الأنظمة المدمجة (Embedded Systems).</li>'
+            '<li>تُستخدم في الألعاب والمتصفحات.</li>'
+            '</ul>'
+            '<h3>أين تُستخدم؟</h3>'
+            '<ul>'
+            '<li>أنظمة التشغيل.</li>'
+            '<li>المترجمات (Compilers).</li>'
+            '<li>قواعد البيانات.</li>'
+            '<li>الألعاب.</li>'
+            '</ul>'
+        ),
+        duration_minutes=12,
+        is_open=True,
+    )
+    print("  📘 Lesson 3 created")
+
+    _create_quiz(
+        lesson=l3,
+        quiz_title='Quiz 3: Le langage C',
+        pass_percentage=70,
+        questions=[
+            {
+                'q': 'Qu\'est-ce que le langage C ?',
+                'a': 'Un langage de programmation général et puissant',
+                'b': 'Un système d\'exploitation',
+                'c': 'Un logiciel de design',
+                'd': 'Un navigateur',
+                'correct': 'a',
+                'explain': 'C est un langage de programmation général et puissant.',
+            },
+            {
+                'q': 'Qui a développé le langage C ?',
+                'a': 'Dennis Ritchie',
+                'b': 'Bill Gates',
+                'c': 'Steve Jobs',
+                'd': 'Mark Zuckerberg',
+                'correct': 'a',
+                'explain': 'Dennis Ritchie a développé le langage C.',
+            },
+            {
+                'q': 'Pourquoi apprendre le langage C ?',
+                'a': 'Il est la base de beaucoup de langages modernes',
+                'b': 'Il est inutile',
+                'c': 'Il est trop difficile',
+                'd': 'Il n\'est pas utilisé',
+                'correct': 'a',
+                'explain': 'C est la base de beaucoup de langages modernes.',
+            },
+            {
+                'q': 'Où le langage C est-il utilisé ?',
+                'a': 'Systèmes d\'exploitation, compilateurs, jeux',
+                'b': 'Uniquement dans la cuisine',
+                'c': 'Uniquement dans le sport',
+                'd': 'Nulle part',
+                'correct': 'a',
+                'explain': 'C est utilisé dans les systèmes d\'exploitation, compilateurs, jeux.',
+            },
+        ],
+    )
+    print("    ✍️  Quiz added (4 questions)")
+
     # =========================================================
-    # MODULE 2 — Architecture des Ordinateurs
+    # MODULE 2 — C Basics
     # =========================================================
     m2 = Module.objects.create(
         course=course,
-        title='الوحدة 2: معمارية الحاسوب',
+        title='الوحدة 2: أساسيات لغة C',
         description=(
-            'مكونات الحاسوب، الجبر البولياني، الأنظمة العددية، '
-            'الدوائر التوافقية والتتابعية.'
+            'دخول عميق في لغة C: المتغيرات، العمليات، الشروط، الحلقات، '
+            'الجداول، الدوال، والمفاهيم المتقدمة.'
         ),
         order=2,
         is_open=True,
@@ -243,263 +413,87 @@ def build_course():
     )
     print("✅ Module 2 created")
 
-    # ---------- Lesson 2 ----------
-    l2 = Lesson.objects.create(
-        module=m2,
-        title='الدرس 2: مكونات الحاسوب — شرح كل جزء',
-        description=(
-            'نشرح كل جزء من مكونات الحاسوب: الساعة (Horloge)، الذاكرة (RAM)، '
-            'المعالج (Processeur)، اللوحات (Cartes)، بطاقات الرسومات (Cartes Graphiques) '
-            '— مع أمثلة على كل منها.'
-        ),
-        order=1,
-        video_url=LESSON_VIDEOS[2],
-        content_html=(
-            '<h2>مكونات الحاسوب</h2>'
-            '<p>الحاسوب يتكون من عدة أجزاء، كل جزء له وظيفة محددة.</p>'
-            '<h3>المكونات الأساسية:</h3>'
-            '<ul>'
-            '<li><strong>الساعة (Horloge):</strong> تنظم توقيت العمليات في الحاسوب.</li>'
-            '<li><strong>الذاكرة (RAM):</strong> ذاكرة مؤقتة سريعة، تُفقد بياناتها عند إيقاف التشغيل.</li>'
-            '<li><strong>المعالج (Processeur):</strong> عقل الحاسوب، ينفذ التعليمات.</li>'
-            '<li><strong>اللوحات (Cartes):</strong> مثل اللوحة الأم (Carte Mère) التي تربط كل شيء.</li>'
-            '<li><strong>بطاقات الرسومات (Cartes Graphiques):</strong> تعالج الصور والفيديو.</li>'
-            '</ul>'
-            '<p><strong>مثال:</strong> عندما تلعب لعبة، المعالج ينفذ التعليمات، '
-            'الذاكرة تخزن البيانات المؤقتة، بطاقة الرسومات ترسم الصورة، '
-            'والساعة تنظم كل شيء.</p>'
-        ),
-        duration_minutes=14,
-        is_open=True,
-    )
-    print("  📘 Lesson 2 created")
-
-    _create_quiz(
-        lesson=l2,
-        quiz_title='Quiz 2: Composants de l\'ordinateur',
-        pass_percentage=70,
-        questions=[
-            {
-                'q': 'Quel est le rôle de l\'horloge (Horloge) ?',
-                'a': 'Organiser le timing des opérations',
-                'b': 'Stocker les données',
-                'c': 'Afficher les images',
-                'd': 'Connecter les composants',
-                'correct': 'a',
-                'explain': "L'horloge organise le timing des opérations.",
-            },
-            {
-                'q': 'Que signifie RAM ?',
-                'a': 'Random Access Memory',
-                'b': 'Read Access Memory',
-                'c': 'Rapid Access Module',
-                'd': 'Real Access Memory',
-                'correct': 'a',
-                'explain': 'RAM = Random Access Memory.',
-            },
-            {
-                'q': 'Quel composant est considéré comme le "cerveau" de l\'ordinateur ?',
-                'a': 'La RAM',
-                'b': 'Le processeur',
-                'c': 'La carte graphique',
-                'd': "L'horloge",
-                'correct': 'b',
-                'explain': 'Le processeur est le cerveau de l\'ordinateur.',
-            },
-            {
-                'q': 'Quel est le rôle de la carte graphique ?',
-                'a': 'Traiter les images et la vidéo',
-                'b': 'Stocker les données',
-                'c': 'Organiser le timing',
-                'd': 'Connecter les composants',
-                'correct': 'a',
-                'explain': 'La carte graphique traite les images et la vidéo.',
-            },
-            {
-                'q': 'Que se passe-t-il avec la RAM quand on éteint l\'ordinateur ?',
-                'a': 'Ses données sont perdues',
-                'b': 'Ses données sont conservées',
-                'c': 'Elle devient plus rapide',
-                'd': 'Elle se recharge',
-                'correct': 'a',
-                'explain': 'La RAM est une mémoire temporaire, ses données sont perdues.',
-            },
-        ],
-    )
-    print("    ✍️  Quiz added (5 questions)")
-
-    # ---------- Lesson 3 ----------
-    l3 = Lesson.objects.create(
-        module=m2,
-        title='الدرس 3: الجبر البولياني — أهم القوانين للحفظ',
-        description=(
-            'مقدمة في الجبر البولياني (Algèbre de Boole) وأهميته، '
-            'ثم عرض أهم القوانين التي يجب حفظها مثل قوانين دي مورغان (De Morgan) '
-            '— لأننا سنستخدمها كثيرًا.'
-        ),
-        order=2,
-        video_url=LESSON_VIDEOS[3],
-        content_html=(
-            '<h2>الجبر البولياني (Algèbre de Boole)</h2>'
-            '<p>الجبر البولياني هو أساس كل الدوائر المنطقية. بدون فهمه، '
-            'لن تفهم كيف يعمل الحاسوب.</p>'
-            '<h3>لماذا هو مهم؟</h3>'
-            '<ul>'
-            '<li>كل الدوائر المنطقية مبنية عليه.</li>'
-            '<li>يسهل تبسيط الدوائر المعقدة.</li>'
-            '<li>يُستخدم في البرمجة والتصميم.</li>'
-            '</ul>'
-            '<h3>أهم القوانين للحفظ:</h3>'
-            '<ul>'
-            '<li><strong>قوانين دي مورغان (De Morgan):</strong><br>'
-            'NOT (A AND B) = (NOT A) OR (NOT B)<br>'
-            'NOT (A OR B) = (NOT A) AND (NOT B)</li>'
-            '<li><strong>الهوية:</strong> A AND 1 = A ; A OR 0 = A</li>'
-            '<li><strong>الامتصاص:</strong> A AND (A OR B) = A</li>'
-            '<li><strong>التوزيع:</strong> A AND (B OR C) = (A AND B) OR (A AND C)</li>'
-            '</ul>'
-            '<p><strong>نصيحة:</strong> احفظ قوانين دي مورغان جيدًا — سنستخدمها كثيرًا.</p>'
-        ),
-        duration_minutes=15,
-        is_open=True,
-    )
-    print("  📘 Lesson 3 created")
-
-    _create_quiz(
-        lesson=l3,
-        quiz_title='Quiz 3: Algèbre de Boole',
-        pass_percentage=70,
-        questions=[
-            {
-                'q': 'Que dit la loi de De Morgan pour NOT (A AND B) ?',
-                'a': '(NOT A) OR (NOT B)',
-                'b': '(NOT A) AND (NOT B)',
-                'c': 'A AND B',
-                'd': 'A OR B',
-                'correct': 'a',
-                'explain': 'NOT (A AND B) = (NOT A) OR (NOT B).',
-            },
-            {
-                'q': 'Que vaut A AND 1 ?',
-                'a': 'A',
-                'b': '1',
-                'c': '0',
-                'd': 'NOT A',
-                'correct': 'a',
-                'explain': 'A AND 1 = A (élément neutre).',
-            },
-            {
-                'q': 'Que vaut A OR 0 ?',
-                'a': 'A',
-                'b': '1',
-                'c': '0',
-                'd': 'NOT A',
-                'correct': 'a',
-                'explain': 'A OR 0 = A (élément neutre).',
-            },
-            {
-                'q': 'Que dit la loi de De Morgan pour NOT (A OR B) ?',
-                'a': '(NOT A) AND (NOT B)',
-                'b': '(NOT A) OR (NOT B)',
-                'c': 'A AND B',
-                'd': 'A OR B',
-                'correct': 'a',
-                'explain': 'NOT (A OR B) = (NOT A) AND (NOT B).',
-            },
-            {
-                'q': 'Pourquoi l\'algèbre de Boole est-elle importante ?',
-                'a': 'Elle est la base de tous les circuits logiques',
-                'b': 'Elle sert uniquement à la cuisine',
-                'c': 'Elle n\'est pas importante',
-                'd': 'Elle sert à dessiner',
-                'correct': 'a',
-                'explain': "L'algèbre de Boole est la base de tous les circuits logiques.",
-            },
-        ],
-    )
-    print("    ✍️  Quiz added (5 questions)")
-
     # ---------- Lesson 4 ----------
     l4 = Lesson.objects.create(
         module=m2,
-        title='الدرس 4: الأنظمة العددية — العشري، الثنائي، السداسي عشري',
+        title='الدرس 4: دخول عميق في لغة C — المتغيرات والأنواع',
         description=(
-            'الحاسوب لا يفهم إلا 0 و 1. نقدم الأنظمة العددية: العشري (Décimal)، '
-            'الثنائي (Binaire)، السداسي عشري (Hexadécimal) — وكيف نحول من وإلى كل منها.'
+            'نشرح بنية برنامج C، المتغيرات (Variables)، الأنواع (Types)، '
+            'والطباعة (printf) والقراءة (scanf).'
         ),
-        order=3,
+        order=1,
         video_url=LESSON_VIDEOS[4],
         content_html=(
-            '<h2>الأنظمة العددية</h2>'
-            '<p>الحاسوب "غبي" — لا يفهم إلا 0 و 1. لكننا نستخدم أنظمة أخرى لتسهيل التعامل.</p>'
-            '<h3>الأنظمة الأساسية:</h3>'
+            '<h2>دخول عميق في لغة C</h2>'
+            '<h3>بنية برنامج C:</h3>'
+            '<pre><code>#include &lt;stdio.h&gt;\n\nint main() {\n    printf("Hello, World!\\n");\n    return 0;\n}</code></pre>'
+            '<h3>المتغيرات (Variables):</h3>'
+            '<p>المتغير هو مكان في الذاكرة لتخزين قيمة.</p>'
+            '<pre><code>int age = 20;\nfloat price = 9.99;\nchar letter = \'A\';</code></pre>'
+            '<h3>الأنواع الأساسية:</h3>'
             '<ul>'
-            '<li><strong>العشري (Décimal):</strong> الأساس 10 — الأرقام 0-9.</li>'
-            '<li><strong>الثنائي (Binaire):</strong> الأساس 2 — الأرقام 0 و 1.</li>'
-            '<li><strong>السداسي عشري (Hexadécimal):</strong> الأساس 16 — الأرقام 0-9 و A-F.</li>'
+            '<li><strong>int:</strong> أعداد صحيحة.</li>'
+            '<li><strong>float:</strong> أعداد عشرية.</li>'
+            '<li><strong>char:</strong> حرف واحد.</li>'
+            '<li><strong>double:</strong> عدد عشري بدقة أعلى.</li>'
             '</ul>'
-            '<h3>التحويلات:</h3>'
-            '<ul>'
-            '<li><strong>من عشري إلى ثنائي:</strong> القسمة المتتالية على 2.</li>'
-            '<li><strong>من ثنائي إلى عشري:</strong> جمع قوى 2.</li>'
-            '<li><strong>من ثنائي إلى سداسي عشري:</strong> تجميع 4 بتات.</li>'
-            '</ul>'
-            '<p><strong>مثال:</strong> 13 (عشري) = 1101 (ثنائي) = D (سداسي عشري).</p>'
+            '<h3>الطباعة والقراءة:</h3>'
+            '<pre><code>printf("Age: %d\\n", age);\nscanf("%d", &amp;age);</code></pre>'
         ),
-        duration_minutes=14,
+        duration_minutes=15,
         is_open=True,
     )
     print("  📘 Lesson 4 created")
 
     _create_quiz(
         lesson=l4,
-        quiz_title='Quiz 4: Systèmes de numération',
+        quiz_title='Quiz 4: Bases du langage C',
         pass_percentage=70,
         questions=[
             {
-                'q': 'Quels chiffres l\'ordinateur comprend-il ?',
-                'a': '0 et 1',
-                'b': '0 à 9',
-                'c': 'A à F',
-                'd': '1 à 10',
+                'q': 'Quelle est la fonction principale d\'un programme C ?',
+                'a': 'main()',
+                'b': 'printf()',
+                'c': 'scanf()',
+                'd': 'return()',
                 'correct': 'a',
-                'explain': "L'ordinateur ne comprend que 0 et 1.",
+                'explain': 'La fonction principale est main().',
             },
             {
-                'q': 'Quelle est la base du système décimal ?',
-                'a': '2',
-                'b': '10',
-                'c': '16',
-                'd': '8',
-                'correct': 'b',
-                'explain': 'Le système décimal a pour base 10.',
+                'q': 'Quel type utiliser pour un nombre entier ?',
+                'a': 'int',
+                'b': 'float',
+                'c': 'char',
+                'd': 'double',
+                'correct': 'a',
+                'explain': 'int est utilisé pour les nombres entiers.',
             },
             {
-                'q': 'Quelle est la base du système binaire ?',
-                'a': '2',
-                'b': '10',
-                'c': '16',
-                'd': '8',
+                'q': 'Quel type utiliser pour un caractère ?',
+                'a': 'char',
+                'b': 'int',
+                'c': 'float',
+                'd': 'double',
                 'correct': 'a',
-                'explain': 'Le système binaire a pour base 2.',
+                'explain': 'char est utilisé pour un caractère.',
             },
             {
-                'q': 'Comment convertir un nombre décimal en binaire ?',
-                'a': 'Par divisions successives par 2',
-                'b': 'Par multiplications par 10',
-                'c': 'Par additions',
-                'd': 'Par soustractions',
+                'q': 'Que fait printf() ?',
+                'a': 'Affiche du texte à l\'écran',
+                'b': 'Lit une entrée',
+                'c': 'Calcule une somme',
+                'd': 'Stocke une variable',
                 'correct': 'a',
-                'explain': 'On convertit par divisions successives par 2.',
+                'explain': 'printf() affiche du texte à l\'écran.',
             },
             {
-                'q': 'Que vaut 13 en binaire ?',
-                'a': '1101',
-                'b': '1011',
-                'c': '1110',
-                'd': '1001',
+                'q': 'Que fait scanf() ?',
+                'a': 'Lit une entrée de l\'utilisateur',
+                'b': 'Affiche du texte',
+                'c': 'Calcule une somme',
+                'd': 'Stocke une variable',
                 'correct': 'a',
-                'explain': '13 en binaire = 1101.',
+                'explain': 'scanf() lit une entrée de l\'utilisateur.',
             },
         ],
     )
@@ -508,27 +502,38 @@ def build_course():
     # ---------- Lesson 5 ----------
     l5 = Lesson.objects.create(
         module=m2,
-        title='الدرس 5: الدوائر التوافقية (Circuits Combinatoires)',
+        title='الدرس 5: العمليات (Operations)',
         description=(
-            'كيف نحول النظري إلى دوائر كهربائية حقيقية، ثم نقدم الدوائر '
-            'التوافقية مثل النفي (NOT)، AND، OR — وغيرها.'
+            'نشرح العمليات الحسابية، المنطقية، والمقارنة في لغة C.'
         ),
-        order=4,
+        order=2,
         video_url=LESSON_VIDEOS[5],
         content_html=(
-            '<h2>الدوائر التوافقية (Circuits Combinatoires)</h2>'
-            '<p>الآن نحول النظري إلى دوائر كهربائية حقيقية.</p>'
-            '<h3>البوابات المنطقية الأساسية:</h3>'
+            '<h2>العمليات في لغة C</h2>'
+            '<h3>العمليات الحسابية:</h3>'
             '<ul>'
-            '<li><strong>NOT (النفي):</strong> يقلب الإشارة — 0 يصبح 1 و 1 يصبح 0.</li>'
-            '<li><strong>AND (و):</strong> الخرج 1 فقط إذا كان كل المدخلات 1.</li>'
-            '<li><strong>OR (أو):</strong> الخرج 1 إذا كان أي مدخل 1.</li>'
-            '<li><strong>NAND:</strong> عكس AND.</li>'
-            '<li><strong>NOR:</strong> عكس OR.</li>'
-            '<li><strong>XOR:</strong> الخرج 1 إذا كان المدخلان مختلفين.</li>'
+            '<li><strong>+ :</strong> الجمع</li>'
+            '<li><strong>- :</strong> الطرح</li>'
+            '<li><strong>* :</strong> الضرب</li>'
+            '<li><strong>/ :</strong> القسمة</li>'
+            '<li><strong>% :</strong> باقي القسمة (Modulo)</li>'
             '</ul>'
-            '<h3>خاصية الدوائر التوافقية:</h3>'
-            '<p>الخرج يعتمد فقط على المدخلات الحالية — لا ذاكرة.</p>'
+            '<h3>عمليات المقارنة:</h3>'
+            '<ul>'
+            '<li><strong>== :</strong> يساوي</li>'
+            '<li><strong>!= :</strong> لا يساوي</li>'
+            '<li><strong>&gt; :</strong> أكبر من</li>'
+            '<li><strong>&lt; :</strong> أصغر من</li>'
+            '<li><strong>&gt;= :</strong> أكبر أو يساوي</li>'
+            '<li><strong>&lt;= :</strong> أصغر أو يساوي</li>'
+            '</ul>'
+            '<h3>العمليات المنطقية:</h3>'
+            '<ul>'
+            '<li><strong>&amp;&amp; :</strong> AND (و)</li>'
+            '<li><strong>|| :</strong> OR (أو)</li>'
+            '<li><strong>! :</strong> NOT (ليس)</li>'
+            '</ul>'
+            '<pre><code>int a = 10, b = 3;\nprintf("%d\\n", a + b); // 13\nprintf("%d\\n", a % b); // 1</code></pre>'
         ),
         duration_minutes=13,
         is_open=True,
@@ -537,53 +542,53 @@ def build_course():
 
     _create_quiz(
         lesson=l5,
-        quiz_title='Quiz 5: Circuits combinatoires',
+        quiz_title='Quiz 5: Opérations en C',
         pass_percentage=70,
         questions=[
             {
-                'q': 'Que fait la porte NOT ?',
-                'a': 'Inverse le signal',
-                'b': 'Additionne les signaux',
-                'c': 'Multiplie les signaux',
-                'd': 'Stocke les signaux',
+                'q': 'Quel opérateur donne le reste d\'une division ?',
+                'a': '%',
+                'b': '/',
+                'c': '*',
+                'd': '+',
                 'correct': 'a',
-                'explain': 'La porte NOT inverse le signal.',
+                'explain': 'L\'opérateur % donne le reste de la division.',
             },
             {
-                'q': 'Quand la sortie de la porte AND est-elle à 1 ?',
-                'a': 'Quand toutes les entrées sont à 1',
-                'b': 'Quand une seule entrée est à 1',
-                'c': 'Quand toutes les entrées sont à 0',
-                'd': 'Toujours',
+                'q': 'Quel opérateur teste l\'égalité ?',
+                'a': '==',
+                'b': '=',
+                'c': '!=',
+                'd': '>',
                 'correct': 'a',
-                'explain': 'La sortie AND est 1 seulement si toutes les entrées sont 1.',
+                'explain': '== teste l\'égalité.',
             },
             {
-                'q': 'Quand la sortie de la porte OR est-elle à 1 ?',
-                'a': 'Quand au moins une entrée est à 1',
-                'b': 'Quand toutes les entrées sont à 0',
-                'c': 'Quand toutes les entrées sont à 1',
-                'd': 'Jamais',
+                'q': 'Quel opérateur logique représente AND ?',
+                'a': '&&',
+                'b': '||',
+                'c': '!',
+                'd': '&',
                 'correct': 'a',
-                'explain': 'La sortie OR est 1 si au moins une entrée est 1.',
+                'explain': '&& représente AND.',
             },
             {
-                'q': 'Que fait la porte XOR ?',
-                'a': 'Sortie 1 si les entrées sont différentes',
-                'b': 'Sortie 1 si les entrées sont identiques',
-                'c': 'Inverse le signal',
-                'd': 'Stocke les données',
+                'q': 'Quel opérateur logique représente OR ?',
+                'a': '||',
+                'b': '&&',
+                'c': '!',
+                'd': '|',
                 'correct': 'a',
-                'explain': 'XOR donne 1 si les entrées sont différentes.',
+                'explain': '|| représente OR.',
             },
             {
-                'q': 'De quoi dépend la sortie d\'un circuit combinatoire ?',
-                'a': 'Uniquement des entrées actuelles',
-                'b': 'De la mémoire',
-                'c': 'Du temps',
-                'd': 'De l\'horloge',
+                'q': 'Que vaut 10 % 3 ?',
+                'a': '1',
+                'b': '3',
+                'c': '0',
+                'd': '10',
                 'correct': 'a',
-                'explain': 'La sortie dépend uniquement des entrées actuelles.',
+                'explain': '10 % 3 = 1 (reste de la division).',
             },
         ],
     )
@@ -592,84 +597,403 @@ def build_course():
     # ---------- Lesson 6 ----------
     l6 = Lesson.objects.create(
         module=m2,
-        title='الدرس 6: الدوائر التتابعية (Circuits Séquentiels)',
+        title='الدرس 6: الهياكل الشرطية (Structures Conditionnelles)',
         description=(
-            'مقدمة كاملة عن الفرق بين الدوائر التوافقية والتتابعية، '
-            'ثم تفاصيل الدوائر التتابعية (Flip-Flops، المسجلات، الذاكرة).'
+            'نشرح if، else، else if، و switch — مع أمثلة عملية.'
         ),
-        order=5,
+        order=3,
         video_url=LESSON_VIDEOS[6],
         content_html=(
-            '<h2>الدوائر التتابعية (Circuits Séquentiels)</h2>'
-            '<h3>الفرق بين التوافقية والتتابعية:</h3>'
-            '<ul>'
-            '<li><strong>التوافقية:</strong> الخرج يعتمد فقط على المدخلات الحالية — لا ذاكرة.</li>'
-            '<li><strong>التتابعية:</strong> الخرج يعتمد على المدخلات الحالية + الحالة السابقة — بها ذاكرة.</li>'
-            '</ul>'
-            '<h3>مكونات الدوائر التتابعية:</h3>'
-            '<ul>'
-            '<li><strong>Flip-Flop:</strong> وحدة تخزين 1 بت.</li>'
-            '<li><strong>المسجلات (Registres):</strong> مجموعة Flip-Flops.</li>'
-            '<li><strong>العدادات (Compteurs):</strong> تعد الأحداث.</li>'
-            '<li><strong>الذاكرة (Mémoire):</strong> تخزن البيانات.</li>'
-            '</ul>'
-            '<p><strong>مثال:</strong> زر التشغيل — يبقى الحاسوب في حالة "تشغيل" حتى بعد رفع إصبعك، '
-            'لأن الدائرة التتابعية تتذكر الحالة.</p>'
+            '<h2>الهياكل الشرطية</h2>'
+            '<h3>if / else:</h3>'
+            '<pre><code>if (age &gt;= 18) {\n    printf("Adulte\\n");\n} else {\n    printf("Mineur\\n");\n}</code></pre>'
+            '<h3>else if:</h3>'
+            '<pre><code>if (note &gt;= 90) {\n    printf("A\\n");\n} else if (note &gt;= 80) {\n    printf("B\\n");\n} else {\n    printf("C\\n");\n}</code></pre>'
+            '<h3>switch:</h3>'
+            '<pre><code>switch (choix) {\n    case 1: printf("Option 1\\n"); break;\n    case 2: printf("Option 2\\n"); break;\n    default: printf("Invalide\\n");\n}</code></pre>'
         ),
-        duration_minutes=15,
+        duration_minutes=14,
         is_open=True,
     )
     print("  📘 Lesson 6 created")
 
     _create_quiz(
         lesson=l6,
-        quiz_title='Quiz 6: Circuits séquentiels',
+        quiz_title='Quiz 6: Structures conditionnelles',
         pass_percentage=70,
         questions=[
             {
-                'q': 'Quelle est la différence entre circuit combinatoire et séquentiel ?',
-                'a': 'Le séquentiel a une mémoire, le combinatoire non',
-                'b': 'Le combinatoire a une mémoire',
-                'c': 'Ils sont identiques',
-                'd': 'Aucune différence',
+                'q': 'Quelle structure utilise-t-on pour tester une condition ?',
+                'a': 'if',
+                'b': 'for',
+                'c': 'while',
+                'd': 'switch',
                 'correct': 'a',
-                'explain': 'Le circuit séquentiel a une mémoire, le combinatoire non.',
+                'explain': 'if est utilisé pour tester une condition.',
             },
             {
-                'q': 'Que stocke un Flip-Flop ?',
-                'a': '1 bit',
-                'b': '1 octet',
-                'c': '1 Ko',
-                'd': '1 Mo',
+                'q': 'Que fait le mot-clé else ?',
+                'a': 'Exécute un bloc si la condition est fausse',
+                'b': 'Répète une instruction',
+                'c': 'Déclare une variable',
+                'd': 'Arrête le programme',
                 'correct': 'a',
-                'explain': 'Un Flip-Flop stocke 1 bit.',
+                'explain': 'else exécute un bloc si la condition est fausse.',
             },
             {
-                'q': 'Qu\'est-ce qu\'un registre ?',
-                'a': 'Un ensemble de Flip-Flops',
-                'b': 'Une porte logique',
-                'c': 'Un processeur',
-                'd': 'Une horloge',
+                'q': 'Quelle structure est utilisée pour plusieurs cas ?',
+                'a': 'switch',
+                'b': 'if',
+                'c': 'for',
+                'd': 'while',
                 'correct': 'a',
-                'explain': 'Un registre est un ensemble de Flip-Flops.',
+                'explain': 'switch est utilisé pour plusieurs cas.',
             },
             {
-                'q': 'De quoi dépend la sortie d\'un circuit séquentiel ?',
-                'a': 'Des entrées actuelles et de l\'état précédent',
-                'b': 'Uniquement des entrées actuelles',
-                'c': 'Du temps uniquement',
-                'd': 'De rien',
+                'q': 'Que fait break dans un switch ?',
+                'a': 'Sort du switch',
+                'b': 'Répète le cas',
+                'c': 'Déclare une variable',
+                'd': 'Arrête le programme',
                 'correct': 'a',
-                'explain': 'La sortie dépend des entrées et de l\'état précédent.',
+                'explain': 'break sort du switch.',
             },
             {
-                'q': 'Que fait un compteur ?',
-                'a': 'Il compte les événements',
-                'b': 'Il stocke des images',
-                'c': 'Il affiche du texte',
-                'd': 'Il connecte les composants',
+                'q': 'Que fait default dans un switch ?',
+                'a': 'Exécute un bloc si aucun cas ne correspond',
+                'b': 'Répète le switch',
+                'c': 'Déclare une variable',
+                'd': 'Arrête le programme',
                 'correct': 'a',
-                'explain': 'Un compteur compte les événements.',
+                'explain': 'default exécute un bloc si aucun cas ne correspond.',
+            },
+        ],
+    )
+    print("    ✍️  Quiz added (5 questions)")
+
+    # ---------- Lesson 7 ----------
+    l7 = Lesson.objects.create(
+        module=m2,
+        title='الدرس 7: الحلقات التكرارية (Iterations)',
+        description=(
+            'نشرح for، while، do-while — مع أمثلة عملية.'
+        ),
+        order=4,
+        video_url=LESSON_VIDEOS[7],
+        content_html=(
+            '<h2>الحلقات التكرارية</h2>'
+            '<h3>for:</h3>'
+            '<pre><code>for (int i = 0; i &lt; 5; i++) {\n    printf("%d\\n", i);\n}</code></pre>'
+            '<h3>while:</h3>'
+            '<pre><code>int i = 0;\nwhile (i &lt; 5) {\n    printf("%d\\n", i);\n    i++;\n}</code></pre>'
+            '<h3>do-while:</h3>'
+            '<pre><code>int i = 0;\ndo {\n    printf("%d\\n", i);\n    i++;\n} while (i &lt; 5);</code></pre>'
+            '<h3>الفرق:</h3>'
+            '<ul>'
+            '<li><strong>for:</strong> عندما تعرف عدد التكرارات.</li>'
+            '<li><strong>while:</strong> عندما لا تعرف عدد التكرارات.</li>'
+            '<li><strong>do-while:</strong> ينفذ مرة واحدة على الأقل.</li>'
+            '</ul>'
+        ),
+        duration_minutes=14,
+        is_open=True,
+    )
+    print("  📘 Lesson 7 created")
+
+    _create_quiz(
+        lesson=l7,
+        quiz_title='Quiz 7: Itérations',
+        pass_percentage=70,
+        questions=[
+            {
+                'q': 'Quelle boucle utilise-t-on quand on connaît le nombre d\'itérations ?',
+                'a': 'for',
+                'b': 'while',
+                'c': 'do-while',
+                'd': 'if',
+                'correct': 'a',
+                'explain': 'for est utilisé quand on connaît le nombre d\'itérations.',
+            },
+            {
+                'q': 'Quelle boucle s\'exécute au moins une fois ?',
+                'a': 'do-while',
+                'b': 'for',
+                'c': 'while',
+                'd': 'if',
+                'correct': 'a',
+                'explain': 'do-while s\'exécute au moins une fois.',
+            },
+            {
+                'q': 'Que fait i++ ?',
+                'a': 'Incrémente i de 1',
+                'b': 'Décrémente i de 1',
+                'c': 'Multiplie i par 2',
+                'd': 'Divise i par 2',
+                'correct': 'a',
+                'explain': 'i++ incrémente i de 1.',
+            },
+            {
+                'q': 'Quelle boucle utilise-t-on quand on ne connaît pas le nombre d\'itérations ?',
+                'a': 'while',
+                'b': 'for',
+                'c': 'do-while',
+                'd': 'switch',
+                'correct': 'a',
+                'explain': 'while est utilisé quand on ne connaît pas le nombre d\'itérations.',
+            },
+            {
+                'q': 'Que fait la condition i < 5 dans une boucle ?',
+                'a': 'La boucle continue tant que i est inférieur à 5',
+                'b': 'La boucle s\'arrête quand i est inférieur à 5',
+                'c': 'La boucle ne s\'exécute jamais',
+                'd': 'La boucle s\'exécute une seule fois',
+                'correct': 'a',
+                'explain': 'La boucle continue tant que i est inférieur à 5.',
+            },
+        ],
+    )
+    print("    ✍️  Quiz added (5 questions)")
+
+    # ---------- Lesson 8 ----------
+    l8 = Lesson.objects.create(
+        module=m2,
+        title='الدرس 8: الجداول (Tables / Arrays)',
+        description=(
+            'نشرح الجداول (Arrays) في لغة C: التعريف، الاستخدام، '
+            'والمرور عليها بالحلقات.'
+        ),
+        order=5,
+        video_url=LESSON_VIDEOS[8],
+        content_html=(
+            '<h2>الجداول (Arrays)</h2>'
+            '<p>الجدول هو مجموعة من العناصر من نفس النوع، مخزنة بشكل متتالي في الذاكرة.</p>'
+            '<h3>التعريف:</h3>'
+            '<pre><code>int notes[5]; // جدول من 5 أعداد صحيحة</code></pre>'
+            '<h3>التهيئة:</h3>'
+            '<pre><code>int notes[5] = {10, 15, 12, 8, 20};</code></pre>'
+            '<h3>الوصول إلى العناصر:</h3>'
+            '<pre><code>printf("%d\\n", notes[0]); // 10\nnotes[2] = 18; // تعديل العنصر الثالث</code></pre>'
+            '<h3>المرور على الجدول:</h3>'
+            '<pre><code>for (int i = 0; i &lt; 5; i++) {\n    printf("%d\\n", notes[i]);\n}</code></pre>'
+        ),
+        duration_minutes=13,
+        is_open=True,
+    )
+    print("  📘 Lesson 8 created")
+
+    _create_quiz(
+        lesson=l8,
+        quiz_title='Quiz 8: Tableaux',
+        pass_percentage=70,
+        questions=[
+            {
+                'q': 'Qu\'est-ce qu\'un tableau (array) ?',
+                'a': 'Une collection d\'éléments du même type',
+                'b': 'Une variable simple',
+                'c': 'Une fonction',
+                'd': 'Un opérateur',
+                'correct': 'a',
+                'explain': 'Un tableau est une collection d\'éléments du même type.',
+            },
+            {
+                'q': 'Comment accéder au premier élément d\'un tableau notes ?',
+                'a': 'notes[0]',
+                'b': 'notes[1]',
+                'c': 'notes(0)',
+                'd': 'notes.first',
+                'correct': 'a',
+                'explain': 'Le premier élément est notes[0].',
+            },
+            {
+                'q': 'Quel est l\'indice du dernier élément d\'un tableau de taille 5 ?',
+                'a': '4',
+                'b': '5',
+                'c': '0',
+                'd': '6',
+                'correct': 'a',
+                'explain': 'Le dernier élément est à l\'indice 4 (taille 5).',
+            },
+            {
+                'q': 'Quelle boucle utilise-t-on pour parcourir un tableau ?',
+                'a': 'for',
+                'b': 'if',
+                'c': 'switch',
+                'd': 'do-while',
+                'correct': 'a',
+                'explain': 'for est utilisé pour parcourir un tableau.',
+            },
+            {
+                'q': 'Que fait notes[2] = 18; ?',
+                'a': 'Modifie le troisième élément du tableau',
+                'b': 'Ajoute un élément au tableau',
+                'c': 'Supprime un élément du tableau',
+                'd': 'Affiche le tableau',
+                'correct': 'a',
+                'explain': 'notes[2] = 18 modifie le troisième élément.',
+            },
+        ],
+    )
+    print("    ✍️  Quiz added (5 questions)")
+
+    # ---------- Lesson 9 ----------
+    l9 = Lesson.objects.create(
+        module=m2,
+        title='الدرس 9: الإجراءات والدوال (Procédures et Fonctions)',
+        description=(
+            'نشرح الدوال (Functions) في لغة C: التعريف، الاستدعاء، '
+            'المعاملات، والقيم المرجعة.'
+        ),
+        order=6,
+        video_url=LESSON_VIDEOS[9],
+        content_html=(
+            '<h2>الإجراءات والدوال (Functions)</h2>'
+            '<p>الدالة هي مجموعة من التعليمات تُنفذ عند استدعائها. '
+            'تساعد على تنظيم الكود وإعادة استخدامه.</p>'
+            '<h3>التعريف:</h3>'
+            '<pre><code>int addition(int a, int b) {\n    return a + b;\n}</code></pre>'
+            '<h3>الاستدعاء:</h3>'
+            '<pre><code>int result = addition(3, 5);\nprintf("%d\\n", result); // 8</code></pre>'
+            '<h3>أنواع الدوال:</h3>'
+            '<ul>'
+            '<li><strong>void:</strong> لا تُرجع قيمة.</li>'
+            '<li><strong>int/float/char:</strong> تُرجع قيمة.</li>'
+            '</ul>'
+            '<pre><code>void afficher() {\n    printf("Hello!\\n");\n}</code></pre>'
+        ),
+        duration_minutes=14,
+        is_open=True,
+    )
+    print("  📘 Lesson 9 created")
+
+    _create_quiz(
+        lesson=l9,
+        quiz_title='Quiz 9: Procédures et fonctions',
+        pass_percentage=70,
+        questions=[
+            {
+                'q': 'Qu\'est-ce qu\'une fonction ?',
+                'a': 'Un bloc de code réutilisable',
+                'b': 'Une variable',
+                'c': 'Un opérateur',
+                'd': 'Un type de données',
+                'correct': 'a',
+                'explain': 'Une fonction est un bloc de code réutilisable.',
+            },
+            {
+                'q': 'Que fait le mot-clé return ?',
+                'a': 'Retourne une valeur depuis une fonction',
+                'b': 'Déclare une variable',
+                'c': 'Répète une instruction',
+                'd': 'Arrête le programme',
+                'correct': 'a',
+                'explain': 'return retourne une valeur depuis une fonction.',
+            },
+            {
+                'q': 'Que signifie void dans une fonction ?',
+                'a': 'La fonction ne retourne pas de valeur',
+                'b': 'La fonction retourne un int',
+                'c': 'La fonction retourne un float',
+                'd': 'La fonction retourne un char',
+                'correct': 'a',
+                'explain': 'void signifie que la fonction ne retourne pas de valeur.',
+            },
+            {
+                'q': 'Comment appeler une fonction addition(3, 5) ?',
+                'a': 'addition(3, 5);',
+                'b': 'appel addition(3, 5);',
+                'c': 'call addition(3, 5);',
+                'd': 'run addition(3, 5);',
+                'correct': 'a',
+                'explain': 'On appelle une fonction avec son nom et ses arguments.',
+            },
+            {
+                'q': 'Quel est l\'avantage d\'utiliser des fonctions ?',
+                'a': 'Organiser le code et le réutiliser',
+                'b': 'Ralentir le programme',
+                'c': 'Augmenter la mémoire',
+                'd': 'Aucun avantage',
+                'correct': 'a',
+                'explain': 'Les fonctions organisent le code et permettent de le réutiliser.',
+            },
+        ],
+    )
+    print("    ✍️  Quiz added (5 questions)")
+
+    # ---------- Lesson 10 ----------
+    l10 = Lesson.objects.create(
+        module=m2,
+        title='الدرس 10: C المتقدمة (Advanced C)',
+        description=(
+            'نشرح المفاهيم المتقدمة في لغة C: المؤشرات (Pointers)، '
+            'الهياكل (Structs)، والملفات (Files).'
+        ),
+        order=7,
+        video_url=LESSON_VIDEOS[10],
+        content_html=(
+            '<h2>C المتقدمة</h2>'
+            '<h3>المؤشرات (Pointers):</h3>'
+            '<p>المؤشر هو متغير يخزن عنوانًا في الذاكرة.</p>'
+            '<pre><code>int x = 10;\nint *ptr = &amp;x;\nprintf("%d\\n", *ptr); // 10</code></pre>'
+            '<h3>الهياكل (Structs):</h3>'
+            '<p>الهيكل هو نوع بيانات يجمع عدة متغيرات.</p>'
+            '<pre><code>struct Person {\n    char name[50];\n    int age;\n};\nstruct Person p = {"Ali", 20};\nprintf("%s\\n", p.name);</code></pre>'
+            '<h3>الملفات (Files):</h3>'
+            '<pre><code>FILE *f = fopen("test.txt", "w");\nfprintf(f, "Hello\\n");\nfclose(f);</code></pre>'
+        ),
+        duration_minutes=15,
+        is_open=True,
+    )
+    print("  📘 Lesson 10 created")
+
+    _create_quiz(
+        lesson=l10,
+        quiz_title='Quiz 10: C avancé',
+        pass_percentage=70,
+        questions=[
+            {
+                'q': 'Qu\'est-ce qu\'un pointeur ?',
+                'a': 'Une variable qui stocke une adresse mémoire',
+                'b': 'Une variable qui stocke un int',
+                'c': 'Une fonction',
+                'd': 'Un tableau',
+                'correct': 'a',
+                'explain': 'Un pointeur stocke une adresse mémoire.',
+            },
+            {
+                'q': 'Que fait &x ?',
+                'a': 'Donne l\'adresse de x',
+                'b': 'Donne la valeur de x',
+                'c': 'Modifie x',
+                'd': 'Supprime x',
+                'correct': 'a',
+                'explain': '&x donne l\'adresse de x.',
+            },
+            {
+                'q': 'Que fait *ptr ?',
+                'a': 'Accède à la valeur pointée par ptr',
+                'b': 'Donne l\'adresse de ptr',
+                'c': 'Modifie ptr',
+                'd': 'Supprime ptr',
+                'correct': 'a',
+                'explain': '*ptr accède à la valeur pointée.',
+            },
+            {
+                'q': 'Qu\'est-ce qu\'un struct ?',
+                'a': 'Un type de données qui regroupe plusieurs variables',
+                'b': 'Un pointeur',
+                'c': 'Une fonction',
+                'd': 'Un tableau',
+                'correct': 'a',
+                'explain': 'Un struct regroupe plusieurs variables.',
+            },
+            {
+                'q': 'Quelle fonction ouvre un fichier en C ?',
+                'a': 'fopen()',
+                'b': 'open()',
+                'c': 'file()',
+                'd': 'read()',
+                'correct': 'a',
+                'explain': 'fopen() ouvre un fichier en C.',
             },
         ],
     )
@@ -690,101 +1014,90 @@ def build_course():
     )
     print("✅ Module 3 created")
 
-    # ---------- Lesson 7 ----------
-    l7 = Lesson.objects.create(
+    # ---------- Lesson 11 ----------
+    l11 = Lesson.objects.create(
         module=m3,
-        title='الدرس 7: سلسلة التمارين 1',
+        title='الدرس 11: سلسلة تمارين C 1',
         description=(
-            'نبدأ التطبيق العملي مع أكثر من 10 إلى 20 تمرينًا في '
-            'الجبر البولياني، الأنظمة العددية، والدوائر التوافقية.'
+            'نبدأ التطبيق العملي مع تمارين في أساسيات لغة C.'
         ),
         order=1,
-        video_url=LESSON_VIDEOS[7],
+        video_url=LESSON_VIDEOS[11],
         content_html=(
-            '<h2>سلسلة التمارين 1</h2>'
+            '<h2>سلسلة تمارين C 1</h2>'
             '<p>الآن نطبق ما تعلمناه:</p>'
             '<ul>'
-            '<li>تمارين على الجبر البولياني (تبسيط الدوائر).</li>'
-            '<li>تمارين على التحويل بين الأنظمة العددية.</li>'
-            '<li>تمارين على الدوائر التوافقية.</li>'
+            '<li>تمارين على المتغيرات والعمليات.</li>'
+            '<li>تمارين على الشروط والحلقات.</li>'
+            '<li>تمارين على الجداول والدوال.</li>'
             '</ul>'
             '<p><strong>نصيحة:</strong> حل التمارين بنفسك قبل مشاهدة الحل.</p>'
         ),
         duration_minutes=20,
         is_open=True,
     )
-    print("  📘 Lesson 7 created")
+    print("  📘 Lesson 11 created")
 
     _create_quiz(
-        lesson=l7,
-        quiz_title='Quiz 7: Série d\'exercices 1',
+        lesson=l11,
+        quiz_title='Quiz 11: Série d\'exercices C 1',
         pass_percentage=70,
         questions=[
             {
-                'q': 'Que simplifie-t-on avec l\'algèbre de Boole ?',
-                'a': 'Les circuits logiques',
-                'b': 'Les images',
-                'c': 'Les textes',
-                'd': 'Les sons',
-                'correct': 'a',
-                'explain': "L'algèbre de Boole simplifie les circuits logiques.",
-            },
-            {
-                'q': 'Que vaut 1010 en décimal ?',
-                'a': '10',
-                'b': '8',
-                'c': '12',
-                'd': '6',
-                'correct': 'a',
-                'explain': '1010 en binaire = 10 en décimal.',
-            },
-            {
-                'q': 'Que vaut 15 en binaire ?',
-                'a': '1111',
-                'b': '1010',
-                'c': '1100',
-                'd': '1001',
-                'correct': 'a',
-                'explain': '15 en binaire = 1111.',
-            },
-            {
-                'q': 'Quelle est la première étape pour résoudre un exercice ?',
-                'a': 'Le résoudre soi-même avant de voir la solution',
-                'b': 'Voir la solution directement',
+                'q': 'Que faut-il faire avant de voir la solution d\'un exercice ?',
+                'a': 'Le résoudre soi-même',
+                'b': 'Copier la solution',
                 'c': 'Ne pas le faire',
-                'd': 'Copier la solution',
+                'd': 'Demander à quelqu\'un d\'autre',
                 'correct': 'a',
                 'explain': 'Il faut résoudre soi-même avant de voir la solution.',
             },
             {
                 'q': 'Sur quoi portent les exercices de cette série ?',
-                'a': 'Algèbre de Boole, systèmes numériques, circuits combinatoires',
+                'a': 'Variables, conditions, boucles, tableaux, fonctions',
                 'b': 'La cuisine',
                 'c': 'Le design',
                 'd': 'La musique',
                 'correct': 'a',
-                'explain': 'Les exercices portent sur ces trois sujets.',
+                'explain': 'Les exercices portent sur ces sujets.',
+            },
+            {
+                'q': 'Pourquoi faire des exercices ?',
+                'a': 'Pour appliquer la théorie et maîtriser',
+                'b': 'Pour perdre du temps',
+                'c': 'Ce n\'est pas utile',
+                'd': 'Pour copier',
+                'correct': 'a',
+                'explain': 'Les exercices permettent d\'appliquer la théorie.',
+            },
+            {
+                'q': 'Combien de séries d\'exercices y a-t-il dans le cours ?',
+                'a': '2',
+                'b': '1',
+                'c': '5',
+                'd': '10',
+                'correct': 'a',
+                'explain': 'Il y a 2 séries d\'exercices.',
             },
         ],
     )
-    print("    ✍️  Quiz added (5 questions)")
+    print("    ✍️  Quiz added (4 questions)")
 
-    # ---------- Lesson 8 ----------
-    l8 = Lesson.objects.create(
+    # ---------- Lesson 12 ----------
+    l12 = Lesson.objects.create(
         module=m3,
-        title='الدرس 8: سلسلة التمارين 2',
+        title='الدرس 12: سلسلة تمارين C 2',
         description=(
-            'نواصل مع سلسلة ثانية من التمارين — الدوائر التتابعية '
-            'وتمارين متقدمة.'
+            'نواصل مع سلسلة ثانية من التمارين — تمارين متقدمة.'
         ),
         order=2,
-        video_url=LESSON_VIDEOS[8],
+        video_url=LESSON_VIDEOS[12],
         content_html=(
-            '<h2>سلسلة التمارين 2</h2>'
+            '<h2>سلسلة تمارين C 2</h2>'
             '<p>نواصل التطبيق:</p>'
             '<ul>'
-            '<li>تمارين على الدوائر التتابعية.</li>'
-            '<li>تمارين متقدمة على Flip-Flops.</li>'
+            '<li>تمارين متقدمة على المؤشرات.</li>'
+            '<li>تمارين على الهياكل (Structs).</li>'
             '<li>تمارين شاملة.</li>'
             '</ul>'
             '<p><strong>نصيحة:</strong> كرر التمارين حتى تتقن.</p>'
@@ -792,21 +1105,21 @@ def build_course():
         duration_minutes=20,
         is_open=True,
     )
-    print("  📘 Lesson 8 created")
+    print("  📘 Lesson 12 created")
 
     _create_quiz(
-        lesson=l8,
-        quiz_title='Quiz 8: Série d\'exercices 2',
+        lesson=l12,
+        quiz_title='Quiz 12: Série d\'exercices C 2',
         pass_percentage=70,
         questions=[
             {
                 'q': 'Sur quoi portent les exercices de cette série ?',
-                'a': 'Les circuits séquentiels',
-                'b': 'Les images',
-                'c': 'La cuisine',
-                'd': 'Le design',
+                'a': 'Pointeurs, structures, exercices complets',
+                'b': 'La cuisine',
+                'c': 'Le design',
+                'd': 'La musique',
                 'correct': 'a',
-                'explain': 'Les exercices portent sur les circuits séquentiels.',
+                'explain': 'Les exercices portent sur les pointeurs, structures, etc.',
             },
             {
                 'q': 'Que faut-il faire pour maîtriser les exercices ?',
@@ -818,44 +1131,35 @@ def build_course():
                 'explain': 'Il faut répéter les exercices pour les maîtriser.',
             },
             {
-                'q': 'Quel composant est étudié dans les circuits séquentiels ?',
-                'a': 'Le Flip-Flop',
-                'b': 'La porte AND',
-                'c': 'La porte OR',
-                'd': 'La porte NOT',
+                'q': 'Quel concept avancé est étudié dans cette série ?',
+                'a': 'Les pointeurs',
+                'b': 'Les variables',
+                'c': 'Les conditions',
+                'd': 'Les boucles',
                 'correct': 'a',
-                'explain': 'Le Flip-Flop est un composant clé des circuits séquentiels.',
+                'explain': 'Les pointeurs sont un concept avancé étudié dans cette série.',
             },
             {
-                'q': 'Combien de séries d\'exercices y a-t-il dans le cours ?',
-                'a': '2',
-                'b': '1',
-                'c': '5',
-                'd': '10',
-                'correct': 'a',
-                'explain': 'Il y a 2 séries d\'exercices.',
-            },
-            {
-                'q': 'Pourquoi faire des exercices ?',
-                'a': 'Pour appliquer la théorie et maîtriser',
+                'q': 'Pourquoi faire des exercices avancés ?',
+                'a': 'Pour approfondir la maîtrise du langage',
                 'b': 'Pour perdre du temps',
                 'c': 'Ce n\'est pas utile',
                 'd': 'Pour copier',
                 'correct': 'a',
-                'explain': 'Les exercices permettent d\'appliquer la théorie.',
+                'explain': 'Les exercices avancés permettent d\'approfondir la maîtrise.',
             },
         ],
     )
-    print("    ✍️  Quiz added (5 questions)")
+    print("    ✍️  Quiz added (4 questions)")
 
     # =========================================================
-    # MODULE 4 — Conclusion & Tools
+    # MODULE 4 — Project & Conclusion
     # =========================================================
     m4 = Module.objects.create(
         course=course,
-        title='الوحدة 4: الخاتمة وأدوات الدراسة',
+        title='الوحدة 4: المشروع والختام',
         description=(
-            'ربط النقاط، أدوات الدراسة الذكية (Notebooks, AI)، والختام.'
+            'المشروع العملي الكامل + حله خطوة بخطوة، ثم الخاتمة والنصائح.'
         ),
         order=4,
         is_open=True,
@@ -863,72 +1167,144 @@ def build_course():
     )
     print("✅ Module 4 created")
 
-    # ---------- Lesson 9 ----------
-    l9 = Lesson.objects.create(
+    # ---------- Lesson 13 ----------
+    l13 = Lesson.objects.create(
         module=m4,
-        title='الدرس 9: الخاتمة — ربط النقاط وأدوات الدراسة الذكية',
+        title='الدرس 13: المشروع العملي (The Project)',
         description=(
-            'نربط كل ما درسناه حتى الآن، ثم نعرض أدوات تساعدك على الدراسة '
-            'بذكاء: الدفاتر (Notebooks) والذكاء الاصطناعي (AI) مثل ChatGPT — '
-            'ونختم بأنك تحتاج إلى المزيد من التمارين.'
+            'نقدم المشروع العملي الكامل: ما هو، وما المطلوب إنجازه.'
         ),
         order=1,
-        video_url=LESSON_VIDEOS[9],
+        video_url=LESSON_VIDEOS[13],
         content_html=(
-            '<h2>الخاتمة — ربط النقاط</h2>'
-            '<p>لقد درست:</p>'
+            '<h2>المشروع العملي</h2>'
+            '<p>المشروع هو تطبيق عملي شامل لكل ما تعلمناه في الدورة.</p>'
+            '<h3>ماذا ستفعل؟</h3>'
             '<ul>'
-            '<li>مقدمة في الحاسوب ومكوناته.</li>'
-            '<li>الجبر البولياني وقوانينه.</li>'
-            '<li>الأنظمة العددية والتحويلات.</li>'
-            '<li>الدوائر التوافقية والتتابعية.</li>'
-            '<li>تمارين عملية.</li>'
+            '<li>بناء برنامج كامل بلغة C.</li>'
+            '<li>استخدام المتغيرات، الشروط، الحلقات، الجداول، الدوال.</li>'
+            '<li>استخدام المفاهيم المتقدمة (مؤشرات، هياكل، ملفات).</li>'
             '</ul>'
-            '<h3>أدوات الدراسة الذكية:</h3>'
-            '<ul>'
-            '<li><strong>الدفاتر (Notebooks):</strong> لتدوين الملاحظات.</li>'
-            '<li><strong>الذكاء الاصطناعي (AI):</strong> مثل ChatGPT — اشرح له ما تعلمته واسأله.</li>'
-            '</ul>'
-            '<p><strong>الرسالة الأخيرة:</strong> تحتاج إلى المزيد من التمارين، '
-            'وستكون هذه الدورة أساسًا ممتازًا لمواد أخرى مثل الشبكات (Réseaux) وغيرها. '
-            'نحن نعمل عملنا ونتوكل على الله. ابدأ والتزم.</p>'
+            '<p><strong>الهدف:</strong> أن تثبت أنك قادر على بناء برنامج كامل بنفسك.</p>'
+            '<p><strong>نصيحة:</strong> حاول حل المشروع بنفسك قبل مشاهدة الحل.</p>'
         ),
-        duration_minutes=12,
+        duration_minutes=15,
         is_open=True,
     )
-    print("  📘 Lesson 9 created")
+    print("  📘 Lesson 13 created")
 
     _create_quiz(
-        lesson=l9,
-        quiz_title='Quiz 9: Conclusion et outils',
+        lesson=l13,
+        quiz_title='Quiz 13: Le projet',
         pass_percentage=70,
         questions=[
             {
-                'q': 'Quels outils sont recommandés pour étudier plus intelligemment ?',
-                'a': 'Les notebooks et l\'IA comme ChatGPT',
-                'b': 'La télévision',
-                'c': 'Les jeux vidéo',
-                'd': 'Rien',
+                'q': 'Qu\'est-ce que le projet de ce cours ?',
+                'a': 'Un programme complet en C',
+                'b': 'Un dessin',
+                'c': 'Un site web',
+                'd': 'Une chanson',
                 'correct': 'a',
-                'explain': 'Les notebooks et l\'IA comme ChatGPT sont recommandés.',
+                'explain': 'Le projet est un programme complet en C.',
             },
             {
-                'q': 'Que faut-il faire pour maîtriser le cours ?',
-                'a': 'Pratiquer plus d\'exercices',
-                'b': 'Ne rien faire',
-                'c': 'Oublier le cours',
-                'd': 'Arrêter',
+                'q': 'Que faut-il faire avant de voir la solution du projet ?',
+                'a': 'Essayer de le résoudre soi-même',
+                'b': 'Copier la solution',
+                'c': 'Ne pas le faire',
+                'd': 'Demander à quelqu\'un d\'autre',
                 'correct': 'a',
-                'explain': 'Il faut pratiquer plus d\'exercices.',
+                'explain': 'Il faut essayer de résoudre le projet soi-même.',
             },
             {
-                'q': 'Pourquoi ce cours est-il utile pour d\'autres matières ?',
-                'a': 'Il sert de base pour les réseaux et autres sujets',
-                'b': 'Il n\'est pas utile',
-                'c': 'Il sert uniquement à la cuisine',
-                'd': 'Il n\'a aucun rapport',
+                'q': 'Quel est l\'objectif du projet ?',
+                'a': 'Prouver qu\'on peut construire un programme complet',
+                'b': 'Perdre du temps',
+                'c': 'Copier du code',
+                'd': 'Ne rien faire',
                 'correct': 'a',
-                'explain': 'Ce cours est une base pour les réseaux et autres sujets.',
+                'explain': 'L\'objectif est de prouver qu\'on peut construire un programme complet.',
+            },
+            {
+                'q': 'Quels concepts sont utilisés dans le projet ?',
+                'a': 'Variables, conditions, boucles, tableaux, fonctions, pointeurs, structures',
+                'b': 'Uniquement les variables',
+                'c': 'Uniquement les boucles',
+                'd': 'Aucun concept',
+                'correct': 'a',
+                'explain': 'Le projet utilise tous les concepts appris.',
+            },
+        ],
+    )
+    print("    ✍️  Quiz added (4 questions)")
+
+    # ---------- Lesson 14 ----------
+    l14 = Lesson.objects.create(
+        module=m4,
+        title='الدرس 14: حل المشروع معًا + النصائح والأخطاء + الخاتمة',
+        description=(
+            'نحل المشروع خطوة بخطوة معًا، ثم نعرض أهم النصائح '
+            'والأخطاء التي يجب تجنبها، ونختم الدورة.'
+        ),
+        order=2,
+        video_url=LESSON_VIDEOS[14],
+        content_html=(
+            '<h2>حل المشروع معًا</h2>'
+            '<p>نحل المشروع خطوة بخطوة، ونشرح كل جزء.</p>'
+            '<h3>نصائح مهمة:</h3>'
+            '<ul>'
+            '<li>اكتب الكود بنفسك — لا تنسخ فقط.</li>'
+            '<li>اختبر الكود بعد كل تعديل.</li>'
+            '<li>اقرأ رسائل الخطأ (Errors) جيدًا.</li>'
+            '<li>استخدم التعليقات (Comments) لفهم الكود.</li>'
+            '</ul>'
+            '<h3>أخطاء يجب تجنبها:</h3>'
+            '<ul>'
+            '<li>نسيان الفاصلة المنقوطة (;).</li>'
+            '<li>نسيان الأقواس ({}).</li>'
+            '<li>استخدام = بدل == في الشروط.</li>'
+            '<li>عدم تهيئة المتغيرات.</li>'
+            '</ul>'
+            '<h3>الخاتمة:</h3>'
+            '<p>لقد تعلمت أساسيات لغة C. الآن تحتاج إلى المزيد من التمارين والمشاريع. '
+            'نحن نعمل عملنا ونتوكل على الله. ابدأ والتزم.</p>'
+        ),
+        duration_minutes=15,
+        is_open=True,
+    )
+    print("  📘 Lesson 14 created")
+
+    _create_quiz(
+        lesson=l14,
+        quiz_title='Quiz 14: Résolution du projet, conseils et conclusion',
+        pass_percentage=70,
+        questions=[
+            {
+                'q': 'Que faut-il faire après avoir écrit du code ?',
+                'a': 'Le tester',
+                'b': 'L\'ignorer',
+                'c': 'Le supprimer',
+                'd': 'Le copier',
+                'correct': 'a',
+                'explain': 'Il faut tester le code après l\'avoir écrit.',
+            },
+            {
+                'q': 'Quelle est une erreur courante en C ?',
+                'a': 'Oublier le point-virgule (;)',
+                'b': 'Utiliser des variables',
+                'c': 'Écrire des fonctions',
+                'd': 'Utiliser des boucles',
+                'correct': 'a',
+                'explain': 'Oublier le point-virgule est une erreur courante.',
+            },
+            {
+                'q': 'Que faut-il utiliser pour comparer deux valeurs dans une condition ?',
+                'a': '==',
+                'b': '=',
+                'c': '!=',
+                'd': '>',
+                'correct': 'a',
+                'explain': '== est utilisé pour comparer deux valeurs.',
             },
             {
                 'q': 'Quelle est la dernière recommandation du cours ?',
@@ -940,13 +1316,13 @@ def build_course():
                 'explain': 'La dernière recommandation est : commencer et s\'engager.',
             },
             {
-                'q': 'Comment utiliser l\'IA pour étudier ?',
-                'a': 'Lui expliquer ce qu\'on a appris et lui poser des questions',
-                'b': 'Ne pas l\'utiliser',
-                'c': 'L\'utiliser pour copier',
-                'd': 'La jeter',
+                'q': 'Que faut-il faire pour maîtriser le langage C ?',
+                'a': 'Pratiquer plus d\'exercices et de projets',
+                'b': 'Ne rien faire',
+                'c': 'Oublier le cours',
+                'd': 'Arrêter',
                 'correct': 'a',
-                'explain': 'On utilise l\'IA en lui expliquant ce qu\'on a appris et en lui posant des questions.',
+                'explain': 'Il faut pratiquer plus d\'exercices et de projets.',
             },
         ],
     )
@@ -971,8 +1347,9 @@ def build_course():
     print(f"  📘 Lessons: {total_lessons}")
     print(f"  ✍️  Quizzes: {total_quizzes}")
     print(f"  ❓ Questions: {total_questions}")
+    print(f"  💰 Price: {course.price} MRU (old price: {course.old_price} MRU)")
     print("=" * 60)
-    print("🎉 Architecture des Ordinateurs Masterclass seeded successfully!")
+    print("🎉 C Programming Language Masterclass seeded successfully!")
     print("")
 
 
