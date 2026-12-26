@@ -44,20 +44,20 @@ LESSON_THUMBNAIL = (
 
 # Video links — exactly as provided (14 lessons)
 LESSON_VIDEOS = {
-    1:  'https://drive.google.com/file/d/1cjfpPrFJ7IZyrT188TS83LacaM50BxLI/view?usp=drive_link',
-    2:  'https://drive.google.com/file/d/1D9sc1e8q7jqQKGzFvIycJcAtRij5-Ua4/view?usp=drive_link',
-    3:  'https://drive.google.com/file/d/19cVWSsyOjRGSmM2jmiLfX_K8bl2XfxKx/view?usp=drive_link',
-    4:  'https://drive.google.com/file/d/1gZByhIeecCBQHH8cUUPCTwJ2IV_-6r6y/view?usp=drive_link',
-    5:  'https://drive.google.com/file/d/1boMmcnivT2FCKv83V2SHMnEHvKuoXdtr/view?usp=drive_link',
-    6:  'https://drive.google.com/file/d/1R_tpJdfENxHvveo_Joe-nNGBgi7tMQ41/view?usp=drive_link',
-    7:  'https://drive.google.com/file/d/1ir4iyjte1fABIQDQUOpFVL2dsNKPQdix/view?usp=drive_link',
-    8:  'https://drive.google.com/file/d/1ELNFjYMQExwEPUoZpsKPLURvFQMFYMbL/view?usp=drive_link',
-    9:  'https://drive.google.com/file/d/1R4cH1bY5ZLI71TUmjMd3OR14BXJcKppB/view?usp=drive_link',
-    10: 'https://drive.google.com/file/d/1R4cH1bY5ZLI71TUmjMd3OR14BXJcKppB/view?usp=drive_link',
-    11: 'https://drive.google.com/file/d/1R4cH1bY5ZLI71TUmjMd3OR14BXJcKppB/view?usp=drive_link',
-    12: 'https://drive.google.com/file/d/1R4cH1bY5ZLI71TUmjMd3OR14BXJcKppB/view?usp=drive_link',
-    13: 'https://drive.google.com/file/d/1R4cH1bY5ZLI71TUmjMd3OR14BXJcKppB/view?usp=drive_link',
-    14: 'https://drive.google.com/file/d/1R4cH1bY5ZLI71TUmjMd3OR14BXJcKppB/view?usp=drive_link',
+    1:  'https://drive.google.com/file/d/1s0SKBOpBw4V2DsnM-bAWzqbeREJNRThI/view?usp=drive_link',
+    2:  'https://drive.google.com/file/d/1XWp4atKNmcPkzV-wfCBzGh8UqSLi8nFl/view?usp=drive_link',
+    3:  'https://drive.google.com/file/d/12z3QnnEb1D6yFqBw9KE7vv0oqqBpxzXv/view?usp=drive_link',
+    4:  'https://drive.google.com/file/d/1I7PoqVhWM09894SnI0vZ4Ez-GVGw0jjc/view?usp=drive_link',
+    5:  'https://drive.google.com/file/d/1IlP4ZWabG-7DRVikBzSVNFSOyyEs0kRE/view?usp=drive_link',
+    6:  'https://drive.google.com/file/d/1MDQQv7NB2KeoIss18fPpz5rFvGyzFISq/view?usp=drive_link',
+    7:  'https://drive.google.com/file/d/1eMnE_HkxRvyi2Z_6RjcmicYXYSEl5PA8/view?usp=drive_link',
+    8:  'https://drive.google.com/file/d/1O_4TqUVoy6oL_aEGis9fKYZC7Y69JoXl/view?usp=drive_link',
+    9:  'https://drive.google.com/file/d/1UPDOAj9qFh0ntcOnRwq4fHX-_yLT1oiE/view?usp=drive_link',
+    10: 'https://drive.google.com/file/d/1TfsZkW5GW2HwBVyY_6KlRIFjLMM3dGAZ/view?usp=drive_link',
+    11: 'https://drive.google.com/file/d/1CIVKZ3v0xTyfyf4-MIPa10V2GUhnrqeT/view?usp=drive_link',
+    12: 'https://drive.google.com/file/d/1gUESZjPqg0spOy9rHMtsNxDhoYguuumy/view?usp=drive_link',
+    13: 'https://drive.google.com/file/d/1vKag83xDPZy2ccPki0Hbv5XYAAY0kl9B/view?usp=drive_link',
+    14: 'https://drive.google.com/file/d/1i-FUgqZ65Dc9L7a5ubqwlRRD0FjeOrsn/view?usp=drive_link',
 }
 
 
