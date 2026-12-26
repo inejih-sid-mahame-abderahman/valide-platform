@@ -47,6 +47,12 @@ urlpatterns = [
         TemplateView.as_view(template_name="features/algorithms.html"),
         name="algorithms_landing",
     ),
+      path(
+        "cprogramming.html",
+        TemplateView.as_view(template_name="features/cprogramming.html"),
+        name="cprogramming",
+    ),
+    
     path(
         "architechuredesordinatures.html",
         TemplateView.as_view(template_name="features/architechuredesordinatures.html"),
