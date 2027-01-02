@@ -52,6 +52,11 @@ urlpatterns = [
         TemplateView.as_view(template_name="features/cprogramming.html"),
         name="cprogramming",
     ),
+         path(
+            "analysecourse.html",
+            TemplateView.as_view(template_name="features/analysecourse.html"),
+            name="analysecourse",
+        ),
     
     path(
         "architechuredesordinatures.html",
